@@ -30,24 +30,16 @@
         {
             modernTrackBar1 = new GRIT.UI.Controls.WinForms.ModernTrackBar.ModernTrackBar();
             comboBox1 = new ComboBox();
+            modernTrackBar2 = new GRIT.UI.Controls.WinForms.ModernTrackBar.ModernTrackBar();
             SuspendLayout();
             // 
             // modernTrackBar1
             // 
             modernTrackBar1.BackColor = Color.Transparent;
-            modernTrackBar1.ConversionAbsVal = 2475D;
-            modernTrackBar1.ConversionDivFact = 17D;
-            modernTrackBar1.Inverted = false;
-            modernTrackBar1.IsRoundOfValue = false;
-            modernTrackBar1.LargeChange = 5D;
             modernTrackBar1.Location = new Point(199, 44);
-            modernTrackBar1.Maximum = 100D;
-            modernTrackBar1.Minimum = 0D;
             modernTrackBar1.MinMaxTextColor = Color.Gray;
             modernTrackBar1.Name = "modernTrackBar1";
-            modernTrackBar1.ShowConverSion = true;
             modernTrackBar1.Size = new Size(439, 84);
-            modernTrackBar1.SmallChange = 1D;
             modernTrackBar1.TabIndex = 0;
             modernTrackBar1.Theme = GRIT.UI.Controls.WinForms.ModernTrackBar.Enums.Themes.Custom;
             modernTrackBar1.ThumbBorderColor = Color.FromArgb(218, 37, 29);
@@ -55,8 +47,6 @@
             modernTrackBar1.TrackEmptyColor = Color.FromArgb(220, 220, 225);
             modernTrackBar1.TrackerGradientEnd = Color.FromArgb(255, 87, 34);
             modernTrackBar1.TrackerGradientStart = Color.FromArgb(218, 37, 29);
-            modernTrackBar1.Unit = "";
-            modernTrackBar1.Value = 0D;
             modernTrackBar1.ValueTextColor = Color.FromArgb(40, 40, 40);
             // 
             // comboBox1
@@ -68,11 +58,27 @@
             comboBox1.TabIndex = 1;
             comboBox1.SelectedIndexChanged += comboBox1_SelectedIndexChanged;
             // 
+            // modernTrackBar2
+            // 
+            modernTrackBar2.BackColor = Color.Transparent;
+            modernTrackBar2.Location = new Point(163, 303);
+            modernTrackBar2.MinMaxTextColor = Color.Gray;
+            modernTrackBar2.Name = "modernTrackBar2";
+            modernTrackBar2.Size = new Size(299, 65);
+            modernTrackBar2.TabIndex = 2;
+            modernTrackBar2.ThumbBorderColor = Color.FromArgb(218, 37, 29);
+            modernTrackBar2.ThumbColor = Color.White;
+            modernTrackBar2.TrackEmptyColor = Color.FromArgb(220, 220, 225);
+            modernTrackBar2.TrackerGradientEnd = Color.FromArgb(255, 87, 34);
+            modernTrackBar2.TrackerGradientStart = Color.FromArgb(218, 37, 29);
+            modernTrackBar2.ValueTextColor = Color.FromArgb(40, 40, 40);
+            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(800, 450);
+            Controls.Add(modernTrackBar2);
             Controls.Add(comboBox1);
             Controls.Add(modernTrackBar1);
             Name = "Form1";
@@ -85,5 +91,6 @@
 
         private GRIT.UI.Controls.WinForms.ModernTrackBar.ModernTrackBar modernTrackBar1;
         private ComboBox comboBox1;
+        private GRIT.UI.Controls.WinForms.ModernTrackBar.ModernTrackBar modernTrackBar2;
     }
 }

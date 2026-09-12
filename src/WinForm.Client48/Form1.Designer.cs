@@ -36,19 +36,10 @@
             // modernTrackBar1
             // 
             this.modernTrackBar1.BackColor = System.Drawing.Color.Transparent;
-            this.modernTrackBar1.ConversionAbsVal = 2475D;
-            this.modernTrackBar1.ConversionDivFact = 17D;
-            this.modernTrackBar1.Inverted = false;
-            this.modernTrackBar1.IsRoundOfValue = false;
-            this.modernTrackBar1.LargeChange = 5D;
             this.modernTrackBar1.Location = new System.Drawing.Point(136, 41);
-            this.modernTrackBar1.Maximum = 100D;
-            this.modernTrackBar1.Minimum = 0D;
             this.modernTrackBar1.MinMaxTextColor = System.Drawing.Color.Gray;
             this.modernTrackBar1.Name = "modernTrackBar1";
-            this.modernTrackBar1.ShowConverSion = true;
             this.modernTrackBar1.Size = new System.Drawing.Size(409, 87);
-            this.modernTrackBar1.SmallChange = 1D;
             this.modernTrackBar1.TabIndex = 0;
             this.modernTrackBar1.Theme = GRIT.UI.Controls.WinForms.ModernTrackBar.Enums.Themes.Custom;
             this.modernTrackBar1.ThumbBorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(218)))), ((int)(((byte)(37)))), ((int)(((byte)(29)))));
@@ -56,8 +47,6 @@
             this.modernTrackBar1.TrackEmptyColor = System.Drawing.Color.FromArgb(((int)(((byte)(220)))), ((int)(((byte)(220)))), ((int)(((byte)(225)))));
             this.modernTrackBar1.TrackerGradientEnd = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(87)))), ((int)(((byte)(34)))));
             this.modernTrackBar1.TrackerGradientStart = System.Drawing.Color.FromArgb(((int)(((byte)(218)))), ((int)(((byte)(37)))), ((int)(((byte)(29)))));
-            this.modernTrackBar1.Unit = "";
-            this.modernTrackBar1.Value = 0D;
             this.modernTrackBar1.ValueTextColor = System.Drawing.Color.FromArgb(((int)(((byte)(40)))), ((int)(((byte)(40)))), ((int)(((byte)(40)))));
             // 
             // comboBox1
@@ -72,35 +61,23 @@
             // modernTrackBar2
             // 
             this.modernTrackBar2.BackColor = System.Drawing.Color.Transparent;
-            this.modernTrackBar2.ConversionAbsVal = 2475D;
-            this.modernTrackBar2.ConversionDivFact = 17D;
-            this.modernTrackBar2.Inverted = false;
-            this.modernTrackBar2.IsRoundOfValue = false;
-            this.modernTrackBar2.LargeChange = 5D;
-            this.modernTrackBar2.Location = new System.Drawing.Point(304, 330);
-            this.modernTrackBar2.Maximum = 100D;
-            this.modernTrackBar2.Minimum = 0D;
+            this.modernTrackBar2.Location = new System.Drawing.Point(273, 364);
             this.modernTrackBar2.MinMaxTextColor = System.Drawing.Color.Gray;
             this.modernTrackBar2.Name = "modernTrackBar2";
-            this.modernTrackBar2.ShowConverSion = true;
-            this.modernTrackBar2.Size = new System.Drawing.Size(280, 85);
-            this.modernTrackBar2.SmallChange = 1D;
+            this.modernTrackBar2.Size = new System.Drawing.Size(434, 87);
             this.modernTrackBar2.TabIndex = 2;
-            this.modernTrackBar2.Theme = GRIT.UI.Controls.WinForms.ModernTrackBar.Enums.Themes.GRITSpecial;
             this.modernTrackBar2.ThumbBorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(218)))), ((int)(((byte)(37)))), ((int)(((byte)(29)))));
             this.modernTrackBar2.ThumbColor = System.Drawing.Color.White;
             this.modernTrackBar2.TrackEmptyColor = System.Drawing.Color.FromArgb(((int)(((byte)(220)))), ((int)(((byte)(220)))), ((int)(((byte)(225)))));
             this.modernTrackBar2.TrackerGradientEnd = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(87)))), ((int)(((byte)(34)))));
             this.modernTrackBar2.TrackerGradientStart = System.Drawing.Color.FromArgb(((int)(((byte)(218)))), ((int)(((byte)(37)))), ((int)(((byte)(29)))));
-            this.modernTrackBar2.Unit = "";
-            this.modernTrackBar2.Value = 0D;
             this.modernTrackBar2.ValueTextColor = System.Drawing.Color.FromArgb(((int)(((byte)(40)))), ((int)(((byte)(40)))), ((int)(((byte)(40)))));
             // 
             // Form1
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(800, 450);
+            this.ClientSize = new System.Drawing.Size(991, 627);
             this.Controls.Add(this.modernTrackBar2);
             this.Controls.Add(this.comboBox1);
             this.Controls.Add(this.modernTrackBar1);

@@ -5,29 +5,36 @@
 		<!-- Target Frameworks -->
 		<TargetFrameworks>net472;net48;net6.0-windows;net8.0-windows</TargetFrameworks>
 
-		<!-- Windows Forms -->
+		<!-- Windows Forms Support -->
 		<UseWindowsForms>true</UseWindowsForms>
 
-		<!-- C# -->
+		<!-- C# Language Standards -->
 		<ImplicitUsings>disable</ImplicitUsings>
 		<Nullable>disable</Nullable>
 		<LangVersion>latest</LangVersion>
 
-		<!-- Namespace -->
+		<!-- Namespace Root -->
 		<RootNamespace>GRIT.UI.Controls.WinForms.ModernTrackBar</RootNamespace>
+
+		<!-- Package Version (SemVer 2.0) -->
+		<Version>1.0.1</Version>
+		<AssemblyVersion>1.0.1.0</AssemblyVersion>
+		<FileVersion>1.0.1.0</FileVersion>
+		<PackageVersion>1.0.1</PackageVersion>
 
 		<!-- Package Identity -->
 		<PackageId>ModernTrackBar.WinForms</PackageId>
-
 		<Title>ModernTrackBar.WinForms - Modern TrackBar and Slider Control for Windows Forms</Title>
 
-		<!-- Search / Discoverability Description -->
+		<!-- Discoverability Description -->
 		<Description>
-			ModernTrackBar.WinForms is a modern, customizable TrackBar and Slider control for C# Windows Forms applications. It provides smooth GDI+ rendering, gradient tracks, dynamic value display, hover feedback, built-in themes, and custom styling. Designed as a modern alternative to the standard WinForms TrackBar for .NET Framework 4.7.2, .NET Framework 4.8, .NET 6 Windows, and .NET 8 Windows desktop applications.
+			ModernTrackBar.WinForms is an ultra-smooth, anti-aliased TrackBar and Slider control for C# Windows Forms applications. Features include dynamic linear gradient tracks, live floating value displays, responsive hover/focus interactions, built-in themes (NeonBlue, EmeraldGreen, DarkMode, LightMode, GRITSpecial), and seamless Visual Studio Designer toolbox integration. Multi-targeted for .NET Framework 4.7.2, 4.8, .NET 6 Windows, and .NET 8 Windows.
 		</Description>
 
-		<!-- Author -->
+		<!-- Authors & Branding -->
 		<Authors>GRIT</Authors>
+		<Company>GRIT Ecosystem</Company>
+		<Copyright>Copyright © 2026 GRIT. All rights reserved.</Copyright>
 
 		<!-- NuGet Search Tags -->
 		<PackageTags>
@@ -62,65 +69,35 @@
 			Desktop-UI
 		</PackageTags>
 
-		<!-- License -->
+		<!-- License & Docs -->
 		<PackageLicenseExpression>MIT</PackageLicenseExpression>
-
-		<!-- README -->
 		<PackageReadmeFile>README.md</PackageReadmeFile>
-
-		<!-- NuGet Icon -->
 		<PackageIcon>icon.png</PackageIcon>
 
-		<!-- Repository -->
+		<!-- Correct Repository Links -->
 		<RepositoryType>git</RepositoryType>
-		<RepositoryUrl>https://github.com/COxRIPMIZO/ModernTrackBar.WinForms</RepositoryUrl>
+		<RepositoryUrl>https://github.com/COxRIPMIZO/GRIT.UI.Controls</RepositoryUrl>
+		<PackageProjectUrl>https://github.com/COxRIPMIZO/GRIT.UI.Controls</PackageProjectUrl>
 
-		<!-- Project Page -->
-		<PackageProjectUrl>https://github.com/COxRIPMIZO/ModernTrackBar.WinForms</PackageProjectUrl>
-
-		<!-- Release Notes -->
+		<!-- Release Notes for 1.0.1 -->
 		<PackageReleaseNotes>
-			Initial stable release of ModernTrackBar.WinForms 1.0.0. Includes a modern Windows Forms TrackBar and Slider control with smooth GDI+ rendering, gradient styling, dynamic value display, hover feedback, built-in themes, custom styling, Visual Studio Designer support, and Toolbox integration.
+			v1.0.1 Release:
+			- Fixed designer initialization issue where labels appeared blank upon dragging from toolbox.
+			- Fixed theme preset behavior to prevent unintentional overrides to Custom theme.
+			- Added [DefaultValue] and [Category] metadata attributes for clean Visual Studio property grid serialization.
+			- Hardened GDI+ painting against zero-dimension exceptions in LinearGradientBrush and GetRoundedRect.
+			- Guarded against divide-by-zero errors in unit conversion helpers.
+			- Added IDisposable implementation for label fonts to eliminate GDI resource leaks.
+			- Updated documentation with live animated preview demo and corrected badge endpoints.
 		</PackageReleaseNotes>
 
-		<!-- Copyright -->
-		<Copyright>Copyright © 2026 GRIT. All rights reserved.</Copyright>
-
-		<!-- Package Build -->
+		<!-- Package Generation on Build -->
 		<GeneratePackageOnBuild>true</GeneratePackageOnBuild>
 
-	</PropertyGroup>
+		<!-- Professional Symbol Package for Debugging -->
+		<IncludeSymbols>true</IncludeSymbols>
+		<SymbolPackageFormat>snupkg</SymbolPackageFormat>
 
-	<PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Debug|net472|AnyCPU'">
-	  <DebugType>none</DebugType>
-	</PropertyGroup>
-
-	<PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Debug|net48|AnyCPU'">
-	  <DebugType>none</DebugType>
-	</PropertyGroup>
-
-	<PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Debug|net6.0-windows|AnyCPU'">
-	  <DebugType>none</DebugType>
-	</PropertyGroup>
-
-	<PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Debug|net8.0-windows|AnyCPU'">
-	  <DebugType>none</DebugType>
-	</PropertyGroup>
-
-	<PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Release|net472|AnyCPU'">
-	  <DebugType>none</DebugType>
-	</PropertyGroup>
-
-	<PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Release|net48|AnyCPU'">
-	  <DebugType>none</DebugType>
-	</PropertyGroup>
-
-	<PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Release|net6.0-windows|AnyCPU'">
-	  <DebugType>none</DebugType>
-	</PropertyGroup>
-
-	<PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Release|net8.0-windows|AnyCPU'">
-	  <DebugType>none</DebugType>
 	</PropertyGroup>
 
 	<ItemGroup>
@@ -128,7 +105,7 @@
 		<!-- NuGet README -->
 		<None Include="README.md" Pack="true" PackagePath="\" />
 
-		<!-- NuGet Icon -->
+		<!-- NuGet Package Icon -->
 		<None Include="icon.png" Pack="true" PackagePath="\" />
 
 		<!-- Visual Studio Toolbox Icon -->

@@ -13,7 +13,7 @@ namespace WinForm.Client8._0
 
         private void Form1_Load(object sender, EventArgs e)
         {
-            comboBox1.DataSource = Enum.GetValues(typeof(Themes));
+            //comboBox1.DataSource = Enum.GetValues(typeof(Themes));
 
             Timer timer = new System.Windows.Forms.Timer();
 
@@ -21,21 +21,24 @@ namespace WinForm.Client8._0
 
             timer.Tick += (s, args) =>
             {
-                value += 100;
+                value += 1000;
 
                 // Update the label with the current value of the slider
                 modernTrackBar1.Value = value / timer.Interval; // Example: Update value based on timer interval
-
-
+                modernTrackBar2.Value = value / timer.Interval; // Example: Update value based on timer interval
+                modernTrackBar3.Value = value / timer.Interval; // Example: Update value based on timer interval
+                modernTrackBar4.Value = value / timer.Interval; // Example: Update value based on timer interval
+                modernTrackBar5.Value = value / timer.Interval; // Example: Update value based on timer interval
+                modernTrackBar6.Value = value / timer.Interval; // Example: Update value based on timer interval
             };
 
-            timer.Interval = 100; // Set the timer interval to 1 second
+            timer.Interval = 1000; // Set the timer interval to 1 second
             timer.Start();
         }
 
         private void comboBox1_SelectedIndexChanged(object sender, EventArgs e)
         {
-            modernTrackBar1.Theme = (Themes)comboBox1.SelectedItem;
+            //modernTrackBar1.Theme = (Themes)comboBox1.SelectedItem;
         }
     }
 }

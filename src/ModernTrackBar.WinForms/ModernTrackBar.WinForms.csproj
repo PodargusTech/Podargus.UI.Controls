@@ -1,13 +1,14 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
 	<PropertyGroup>
+
 		<!-- Target Frameworks -->
 		<TargetFrameworks>net472;net48;net6.0-windows;net8.0-windows</TargetFrameworks>
 
-		<!-- WinForms -->
+		<!-- Windows Forms -->
 		<UseWindowsForms>true</UseWindowsForms>
 
-		<!-- Language -->
+		<!-- C# -->
 		<ImplicitUsings>disable</ImplicitUsings>
 		<Nullable>disable</Nullable>
 		<LangVersion>latest</LangVersion>
@@ -17,51 +18,94 @@
 
 		<!-- Package Identity -->
 		<PackageId>ModernTrackBar.WinForms</PackageId>
-		<Title>ModernTrackBar.WinForms - Modern WinForms Slider Control</Title>
 
+		<Title>ModernTrackBar.WinForms - Modern TrackBar and Slider Control for Windows Forms</Title>
+
+		<!-- Search / Discoverability Description -->
 		<Description>
-			Modern, customizable TrackBar control for Windows Forms with smooth gradients, built-in themes, dynamic value display, custom styling, and high-performance GDI+ rendering. Supports .NET Framework 4.7.2, .NET Framework 4.8, .NET 6.0 Windows, and .NET 8.0 Windows.
+			ModernTrackBar.WinForms is a modern, customizable TrackBar and Slider control for C# Windows Forms applications. It provides smooth GDI+ rendering, gradient tracks, dynamic value display, hover feedback, built-in themes, and custom styling. Designed as a modern alternative to the standard WinForms TrackBar for .NET Framework 4.7.2, .NET Framework 4.8, .NET 6 Windows, and .NET 8 Windows desktop applications.
 		</Description>
 
+		<!-- Author -->
 		<Authors>GRIT</Authors>
 
-		<!-- NuGet Discovery -->
+		<!-- NuGet Search Tags -->
 		<PackageTags>
-			WinForms TrackBar Slider ModernTrackBar UI Control Windows Forms Custom Control GDI+ Theme Gradient Value Slider .NET
+			WinForms;
+			WindowsForms;
+			Windows-Forms;
+			TrackBar;
+			Slider;
+			WinForms-TrackBar;
+			WinForms-Slider;
+			CSharp;
+			CSharp-UI;
+			DotNet;
+			DotNet-Windows;
+			DotNet-UI;
+			Custom-Control;
+			WinForms-Control;
+			WinForms-Controls;
+			WinForms-UI;
+			UI-Control;
+			UI-Controls;
+			Modern-UI;
+			Modern-TrackBar;
+			Modern-Slider;
+			Custom-TrackBar;
+			Custom-Slider;
+			GDI+;
+			GDI;
+			Gradient;
+			Gradient-TrackBar;
+			Windows-Desktop;
+			Desktop-UI
 		</PackageTags>
 
-		<!-- NuGet -->
+		<!-- License -->
 		<PackageLicenseExpression>MIT</PackageLicenseExpression>
+
+		<!-- README -->
 		<PackageReadmeFile>README.md</PackageReadmeFile>
+
+		<!-- NuGet Icon -->
 		<PackageIcon>icon.png</PackageIcon>
 
 		<!-- Repository -->
 		<RepositoryType>git</RepositoryType>
-		<RepositoryUrl>https://github.com/COxRIPMIZO</RepositoryUrl>
-		<PackageProjectUrl>https://github.com/COxRIPMIZO</PackageProjectUrl>
+		<RepositoryUrl>https://github.com/COxRIPMIZO/ModernTrackBar.WinForms</RepositoryUrl>
 
-		<!-- Release -->
+		<!-- Project Page -->
+		<PackageProjectUrl>https://github.com/COxRIPMIZO/ModernTrackBar.WinForms</PackageProjectUrl>
+
+		<!-- Release Notes -->
 		<PackageReleaseNotes>
-			Initial stable release of ModernTrackBar.WinForms 1.0.0. Includes built-in themes, modern gradient rendering, dynamic value display, and customizable TrackBar styling.
+			Initial stable release of ModernTrackBar.WinForms 1.0.0. Includes a modern Windows Forms TrackBar and Slider control with smooth GDI+ rendering, gradient styling, dynamic value display, hover feedback, built-in themes, custom styling, Visual Studio Designer support, and Toolbox integration.
 		</PackageReleaseNotes>
+
+		<!-- Copyright -->
+		<Copyright>Copyright © 2026 GRIT. All rights reserved.</Copyright>
 
 		<!-- Package Build -->
 		<GeneratePackageOnBuild>true</GeneratePackageOnBuild>
+
 	</PropertyGroup>
 
 	<ItemGroup>
-		<!-- NuGet README -->
-		<None Include="README.md" Pack="true" PackagePath="\" />
 
-		<!-- NuGet Package Icon -->
-		<None Include="icon.png" Pack="true" PackagePath="\" />
+		<!-- NuGet README -->
+		<None Include="README.md"
+			  Pack="true"
+			  PackagePath="\" />
+
+		<!-- NuGet Icon -->
+		<None Include="icon.png"
+			  Pack="true"
+			  PackagePath="\" />
 
 		<!-- Visual Studio Toolbox Icon -->
 		<EmbeddedResource Include="ModernTrackBar.bmp" />
-	</ItemGroup>
 
-	<ItemGroup>
-	  <Folder Include="Assests\" />
 	</ItemGroup>
 
 </Project>

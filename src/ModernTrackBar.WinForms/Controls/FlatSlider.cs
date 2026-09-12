@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Linq;
@@ -9,6 +10,7 @@ using System.Windows.Forms;
 
 namespace GRIT.UI.Controls.WinForms.ModernTrackBar.Controls
 {
+    [DebuggerStepThrough]
     internal class FlatSlider : Control
     {
         private double _min = 0.0, _max = 100.0, _value = 0.0;

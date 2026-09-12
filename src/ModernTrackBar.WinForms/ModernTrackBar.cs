@@ -4,12 +4,14 @@ using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
+using System.Diagnostics;
 using System.Drawing;
 using System.Text;
 using System.Windows.Forms;
 
 namespace GRIT.UI.Controls.WinForms.ModernTrackBar
 {
+    [DebuggerStepThrough]
     [DefaultEvent("ValueChanged")]
     [ToolboxBitmap(typeof(ModernTrackBar), "ModernTrackBar.bmp")]
     public partial class ModernTrackBar : UserControl

@@ -1,44 +1,31 @@
 ﻿# ModernTrackBar.WinForms
 
-<div align="center">
-
 [![NuGet Version](https://img.shields.io/nuget/v/ModernTrackBar.WinForms.svg)](https://www.nuget.org/packages/ModernTrackBar.WinForms/)
 [![NuGet Downloads](https://img.shields.io/nuget/dt/ModernTrackBar.WinForms.svg)](https://www.nuget.org/packages/ModernTrackBar.WinForms/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 [![.NET Target](https://img.shields.io/badge/.NET-6.0%2B-512BD4.svg)](https://dotnet.microsoft.com/)
 [![.NET Framework Target](https://img.shields.io/badge/.NET_Framework-4.7.2%2B-0078D7.svg)](https://dotnet.microsoft.com/en-us/download/dotnet-framework)
 
-<br /><br />
+![ModernTrackBar Demo](https://raw.githubusercontent.com/COxRIPMIZO/GRIT.UI.Controls.Assets/main/WinForms/ModernTrackBar.WinForms/ModernTrackerBar.gif)
 
-<!-- PREVIEW DEMO -->
-<img src="https://raw.githubusercontent.com/COxRIPMIZO/GRIT.UI.Controls.Assets/main/WinForms/ModernTrackBar.WinForms/ModernTrackerBar.gif" alt="ModernTrackBar Demo" width="750" />
-
-<p align="center">
-  <b>A highly polished, high-performance, and deeply customizable TrackBar / Slider control for Windows Forms applications.</b>
-</p>
+**A highly polished, high-performance, and deeply customizable TrackBar / Slider control for Windows Forms applications.**
 
 `ModernTrackBar.WinForms` completely replaces the legacy, rigid system control with ultra-smooth, anti-aliased GDI+ vector mapping, beautiful linear gradients, hardware-friendly double buffering, dynamic value displays, and a robust theme engine built for modern desktop design ecosystems.
 
-<p align="center">
-  <a href="#🎨-built-in-themes">Themes</a> •
-  <a href="#📦-installation">Installation</a> •
-  <a href="#⚡-quick-start">Quick Start</a> •
-  <a href="#🔧-api-reference">API Reference</a>
-</p>
+[Themes](#-built-in-themes) • [Installation](#-installation) • [Quick Start](#-quick-start) • [API Reference](#-api-reference)
 
 ---
-</div>
 
 ## 🚀 Key Features
 
-*   **✨ Advanced GDI+ Drawing:** Fully anti-aliased geometry with crisp, hardware-accelerated double-buffered painting to entirely eliminate control flicker.
-*   **🎨 Dynamic Linear Gradients:** Create gorgeous multi-color tracks that shift visually alongside the slider's thumb.
-*   **💬 Live Floating Value Display:** An interactive real-time text layout engine that tracks and previews numeric value changes dynamically.
-*   **⚡ Responsive Micro-Interactions:** Polished visual feedback animations engineered for hover, focus, press, and active control states.
-*   **🎭 Flexible Theme Engine:** Ship instantly using beautiful built-in visual profiles or unlock full custom token configurations.
-*   **🛠️ First-Class Designer Support:** Drop it directly into the Visual Studio Forms Designer canvas with full property serialization support.
-*   **📦 Zero External Dependencies:** Built natively using standard `.NET`, `System.Drawing`, and WinForms APIs without heavy UI wrappers.
-*   **🔄 Broad Target Compatibility:** Native multi-targeting for classic `.NET Framework` up through modern `.NET Windows` environments.
+* **✨ Advanced GDI+ Drawing:** Fully anti-aliased geometry with crisp, hardware-accelerated double-buffered painting to entirely eliminate control flicker.
+* **🎨 Dynamic Linear Gradients:** Create gorgeous multi-color tracks that shift visually alongside the slider's thumb.
+* **💬 Live Floating Value Display:** An interactive real-time text layout engine that tracks and previews numeric value changes dynamically.
+* **⚡ Responsive Micro-Interactions:** Polished visual feedback animations engineered for hover, focus, press, and active control states.
+* **🎭 Flexible Theme Engine:** Ship instantly using beautiful built-in visual profiles or unlock full custom token configurations.
+* **🛠️ First-Class Designer Support:** Drop it directly into the Visual Studio Forms Designer canvas with full property serialization support.
+* **📦 Zero External Dependencies:** Built natively using standard `.NET`, `System.Drawing`, and WinForms APIs without heavy UI wrappers.
+* **🔄 Broad Target Compatibility:** Native multi-targeting for classic `.NET Framework` up through modern `.NET Windows` environments.
 
 ---
 
@@ -48,7 +35,7 @@
 | :--- | :--- | :--- |
 | **`NeonBlue`** | `#00F0FF` / Cyan Core | Futuristic, technical dashboards, gaming overlays, and cyber-style interfaces. |
 | **`EmeraldGreen`** | `#00F260` / Eco Accent | Modern interfaces requiring crisp, vibrant energy or state configurations. |
-| **`DarkMode`** | `#2D2D30` / Matte Gray | Minimalist dark layouts engineered tailored specifically for dark-mode environments. |
+| **`DarkMode`** | `#2D2D30` / Matte Gray | Minimalist dark layouts engineered specifically for dark-mode environments. |
 | **`LightMode`** | `#E0E0E0` / Soft Platinum | Clean, accessible traditional light Windows Forms interface panels. |
 | **`GRITSpecial`** | Brand Signature | Premium, luxury dark-gold accents explicitly tailored for GRIT UI designs. |
 | **`Custom`** | Fully Unlocked | Manually overwrite colors, corner radii, track offsets, and custom typography. |
@@ -181,8 +168,6 @@ This framework utility is securely distributed under the **MIT License**. Check 
 
 ---
 
-<div align="center">
-  <h3>Developed under the GRIT Ecosystem</h3>
-  <p><b>Growth • Resilience • Intensity • Tenacity</b></p>
-  <i>Building zero-dependency, ultra-performance developer workflows and premium component layouts.</i>
-</div>
+### Developed under the GRIT Ecosystem
+**Growth • Resilience • Intensity • Tenacity**  
+*Building zero-dependency, ultra-performance developer workflows and premium component layouts.*

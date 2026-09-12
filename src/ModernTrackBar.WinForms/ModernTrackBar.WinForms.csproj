@@ -17,10 +17,10 @@
 		<RootNamespace>GRIT.UI.Controls.WinForms.ModernTrackBar</RootNamespace>
 
 		<!-- Package Version (SemVer 2.0) -->
-		<Version>1.0.1</Version>
-		<AssemblyVersion>1.0.1.0</AssemblyVersion>
-		<FileVersion>1.0.1.0</FileVersion>
-		<PackageVersion>1.0.1</PackageVersion>
+		<Version>1.0.2</Version>
+		<AssemblyVersion>1.0.2.0</AssemblyVersion>
+		<FileVersion>1.0.2.0</FileVersion>
+		<PackageVersion>1.0.2</PackageVersion>
 
 		<!-- Package Identity -->
 		<PackageId>ModernTrackBar.WinForms</PackageId>
@@ -79,16 +79,12 @@
 		<RepositoryUrl>https://github.com/COxRIPMIZO/GRIT.UI.Controls</RepositoryUrl>
 		<PackageProjectUrl>https://github.com/COxRIPMIZO/GRIT.UI.Controls</PackageProjectUrl>
 
-		<!-- Release Notes for 1.0.1 -->
+		<!-- Release Notes for 1.0.2 -->
 		<PackageReleaseNotes>
-			v1.0.1 Release:
-			- Fixed designer initialization issue where labels appeared blank upon dragging from toolbox.
-			- Fixed theme preset behavior to prevent unintentional overrides to Custom theme.
-			- Added [DefaultValue] and [Category] metadata attributes for clean Visual Studio property grid serialization.
-			- Hardened GDI+ painting against zero-dimension exceptions in LinearGradientBrush and GetRoundedRect.
-			- Guarded against divide-by-zero errors in unit conversion helpers.
-			- Added IDisposable implementation for label fonts to eliminate GDI resource leaks.
-			- Updated documentation with live animated preview demo and corrected badge endpoints.
+			v1.0.2 Release:
+			- Converted README to 100% pure CommonMark syntax to resolve NuGet.org raw HTML rendering issue.
+			- Restored native Markdown image formatting for live animated demo showcase.
+			- Updated documentation badge endpoints for live version and download metrics.
 		</PackageReleaseNotes>
 
 		<!-- Package Generation on Build -->

@@ -1,0 +1,16 @@
+<Project>
+
+  <PropertyGroup>
+
+    <!-- Versioning -->
+    <Version>1.0.0</Version>
+    <AssemblyVersion>1.0.0.0</AssemblyVersion>
+    <FileVersion>1.0.0.0</FileVersion>
+
+    <!-- GRIT Branding -->
+    <Company>GRIT — Growth, Resilience, Intensity, Tenacity</Company>
+    <Copyright>Copyright © 2026 GRIT. All rights reserved.</Copyright>
+
+  </PropertyGroup>
+
+</Project>

@@ -11,6 +11,7 @@ using System.Windows.Forms;
 namespace GRIT.UI.Controls.WinForms.ModernTrackBar
 {
     [DefaultEvent("ValueChanged")]
+    [ToolboxBitmap(typeof(ModernTrackBar), "ModernTrackBar.bmp")]
     public partial class ModernTrackBar : UserControl
     {
         private TableLayoutPanel layout;

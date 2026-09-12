@@ -1,12 +1,67 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
-  <PropertyGroup>
-    <TargetFrameworks>net472;net48;net6.0-windows;net8.0-windows</TargetFrameworks>
-    <ImplicitUsings>disable</ImplicitUsings>
-    <Nullable>disable</Nullable>
-	<UseWindowsForms>true</UseWindowsForms>
-	<RootNamespace>GRIT.UI.Controls.WinForms.ModernTrackBar</RootNamespace>
-	  
-  </PropertyGroup>
+	<PropertyGroup>
+		<!-- Target Frameworks -->
+		<TargetFrameworks>net472;net48;net6.0-windows;net8.0-windows</TargetFrameworks>
+
+		<!-- WinForms -->
+		<UseWindowsForms>true</UseWindowsForms>
+
+		<!-- Language -->
+		<ImplicitUsings>disable</ImplicitUsings>
+		<Nullable>disable</Nullable>
+		<LangVersion>latest</LangVersion>
+
+		<!-- Namespace -->
+		<RootNamespace>GRIT.UI.Controls.WinForms.ModernTrackBar</RootNamespace>
+
+		<!-- Package Identity -->
+		<PackageId>ModernTrackBar.WinForms</PackageId>
+		<Title>ModernTrackBar.WinForms - Modern WinForms Slider Control</Title>
+
+		<Description>
+			Modern, customizable TrackBar control for Windows Forms with smooth gradients, built-in themes, dynamic value display, custom styling, and high-performance GDI+ rendering. Supports .NET Framework 4.7.2, .NET Framework 4.8, .NET 6.0 Windows, and .NET 8.0 Windows.
+		</Description>
+
+		<Authors>GRIT</Authors>
+
+		<!-- NuGet Discovery -->
+		<PackageTags>
+			WinForms TrackBar Slider ModernTrackBar UI Control Windows Forms Custom Control GDI+ Theme Gradient Value Slider .NET
+		</PackageTags>
+
+		<!-- NuGet -->
+		<PackageLicenseExpression>MIT</PackageLicenseExpression>
+		<PackageReadmeFile>README.md</PackageReadmeFile>
+		<PackageIcon>icon.png</PackageIcon>
+
+		<!-- Repository -->
+		<RepositoryType>git</RepositoryType>
+		<RepositoryUrl>https://github.com/COxRIPMIZO</RepositoryUrl>
+		<PackageProjectUrl>https://github.com/COxRIPMIZO</PackageProjectUrl>
+
+		<!-- Release -->
+		<PackageReleaseNotes>
+			Initial stable release of ModernTrackBar.WinForms 1.0.0. Includes built-in themes, modern gradient rendering, dynamic value display, and customizable TrackBar styling.
+		</PackageReleaseNotes>
+
+		<!-- Package Build -->
+		<GeneratePackageOnBuild>true</GeneratePackageOnBuild>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<!-- NuGet README -->
+		<None Include="README.md" Pack="true" PackagePath="\" />
+
+		<!-- NuGet Package Icon -->
+		<None Include="icon.png" Pack="true" PackagePath="\" />
+
+		<!-- Visual Studio Toolbox Icon -->
+		<EmbeddedResource Include="ModernTrackBar.bmp" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <Folder Include="Assests\" />
+	</ItemGroup>
 
 </Project>

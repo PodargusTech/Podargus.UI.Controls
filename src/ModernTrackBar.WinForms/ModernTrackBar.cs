@@ -13,6 +13,7 @@ namespace GRIT.UI.Controls.WinForms.ModernTrackBar
 {
     [DebuggerStepThrough]
     [DefaultEvent("ValueChanged")]
+    [ToolboxItem(true)]
     [ToolboxBitmap(typeof(ModernTrackBar), "ModernTrackBar.bmp")]
     public partial class ModernTrackBar : UserControl
     {

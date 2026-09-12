@@ -2,11 +2,16 @@
 
 <div align="center">
 
-[![NuGet Version](https://shields.io)](https://nuget.org)
-[![NuGet Downloads](https://shields.io)](https://nuget.org)
-[![License: MIT](https://shields.io)](https://opensource.org)
-[![.NET Target](https://shields.io)](https://microsoft.com)
-[![.NET Framework Target](https://shields.io)](https://microsoft.comen-us/download/dotnet-framework)
+[![NuGet Version](https://img.shields.io/nuget/v/ModernTrackBar.WinForms.svg)](https://www.nuget.org/packages/ModernTrackBar.WinForms/)
+[![NuGet Downloads](https://img.shields.io/nuget/dt/ModernTrackBar.WinForms.svg)](https://www.nuget.org/packages/ModernTrackBar.WinForms/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
+[![.NET Target](https://img.shields.io/badge/.NET-6.0%2B-512BD4.svg)](https://dotnet.microsoft.com/)
+[![.NET Framework Target](https://img.shields.io/badge/.NET_Framework-4.7.2%2B-0078D7.svg)](https://dotnet.microsoft.com/en-us/download/dotnet-framework)
+
+<br /><br />
+
+<!-- PREVIEW DEMO -->
+<img src="https://raw.githubusercontent.com/COxRIPMIZO/GRIT.UI.Controls.Assets/main/WinForms/ModernTrackBar.WinForms/ModernTrackerBar.gif" alt="ModernTrackBar Demo" width="750" />
 
 <p align="center">
   <b>A highly polished, high-performance, and deeply customizable TrackBar / Slider control for Windows Forms applications.</b>
@@ -33,7 +38,7 @@
 *   **🎭 Flexible Theme Engine:** Ship instantly using beautiful built-in visual profiles or unlock full custom token configurations.
 *   **🛠️ First-Class Designer Support:** Drop it directly into the Visual Studio Forms Designer canvas with full property serialization support.
 *   **📦 Zero External Dependencies:** Built natively using standard `.NET`, `System.Drawing`, and WinForms APIs without heavy UI wrappers.
-*   **🔄 Broad Target Compatibility:** Native multi-targeting for classic `.NET Framework` up through modern modern `.NET Windows` environments.
+*   **🔄 Broad Target Compatibility:** Native multi-targeting for classic `.NET Framework` up through modern `.NET Windows` environments.
 
 ---
 
@@ -120,7 +125,7 @@ namespace MyDashboardApp
 
         private void VolumeSlider_ValueChanged(object sender, EventArgs e)
         {
-            Console.WriteLine(\$"System Volume adjusted to: {_volumeSlider.Value}%");
+            Console.WriteLine($"System Volume adjusted to: {_volumeSlider.Value}%");
         }
     }
 }
@@ -181,11 +186,3 @@ This framework utility is securely distributed under the **MIT License**. Check 
   <p><b>Growth • Resilience • Intensity • Tenacity</b></p>
   <i>Building zero-dependency, ultra-performance developer workflows and premium component layouts.</i>
 </div>
-
-<!-- 
-================================================================================
-SEARCH ENGINE & NUGET KEYWORDS (SEO OPTIMIZATION)
-================================================================================
-Keywords: WinForms TrackBar, WinForms Slider, Windows Forms TrackBar, Windows Forms Slider, C# TrackBar, C# Slider, .NET TrackBar, .NET Slider, Custom TrackBar WinForms, Custom Slider WinForms, Modern UI WinForms, GDI+ TrackBar, Gradient Slider, Double Buffered TrackBar, Visual Studio Toolbox Control, WinForms Custom Control, GRIT UI, Volume Control WinForms, Brightness Control WinForms, Metro TrackBar, Material Slider C#, Anti-aliased TrackBar, Dotnet WinForms Slider, UI Library Windows Forms.
-================================================================================
--->

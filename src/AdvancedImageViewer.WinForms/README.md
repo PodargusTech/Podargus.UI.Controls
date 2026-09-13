@@ -2,6 +2,9 @@
 
 [![NuGet Version](https://img.shields.io/nuget/v/AdvancedImageViewer.WinForms?style=for-the-badge)](https://www.nuget.org/packages/AdvancedImageViewer.WinForms)
 [![NuGet Downloads](https://img.shields.io/nuget/dt/AdvancedImageViewer.WinForms?style=for-the-badge)](https://www.nuget.org/packages/AdvancedImageViewer.WinForms)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=for-the-badge)](https://opensource.org/licenses/MIT)
+[![.NET Target](https://img.shields.io/badge/.NET-6.0%2B-512BD4.svg?style=for-the-badge)](https://dotnet.microsoft.com/)
+[![.NET Framework Target](https://img.shields.io/badge/.NET_Framework-4.7.2%2B-0078D7.svg?style=for-the-badge)](https://dotnet.microsoft.com/en-us/download/dotnet-framework)
 
 **High-performance image viewer for Windows Forms with smooth pan, precision zoom, dynamic scaling, themes, and optimized rendering.**
 

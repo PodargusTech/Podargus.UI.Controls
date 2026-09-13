@@ -1,0 +1,97 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+
+		<!-- Target Frameworks -->
+		<TargetFrameworks>net472;net48;net6.0-windows;net8.0-windows</TargetFrameworks>
+
+		<!-- Windows Forms Support -->
+		<UseWindowsForms>true</UseWindowsForms>
+
+		<!-- C# Language Standards -->
+		<ImplicitUsings>disable</ImplicitUsings>
+		<Nullable>disable</Nullable>
+		<LangVersion>latest</LangVersion>
+
+		<!-- Namespace Root -->
+		<RootNamespace>GRIT.UI.Controls.WinForms.ProgressRing</RootNamespace>
+
+		<!-- Package Version (SemVer 2.0) -->
+		<Version>1.0.0</Version>
+		<AssemblyVersion>1.0.0.0</AssemblyVersion>
+		<FileVersion>1.0.0.0</FileVersion>
+		<PackageVersion>1.0.0</PackageVersion>
+
+		<!-- Package Identity & Title -->
+		<PackageId>ModernProgressRing.WinForms</PackageId>
+		<Title>ModernProgressRing.WinForms - Circular Progress Bar and Loading Spinner for Windows Forms</Title>
+
+		<!-- Search / Discoverability Description -->
+		<Description>
+			ModernProgressRing.WinForms is an ultra-smooth, hardware-accelerated circular progress bar and indeterminate loading spinner for C# Windows Forms applications. Built with pure GDI+ vector graphics, it features 60 FPS smooth interpolation, dual-tone neon gradients, rounded end-caps, center metric displays, 2 theme modes (Dark/Light), and 5 built-in design styles (DashboardPremium, FluentGlass, MaterialFlat, SoftNeumorphic, Cyberpunk). Multi-targeted for .NET Framework 4.7.2, 4.8, .NET 6 Windows, and .NET 8 Windows.
+		</Description>
+
+		<!-- Author & Branding -->
+		<Authors>GRIT</Authors>
+		<Company>GRIT Ecosystem</Company>
+		<Copyright>Copyright © 2026 GRIT. All rights reserved.</Copyright>
+
+		<!-- NuGet Tags -->
+		<PackageTags>
+			WinForms;
+			WindowsForms;
+			ProgressBar;
+			ProgressRing;
+			CircularProgressBar;
+			Spinner;
+			Loading;
+			Loader;
+			Progress;
+			Radial-Gauge;
+			CSharp;
+			CSharp-UI;
+			DotNet;
+			DotNet-Windows;
+			DotNet-UI;
+			WinForms-UI;
+			Modern-UI;
+			GDI;
+			Dark-Mode
+		</PackageTags>
+
+		<!-- Licensing & Links -->
+		<PackageLicenseExpression>MIT</PackageLicenseExpression>
+		<!--<PackageReadmeFile>README.md</PackageReadmeFile>
+		<PackageIcon>icon.png</PackageIcon>-->
+		<RepositoryType>git</RepositoryType>
+		<RepositoryUrl>https://github.com/COxRIPMIZO/GRIT.UI.Controls</RepositoryUrl>
+		<PackageProjectUrl>https://github.com/COxRIPMIZO/GRIT.UI.Controls</PackageProjectUrl>
+
+		<!-- Release Notes -->
+		<PackageReleaseNotes>
+			v1.0.0 Initial Stable Release:
+			- Hardware-accelerated circular progress bar with zero-flicker double buffering.
+			- Determinate percentage tracking with smooth 60 FPS ease-out interpolation.
+			- Indeterminate infinite loading spinner mode with rotating dynamic sweep arc.
+			- Full GRIT design matrix: 2 Theme Modes (Dark/Light) and 5 Design Styles.
+			- Multi-targeted for .NET Framework 4.7.2/4.8 and modern .NET 6.0/8.0 Windows.
+		</PackageReleaseNotes>
+
+		<!-- Packaging & Debugging Symbols -->
+		<GeneratePackageOnBuild>true</GeneratePackageOnBuild>
+		<IncludeSymbols>true</IncludeSymbols>
+		<SymbolPackageFormat>snupkg</SymbolPackageFormat>
+
+	</PropertyGroup>
+
+	<ItemGroup>
+
+		<!-- NuGet README --><!--
+		<None Include="README.md" Pack="true" PackagePath="\" />
+
+		--><!-- NuGet Package Icon --><!--
+		<None Include="icon.png" Pack="true" PackagePath="\" />-->
+
+	</ItemGroup>
+
+</Project>

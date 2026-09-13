@@ -275,6 +275,11 @@ namespace GRIT.UI.Controls.WinForms.Demo
             return pnl;
         }
 
+        private void InitializeComponent()
+        {
+
+        }
+
         private Button CreateActionButton(string text, Color accent, int x, int y, int w)
         {
             var btn = new Button

@@ -7,10 +7,13 @@
     <Nullable>enable</Nullable>
     <UseWindowsForms>true</UseWindowsForms>
     <ImplicitUsings>enable</ImplicitUsings>
+	  <RootNamespace>WinForm.Client8._0</RootNamespace>
   </PropertyGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\AdvancedImageViewer.WinForms\AdvancedImageViewer.WinForms.csproj" />
     <ProjectReference Include="..\ModernDialogs.WinForms\ModernDialogs.WinForms.csproj" />
+    <ProjectReference Include="..\ModernProgressRing.WinFoms\ModernProgressRing.WinFoms.csproj" />
     <ProjectReference Include="..\ModernTrackBar.WinForms\ModernTrackBar.WinForms.csproj" />
   </ItemGroup>
 

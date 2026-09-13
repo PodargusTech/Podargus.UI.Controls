@@ -18,6 +18,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ModernDialogs.WinForms", "s
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AdvancedImageViewer.WinForms", "src\AdvancedImageViewer.WinForms\AdvancedImageViewer.WinForms.csproj", "{99106760-9525-3B3F-7FBE-9058A43E5406}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ModernProgressRing.WinFoms", "src\ModernProgressRing.WinFoms\ModernProgressRing.WinFoms.csproj", "{5946718B-B933-46AA-9A18-BA8F4B738B4D}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -44,6 +46,10 @@ Global
 		{99106760-9525-3B3F-7FBE-9058A43E5406}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{99106760-9525-3B3F-7FBE-9058A43E5406}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{99106760-9525-3B3F-7FBE-9058A43E5406}.Release|Any CPU.Build.0 = Release|Any CPU
+		{5946718B-B933-46AA-9A18-BA8F4B738B4D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5946718B-B933-46AA-9A18-BA8F4B738B4D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5946718B-B933-46AA-9A18-BA8F4B738B4D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5946718B-B933-46AA-9A18-BA8F4B738B4D}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

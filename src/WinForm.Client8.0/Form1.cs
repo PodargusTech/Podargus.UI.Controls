@@ -1,3 +1,5 @@
+using GRIT.UI.Controls.WinForms.ModernDialogs;
+using GRIT.UI.Controls.WinForms.ModernDialogs.Helpers;
 using GRIT.UI.Controls.WinForms.ModernTrackBar.Enums;
 using System.Drawing.Drawing2D;
 using Timer = System.Windows.Forms.Timer;
@@ -14,6 +16,9 @@ namespace WinForm.Client8._0
         private void Form1_Load(object sender, EventArgs e)
         {
             //comboBox1.DataSource = Enum.GetValues(typeof(Themes));
+
+            ModernMessageBox.Show("This is a modern message box.", "Modern Message Box");
+            ModernToaster.Show("This is a modern toaster notification.", "Modern Toaster",GRIT.UI.Controls.WinForms.ModernDialogs.Enums.ToasterType.Info,3000);
 
             Timer timer = new System.Windows.Forms.Timer();
 

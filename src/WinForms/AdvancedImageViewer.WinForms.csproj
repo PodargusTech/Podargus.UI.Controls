@@ -1,0 +1,63 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<!-- Target Frameworks -->
+		<TargetFrameworks>net472;net48;net6.0-windows;net8.0-windows</TargetFrameworks>
+		<UseWindowsForms>true</UseWindowsForms>
+
+		<!-- C# Standards -->
+		<ImplicitUsings>disable</ImplicitUsings>
+		<Nullable>disable</Nullable>
+		<LangVersion>latest</LangVersion>
+		<RootNamespace>GRIT.UI.Controls.WinForms.AdvancedImageViewer</RootNamespace>
+
+		<!-- Versioning -->
+		<Version>1.0.1</Version>
+		<AssemblyVersion>1.0.1.0</AssemblyVersion>
+		<FileVersion>1.0.1.0</FileVersion>
+		<PackageVersion>1.0.1</PackageVersion>
+
+		<!-- Package Identity & Branding -->
+		<PackageId>AdvancedImageViewer.WinForms</PackageId>
+		<Title>AdvancedImageViewer.WinForms - High-Performance Image Viewer</Title>
+		<Authors>GRIT</Authors>
+		<Company>GRIT Ecosystem</Company>
+		<Product>GRIT Advanced Image Viewer</Product>
+		<Copyright>Copyright © 2026 GRIT. All rights reserved.</Copyright>
+
+		<!-- Search / Discoverability Description -->
+		<Description>
+			AdvancedImageViewer.WinForms is a modern, high-performance replacement for the standard WinForms PictureBox. It provides hardware-accelerated smooth panning, scroll-wheel zoom (5% to 10000%), async image loading, caching, built-in themes (Cyberpunk, DashboardPremium, etc.), HUD overlays, and precise image-to-screen coordinate conversion for custom drawing.
+		</Description>
+		<PackageTags>WinForms;WindowsForms;PictureBox;ImageViewer;Zoom;Pan;Image-Viewer;GDI+;Image-Processing;CSharp;DotNet;WinForms-UI</PackageTags>
+
+		<!-- Licensing & Links -->
+		<PackageLicenseExpression>MIT</PackageLicenseExpression>
+		<PackageReadmeFile>README.md</PackageReadmeFile>
+		<PackageIcon>icon.jpeg</PackageIcon>
+		<RepositoryUrl>https://github.com/COxRIPMIZO/GRIT.UI.Controls</RepositoryUrl>
+		<PackageProjectUrl>https://github.com/COxRIPMIZO/GRIT.UI.Controls</PackageProjectUrl>
+		<RepositoryType>git</RepositoryType>
+
+		<!-- Release Notes -->
+		<PackageReleaseNotes>
+			v1.0.1 Release:
+			- Split massive demo GIF into two optimized, fast-loading GIFs (Themes and Features) to bypass GitHub LFS limits.
+			- Converted README to 100% pure CommonMark syntax to fix NuGet.org raw HTML rendering bugs.
+			- Safely encoded URL parameters (%26) to ensure cross-platform image loading.
+			- Updated package icon reference format.
+		</PackageReleaseNotes>
+
+		<!-- Build & Debugging -->
+		<GeneratePackageOnBuild>true</GeneratePackageOnBuild>
+		<IncludeSymbols>true</IncludeSymbols>
+		<SymbolPackageFormat>snupkg</SymbolPackageFormat>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<None Include="README.md" Pack="true" PackagePath="\" />
+		<!-- GRIT Branding Icon -->
+		<None Include="icon.jpeg" Pack="true" PackagePath="\" />
+	</ItemGroup>
+
+</Project>

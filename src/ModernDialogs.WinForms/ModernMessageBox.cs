@@ -5,33 +5,52 @@ using System.Collections.Generic;
 using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Drawing.Text;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Forms;
 
 namespace GRIT.UI.Controls.WinForms.ModernDialogs
 {
-    public class ModernMessageBox : LayeredForm
+    /// <summary>
+    /// Public static entry point for Modern Dialogs.
+    /// </summary>
+    public static class ModernMessageBox
+    {
+        public static ModernDialogResult Show(string message, string title = "Message", MessageBoxButtons buttons = MessageBoxButtons.OK, ModernMessageIcon icon = ModernMessageIcon.None)
+        {
+            using (var box = new MessageBoxForm(message, title, buttons, icon))
+            {
+                box.CalculateSize();
+                if (box.ShowDialog() == DialogResult.OK)
+                    return box.Result;
+                return ModernDialogResult.None;
+            }
+        }
+    }
+
+    /// <summary>
+    /// Internal dialog form implementation.
+    /// </summary>
+    internal class MessageBoxForm : LayeredForm
     {
         private Color _backColor;
         private Color _accentColor;
         private Color _textColor;
         private Color _subTextColor;
-        private int _cornerRadius = 8;
+        private int _cornerRadius = 10;
 
-        private string _title;
-        private string _message;
-        private ModernMessageIcon _icon;
-        private MessageBoxButtons _buttons;
-        private List<ModernDialogResult> _buttonResults = new List<ModernDialogResult>();
-        private List<Rectangle> _buttonRects = new List<Rectangle>();
+        private readonly string _title;
+        private readonly string _message;
+        private readonly ModernMessageIcon _icon;
+        private readonly MessageBoxButtons _buttons;
+        private readonly List<ModernDialogResult> _buttonResults = new List<ModernDialogResult>();
+        private readonly List<Rectangle> _buttonRects = new List<Rectangle>();
         private int _hoveredButton = -1;
         private int _pressedButton = -1;
         private Rectangle _closeRect;
         private bool _hoverClose = false;
 
-        public ModernMessageBox(string message, string title, MessageBoxButtons buttons, ModernMessageIcon icon)
+        public ModernDialogResult Result { get; private set; } = ModernDialogResult.None;
+
+        public MessageBoxForm(string message, string title, MessageBoxButtons buttons, ModernMessageIcon icon)
         {
             _title = title;
             _message = message;
@@ -53,28 +72,28 @@ namespace GRIT.UI.Controls.WinForms.ModernDialogs
                     _accentColor = isDark ? Color.FromArgb(0, 120, 212) : Color.FromArgb(0, 100, 180);
                     _textColor = isDark ? Color.FromArgb(240, 240, 240) : Color.FromArgb(30, 30, 30);
                     _subTextColor = isDark ? Color.FromArgb(160, 160, 160) : Color.FromArgb(100, 110, 120);
-                    _cornerRadius = 8;
+                    _cornerRadius = 10;
                     break;
                 case NotificationDesignStyle.FluentGlass:
                     _backColor = isDark ? Color.FromArgb(40, 40, 48) : Color.FromArgb(243, 244, 246);
                     _accentColor = Color.FromArgb(0, 180, 255);
                     _textColor = isDark ? Color.White : Color.Black;
                     _subTextColor = isDark ? Color.LightGray : Color.DarkGray;
-                    _cornerRadius = 10;
+                    _cornerRadius = 12;
                     break;
                 case NotificationDesignStyle.MaterialFlat:
                     _backColor = isDark ? Color.FromArgb(18, 18, 18) : Color.White;
                     _accentColor = Color.FromArgb(98, 0, 238);
                     _textColor = isDark ? Color.White : Color.Black;
                     _subTextColor = isDark ? Color.FromArgb(180, 180, 180) : Color.FromArgb(70, 70, 70);
-                    _cornerRadius = 2;
+                    _cornerRadius = 4;
                     break;
                 case NotificationDesignStyle.SoftNeumorphic:
                     _backColor = isDark ? Color.FromArgb(32, 38, 48) : Color.FromArgb(224, 229, 236);
                     _accentColor = Color.FromArgb(255, 87, 51);
                     _textColor = isDark ? Color.FromArgb(220, 230, 240) : Color.FromArgb(50, 60, 70);
                     _subTextColor = isDark ? Color.FromArgb(160, 170, 180) : Color.FromArgb(100, 110, 120);
-                    _cornerRadius = 12;
+                    _cornerRadius = 14;
                     break;
                 case NotificationDesignStyle.CyberpunkIndustrial:
                     _backColor = Color.FromArgb(12, 12, 14);
@@ -86,19 +105,7 @@ namespace GRIT.UI.Controls.WinForms.ModernDialogs
             }
         }
 
-        public static ModernDialogResult Show(string message, string title = "Message", MessageBoxButtons buttons = MessageBoxButtons.OK, ModernMessageIcon icon = ModernMessageIcon.None)
-        {
-            using (var box = new ModernMessageBox(message, title, buttons, icon))
-            {
-                box.CalculateSize();
-                if (box.ShowDialog() == DialogResult.OK)
-                    return box._result;
-                return ModernDialogResult.None;
-            }
-        }
-
-        private ModernDialogResult _result = ModernDialogResult.None;
-        private void CalculateSize()
+        public void CalculateSize()
         {
             using (var g = Graphics.FromHwnd(IntPtr.Zero))
             {
@@ -153,18 +160,21 @@ namespace GRIT.UI.Controls.WinForms.ModernDialogs
 
         protected override void OnDraw(Graphics g)
         {
-            using (var bgPath = GetRoundedPath(ClientRectangle, _cornerRadius))
-            using (var bgBrush = new SolidBrush(_backColor))
-                g.FillPath(bgBrush, bgPath);
-
-            if (ModernNotificationConfig.Style == NotificationDesignStyle.CyberpunkIndustrial)
+            // FIX 3: Inset by 1px so anti-aliasing doesn't clip on the boundary
+            Rectangle bounds = new Rectangle(0, 0, Width - 1, Height - 1);
+            using (var bgPath = GetRoundedPath(bounds, _cornerRadius))
             {
-                using (var glowPen = new Pen(Color.FromArgb(100, _accentColor), 4))
-                using (var corePen = new Pen(_accentColor, 1))
-                using (var bgPath = GetRoundedPath(ClientRectangle, _cornerRadius))
+                using (var bgBrush = new SolidBrush(_backColor))
+                    g.FillPath(bgBrush, bgPath);
+
+                if (ModernNotificationConfig.Style == NotificationDesignStyle.CyberpunkIndustrial)
                 {
-                    g.DrawPath(glowPen, bgPath);
-                    g.DrawPath(corePen, bgPath);
+                    using (var glowPen = new Pen(Color.FromArgb(100, _accentColor), 4))
+                    using (var corePen = new Pen(_accentColor, 1))
+                    {
+                        g.DrawPath(glowPen, bgPath);
+                        g.DrawPath(corePen, bgPath);
+                    }
                 }
             }
 
@@ -203,8 +213,8 @@ namespace GRIT.UI.Controls.WinForms.ModernDialogs
                 bool isPrimary = (i == _buttonResults.Count - 1);
 
                 Rectangle btnRect = _buttonRects[i];
-                Color btnBg = Color.Empty;
-                Color btnText = _textColor;
+                Color btnBg;
+                Color btnText;
 
                 if (isPrimary)
                 {
@@ -218,6 +228,7 @@ namespace GRIT.UI.Controls.WinForms.ModernDialogs
                     btnBg = ControlPaint.Light(_backColor, 0.05f);
                     if (isHover) btnBg = ControlPaint.Light(_backColor, 0.1f);
                     else if (isPressed) btnBg = ControlPaint.Dark(_backColor, 0.05f);
+                    btnText = _textColor;
                 }
 
                 using (var btnPath = GetRoundedPath(btnRect, _cornerRadius == 0 ? 0 : 6))
@@ -295,12 +306,12 @@ namespace GRIT.UI.Controls.WinForms.ModernDialogs
             base.OnMouseUp(e);
             if (_pressedButton != -1 && _buttonRects[_pressedButton].Contains(e.Location))
             {
-                _result = _buttonResults[_pressedButton];
+                Result = _buttonResults[_pressedButton];
                 DialogResult = DialogResult.OK;
             }
             else if (_closeRect.Contains(e.Location))
             {
-                _result = ModernDialogResult.Cancel;
+                Result = ModernDialogResult.Cancel;
                 DialogResult = DialogResult.Cancel;
             }
             _pressedButton = -1;

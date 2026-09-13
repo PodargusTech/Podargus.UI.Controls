@@ -1,20 +1,18 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.Drawing;
 using System.Drawing.Drawing2D;
+using System.Drawing.Imaging;
 using System.Drawing.Text;
-using System.Linq;
 using System.Runtime.InteropServices;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Forms;
 
 namespace GRIT.UI.Controls.WinForms.ModernDialogs.Helpers
 {
     /// <summary>
-    /// Base class that uses UpdateLayeredWindow for pixel-perfect HD alpha rendering and smooth fading.
+    /// Base layered window with mathematically accurate premultiplied alpha rendering.
+    /// Internal only: Not exposed to consumers.
     /// </summary>
-    public abstract class LayeredForm : Form
+    internal abstract class LayeredForm : Form
     {
         protected float _opacity = 1f;
 
@@ -32,7 +30,7 @@ namespace GRIT.UI.Controls.WinForms.ModernDialogs.Helpers
             get
             {
                 var cp = base.CreateParams;
-                cp.ExStyle |= 0x00080000; // WS_EX_LAYERED - Required for UpdateLayeredWindow
+                cp.ExStyle |= 0x00080000; // WS_EX_LAYERED
                 return cp;
             }
         }
@@ -41,7 +39,8 @@ namespace GRIT.UI.Controls.WinForms.ModernDialogs.Helpers
         {
             if (Width <= 0 || Height <= 0 || !IsHandleCreated) return;
 
-            using (Bitmap bmp = new Bitmap(Width, Height, System.Drawing.Imaging.PixelFormat.Format32bppArgb))
+            // Format32bppPArgb ensures GDI+ outputs native premultiplied alpha
+            using (Bitmap bmp = new Bitmap(Width, Height, PixelFormat.Format32bppPArgb))
             {
                 using (Graphics g = Graphics.FromImage(bmp))
                 {
@@ -49,20 +48,24 @@ namespace GRIT.UI.Controls.WinForms.ModernDialogs.Helpers
                     g.InterpolationMode = InterpolationMode.HighQualityBicubic;
                     g.TextRenderingHint = TextRenderingHint.ClearTypeGridFit;
                     g.PixelOffsetMode = PixelOffsetMode.HighQuality;
-                    g.Clear(Color.Transparent); // Clear background to transparent
+
+                    // FIX 1: Clear with (0,0,0,0) - NOT Color.Transparent
+                    g.Clear(Color.FromArgb(0, 0, 0, 0));
 
                     OnDraw(g);
                 }
 
                 IntPtr hdcScreen = GetDC(IntPtr.Zero);
                 IntPtr hdcSrc = CreateCompatibleDC(hdcScreen);
-                IntPtr hBitmap = bmp.GetHbitmap();
+
+                // FIX 2: Explicitly pass Color.FromArgb(0, 0, 0, 0)
+                IntPtr hBitmap = bmp.GetHbitmap(Color.FromArgb(0, 0, 0, 0));
                 IntPtr hOldBitmap = SelectObject(hdcSrc, hBitmap);
 
                 BLENDFUNCTION blend = new BLENDFUNCTION
                 {
                     BlendOp = AC_SRC_OVER,
-                    SourceConstantAlpha = (byte)(255 * _opacity),
+                    SourceConstantAlpha = (byte)(255 * Math.Max(0f, Math.Min(1f, _opacity))),
                     AlphaFormat = AC_SRC_ALPHA
                 };
 

@@ -1,5 +1,4 @@
 ﻿using GRIT.UI.Controls.WinForms.ModernDialogs.Enums;
-using GRIT.UI.Controls.WinForms.ModernDialogs.Helpers;
 using System;
 using System.Collections.Generic;
 using System.Drawing;
@@ -9,27 +8,32 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
-namespace GRIT.UI.Controls.WinForms.ModernDialogs
+namespace GRIT.UI.Controls.WinForms.ModernDialogs.Helpers
 {
-    public class ToasterForm : LayeredForm
+    /// <summary>
+    /// Internal implementation of the floating notification.
+    /// </summary>
+    internal class ToasterForm : LayeredForm
     {
         private Color _backColor;
         private Color _borderColor;
         private Color _textColor;
         private Color _subTextColor;
-        private int _cornerRadius = 8;
+        private int _cornerRadius = 10;
 
-        private string _title;
-        private string _message;
-        private ToasterType _type;
+        private readonly string _title;
+        private readonly string _message;
+        private readonly ToasterType _type;
         private int _duration;
-        private int _initialDuration;
-        private System.Windows.Forms.Timer _timer;
+        private readonly int _initialDuration;
+        private readonly Timer _timer;
         private float _progress = 1f;
         private Rectangle _closeRect;
         private bool _hoverClose = false;
 
-        private int _state = 0; // 0 = Fade In, 1 = Waiting/Counting, 2 = Fade Out
+        private int _state = 0; // 0 = Fade In, 1 = Counting, 2 = Fade Out
+
+        public Screen ScreenTarget { get; set; }
 
         public ToasterForm(string title, string message, ToasterType type, int duration)
         {
@@ -38,19 +42,16 @@ namespace GRIT.UI.Controls.WinForms.ModernDialogs
             _type = type;
             _duration = duration;
             _initialDuration = duration;
-            _opacity = 0; // Start transparent
+            _opacity = 0;
 
             ApplyTheme();
             Font = new Font("Segoe UI Variable Display", 9f);
             Size = new Size(350, 90);
 
-            _timer = new System.Windows.Forms.Timer();
-            _timer.Interval = 16;
+            _timer = new Timer { Interval = 16 };
             _timer.Tick += Timer_Tick;
             _timer.Start();
         }
-
-        public Screen Screen { get; set; }
 
         private void ApplyTheme()
         {
@@ -61,25 +62,25 @@ namespace GRIT.UI.Controls.WinForms.ModernDialogs
                     _backColor = isDark ? Color.FromArgb(32, 32, 38) : Color.FromArgb(248, 250, 252);
                     _textColor = isDark ? Color.FromArgb(240, 240, 240) : Color.FromArgb(30, 30, 30);
                     _subTextColor = isDark ? Color.FromArgb(160, 160, 160) : Color.FromArgb(100, 110, 120);
-                    _cornerRadius = 8;
+                    _cornerRadius = 10;
                     break;
                 case NotificationDesignStyle.FluentGlass:
                     _backColor = isDark ? Color.FromArgb(40, 40, 48) : Color.FromArgb(243, 244, 246);
                     _textColor = isDark ? Color.White : Color.Black;
                     _subTextColor = isDark ? Color.LightGray : Color.DarkGray;
-                    _cornerRadius = 10;
+                    _cornerRadius = 12;
                     break;
                 case NotificationDesignStyle.MaterialFlat:
                     _backColor = isDark ? Color.FromArgb(18, 18, 18) : Color.White;
                     _textColor = isDark ? Color.White : Color.Black;
                     _subTextColor = isDark ? Color.FromArgb(180, 180, 180) : Color.FromArgb(70, 70, 70);
-                    _cornerRadius = 2;
+                    _cornerRadius = 4;
                     break;
                 case NotificationDesignStyle.SoftNeumorphic:
                     _backColor = isDark ? Color.FromArgb(32, 38, 48) : Color.FromArgb(224, 229, 236);
                     _textColor = isDark ? Color.FromArgb(220, 230, 240) : Color.FromArgb(50, 60, 70);
                     _subTextColor = isDark ? Color.FromArgb(160, 170, 180) : Color.FromArgb(100, 110, 120);
-                    _cornerRadius = 12;
+                    _cornerRadius = 14;
                     break;
                 case NotificationDesignStyle.CyberpunkIndustrial:
                     _backColor = Color.FromArgb(12, 12, 14);
@@ -101,7 +102,6 @@ namespace GRIT.UI.Controls.WinForms.ModernDialogs
         private void Timer_Tick(object sender, EventArgs e)
         {
             if (IsDisposed) return;
-
             bool needsRedraw = false;
 
             if (_state == 0)
@@ -118,10 +118,7 @@ namespace GRIT.UI.Controls.WinForms.ModernDialogs
                     _progress = (float)_duration / _initialDuration;
                     if (_progress < 0) _progress = 0;
 
-                    if (_duration <= 0)
-                    {
-                        _state = 2;
-                    }
+                    if (_duration <= 0) _state = 2;
                     needsRedraw = true;
                 }
                 else
@@ -135,37 +132,57 @@ namespace GRIT.UI.Controls.WinForms.ModernDialogs
                 if (_opacity <= 0f)
                 {
                     _timer.Stop();
-                    this.Close();
+                    Close();
                     return;
                 }
                 needsRedraw = true;
             }
 
-            if (needsRedraw) Invalidate(); // Triggers OnPaint -> RenderForm
+            if (needsRedraw) Invalidate();
         }
 
         protected override void OnDraw(Graphics g)
         {
-            using (var bgPath = GetRoundedPath(ClientRectangle, _cornerRadius))
-            using (var bgBrush = new SolidBrush(_backColor))
-                g.FillPath(bgBrush, bgPath);
-
-            if (ModernNotificationConfig.Style == NotificationDesignStyle.CyberpunkIndustrial)
+            Rectangle bounds = new Rectangle(0, 0, Width - 1, Height - 1);
+            using (var bgPath = GetRoundedPath(bounds, _cornerRadius))
             {
-                using (var glowPen = new Pen(Color.FromArgb(100, _borderColor), 4))
-                using (var corePen = new Pen(_borderColor, 1))
+                // 1. Draw rounded background
+                using (var bgBrush = new SolidBrush(_backColor))
+                    g.FillPath(bgBrush, bgPath);
+
+                // FIX 4: Clip strictly inside the rounded shape
+                g.SetClip(bgPath);
+
+                if (ModernNotificationConfig.Style == NotificationDesignStyle.CyberpunkIndustrial)
                 {
-                    g.DrawPath(glowPen, GetRoundedPath(ClientRectangle, _cornerRadius));
-                    g.DrawPath(corePen, GetRoundedPath(ClientRectangle, _cornerRadius));
+                    using (var glowPen = new Pen(Color.FromArgb(100, _borderColor), 4))
+                    using (var corePen = new Pen(_borderColor, 1))
+                    {
+                        g.DrawPath(glowPen, bgPath);
+                        g.DrawPath(corePen, bgPath);
+                    }
                 }
-            }
-            else
-            {
-                using (var sidePath = GetRoundedPath(new Rectangle(0, 0, 6, Height), 3))
-                using (var sideBrush = new SolidBrush(_borderColor))
-                    g.FillPath(sideBrush, sidePath);
+                else
+                {
+                    // Accent bar is now cleanly clipped inside the curve
+                    using (var sideBrush = new SolidBrush(_borderColor))
+                        g.FillRectangle(sideBrush, new Rectangle(0, 0, 6, Height));
+                }
+
+                // Progress countdown bar at the bottom
+                if (_initialDuration > 0 && _state == 1)
+                {
+                    Rectangle progRect = new Rectangle(0, Height - 4, Width, 4);
+                    int progWidth = Math.Max(0, (int)(progRect.Width * _progress));
+                    using (var progBrush = new SolidBrush(_borderColor))
+                        g.FillRectangle(progBrush, new Rectangle(progRect.X, progRect.Y, progWidth, progRect.Height));
+                }
+
+                // Release clip for text and icon rendering
+                g.ResetClip();
             }
 
+            // Draw Icon
             int iconX = 20, iconY = 20;
             using (var pen = new Pen(_borderColor, 3) { StartCap = LineCap.Round, EndCap = LineCap.Round })
             using (var brush = new SolidBrush(_borderColor))
@@ -196,6 +213,7 @@ namespace GRIT.UI.Controls.WinForms.ModernDialogs
                 }
             }
 
+            // Draw Text
             using (var titleFont = new Font(Font, FontStyle.Bold))
             using (var titleBrush = new SolidBrush(_textColor))
             using (var msgBrush = new SolidBrush(_subTextColor))
@@ -205,6 +223,7 @@ namespace GRIT.UI.Controls.WinForms.ModernDialogs
                 g.DrawString(_message, Font, msgBrush, new Rectangle(64, 45, Width - 100, 40), sf);
             }
 
+            // Close button
             _closeRect = new Rectangle(Width - 32, 12, 20, 20);
             if (_hoverClose)
             {
@@ -216,16 +235,6 @@ namespace GRIT.UI.Controls.WinForms.ModernDialogs
             {
                 g.DrawLine(crossPen, _closeRect.Left + 5, _closeRect.Top + 5, _closeRect.Right - 5, _closeRect.Bottom - 5);
                 g.DrawLine(crossPen, _closeRect.Right - 5, _closeRect.Top + 5, _closeRect.Left + 5, _closeRect.Bottom - 5);
-            }
-
-            if (_initialDuration > 0 && _state == 1)
-            {
-                Rectangle progRect = new Rectangle(2, Height - 4, Width - 4, 4);
-                int progWidth = Math.Max(0, (int)(progRect.Width * _progress));
-                using (var progBrush = new SolidBrush(_borderColor))
-                {
-                    g.FillRectangle(progBrush, new Rectangle(progRect.X, progRect.Y, progWidth, progRect.Height));
-                }
             }
         }
 

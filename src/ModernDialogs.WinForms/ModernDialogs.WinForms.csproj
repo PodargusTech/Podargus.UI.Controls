@@ -16,7 +16,7 @@
 		<!-- Namespace Root -->
 		<RootNamespace>GRIT.UI.Controls.WinForms.ModernDialogs</RootNamespace>
 
-		<!-- Package Version (SemVer 2.0) -->
+		<!-- Package Version (SemVer) -->
 		<Version>1.0.0</Version>
 		<AssemblyVersion>1.0.0.0</AssemblyVersion>
 		<FileVersion>1.0.0.0</FileVersion>
@@ -24,14 +24,14 @@
 
 		<!-- Package Identity -->
 		<PackageId>ModernDialogs.WinForms</PackageId>
-		<Title>ModernDialogs.WinForms - Modern Dialogs Control for Windows Forms</Title>
+		<Title>ModernDialogs.WinForms - Modern MessageBox and Toast Notifications for Windows Forms</Title>
 
 		<!-- Discoverability Description -->
 		<Description>
-			ModernDialogs.WinForms is an ultra-smooth, anti-aliased Dialogs control for C# Windows Forms applications. Features include dynamic linear gradient tracks, live floating value displays, responsive hover/focus interactions, built-in themes (NeonBlue, EmeraldGreen, DarkMode, LightMode, GRITSpecial), and seamless Visual Studio Designer toolbox integration. Multi-targeted for .NET Framework 4.7.2, 4.8, .NET 6 Windows, and .NET 8 Windows.
+			ModernDialogs.WinForms is a modern, anti-aliased alert and notification library for C# Windows Forms applications. Replaces legacy system dialogs with hardware-accelerated layered message boxes and non-blocking floating toast notifications. Features include 5 design styles (DashboardPremium, FluentGlass, MaterialFlat, SoftNeumorphic, CyberpunkIndustrial), dark/light theme switching, countdown progress bars, and automatic multi-toast stacking. Multi-targeted for .NET Framework 4.7.2, 4.8, .NET 6 Windows, and .NET 8 Windows.
 		</Description>
 
-		<!-- Authors & Branding -->
+		<!-- Author & Branding -->
 		<Authors>GRIT</Authors>
 		<Company>GRIT Ecosystem</Company>
 		<Copyright>Copyright © 2026 GRIT. All rights reserved.</Copyright>
@@ -40,55 +40,64 @@
 		<PackageTags>
 			WinForms;
 			WindowsForms;
-			Windows-Forms;
-			TrackBar;
-			Slider;
-			WinForms-TrackBar;
-			WinForms-Slider;
+			MessageBox;
+			Toast;
+			Notification;
+			Toaster;
+			Snackbar;
+			Dialog;
+			Modern-Dialogs;
+			Custom-MessageBox;
+			Alert;
 			CSharp;
 			CSharp-UI;
 			DotNet;
 			DotNet-Windows;
 			DotNet-UI;
-			Custom-Control;
-			WinForms-Control;
-			WinForms-Controls;
 			WinForms-UI;
-			UI-Control;
-			UI-Controls;
 			Modern-UI;
-			Modern-TrackBar;
-			Modern-Slider;
-			Custom-TrackBar;
-			Custom-Slider;
-			GDI+;
+			Layered-Window;
 			GDI;
-			Gradient;
-			Gradient-TrackBar;
-			Windows-Desktop;
-			Desktop-UI
+			Dark-Mode
 		</PackageTags>
 
-		<!-- Correct Repository Links -->
+		<!-- License & Docs -->
+		<PackageLicenseExpression>MIT</PackageLicenseExpression>
+		<PackageReadmeFile>README.md</PackageReadmeFile>
+		<PackageIcon>icon.png</PackageIcon>
+
+		<!-- Repository Links -->
 		<RepositoryType>git</RepositoryType>
 		<RepositoryUrl>https://github.com/COxRIPMIZO/GRIT.UI.Controls</RepositoryUrl>
 		<PackageProjectUrl>https://github.com/COxRIPMIZO/GRIT.UI.Controls</PackageProjectUrl>
 
-		<!-- Release Notes for 1.0.2 -->
+		<!-- Release Notes -->
 		<PackageReleaseNotes>
-			v1.0.2 Release:
-			- Converted README to 100% pure CommonMark syntax to resolve NuGet.org raw HTML rendering issue.
-			- Restored native Markdown image formatting for live animated demo showcase.
-			- Updated documentation badge endpoints for live version and download metrics.
+			v1.0.0 Initial Stable Release:
+			- Hardware-accelerated ModernMessageBox with modal execution and draggable header.
+			- Non-blocking ModernToast notifications with auto-stacking queue management.
+			- Native premultiplied alpha LayeredForm rendering with zero white corner artifacts.
+			- 5 built-in design styles with dynamic Dark and Light theme switching.
+			- Multi-targeting for .NET Framework 4.7.2/4.8 and .NET 6.0/8.0 Windows.
 		</PackageReleaseNotes>
 
 		<!-- Package Generation on Build -->
 		<GeneratePackageOnBuild>true</GeneratePackageOnBuild>
 
-		<!-- Professional Symbol Package for Debugging -->
+		<!-- Symbol Debugging Support -->
 		<IncludeSymbols>true</IncludeSymbols>
 		<SymbolPackageFormat>snupkg</SymbolPackageFormat>
 
 	</PropertyGroup>
+
+	<ItemGroup>
+
+		<!-- NuGet README -->
+		<None Include="README.md" Pack="true" PackagePath="\" />
+
+		<!-- NuGet Package Icon -->
+		<None Include="icon.png" Pack="true" PackagePath="\" />
+
+	</ItemGroup>
 
 </Project>

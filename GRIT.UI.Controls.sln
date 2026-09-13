@@ -16,7 +16,7 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution 
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ModernDialogs.WinForms", "src\ModernDialogs.WinForms\ModernDialogs.WinForms.csproj", "{97D14D29-F9D9-4BFB-8D56-DC527E1371E1}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AdvancedImageViewer.WinForms", "src\WinForms\AdvancedImageViewer.WinForms.csproj", "{99106760-9525-3B3F-7FBE-9058A43E5406}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AdvancedImageViewer.WinForms", "src\AdvancedImageViewer.WinForms\AdvancedImageViewer.WinForms.csproj", "{99106760-9525-3B3F-7FBE-9058A43E5406}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution

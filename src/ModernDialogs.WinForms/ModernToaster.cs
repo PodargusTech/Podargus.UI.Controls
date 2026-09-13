@@ -2,6 +2,7 @@
 using GRIT.UI.Controls.WinForms.ModernDialogs.Helpers;
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Windows.Forms;
@@ -11,6 +12,7 @@ namespace GRIT.UI.Controls.WinForms.ModernDialogs
     /// <summary>
     /// Public static API for displaying non-blocking toast notifications.
     /// </summary>
+    [DebuggerStepThrough]
     public static class ModernToast
     {
         private static readonly List<ToasterForm> _activeToasters = new List<ToasterForm>();

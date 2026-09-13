@@ -2,6 +2,7 @@
 using GRIT.UI.Controls.WinForms.ModernDialogs.Helpers;
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Drawing.Text;
@@ -12,6 +13,7 @@ namespace GRIT.UI.Controls.WinForms.ModernDialogs
     /// <summary>
     /// Public static entry point for Modern Dialogs.
     /// </summary>
+    [DebuggerStepThrough]
     public static class ModernMessageBox
     {
         public static ModernDialogResult Show(string message, string title = "Message", MessageBoxButtons buttons = MessageBoxButtons.OK, ModernMessageIcon icon = ModernMessageIcon.None)
@@ -29,6 +31,7 @@ namespace GRIT.UI.Controls.WinForms.ModernDialogs
     /// <summary>
     /// Internal dialog form implementation.
     /// </summary>
+    [DebuggerStepThrough]
     internal class MessageBoxForm : LayeredForm
     {
         private Color _backColor;

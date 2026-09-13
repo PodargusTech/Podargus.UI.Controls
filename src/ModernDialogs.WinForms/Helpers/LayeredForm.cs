@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Diagnostics;
 using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Drawing.Imaging;
@@ -12,6 +13,7 @@ namespace GRIT.UI.Controls.WinForms.ModernDialogs.Helpers
     /// Base layered window with mathematically accurate premultiplied alpha rendering.
     /// Internal only: Not exposed to consumers.
     /// </summary>
+    [DebuggerStepThrough]
     internal abstract class LayeredForm : Form
     {
         protected float _opacity = 1f;

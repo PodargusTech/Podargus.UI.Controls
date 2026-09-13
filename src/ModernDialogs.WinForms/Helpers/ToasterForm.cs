@@ -1,6 +1,7 @@
 ﻿using GRIT.UI.Controls.WinForms.ModernDialogs.Enums;
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Linq;
@@ -13,6 +14,7 @@ namespace GRIT.UI.Controls.WinForms.ModernDialogs.Helpers
     /// <summary>
     /// Internal implementation of the floating notification.
     /// </summary>
+    [DebuggerStepThrough]
     internal class ToasterForm : LayeredForm
     {
         private Color _backColor;

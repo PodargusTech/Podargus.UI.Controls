@@ -13,35 +13,10 @@
 ---
 
 ## 🛑 The Problem with the Standard DataGridView
-The default WinForms `DataGridView` was built 20 years ago. It flickers constantly, crashes with large datasets, looks terrible on modern OS themes, and requires massive commercial libraries (like DevExpress or Telerik) just to add basic features like Pagination or Data Export.
+The default WinForms `DataGridView` was built over 20 years ago. It flickers constantly, crashes with large datasets, looks terrible on modern OS themes, and requires massive commercial libraries just to add basic features like Pagination, Footer Summaries, or Data Export.
 
 ## 🟢 The GRIT Solution
 `ModernDataGridView.WinForms` is a complete, **zero-dependency** rewrite of the data table. Engineered from the ground up using pure GDI+ vector graphics, it delivers an enterprise-grade presentation layer that is incredibly fast, visually stunning, and highly functional out of the box.
-
----
-
-## 🔥 Elite Features (Why you need this)
-
-### 📊 In-Cell Analytics (Zero Code Custom Painting)
-Transform boring numbers into visual insights instantly. Turn any column into a smooth **DataBar** or a vector-based **Sparkline** line graph just by setting the column type. No complex `CellPainting` events required.
-
-### ⚡ Built-in Pagination & Kinetic Scrolling
-Handle hundreds of thousands of rows without freezing the UI. Enable **Pagination** with a single property (`AllowPagination = true`), or use the smartphone-style smooth **Kinetic Scroll** physics for infinite scrolling. Includes full **Virtual Mode** data-caching.
-
-### 🎨 Rule-Based Conditional Formatting
-Highlight critical data dynamically. Apply background and foreground color rules (e.g., `If Status == "Offline" -> Make Row Red`) using simple string operators.
-
-### 📄 Built-In Data Export Engine (No 3rd Party Libs)
-Stop importing massive libraries like `iTextSharp` or `CsvHelper`. `ModernDataGridView` has a built-in context menu and API to instantly export your filtered data to **CSV, JSON, XML, and PDF**.
-
-### 📂 Master-Detail Row Expansion
-Need to show more data? Users can right-click any row to **Expand Details**, revealing a custom sub-panel beneath the row where you can draw advanced metrics, secondary grids, or charts.
-
-### 🔍 Live Search, Sorting & Context Menus
-Includes a built-in right-click context menu with deep functionality: **Copy/Paste integration, One-click Sorting, Hide Columns, Filter-by-Selection**, and **Clear Filters**.
-
-### 🎭 Theme Engine (Dark Mode Native)
-Forget trying to style the gray legacy grid. Switch between `Dark` and `Light` mode instantly, and choose from 5 premium design styles: `DashboardPremium`, `FluentGlass`, `MaterialFlat`, `SoftNeumorphic`, and `CyberpunkIndustrial`.
 
 ---
 
@@ -59,7 +34,7 @@ dotnet add package ModernDataGridView.WinForms
 
 ---
 
-## ⚡ Quick Start
+## 📖 Comprehensive Feature Guide & API
 
 ### 1. Basic Data Binding & Pagination
 Bind to any `IEnumerable`, `List<T>`, or `DataTable`. It uses heavily optimized reflection (compatible with .NET 6/8 AOT Trimming).
@@ -80,8 +55,8 @@ grid.DataSource = myDatabaseResults;
 this.Controls.Add(grid);
 ```
 
-### 2. Enable Sparklines & DataBars
-Turn standard numeric columns into beautiful in-cell graphics:
+### 2. In-Cell Analytics (Sparklines & DataBars)
+Turn standard numeric columns into beautiful in-cell graphics without writing custom `CellPainting` events.
 
 ```csharp
 using GRIT.UI.Controls.WinForms.DataGrid.Enums;
@@ -97,33 +72,111 @@ var pingCol = grid.Columns.FirstOrDefault(c => c.Name == "PingHistory");
 pingCol.ColType = ColumnType.Sparkline;
 ```
 
-### 3. Add Conditional Formatting
-Highlight critical rows automatically:
+### 3. Conditional Formatting
+Highlight critical rows automatically based on cell values:
 
 ```csharp
 using GRIT.UI.Controls.WinForms.DataGrid.Models;
 using System.Drawing;
 
+// If "Status" equals "Offline", make the whole row Crimson Red
 grid.FormatRules.Add(new FormatRule
 {
     ColumnName = "Status",
     Operator = "==",
     Value = "Offline",
-    BackColor = Color.FromArgb(230, 57, 70), // Crimson Red
+    BackColor = Color.FromArgb(230, 57, 70), 
     ForeColor = Color.White
 });
 ```
 
-### 4. Export Data to PDF / CSV
-Exporting data is built directly into the control:
+### 4. Automated Footer Summaries
+Instantly calculate aggregates (Sum, Avg, Min, Max, Count) at the bottom of the grid.
+
+```csharp
+grid.Summaries.Add(new ColumnSummary { ColumnName = "CpuLoad", SummaryType = SummaryType.Avg });
+grid.Summaries.Add(new ColumnSummary { ColumnName = "ServerID", SummaryType = SummaryType.Count });
+```
+
+### 5. Multi-Column Header Bands
+Group related columns under a shared parent header (Band).
+
+```csharp
+grid.Bands.Add(new Band 
+{ 
+    Name = "Hardware Metrics", 
+    Columns = new List<string> { "CpuLoad", "MemoryUsage" } 
+});
+```
+
+### 6. Master-Detail Row Expansion
+Allow users to right-click a row and select "Expand Details" to reveal a custom sub-panel for charts or extra data.
+
+```csharp
+// 1. Reserve 80 pixels of vertical space when a row is expanded
+grid.GetRowDetailsHeight += (rowIndex) => 80;
+
+// 2. Draw your custom UI inside that reserved space
+grid.DrawRowDetails += (Graphics g, Rectangle rect, int rowIndex) =>
+{
+    var rowData = grid.GetRowData(rowIndex);
+    g.FillRectangle(Brushes.DarkSlateGray, rect);
+    g.DrawString($"Detailed analytics for {rowData[0]}", grid.Font, Brushes.White, rect.X + 10, rect.Y + 10);
+};
+```
+
+### 7. Frozen Columns
+Pin columns to the left side so they remain visible during horizontal scrolling.
+
+```csharp
+// Freeze the first column (e.g., Server ID)
+grid.FrozenColumnCount = 1; 
+```
+
+### 8. Virtual Mode (Handle 1,000,000+ Rows)
+Bypass data binding entirely. The grid will only request data for the exact rows currently visible on screen, keeping memory usage near 0 MB.
+
+```csharp
+grid.VirtualMode = true;
+grid.VirtualRowCount = 1000000; // 1 Million Rows!
+
+grid.RetrieveVirtualItem += (rowIndex) =>
+{
+    // Return a string array representing the cells for this specific row
+    return new string[] { $"ID-{rowIndex}", "Active", "Data..." };
+};
+```
+
+### 9. Built-In Export Engine (PDF, CSV, JSON, XML)
+Zero dependencies required. Users can right-click to export, or you can trigger it programmatically.
 
 ```csharp
 // Opens a Save File dialog to let the user export the current view
 grid.ShowExportDialog(DataFormat.PDF);
 
-// Or export programmatically in the background
+// Or export silently in the background
 grid.ExportData("C:\\reports\\data.csv", DataFormat.CSV);
 ```
+
+### 10. Native Clipboard & Keyboard Shortcuts
+Your users expect standard spreadsheet controls. The grid natively handles:
+* `Ctrl + C` (Copy selected row)
+* `Ctrl + V` (Paste tab-separated data into the grid)
+* `Ctrl + Z` (Undo paste/edit)
+* `Ctrl + Y` (Redo)
+* `Arrow Keys` (Navigate rows/columns)
+
+---
+
+## 🎨 Theme & Style Matrix
+
+| Design Style | Aesthetic Concept | Key Visual Characteristics |
+| :--- | :--- | :--- |
+| **`DashboardPremium`** | Modern Executive Suite | Sleek rounded slate surfaces with subtle blue/cyan highlights (Default). |
+| **`FluentGlass`** | Windows 11 Fluent | Translucent glass container with electric cyan accents and smooth hover states. |
+| **`MaterialFlat`** | Elevated Material Flat | Sharp, minimalist grid lines with deep purple/indigo selection tokens. |
+| **`SoftNeumorphic`** | Soft Embossed Surfaces | Organic, borderless data rows with warm coral/orange accent colors. |
+| **`Cyberpunk`** | High-Voltage Industrial | Stealth black table with high-contrast glowing neon emerald and cyan focus rectangles. |
 
 ---
 

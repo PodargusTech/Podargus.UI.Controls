@@ -1,0 +1,42 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<TargetFrameworks>net472;net48;net6.0-windows;net8.0-windows</TargetFrameworks>
+		<UseWindowsForms>true</UseWindowsForms>
+
+		<ImplicitUsings>disable</ImplicitUsings>
+		<Nullable>disable</Nullable>
+		<LangVersion>latest</LangVersion>
+		<RootNamespace>GRIT.UI.Controls.WinForms.DataGrid</RootNamespace>
+
+		<Version>1.0.0</Version>
+		<AssemblyVersion>1.0.0.0</AssemblyVersion>
+		<FileVersion>1.0.0.0</FileVersion>
+		<PackageVersion>1.0.0</PackageVersion>
+
+		<PackageId>ModernDataGridView.WinForms</PackageId>
+		<Title>ModernDataGridView.WinForms - High-Performance Custom Data Grid</Title>
+		<Authors>GRIT</Authors>
+		<Company>GRIT Ecosystem</Company>
+		<Copyright>Copyright © 2026 GRIT. All rights reserved.</Copyright>
+
+		<Description>
+			ModernDataGridView.WinForms is a high-performance, hardware-accelerated DataGrid replacement for Windows Forms. It features zero-dependency native GDI+ rendering, kinetic scrolling, virtualization, integrated data-bars, sparklines, conditional formatting, JSON/CSV/PDF exporting, and native dark mode support. Multi-targeted for .NET Framework 4.7.2, 4.8, .NET 6 Windows, and .NET 8 Windows.
+		</Description>
+
+		<PackageTags>WinForms;DataGridView;DataGrid;Table;Grid;GDI;WinForms-UI;CSharp;DotNet</PackageTags>
+		<PackageLicenseExpression>MIT</PackageLicenseExpression>
+
+		<RepositoryType>git</RepositoryType>
+		<RepositoryUrl>https://github.com/COxRIPMIZO/GRIT.UI.Controls</RepositoryUrl>
+
+		<GeneratePackageOnBuild>true</GeneratePackageOnBuild>
+		<IncludeSymbols>true</IncludeSymbols>
+		<SymbolPackageFormat>snupkg</SymbolPackageFormat>
+	</PropertyGroup>
+
+	<ItemGroup>
+	  <Reference Include="System.ComponentModel.DataAnnotations" />
+	</ItemGroup>
+
+</Project>

@@ -12,6 +12,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\AdvancedImageViewer.WinForms\AdvancedImageViewer.WinForms.csproj" />
+    <ProjectReference Include="..\ModernDataGridView.WinForms\ModernDataGridView.WinForms.csproj" />
     <ProjectReference Include="..\ModernDialogs.WinForms\ModernDialogs.WinForms.csproj" />
     <ProjectReference Include="..\ModernProgressRing.WinFoms\ModernProgressRing.WinFoms.csproj" />
     <ProjectReference Include="..\ModernTrackBar.WinForms\ModernTrackBar.WinForms.csproj" />

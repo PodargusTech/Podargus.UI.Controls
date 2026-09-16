@@ -6,47 +6,42 @@
 [![.NET Target](https://img.shields.io/badge/.NET-6.0%2B-512BD4.svg?style=for-the-badge)](https://dotnet.microsoft.com/)
 [![.NET Framework Target](https://img.shields.io/badge/.NET_Framework-4.7.2%2B-0078D7.svg?style=for-the-badge)](https://dotnet.microsoft.com/en-us/download/dotnet-framework)
 
-**A high-performance, hardware-accelerated DataGrid replacement for Windows Forms with built-in Pagination, Sparklines, DataBars, and Conditional Formatting.**
+**Stop fighting the legacy DataGridView. Upgrade to a blazing-fast, hardware-accelerated data table with built-in Pagination, Sparklines, Conditional Formatting, and PDF/CSV Export.**
 
 ![ModernDataGridView Demo](https://raw.githubusercontent.com/COxRIPMIZO/GRIT.UI.Controls.Assets/main/WinForms/ModernDataGridView.WinForm/ModernDataGridViewDemo.gif)
 
 ---
 
-## Overview
+## 🛑 The Problem with the Standard DataGridView
+The default WinForms `DataGridView` was built 20 years ago. It flickers constantly, crashes with large datasets, looks terrible on modern OS themes, and requires massive commercial libraries (like DevExpress or Telerik) just to add basic features like Pagination or Data Export.
 
-`ModernDataGridView.WinForms` completely replaces the legacy, slow `System.Windows.Forms.DataGridView`. 
-
-Engineered from the ground up using pure GDI+ vector graphics, it delivers a blazing-fast, modern data presentation layer for C# desktop applications. It features smooth kinetic scrolling, native dark mode support, rule-based conditional formatting, in-cell analytics, and seamless data binding via Reflection.
-
-Built for:
-* .NET Framework 4.7.2+
-* .NET 6.0 Windows
-* .NET 8.0+ Windows
+## 🟢 The GRIT Solution
+`ModernDataGridView.WinForms` is a complete, **zero-dependency** rewrite of the data table. Engineered from the ground up using pure GDI+ vector graphics, it delivers an enterprise-grade presentation layer that is incredibly fast, visually stunning, and highly functional out of the box.
 
 ---
 
-## 🚀 Key Features
+## 🔥 Elite Features (Why you need this)
 
-* **📊 In-Cell Analytics (DataBars & Sparklines):** Render dynamic progress bars and vector line graphs directly inside data cells without complex custom painting events.
-* **⚡ Pagination & Kinetic Scrolling:** Handle thousands of rows effortlessly with a built-in paging engine and smartphone-style smooth kinetic scroll physics.
-* **🎨 Conditional Formatting:** Automatically highlight rows and cells based on data values (e.g., highlight "Offline" servers in red).
-* **📄 Zero-Dependency Data Export:** Built-in context menus allow users to instantly export grid data to **CSV, JSON, XML, and PDF**.
-* **🔍 Live Search & Column Filtering:** Real-time data filtering, column grouping, and instantaneous multi-column sorting.
-* **📂 Master-Detail Row Expansion:** Expand individual rows to reveal custom sub-panels and detail views.
-* **🎭 2 Theme Modes & 5 Core Styles:** Full support for the GRIT Design Matrix (`Dark`/`Light` × `DashboardPremium`, `FluentGlass`, `MaterialFlat`, `SoftNeumorphic`, `Cyberpunk`).
-* **📦 Zero External Dependencies:** Built natively using standard `.NET` and `System.Drawing` assemblies. No bulky third-party enterprise wrappers.
+### 📊 In-Cell Analytics (Zero Code Custom Painting)
+Transform boring numbers into visual insights instantly. Turn any column into a smooth **DataBar** or a vector-based **Sparkline** line graph just by setting the column type. No complex `CellPainting` events required.
 
----
+### ⚡ Built-in Pagination & Kinetic Scrolling
+Handle hundreds of thousands of rows without freezing the UI. Enable **Pagination** with a single property (`AllowPagination = true`), or use the smartphone-style smooth **Kinetic Scroll** physics for infinite scrolling. Includes full **Virtual Mode** data-caching.
 
-## 🎨 Theme & Style Matrix
+### 🎨 Rule-Based Conditional Formatting
+Highlight critical data dynamically. Apply background and foreground color rules (e.g., `If Status == "Offline" -> Make Row Red`) using simple string operators.
 
-| Design Style | Aesthetic Concept | Key Visual Characteristics |
-| :--- | :--- | :--- |
-| **`DashboardPremium`** | Modern Executive Suite | Sleek rounded slate surfaces with subtle blue/cyan highlights (Default). |
-| **`FluentGlass`** | Windows 11 Fluent | Translucent glass container with electric cyan accents and smooth hover states. |
-| **`MaterialFlat`** | Elevated Material Flat | Sharp, minimalist grid lines with deep purple/indigo selection tokens. |
-| **`SoftNeumorphic`** | Soft Embossed Surfaces | Organic, borderless data rows with warm coral/orange accent colors. |
-| **`Cyberpunk`** | High-Voltage Industrial | Stealth black table with high-contrast glowing neon emerald and cyan focus rectangles. |
+### 📄 Built-In Data Export Engine (No 3rd Party Libs)
+Stop importing massive libraries like `iTextSharp` or `CsvHelper`. `ModernDataGridView` has a built-in context menu and API to instantly export your filtered data to **CSV, JSON, XML, and PDF**.
+
+### 📂 Master-Detail Row Expansion
+Need to show more data? Users can right-click any row to **Expand Details**, revealing a custom sub-panel beneath the row where you can draw advanced metrics, secondary grids, or charts.
+
+### 🔍 Live Search, Sorting & Context Menus
+Includes a built-in right-click context menu with deep functionality: **Copy/Paste integration, One-click Sorting, Hide Columns, Filter-by-Selection**, and **Clear Filters**.
+
+### 🎭 Theme Engine (Dark Mode Native)
+Forget trying to style the gray legacy grid. Switch between `Dark` and `Light` mode instantly, and choose from 5 premium design styles: `DashboardPremium`, `FluentGlass`, `MaterialFlat`, `SoftNeumorphic`, and `CyberpunkIndustrial`.
 
 ---
 
@@ -66,12 +61,11 @@ dotnet add package ModernDataGridView.WinForms
 
 ## ⚡ Quick Start
 
-### 1. Basic Data Binding
-The grid automatically reflects properties from any `IEnumerable`, `List<T>`, or `DataTable`.
+### 1. Basic Data Binding & Pagination
+Bind to any `IEnumerable`, `List<T>`, or `DataTable`. It uses heavily optimized reflection (compatible with .NET 6/8 AOT Trimming).
 
 ```csharp
 using GRIT.UI.Controls.WinForms.DataGrid;
-using GRIT.UI.Controls.WinForms.DataGrid.Enums;
 
 var grid = new ModernDataGridView
 {
@@ -82,35 +76,34 @@ var grid = new ModernDataGridView
     PageSize = 50
 };
 
-// Bind directly to a list of objects
-grid.DataSource = myServerDataList; 
-
+grid.DataSource = myDatabaseResults; 
 this.Controls.Add(grid);
 ```
 
-### 2. Adding Sparklines & DataBars
+### 2. Enable Sparklines & DataBars
 Turn standard numeric columns into beautiful in-cell graphics:
 
 ```csharp
-// Convert a standard column into a smooth DataBar
+using GRIT.UI.Controls.WinForms.DataGrid.Enums;
+
+// Convert a numeric column into a smooth DataBar
 var cpuCol = grid.Columns.FirstOrDefault(c => c.Name == "CpuLoad");
 cpuCol.ColType = ColumnType.DataBar;
 cpuCol.MinValue = 0;
 cpuCol.MaxValue = 100;
 
-// Convert a comma-separated string column ("10,45,20,90") into a vector Sparkline graph
+// Convert a comma-separated string column ("10,45,20,90") into a vector Sparkline
 var pingCol = grid.Columns.FirstOrDefault(c => c.Name == "PingHistory");
 pingCol.ColType = ColumnType.Sparkline;
 ```
 
-### 3. Conditional Formatting
-Highlight rows dynamically without writing complex `CellFormatting` event handlers:
+### 3. Add Conditional Formatting
+Highlight critical rows automatically:
 
 ```csharp
 using GRIT.UI.Controls.WinForms.DataGrid.Models;
 using System.Drawing;
 
-// If the "Status" column equals "Offline", make the whole row Red
 grid.FormatRules.Add(new FormatRule
 {
     ColumnName = "Status",
@@ -119,8 +112,17 @@ grid.FormatRules.Add(new FormatRule
     BackColor = Color.FromArgb(230, 57, 70), // Crimson Red
     ForeColor = Color.White
 });
+```
 
-grid.Invalidate();
+### 4. Export Data to PDF / CSV
+Exporting data is built directly into the control:
+
+```csharp
+// Opens a Save File dialog to let the user export the current view
+grid.ShowExportDialog(DataFormat.PDF);
+
+// Or export programmatically in the background
+grid.ExportData("C:\\reports\\data.csv", DataFormat.CSV);
 ```
 
 ---
@@ -131,7 +133,7 @@ grid.Invalidate();
 | :--- | :--- |
 | **Package Identity** | `ModernDataGridView.WinForms` |
 | **Component Type** | Hardware-Accelerated Custom DataGrid Control |
-| **Language Target** | C# (Optimized for .NET Framework 4.7.2+ & .NET 6.0+) |
+| **Language Target** | C# (Optimized for .NET Framework 4.7.2+ & .NET 6.0/8.0+) |
 | **Rendering Engine** | Anti-Aliased Surface Vector Paint Mapping (GDI+) |
 | **Target Platforms** | Microsoft Windows Desktop Environment (WinForms) |
 | **Dependencies** | None (`System.Windows.Forms` Base Assembly Only) |

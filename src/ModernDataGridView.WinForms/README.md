@@ -8,7 +8,14 @@
 
 **Stop fighting the legacy DataGridView. Upgrade to a blazing-fast, hardware-accelerated data table with built-in Pagination, Sparklines, Conditional Formatting, and PDF/CSV Export.**
 
-![ModernDataGridView Demo](https://raw.githubusercontent.com/COxRIPMIZO/GRIT.UI.Controls.Assets/main/WinForms/ModernDataGridView.WinForm/ModernDataGridViewDemo.gif)
+## ModernDataGridView Demo (Theme And Style)
+![ModernDataGridView Demo](https://raw.githubusercontent.com/COxRIPMIZO/GRIT.UI.Controls.Assets/main/WinForms/ModernDataGridView.WinForms/ThemeAndStyle.gif)
+
+## ModernDataGridView Demo (Pagination Features)
+![ModernDataGridView Demo](https://raw.githubusercontent.com/COxRIPMIZO/GRIT.UI.Controls.Assets/main/WinForms/ModernDataGridView.WinForms/PaginationDemoFeatures.gif)
+
+## ModernDataGridView Demo (Pagination And Search)
+![ModernDataGridView Demo](https://raw.githubusercontent.com/COxRIPMIZO/GRIT.UI.Controls.Assets/main/WinForms/ModernDataGridView.WinForms/PaginationAndSearch.gif)
 
 ---
 

@@ -13,7 +13,7 @@
 ---
 
 ## 🛑 The Problem with the Standard DataGridView
-The default WinForms `DataGridView` was built over 20 years ago. It flickers constantly, crashes with large datasets, looks terrible on modern OS themes, and requires massive commercial libraries just to add basic features like Pagination, Footer Summaries, or Data Export.
+The default WinForms `DataGridView` was built over 20 years ago. It flickers constantly, freezes the UI with large datasets, looks terrible on modern OS themes, and requires massive commercial libraries just to add basic features like Pagination, Footer Summaries, or Data Export.
 
 ## 🟢 The GRIT Solution
 `ModernDataGridView.WinForms` is a complete, **zero-dependency** rewrite of the data table. Engineered from the ground up using pure GDI+ vector graphics, it delivers an enterprise-grade presentation layer that is incredibly fast, visually stunning, and highly functional out of the box.
@@ -36,11 +36,12 @@ dotnet add package ModernDataGridView.WinForms
 
 ## 📖 Comprehensive Feature Guide & API
 
-### 1. Basic Data Binding & Pagination
-Bind to any `IEnumerable`, `List<T>`, or `DataTable`. It uses heavily optimized reflection (compatible with .NET 6/8 AOT Trimming).
+### 1. Async Data Binding & Pagination
+Bind to any `IEnumerable`, `List<T>`, or `DataTable`. It uses heavily optimized, thread-safe reflection (compatible with .NET 6/8 AOT Trimming) to load 100,000+ rows asynchronously without freezing your UI.
 
 ```csharp
 using GRIT.UI.Controls.WinForms.DataGrid;
+using GRIT.UI.Controls.WinForms.DataGrid.Enums;
 
 var grid = new ModernDataGridView
 {
@@ -51,7 +52,8 @@ var grid = new ModernDataGridView
     PageSize = 50
 };
 
-grid.DataSource = myDatabaseResults; 
+// Bind directly to a list of objects; background threads handle the rest!
+grid.DataSource = myServerDataList; 
 this.Controls.Add(grid);
 ```
 
@@ -67,7 +69,7 @@ cpuCol.ColType = ColumnType.DataBar;
 cpuCol.MinValue = 0;
 cpuCol.MaxValue = 100;
 
-// Convert a comma-separated string column ("10,45,20,90") into a vector Sparkline
+// Convert a comma-separated string column ("10,45,20,90") into a vector Sparkline graph
 var pingCol = grid.Columns.FirstOrDefault(c => c.Name == "PingHistory");
 pingCol.ColType = ColumnType.Sparkline;
 ```
@@ -133,21 +135,7 @@ Pin columns to the left side so they remain visible during horizontal scrolling.
 grid.FrozenColumnCount = 1; 
 ```
 
-### 8. Virtual Mode (Handle 1,000,000+ Rows)
-Bypass data binding entirely. The grid will only request data for the exact rows currently visible on screen, keeping memory usage near 0 MB.
-
-```csharp
-grid.VirtualMode = true;
-grid.VirtualRowCount = 1000000; // 1 Million Rows!
-
-grid.RetrieveVirtualItem += (rowIndex) =>
-{
-    // Return a string array representing the cells for this specific row
-    return new string[] { $"ID-{rowIndex}", "Active", "Data..." };
-};
-```
-
-### 9. Built-In Export Engine (PDF, CSV, JSON, XML)
+### 8. Built-In Export Engine (PDF, CSV, JSON, XML)
 Zero dependencies required. Users can right-click to export, or you can trigger it programmatically.
 
 ```csharp
@@ -158,13 +146,11 @@ grid.ShowExportDialog(DataFormat.PDF);
 grid.ExportData("C:\\reports\\data.csv", DataFormat.CSV);
 ```
 
-### 10. Native Clipboard & Keyboard Shortcuts
+### 9. Native Clipboard, Context Menus & Keyboard Shortcuts
 Your users expect standard spreadsheet controls. The grid natively handles:
-* `Ctrl + C` (Copy selected row)
-* `Ctrl + V` (Paste tab-separated data into the grid)
-* `Ctrl + Z` (Undo paste/edit)
-* `Ctrl + Y` (Redo)
-* `Arrow Keys` (Navigate rows/columns)
+* **Right-Click Menus:** Sort Ascending/Descending, Hide Columns, Expand Details, Export Data.
+* **Shortcuts:** `Ctrl + C` (Copy), `Ctrl + V` (Paste), `Ctrl + Z` (Undo), `Ctrl + Y` (Redo).
+* **Navigation:** Arrow Keys for fluid row scrolling.
 
 ---
 

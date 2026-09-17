@@ -1,51 +1,58 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
 	<PropertyGroup>
+		<!-- Target Frameworks -->
 		<TargetFrameworks>net472;net48;net6.0-windows;net8.0-windows</TargetFrameworks>
 		<UseWindowsForms>true</UseWindowsForms>
 
+		<!-- C# Standards -->
 		<ImplicitUsings>disable</ImplicitUsings>
 		<Nullable>disable</Nullable>
 		<LangVersion>latest</LangVersion>
 		<RootNamespace>GRIT.UI.Controls.WinForms.DataGrid</RootNamespace>
 
+		<!-- Versioning -->
 		<Version>1.0.0</Version>
 		<AssemblyVersion>1.0.0.0</AssemblyVersion>
 		<FileVersion>1.0.0.0</FileVersion>
 		<PackageVersion>1.0.0</PackageVersion>
 
-		<!--<PackageId>ModernDataGridView.WinForms</PackageId>
-		<Title>ModernDataGridView.WinForms - High-Performance Custom Data Grid</Title>-->
-
+		<!-- Package Identity & Branding -->
 		<PackageId>ModernDataGridView.WinForms</PackageId>
 		<Title>ModernDataGridView.WinForms - High-Performance DataGrid with Sparklines, Pagination, and Export</Title>
-		
 		<Authors>GRIT</Authors>
 		<Company>GRIT Ecosystem</Company>
 		<Copyright>Copyright © 2026 GRIT. All rights reserved.</Copyright>
 
-		<!--<Description>
-			ModernDataGridView.WinForms is a high-performance, hardware-accelerated DataGrid replacement for Windows Forms. It features zero-dependency native GDI+ rendering, kinetic scrolling, virtualization, integrated data-bars, sparklines, conditional formatting, JSON/CSV/PDF exporting, and native dark mode support. Multi-targeted for .NET Framework 4.7.2, 4.8, .NET 6 Windows, and .NET 8 Windows.
-		</Description>-->
-
 		<!-- Search / Discoverability Description (Aggressive & Benefit-Driven) -->
-		<Description>
-			Stop fighting the legacy WinForms DataGridView. ModernDataGridView.WinForms is the ultimate zero-dependency, hardware-accelerated replacement. It eliminates flickering and slow rendering by using a custom GDI+ engine. Includes built-in Pagination, smartphone-style Kinetic Scrolling, in-cell Sparklines and DataBars, conditional formatting, Master-Detail row expansion, and one-click data export to CSV/JSON/XML/PDF. Features native Dark Mode and 5 premium design styles out of the box. Drop it in and instantly modernize your enterprise desktop apps.
-		</Description>
+		<Description>Stop fighting the legacy WinForms DataGridView. ModernDataGridView.WinForms is the ultimate zero-dependency, hardware-accelerated replacement. It eliminates flickering and slow rendering by using a custom GDI+ engine. Includes built-in Pagination, smartphone-style Kinetic Scrolling, in-cell Sparklines and DataBars, conditional formatting, Master-Detail row expansion, and one-click data export to CSV/JSON/XML/PDF. Features native Dark Mode and 5 premium design styles out of the box. Drop it in and instantly modernize your enterprise desktop apps.</Description>
 
-		<PackageTags>WinForms;DataGridView;DataGrid;Table;Grid;GDI;WinForms-UI;CSharp;DotNet</PackageTags>
+		<!-- Highly SEO-Optimized Tags for NuGet & Google Indexing -->
+		<PackageTags>WinForms;DataGridView;DataGrid;Table;Grid;Pagination;Sparkline;DataBar;Export-PDF;Export-CSV;Dark-Mode;Virtual-Mode;GDI+;WinForms-UI;CSharp;DotNet;UI-Control;Custom-Control;Desktop;Modern-UI</PackageTags>
+
+		<!-- Licensing & Links -->
 		<PackageLicenseExpression>MIT</PackageLicenseExpression>
-
+		<PackageReadmeFile>README.md</PackageReadmeFile>
+		<PackageIcon>icon.png</PackageIcon>
 		<RepositoryType>git</RepositoryType>
 		<RepositoryUrl>https://github.com/COxRIPMIZO/GRIT.UI.Controls</RepositoryUrl>
+		<PackageProjectUrl>https://github.com/COxRIPMIZO/GRIT.UI.Controls</PackageProjectUrl>
 
+		<!-- Build & Debugging -->
 		<GeneratePackageOnBuild>true</GeneratePackageOnBuild>
 		<IncludeSymbols>true</IncludeSymbols>
 		<SymbolPackageFormat>snupkg</SymbolPackageFormat>
 	</PropertyGroup>
 
 	<ItemGroup>
-	  <Reference Include="System.ComponentModel.DataAnnotations" />
+		<!-- Framework Dependencies -->
+		<Reference Include="System.ComponentModel.DataAnnotations" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<!-- NuGet Assets (Ensures they are packed into the .nupkg) -->
+		<None Include="README.md" Pack="true" PackagePath="\" />
+		<None Include="icon.png" Pack="true" PackagePath="\" />
 	</ItemGroup>
 
 </Project>

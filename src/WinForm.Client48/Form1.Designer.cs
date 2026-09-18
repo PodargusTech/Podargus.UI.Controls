@@ -31,6 +31,7 @@
             this.modernTrackBar1 = new GRIT.UI.Controls.WinForms.ModernTrackBar.ModernTrackBar();
             this.comboBox1 = new System.Windows.Forms.ComboBox();
             this.modernTrackBar2 = new GRIT.UI.Controls.WinForms.ModernTrackBar.ModernTrackBar();
+            this.modernDataGridView1 = new GRIT.UI.Controls.WinForms.DataGrid.ModernDataGridView();
             this.SuspendLayout();
             // 
             // modernTrackBar1
@@ -66,6 +67,7 @@
             this.modernTrackBar2.Name = "modernTrackBar2";
             this.modernTrackBar2.Size = new System.Drawing.Size(434, 87);
             this.modernTrackBar2.TabIndex = 2;
+            this.modernTrackBar2.Theme = GRIT.UI.Controls.WinForms.ModernTrackBar.Enums.Themes.Custom;
             this.modernTrackBar2.ThumbBorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(218)))), ((int)(((byte)(37)))), ((int)(((byte)(29)))));
             this.modernTrackBar2.ThumbColor = System.Drawing.Color.White;
             this.modernTrackBar2.TrackEmptyColor = System.Drawing.Color.FromArgb(((int)(((byte)(220)))), ((int)(((byte)(220)))), ((int)(((byte)(225)))));
@@ -73,11 +75,24 @@
             this.modernTrackBar2.TrackerGradientStart = System.Drawing.Color.FromArgb(((int)(((byte)(218)))), ((int)(((byte)(37)))), ((int)(((byte)(29)))));
             this.modernTrackBar2.ValueTextColor = System.Drawing.Color.FromArgb(((int)(((byte)(40)))), ((int)(((byte)(40)))), ((int)(((byte)(40)))));
             // 
+            // modernDataGridView1
+            // 
+            this.modernDataGridView1.AllowDrop = true;
+            this.modernDataGridView1.BackColor = System.Drawing.Color.Transparent;
+            this.modernDataGridView1.DataSource = null;
+            this.modernDataGridView1.Location = new System.Drawing.Point(12, 41);
+            this.modernDataGridView1.Name = "modernDataGridView1";
+            this.modernDataGridView1.SearchQuery = "";
+            this.modernDataGridView1.Size = new System.Drawing.Size(858, 520);
+            this.modernDataGridView1.TabIndex = 3;
+            this.modernDataGridView1.Text = "modernDataGridView1";
+            // 
             // Form1
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(991, 627);
+            this.Controls.Add(this.modernDataGridView1);
             this.Controls.Add(this.modernTrackBar2);
             this.Controls.Add(this.comboBox1);
             this.Controls.Add(this.modernTrackBar1);
@@ -93,6 +108,7 @@
         private GRIT.UI.Controls.WinForms.ModernTrackBar.ModernTrackBar modernTrackBar1;
         private System.Windows.Forms.ComboBox comboBox1;
         private GRIT.UI.Controls.WinForms.ModernTrackBar.ModernTrackBar modernTrackBar2;
+        private GRIT.UI.Controls.WinForms.DataGrid.ModernDataGridView modernDataGridView1;
     }
 }
 

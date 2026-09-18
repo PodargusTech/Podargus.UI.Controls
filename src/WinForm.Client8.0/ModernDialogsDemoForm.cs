@@ -277,6 +277,13 @@ namespace GRIT.UI.Controls.WinForms.Demo
 
         private void InitializeComponent()
         {
+            SuspendLayout();
+            // 
+            // ModernDialogsDemoForm
+            // 
+            ClientSize = new Size(966, 555);
+            Name = "ModernDialogsDemoForm";
+            ResumeLayout(false);
 
         }
 

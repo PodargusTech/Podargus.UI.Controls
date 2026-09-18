@@ -22,7 +22,6 @@ using System.Xml.Linq;
 
 using MethodInvoker = System.Windows.Forms.MethodInvoker;
 
-
 namespace GRIT.UI.Controls.WinForms.DataGrid
 {
     [DebuggerStepThrough]
@@ -140,6 +139,7 @@ namespace GRIT.UI.Controls.WinForms.DataGrid
 
         [Category("Modern Data")]
         [AttributeProvider(typeof(IListSource))]
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)] // Prevent designer data embedding
         public object DataSource
         {
 #if NET6_0_OR_GREATER
@@ -162,6 +162,7 @@ namespace GRIT.UI.Controls.WinForms.DataGrid
         public DataGridStyle Style { get => _controlStyle; set { _controlStyle = value; Invalidate(); } }
 
         [Browsable(false)]
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)] // CRITICAL FIX
         public List<string[]> Rows { get => _rows; set { _rows = value ?? new List<string[]>(); _filteredRows = _rows; _selectedRowIndex = -1; ApplyFiltersAndSearch(); } }
 
         // VIRTUAL MODE SUPPORT (Now fully Thread-Safe)
@@ -191,6 +192,7 @@ namespace GRIT.UI.Controls.WinForms.DataGrid
         public int PageSize { get => _pageSize; set { _pageSize = Math.Max(1, value); ApplyFiltersAndSearch(); } }
 
         [Browsable(false)]
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)] // CRITICAL FIX
         public int CurrentPage
         {
             get => _currentPage;
@@ -203,6 +205,7 @@ namespace GRIT.UI.Controls.WinForms.DataGrid
         }
 
         [Browsable(false)]
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public int TotalPages => _virtualMode
             ? Math.Max(1, (int)Math.Ceiling((double)_virtualRowCount / Math.Max(1, _pageSize)))
             : Math.Max(1, (int)Math.Ceiling((double)_filteredRows.Count / Math.Max(1, _pageSize)));
@@ -232,6 +235,7 @@ namespace GRIT.UI.Controls.WinForms.DataGrid
         public int FrozenRowCount { get => _frozenRowCount; set { _frozenRowCount = Math.Max(0, value); Invalidate(); } }
 
         [Category("Modern Data")]
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public string SearchQuery { get => _searchQuery; set { _searchQuery = value; ApplyFiltersAndSearch(); } }
         #endregion
 

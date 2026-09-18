@@ -56,7 +56,7 @@ namespace WinForm.Client8._0
 
             // PAGE SIZE SELECTOR
             cmbPageSize = new ComboBox { Location = new Point(320, 18), Width = 100, DropDownStyle = ComboBoxStyle.DropDownList, FlatStyle = FlatStyle.Flat };
-            cmbPageSize.Items.AddRange(new string[] { "15 Rows", "50 Rows", "100 Rows", "500 Rows","10000 Rows" });
+            cmbPageSize.Items.AddRange(new string[] { "15 Rows", "50 Rows", "100 Rows", "500 Rows", "10000 Rows" });
             cmbPageSize.SelectedIndex = 1; // Default to 50
             cmbPageSize.SelectedIndexChanged += (s, e) =>
             {
@@ -220,6 +220,18 @@ namespace WinForm.Client8._0
             public int CpuLoad { get; set; }
             public double MemoryUsage { get; set; }
             public string PingHistory { get; set; }
+        }
+
+        private void InitializeComponent()
+        {
+            SuspendLayout();
+            // 
+            // ModernDataGridViewDemoForm
+            // 
+            ClientSize = new Size(971, 596);
+            Name = "ModernDataGridViewDemoForm";
+            ResumeLayout(false);
+
         }
     }
 }

@@ -12,10 +12,10 @@
 		<RootNamespace>GRIT.UI.Controls.WinForms.DataGrid</RootNamespace>
 
 		<!-- Versioning -->
-		<Version>1.0.0</Version>
-		<AssemblyVersion>1.0.0.0</AssemblyVersion>
-		<FileVersion>1.0.0.0</FileVersion>
-		<PackageVersion>1.0.0</PackageVersion>
+		<Version>1.0.1</Version>
+		<AssemblyVersion>1.0.1.0</AssemblyVersion>
+		<FileVersion>1.0.1.0</FileVersion>
+		<PackageVersion>1.0.1</PackageVersion>
 
 		<!-- Package Identity & Branding -->
 		<PackageId>ModernDataGridView.WinForms</PackageId>
@@ -24,10 +24,9 @@
 		<Company>GRIT Ecosystem</Company>
 		<Copyright>Copyright © 2026 GRIT. All rights reserved.</Copyright>
 
-		<!-- Search / Discoverability Description (Aggressive & Benefit-Driven) -->
+		<!-- Search / Discoverability Description -->
 		<Description>Stop fighting the legacy WinForms DataGridView. ModernDataGridView.WinForms is the ultimate zero-dependency, hardware-accelerated replacement. It eliminates flickering and slow rendering by using a custom GDI+ engine. Includes built-in Pagination, smartphone-style Kinetic Scrolling, in-cell Sparklines and DataBars, conditional formatting, Master-Detail row expansion, and one-click data export to CSV/JSON/XML/PDF. Features native Dark Mode and 5 premium design styles out of the box. Drop it in and instantly modernize your enterprise desktop apps.</Description>
 
-		<!-- MAXIMIZED SEO TAGS: Covering every synonym and feature developers search for -->
 		<PackageTags>WinForms;WindowsForms;DataGridView;DataGrid;Table;Grid;Pagination;Paging;Sparkline;DataBar;Export-PDF;Export-CSV;Export-JSON;Dark-Mode;Virtual-Mode;GDI+;WinForms-UI;CSharp;DotNet;UI-Control;Custom-Control;Desktop;Modern-UI;Dashboard;Filtering;Sorting;High-Performance;Material-Design;Fluent-Design;Analytics</PackageTags>
 
 		<!-- Licensing & Links -->
@@ -38,16 +37,16 @@
 		<RepositoryUrl>https://github.com/COxRIPMIZO/GRIT.UI.Controls</RepositoryUrl>
 		<PackageProjectUrl>https://github.com/COxRIPMIZO/GRIT.UI.Controls</PackageProjectUrl>
 
-		<!-- Detailed Release Notes for v1.0.0 -->
+		<!-- Detailed Release Notes for v1.0.1 Hotfix -->
 		<PackageReleaseNotes>
+			v1.0.1 Hotfix Release:
+			- CRITICAL FIX: Resolved "Designer Poisoning" (CS0029) crash. Added [DesignerSerializationVisibility.Hidden] to complex properties (Rows, CurrentPage, DataSource) to prevent Visual Studio from writing broken serialization code into Form.Designer.cs during drag-and-drop.
+
 			v1.0.0 Initial Stable Release:
-			- Launched ModernDataGridView for WinForms (net472, net48, net6.0, net8.0).
-			- Added hardware-accelerated GDI+ rendering engine (Zero flickering).
-			- Built-in Pagination and Virtual Mode (tested with 1,000,000+ rows).
+			- Hardware-accelerated GDI+ rendering engine (Zero flickering).
+			- Built-in Pagination and Virtual Mode.
 			- In-cell analytics: DataBars and Vector Sparklines.
-			- Rule-based conditional formatting and master-detail row expansion.
 			- Built-in Zero-Dependency Data Export (PDF, CSV, JSON, XML).
-			- Integrated 5 premium design styles with native Dark and Light mode support.
 		</PackageReleaseNotes>
 
 		<!-- Build & Debugging -->
@@ -56,13 +55,45 @@
 		<SymbolPackageFormat>snupkg</SymbolPackageFormat>
 	</PropertyGroup>
 
+	<PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Debug|net472|AnyCPU'">
+	  <DebugType>none</DebugType>
+	</PropertyGroup>
+
+	<PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Debug|net48|AnyCPU'">
+	  <DebugType>none</DebugType>
+	</PropertyGroup>
+
+	<PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Debug|net6.0-windows|AnyCPU'">
+	  <DebugType>none</DebugType>
+	</PropertyGroup>
+
+	<PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Debug|net8.0-windows|AnyCPU'">
+	  <DebugType>none</DebugType>
+	</PropertyGroup>
+
+	<PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Release|net472|AnyCPU'">
+	  <DebugType>none</DebugType>
+	</PropertyGroup>
+
+	<PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Release|net48|AnyCPU'">
+	  <DebugType>none</DebugType>
+	</PropertyGroup>
+
+	<PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Release|net6.0-windows|AnyCPU'">
+	  <DebugType>none</DebugType>
+	</PropertyGroup>
+
+	<PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Release|net8.0-windows|AnyCPU'">
+	  <DebugType>none</DebugType>
+	</PropertyGroup>
+
 	<ItemGroup>
 		<!-- Framework Dependencies -->
 		<Reference Include="System.ComponentModel.DataAnnotations" />
 	</ItemGroup>
 
 	<ItemGroup>
-		<!-- NuGet Assets (Ensures they are packed into the .nupkg) -->
+		<!-- NuGet Assets -->
 		<None Include="README.md" Pack="true" PackagePath="\" />
 		<None Include="icon.png" Pack="true" PackagePath="\" />
 	</ItemGroup>

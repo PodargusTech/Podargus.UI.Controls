@@ -163,6 +163,6 @@ viewer.OverlayPaint += (s, e) =>
 
 ---
 
-### Developed under the Podargus Ecosystem
+### Developed under the Podargus
 **Growth • Resilience • Intensity • Tenacity**  
 *Building zero-dependency, ultra-performance developer workflows and premium component layouts.*

@@ -168,6 +168,6 @@ This framework utility is securely distributed under the **MIT License**. Check 
 
 ---
 
-### Developed under the Podargus Ecosystem
+### Developed under the Podargus
 **Growth • Resilience • Intensity • Tenacity**  
 *Building zero-dependency, ultra-performance developer workflows and premium component layouts.*

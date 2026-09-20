@@ -192,6 +192,6 @@ Distributed under the **MIT License**. See the repository `LICENSE` file for det
 
 ---
 
-### Developed under the Podargus Ecosystem
+### Developed under the Podargus
 **Growth • Resilience • Intensity • Tenacity**  
 *Building zero-dependency, ultra-performance developer workflows and premium component layouts.*

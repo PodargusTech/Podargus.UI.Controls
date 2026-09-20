@@ -33,7 +33,7 @@ A highly polished, high-performance, and deeply customizable **TrackBar / Slider
 | `EmeraldGreen` | `#00F260` $ightarrow$ `#0575E6` | Modern utility apps, eco-dashboards, audio indicators |
 | `DarkMode` | `#2D2D30` $ightarrow$ `#3F3F46` | Deep slate panels with striking, contrast-rich accents |
 | `LightMode` | `#E0E0E0` $ightarrow$ `#1976D2` | Clean, crisp, standard corporate applications |
-| `PodargusSpecial` | Brand Signature | Premium, luxury dark-gold accents tailored for Podargus ecosystems |
+| `PodargusSpecial` | Brand Signature | Premium, luxury dark-gold accents tailored for Podarguss |
 | `Custom` | Fully Unlocked | Manually overwrite colors, radii, offsets, and fonts |
 
 ---

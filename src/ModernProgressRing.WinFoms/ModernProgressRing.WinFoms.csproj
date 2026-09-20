@@ -17,10 +17,10 @@
 		<RootNamespace>Podargus.UI.Controls.WinForms.ProgressRing</RootNamespace>
 
 		<!-- Package Version (SemVer 2.0) -->
-		<Version>1.0.0</Version>
-		<AssemblyVersion>1.0.0.0</AssemblyVersion>
-		<FileVersion>1.0.0.0</FileVersion>
-		<PackageVersion>1.0.0</PackageVersion>
+		<Version>2.0.0</Version>
+		<AssemblyVersion>2.0.0.0</AssemblyVersion>
+		<FileVersion>2.0.0.0</FileVersion>
+		<PackageVersion>2.0.0</PackageVersion>
 
 		<!-- Package Identity & Title -->
 		<PackageId>ModernProgressRing.WinForms</PackageId>
@@ -69,12 +69,10 @@
 
 		<!-- Release Notes -->
 		<PackageReleaseNotes>
-			v1.0.0 Initial Stable Release:
-			- Hardware-accelerated circular progress bar with zero-flicker double buffering.
-			- Determinate percentage tracking with smooth 60 FPS ease-out interpolation.
-			- Indeterminate infinite loading spinner mode with rotating dynamic sweep arc.
-			- Full Podargus design matrix: 2 Theme Modes (Dark/Light) and 5 Design Styles.
-			- Multi-targeted for .NET Framework 4.7.2/4.8 and modern .NET 6.0/8.0 Windows.
+			v2.0.0 Release:
+			- Rebrand:Transitioned under Podargus (formerly GRIT).
+			- Namespace: Root namespace updated to `Podargus.UI.WinForms`.
+			- Performance and rendering pipeline stability enhancements.
 		</PackageReleaseNotes>
 
 		<!-- Packaging & Debugging Symbols -->

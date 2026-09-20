@@ -17,10 +17,10 @@
 		<RootNamespace>Podargus.UI.Controls.WinForms.ModernTrackBar</RootNamespace>
 
 		<!-- Package Version (SemVer 2.0) -->
-		<Version>1.0.2</Version>
-		<AssemblyVersion>1.0.2.0</AssemblyVersion>
-		<FileVersion>1.0.2.0</FileVersion>
-		<PackageVersion>1.0.2</PackageVersion>
+		<Version>2.0.0</Version>
+		<AssemblyVersion>2.0.0.0</AssemblyVersion>
+		<FileVersion>2.0.0.0</FileVersion>
+		<PackageVersion>2.0.0</PackageVersion>
 
 		<!-- Package Identity -->
 		<PackageId>ModernTrackBar.WinForms</PackageId>
@@ -81,10 +81,10 @@
 
 		<!-- Release Notes for 1.0.2 -->
 		<PackageReleaseNotes>
-			v1.0.2 Release:
-			- Converted README to 100% pure CommonMark syntax to resolve NuGet.org raw HTML rendering issue.
-			- Restored native Markdown image formatting for live animated demo showcase.
-			- Updated documentation badge endpoints for live version and download metrics.
+			v2.0.0 Release:
+			- Rebrand:Transitioned under Podargus (formerly GRIT).
+			- Namespace: Root namespace updated to `Podargus.UI.WinForms`.
+			- Performance and rendering pipeline stability enhancements.
 		</PackageReleaseNotes>
 
 		<!-- Package Generation on Build -->

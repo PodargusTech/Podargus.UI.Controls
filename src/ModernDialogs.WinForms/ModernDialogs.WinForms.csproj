@@ -17,10 +17,10 @@
 		<RootNamespace>Podargus.UI.Controls.WinForms.ModernDialogs</RootNamespace>
 
 		<!-- Package Version (SemVer) -->
-		<Version>1.0.0</Version>
-		<AssemblyVersion>1.0.0.0</AssemblyVersion>
-		<FileVersion>1.0.0.0</FileVersion>
-		<PackageVersion>1.0.0</PackageVersion>
+		<Version>2.0.0</Version>
+		<AssemblyVersion>2.0.0.0</AssemblyVersion>
+		<FileVersion>2.0.0.0</FileVersion>
+		<PackageVersion>2.0.0</PackageVersion>
 
 		<!-- Package Identity -->
 		<PackageId>ModernDialogs.WinForms</PackageId>
@@ -73,12 +73,10 @@
 
 		<!-- Release Notes -->
 		<PackageReleaseNotes>
-			v1.0.0 Initial Stable Release:
-			- Hardware-accelerated ModernMessageBox with modal execution and draggable header.
-			- Non-blocking ModernToast notifications with auto-stacking queue management.
-			- Native premultiplied alpha LayeredForm rendering with zero white corner artifacts.
-			- 5 built-in design styles with dynamic Dark and Light theme switching.
-			- Multi-targeting for .NET Framework 4.7.2/4.8 and .NET 6.0/8.0 Windows.
+			v2.0.0 Release:
+			- Rebrand:Transitioned under Podargus (formerly GRIT).
+			- Namespace: Root namespace updated to `Podargus.UI.WinForms`.
+			- Performance and rendering pipeline stability enhancements.
 		</PackageReleaseNotes>
 
 		<!-- Package Generation on Build -->

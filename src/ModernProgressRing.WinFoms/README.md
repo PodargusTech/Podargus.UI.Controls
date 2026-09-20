@@ -145,6 +145,15 @@ Distributed under the **MIT License**. See the repository `LICENSE` file for det
 
 ---
 
+## 📝 Release Notes
+
+### v2.0.0
+* **Rebrand:** Transitioned under Podargus (formerly GRIT).
+* **Namespace:** Root namespace updated to `Podargus.UI.WinForms`.
+* **Performance:** Performance and rendering pipeline stability enhancements.
+
+---
+
 ### Developed under the Podargus 
 *Building zero-dependency, ultra-performance developer workflows and premium component layouts.*
 

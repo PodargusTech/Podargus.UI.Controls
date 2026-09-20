@@ -12,10 +12,10 @@
 		<RootNamespace>Podargus.UI.Controls.WinForms.AdvancedImageViewer</RootNamespace>
 
 		<!-- Versioning -->
-		<Version>1.0.1</Version>
-		<AssemblyVersion>1.0.1.0</AssemblyVersion>
-		<FileVersion>1.0.1.0</FileVersion>
-		<PackageVersion>1.0.1</PackageVersion>
+		<Version>2.0.0</Version>
+		<AssemblyVersion>2.0.0.0</AssemblyVersion>
+		<FileVersion>2.0.0.0</FileVersion>
+		<PackageVersion>2.0.0</PackageVersion>
 
 		<!-- Package Identity & Branding -->
 		<PackageId>AdvancedImageViewer.WinForms</PackageId>
@@ -41,11 +41,10 @@
 
 		<!-- Release Notes -->
 		<PackageReleaseNotes>
-			v1.0.1 Release:
-			- Split massive demo GIF into two optimized, fast-loading GIFs (Themes and Features) to bypass GitHub LFS limits.
-			- Converted README to 100% pure CommonMark syntax to fix NuGet.org raw HTML rendering bugs.
-			- Safely encoded URL parameters (%26) to ensure cross-platform image loading.
-			- Updated package icon reference format.
+			v2.0.0 Release:
+			- Rebrand:Transitioned under Podargus (formerly GRIT).
+			- Namespace: Root namespace updated to `Podargus.UI.WinForms`.
+			- Performance and rendering pipeline stability enhancements.
 		</PackageReleaseNotes>
 
 		<!-- Build & Debugging -->

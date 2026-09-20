@@ -12,10 +12,10 @@
 		<RootNamespace>Podargus.UI.Controls.WinForms.DataGrid</RootNamespace>
 
 		<!-- Versioning -->
-		<Version>1.0.1</Version>
-		<AssemblyVersion>1.0.1.0</AssemblyVersion>
-		<FileVersion>1.0.1.0</FileVersion>
-		<PackageVersion>1.0.1</PackageVersion>
+		<Version>2.0.0</Version>
+		<AssemblyVersion>2.0.0.0</AssemblyVersion>
+		<FileVersion>2.0.0.0</FileVersion>
+		<PackageVersion>2.0.0</PackageVersion>
 
 		<!-- Package Identity & Branding -->
 		<PackageId>ModernDataGridView.WinForms</PackageId>
@@ -39,14 +39,10 @@
 
 		<!-- Detailed Release Notes for v1.0.1 Hotfix -->
 		<PackageReleaseNotes>
-			v1.0.1 Hotfix Release:
-			- CRITICAL FIX: Resolved "Designer Poisoning" (CS0029) crash. Added [DesignerSerializationVisibility.Hidden] to complex properties (Rows, CurrentPage, DataSource) to prevent Visual Studio from writing broken serialization code into Form.Designer.cs during drag-and-drop.
-
-			v1.0.0 Initial Stable Release:
-			- Hardware-accelerated GDI+ rendering engine (Zero flickering).
-			- Built-in Pagination and Virtual Mode.
-			- In-cell analytics: DataBars and Vector Sparklines.
-			- Built-in Zero-Dependency Data Export (PDF, CSV, JSON, XML).
+			v2.0.0 Release:
+			- Rebrand:Transitioned under Podargus (formerly GRIT).
+			- Namespace: Root namespace updated to `Podargus.UI.WinForms`.
+			- Performance and rendering pipeline stability enhancements.
 		</PackageReleaseNotes>
 
 		<!-- Build & Debugging -->

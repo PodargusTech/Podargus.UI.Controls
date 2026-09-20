@@ -1,4 +1,4 @@
-﻿using GRIT.UI.Controls.WinForms.ProgressRing.Enums;
+﻿using Podargus.UI.Controls.WinForms.ProgressRing.Enums;
 using System;
 using System.ComponentModel;
 using System.Diagnostics;
@@ -7,7 +7,7 @@ using System.Drawing.Drawing2D;
 using System.Drawing.Text;
 using System.Windows.Forms;
 
-namespace GRIT.UI.Controls.WinForms.ProgressRing
+namespace Podargus.UI.Controls.WinForms.ProgressRing
 {
     [DebuggerStepThrough]
     [DefaultEvent("ValueChanged")]
@@ -174,7 +174,7 @@ namespace GRIT.UI.Controls.WinForms.ProgressRing
             }
         }
 
-        [Category("Modern Progress - Styling"), DefaultValue(ProgressStyle.DashboardPremium), Description("Select from the 5 official GRIT visual design styles.")]
+        [Category("Modern Progress - Styling"), DefaultValue(ProgressStyle.DashboardPremium), Description("Select from the 5 official Podargus visual design styles.")]
         public ProgressStyle ControlStyle
         {
             get => _controlStyle;

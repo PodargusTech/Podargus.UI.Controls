@@ -6,7 +6,7 @@
 [![.NET Target](https://img.shields.io/badge/.NET-6.0%2B-512BD4.svg)](https://dotnet.microsoft.com/)
 [![.NET Framework Target](https://img.shields.io/badge/.NET_Framework-4.7.2%2B-0078D7.svg)](https://dotnet.microsoft.com/en-us/download/dotnet-framework)
 
-![ModernDialogs Showcase](https://raw.githubusercontent.com/COxRIPMIZO/GRIT.UI.Controls.Assets/main/WinForms/ModernDialogs.WinForms/ModernDialogs.Demo.gif)
+![ModernDialogs Showcase](https://raw.githubusercontent.com/COxRIPMIZO/Podargus.UI.Controls.Assets/main/WinForms/ModernDialogs.WinForms/ModernDialogs.Demo.gif)
 
 **A highly polished, hardware-accelerated MessageBox and Toast Notification library for Windows Forms applications.**
 
@@ -65,8 +65,8 @@ Install-Package ModernDialogs.WinForms
 Set your application-wide aesthetic once (e.g., in `Program.cs` or `Form_Load`):
 
 ```csharp
-using GRIT.UI.Controls.WinForms.ModernDialogs.Enums;
-using GRIT.UI.Controls.WinForms.ModernDialogs.Helpers;
+using Podargus.UI.Controls.WinForms.ModernDialogs.Enums;
+using Podargus.UI.Controls.WinForms.ModernDialogs.Helpers;
 
 // Configure global appearance
 ModernNotificationConfig.Theme = NotificationThemeMode.Dark;
@@ -79,8 +79,8 @@ ModernNotificationConfig.Style = NotificationDesignStyle.DashboardPremium;
 Display modal message dialogs with custom icons and button configurations:
 
 ```csharp
-using GRIT.UI.Controls.WinForms.ModernDialogs;
-using GRIT.UI.Controls.WinForms.ModernDialogs.Enums;
+using Podargus.UI.Controls.WinForms.ModernDialogs;
+using Podargus.UI.Controls.WinForms.ModernDialogs.Enums;
 
 // Simple Info Alert
 ModernMessageBox.Show(
@@ -108,8 +108,8 @@ if (result == ModernDialogResult.Yes)
 Display non-blocking in-app notifications that auto-dismiss and stack cleanly:
 
 ```csharp
-using GRIT.UI.Controls.WinForms.ModernDialogs;
-using GRIT.UI.Controls.WinForms.ModernDialogs.Enums;
+using Podargus.UI.Controls.WinForms.ModernDialogs;
+using Podargus.UI.Controls.WinForms.ModernDialogs.Enums;
 
 // Success Notification (3 second auto-dismiss)
 ModernToast.Show("Database Saved", "Record #41829 committed to SQL cluster.", ToasterType.Success, 3000);
@@ -143,6 +143,6 @@ Distributed under the **MIT License**. See the repository `LICENSE` file for det
 
 ---
 
-### Developed under the GRIT Ecosystem
+### Developed under the Podargus Ecosystem
 **Growth • Resilience • Intensity • Tenacity**  
 *Building zero-dependency, ultra-performance developer workflows and premium component layouts.*

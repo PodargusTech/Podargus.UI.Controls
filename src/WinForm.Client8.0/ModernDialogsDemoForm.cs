@@ -1,11 +1,11 @@
-﻿using GRIT.UI.Controls.WinForms.ModernDialogs;
-using GRIT.UI.Controls.WinForms.ModernDialogs.Enums;
-using GRIT.UI.Controls.WinForms.ModernDialogs.Helpers;
+﻿using Podargus.UI.Controls.WinForms.ModernDialogs;
+using Podargus.UI.Controls.WinForms.ModernDialogs.Enums;
+using Podargus.UI.Controls.WinForms.ModernDialogs.Helpers;
 using System;
 using System.Drawing;
 using System.Windows.Forms;
 
-namespace GRIT.UI.Controls.WinForms.Demo
+namespace Podargus.UI.Controls.WinForms.Demo
 {
     public class ModernDialogsDemoForm : Form
     {
@@ -22,7 +22,7 @@ namespace GRIT.UI.Controls.WinForms.Demo
         private void InitializeDemoUI()
         {
             // Window Settings
-            this.Text = "GRIT ModernDialogs & Toast Notifications — Interactive Showcase";
+            this.Text = "Podargus ModernDialogs & Toast Notifications — Interactive Showcase";
             this.Size = new Size(880, 580);
             this.StartPosition = FormStartPosition.CenterScreen;
             this.BackColor = Color.FromArgb(24, 24, 30);
@@ -42,7 +42,7 @@ namespace GRIT.UI.Controls.WinForms.Demo
 
             var lblHeaderTitle = new Label
             {
-                Text = "⚡ GRIT ModernDialogs Showcase",
+                Text = "⚡ Podargus ModernDialogs Showcase",
                 Font = new Font("Segoe UI", 15f, FontStyle.Bold),
                 ForeColor = Color.FromArgb(0, 240, 255),
                 AutoSize = true,

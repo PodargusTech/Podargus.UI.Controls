@@ -5,7 +5,7 @@ using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Windows.Forms;
 
-namespace GRIT.UI.Controls.WinForms.ModernTrackBar.Controls
+namespace Podargus.UI.Controls.WinForms.ModernTrackBar.Controls
 {
     [DebuggerStepThrough]
     [ToolboxItem(false)]

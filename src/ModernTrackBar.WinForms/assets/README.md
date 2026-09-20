@@ -33,7 +33,7 @@ A highly polished, high-performance, and deeply customizable **TrackBar / Slider
 | `EmeraldGreen` | `#00F260` $ightarrow$ `#0575E6` | Modern utility apps, eco-dashboards, audio indicators |
 | `DarkMode` | `#2D2D30` $ightarrow$ `#3F3F46` | Deep slate panels with striking, contrast-rich accents |
 | `LightMode` | `#E0E0E0` $ightarrow$ `#1976D2` | Clean, crisp, standard corporate applications |
-| `GRITSpecial` | Brand Signature | Premium, luxury dark-gold accents tailored for GRIT ecosystems |
+| `PodargusSpecial` | Brand Signature | Premium, luxury dark-gold accents tailored for Podargus ecosystems |
 | `Custom` | Fully Unlocked | Manually overwrite colors, radii, offsets, and fonts |
 
 ---
@@ -58,7 +58,7 @@ dotnet add package ModernTrackBar.WinForms
 1. Open your Windows Forms project in **Visual Studio**.
 2. Open your target `Form` or `UserControl` in the **Design View**.
 3. Open the **Toolbox** (`Ctrl + Alt + X`).
-4. Locate the **GRIT UI Elements** tab, select **ModernTrackBar**, and drag it onto the canvas.
+4. Locate the **Podargus UI Elements** tab, select **ModernTrackBar**, and drag it onto the canvas.
 5. Customize visual states live within the **Properties Window**.
 
 ### 💻 Programmatic Workflow
@@ -66,7 +66,7 @@ dotnet add package ModernTrackBar.WinForms
 using System;
 using System.Drawing;
 using System.Windows.Forms;
-using GRIT.UI.Controls.WinForms;
+using Podargus.UI.Controls.WinForms;
 
 namespace MyDashboard App
 {
@@ -135,7 +135,7 @@ ModernTrackBar.WinForms/
 ├── Assets/                        # High-resolution documentation preview resources
 │   ├── ModernTrackBar-DarkMode.png
 │   ├── ModernTrackBar-EmeraldGreen.png
-│   ├── ModernTrackBar-GRITSpecial.png
+│   ├── ModernTrackBar-PodargusSpecial.png
 │   ├── ModernTrackBar-LightMode.png
 │   └── ModernTrackBar-NeonBlue.png
 │

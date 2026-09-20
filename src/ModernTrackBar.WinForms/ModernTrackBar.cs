@@ -1,12 +1,12 @@
-﻿using GRIT.UI.Controls.WinForms.ModernTrackBar.Controls;
-using GRIT.UI.Controls.WinForms.ModernTrackBar.Enums;
+﻿using Podargus.UI.Controls.WinForms.ModernTrackBar.Controls;
+using Podargus.UI.Controls.WinForms.ModernTrackBar.Enums;
 using System;
 using System.ComponentModel;
 using System.Diagnostics;
 using System.Drawing;
 using System.Windows.Forms;
 
-namespace GRIT.UI.Controls.WinForms.ModernTrackBar
+namespace Podargus.UI.Controls.WinForms.ModernTrackBar
 {
     [DebuggerStepThrough]
     [DefaultEvent("ValueChanged")]
@@ -22,7 +22,7 @@ namespace GRIT.UI.Controls.WinForms.ModernTrackBar
         private FlatSlider slider;
 
         private string _unit = string.Empty;
-        private Themes _theme = Themes.GRITSpecial;
+        private Themes _theme = Themes.PodargusSpecial;
 
         public event EventHandler ValueChanged;
 
@@ -164,7 +164,7 @@ namespace GRIT.UI.Controls.WinForms.ModernTrackBar
 
         #region PROPERTIES: UI & STYLING
 
-        [Category("Modern Styling"), DefaultValue(Themes.GRITSpecial), Description("Choose a preset color theme, or select Custom to build your own.")]
+        [Category("Modern Styling"), DefaultValue(Themes.PodargusSpecial), Description("Choose a preset color theme, or select Custom to build your own.")]
         public Themes Theme
         {
             get => _theme;
@@ -253,7 +253,7 @@ namespace GRIT.UI.Controls.WinForms.ModernTrackBar
             // Apply directly to underlying elements so _theme does not reset to Themes.Custom
             switch (theme)
             {
-                case Themes.GRITSpecial:
+                case Themes.PodargusSpecial:
                     slider.TrackerGradientStart = Color.FromArgb(218, 37, 29);
                     slider.TrackerGradientEnd = Color.FromArgb(255, 87, 34);
                     slider.TrackEmptyColor = Color.FromArgb(220, 220, 225);

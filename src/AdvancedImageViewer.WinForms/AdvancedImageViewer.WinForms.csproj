@@ -9,7 +9,7 @@
 		<ImplicitUsings>disable</ImplicitUsings>
 		<Nullable>disable</Nullable>
 		<LangVersion>latest</LangVersion>
-		<RootNamespace>GRIT.UI.Controls.WinForms.AdvancedImageViewer</RootNamespace>
+		<RootNamespace>Podargus.UI.Controls.WinForms.AdvancedImageViewer</RootNamespace>
 
 		<!-- Versioning -->
 		<Version>1.0.1</Version>
@@ -20,10 +20,10 @@
 		<!-- Package Identity & Branding -->
 		<PackageId>AdvancedImageViewer.WinForms</PackageId>
 		<Title>AdvancedImageViewer.WinForms - High-Performance Image Viewer</Title>
-		<Authors>GRIT</Authors>
-		<Company>GRIT Ecosystem</Company>
-		<Product>GRIT Advanced Image Viewer</Product>
-		<Copyright>Copyright © 2026 GRIT. All rights reserved.</Copyright>
+		<Authors>Podargus</Authors>
+		<Company>Podargus Ecosystem</Company>
+		<Product>Podargus Advanced Image Viewer</Product>
+		<Copyright>Copyright © 2026 Podargus. All rights reserved.</Copyright>
 
 		<!-- Search / Discoverability Description -->
 		<Description>
@@ -35,8 +35,8 @@
 		<PackageLicenseExpression>MIT</PackageLicenseExpression>
 		<PackageReadmeFile>README.md</PackageReadmeFile>
 		<PackageIcon>icon.jpeg</PackageIcon>
-		<RepositoryUrl>https://github.com/COxRIPMIZO/GRIT.UI.Controls</RepositoryUrl>
-		<PackageProjectUrl>https://github.com/COxRIPMIZO/GRIT.UI.Controls</PackageProjectUrl>
+		<RepositoryUrl>https://github.com/COxRIPMIZO/Podargus.UI.Controls</RepositoryUrl>
+		<PackageProjectUrl>https://github.com/COxRIPMIZO/Podargus.UI.Controls</PackageProjectUrl>
 		<RepositoryType>git</RepositoryType>
 
 		<!-- Release Notes -->
@@ -93,7 +93,7 @@
 
 	<ItemGroup>
 		<None Include="README.md" Pack="true" PackagePath="\" />
-		<!-- GRIT Branding Icon -->
+		<!-- Podargus Branding Icon -->
 		<None Include="icon.jpeg" Pack="true" PackagePath="\" />
 	</ItemGroup>
 

@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace GRIT.UI.Controls.WinForms.DataGrid.Models
+namespace Podargus.UI.Controls.WinForms.DataGrid.Models
 {
     public class Band
     {

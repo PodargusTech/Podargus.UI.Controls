@@ -9,20 +9,20 @@
 **Stop fighting the legacy DataGridView. Upgrade to a blazing-fast, hardware-accelerated data table with built-in Pagination, Sparklines, Conditional Formatting, and PDF/CSV Export.**
 
 ## ModernDataGridView Demo (Theme And Style)
-![ModernDataGridView Demo](https://raw.githubusercontent.com/COxRIPMIZO/GRIT.UI.Controls.Assets/main/WinForms/ModernDataGridView.WinForms/ThemeAndStyle.gif)
+![ModernDataGridView Demo](https://raw.githubusercontent.com/COxRIPMIZO/Podargus.UI.Controls.Assets/main/WinForms/ModernDataGridView.WinForms/ThemeAndStyle.gif)
 
 ## ModernDataGridView Demo (Pagination Features)
-![ModernDataGridView Demo](https://raw.githubusercontent.com/COxRIPMIZO/GRIT.UI.Controls.Assets/main/WinForms/ModernDataGridView.WinForms/PaginationDemoFeatures.gif)
+![ModernDataGridView Demo](https://raw.githubusercontent.com/COxRIPMIZO/Podargus.UI.Controls.Assets/main/WinForms/ModernDataGridView.WinForms/PaginationDemoFeatures.gif)
 
 ## ModernDataGridView Demo (Pagination And Search)
-![ModernDataGridView Demo](https://raw.githubusercontent.com/COxRIPMIZO/GRIT.UI.Controls.Assets/main/WinForms/ModernDataGridView.WinForms/PaginationAndSearch.gif)
+![ModernDataGridView Demo](https://raw.githubusercontent.com/COxRIPMIZO/Podargus.UI.Controls.Assets/main/WinForms/ModernDataGridView.WinForms/PaginationAndSearch.gif)
 
 ---
 
 ## 🛑 The Problem with the Standard DataGridView
 The default WinForms `DataGridView` was built over 20 years ago. It flickers constantly, freezes the UI with large datasets, looks terrible on modern OS themes, and requires massive commercial libraries just to add basic features like Pagination, Footer Summaries, or Data Export.
 
-## 🟢 The GRIT Solution
+## 🟢 The Podargus Solution
 `ModernDataGridView.WinForms` is a complete, **zero-dependency** rewrite of the data table. Engineered from the ground up using pure GDI+ vector graphics, it delivers an enterprise-grade presentation layer that is incredibly fast, visually stunning, and highly functional out of the box.
 
 ---
@@ -47,8 +47,8 @@ dotnet add package ModernDataGridView.WinForms
 Bind to any `IEnumerable`, `List<T>`, or `DataTable`. It uses heavily optimized, thread-safe reflection (compatible with .NET 6/8 AOT Trimming) to load 100,000+ rows asynchronously without freezing your UI.
 
 ```csharp
-using GRIT.UI.Controls.WinForms.DataGrid;
-using GRIT.UI.Controls.WinForms.DataGrid.Enums;
+using Podargus.UI.Controls.WinForms.DataGrid;
+using Podargus.UI.Controls.WinForms.DataGrid.Enums;
 
 var grid = new ModernDataGridView
 {
@@ -68,7 +68,7 @@ this.Controls.Add(grid);
 Turn standard numeric columns into beautiful in-cell graphics without writing custom `CellPainting` events.
 
 ```csharp
-using GRIT.UI.Controls.WinForms.DataGrid.Enums;
+using Podargus.UI.Controls.WinForms.DataGrid.Enums;
 
 // Convert a numeric column into a smooth DataBar
 var cpuCol = grid.Columns.FirstOrDefault(c => c.Name == "CpuLoad");
@@ -85,7 +85,7 @@ pingCol.ColType = ColumnType.Sparkline;
 Highlight critical rows automatically based on cell values:
 
 ```csharp
-using GRIT.UI.Controls.WinForms.DataGrid.Models;
+using Podargus.UI.Controls.WinForms.DataGrid.Models;
 using System.Drawing;
 
 // If "Status" equals "Offline", make the whole row Crimson Red
@@ -192,6 +192,6 @@ Distributed under the **MIT License**. See the repository `LICENSE` file for det
 
 ---
 
-### Developed under the GRIT Ecosystem
+### Developed under the Podargus Ecosystem
 **Growth • Resilience • Intensity • Tenacity**  
 *Building zero-dependency, ultra-performance developer workflows and premium component layouts.*

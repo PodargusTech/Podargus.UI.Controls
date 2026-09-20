@@ -6,7 +6,7 @@
 [![.NET Target](https://img.shields.io/badge/.NET-6.0%2B-512BD4.svg)](https://dotnet.microsoft.com/)
 [![.NET Framework Target](https://img.shields.io/badge/.NET_Framework-4.7.2%2B-0078D7.svg)](https://dotnet.microsoft.com/en-us/download/dotnet-framework)
 
-![ModernTrackBar Demo](https://raw.githubusercontent.com/COxRIPMIZO/GRIT.UI.Controls.Assets/main/WinForms/ModernTrackBar.WinForms/ModernTrackerBar.gif)
+![ModernTrackBar Demo](https://raw.githubusercontent.com/COxRIPMIZO/Podargus.UI.Controls.Assets/main/WinForms/ModernTrackBar.WinForms/ModernTrackerBar.gif)
 
 **A highly polished, high-performance, and deeply customizable TrackBar / Slider control for Windows Forms applications.**
 
@@ -37,7 +37,7 @@
 | **`EmeraldGreen`** | `#00F260` / Eco Accent | Modern interfaces requiring crisp, vibrant energy or state configurations. |
 | **`DarkMode`** | `#2D2D30` / Matte Gray | Minimalist dark layouts engineered specifically for dark-mode environments. |
 | **`LightMode`** | `#E0E0E0` / Soft Platinum | Clean, accessible traditional light Windows Forms interface panels. |
-| **`GRITSpecial`** | Brand Signature | Premium, luxury dark-gold accents explicitly tailored for GRIT UI designs. |
+| **`PodargusSpecial`** | Brand Signature | Premium, luxury dark-gold accents explicitly tailored for Podargus UI designs. |
 | **`Custom`** | Fully Unlocked | Manually overwrite colors, corner radii, track offsets, and custom typography. |
 
 ---
@@ -75,7 +75,7 @@ Install-Package ModernTrackBar.WinForms
 using System;
 using System.Drawing;
 using System.Windows.Forms;
-using GRIT.UI.Controls.WinForms;
+using Podargus.UI.Controls.WinForms;
 
 namespace MyDashboardApp
 {
@@ -168,6 +168,6 @@ This framework utility is securely distributed under the **MIT License**. Check 
 
 ---
 
-### Developed under the GRIT Ecosystem
+### Developed under the Podargus Ecosystem
 **Growth • Resilience • Intensity • Tenacity**  
 *Building zero-dependency, ultra-performance developer workflows and premium component layouts.*

@@ -9,7 +9,7 @@
 		<ImplicitUsings>disable</ImplicitUsings>
 		<Nullable>disable</Nullable>
 		<LangVersion>latest</LangVersion>
-		<RootNamespace>GRIT.UI.Controls.WinForms.DataGrid</RootNamespace>
+		<RootNamespace>Podargus.UI.Controls.WinForms.DataGrid</RootNamespace>
 
 		<!-- Versioning -->
 		<Version>1.0.1</Version>
@@ -20,9 +20,9 @@
 		<!-- Package Identity & Branding -->
 		<PackageId>ModernDataGridView.WinForms</PackageId>
 		<Title>ModernDataGridView.WinForms - High-Performance DataGrid with Sparklines, Pagination, and Export</Title>
-		<Authors>GRIT</Authors>
-		<Company>GRIT Ecosystem</Company>
-		<Copyright>Copyright © 2026 GRIT. All rights reserved.</Copyright>
+		<Authors>Podargus</Authors>
+		<Company>Podargus Ecosystem</Company>
+		<Copyright>Copyright © 2026 Podargus. All rights reserved.</Copyright>
 
 		<!-- Search / Discoverability Description -->
 		<Description>Stop fighting the legacy WinForms DataGridView. ModernDataGridView.WinForms is the ultimate zero-dependency, hardware-accelerated replacement. It eliminates flickering and slow rendering by using a custom GDI+ engine. Includes built-in Pagination, smartphone-style Kinetic Scrolling, in-cell Sparklines and DataBars, conditional formatting, Master-Detail row expansion, and one-click data export to CSV/JSON/XML/PDF. Features native Dark Mode and 5 premium design styles out of the box. Drop it in and instantly modernize your enterprise desktop apps.</Description>
@@ -34,8 +34,8 @@
 		<PackageReadmeFile>README.md</PackageReadmeFile>
 		<PackageIcon>icon.png</PackageIcon>
 		<RepositoryType>git</RepositoryType>
-		<RepositoryUrl>https://github.com/COxRIPMIZO/GRIT.UI.Controls</RepositoryUrl>
-		<PackageProjectUrl>https://github.com/COxRIPMIZO/GRIT.UI.Controls</PackageProjectUrl>
+		<RepositoryUrl>https://github.com/COxRIPMIZO/Podargus.UI.Controls</RepositoryUrl>
+		<PackageProjectUrl>https://github.com/COxRIPMIZO/Podargus.UI.Controls</PackageProjectUrl>
 
 		<!-- Detailed Release Notes for v1.0.1 Hotfix -->
 		<PackageReleaseNotes>

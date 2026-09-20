@@ -7,7 +7,7 @@ using System.Drawing.Text;
 using System.Runtime.InteropServices;
 using System.Windows.Forms;
 
-namespace GRIT.UI.Controls.WinForms.ModernDialogs.Helpers
+namespace Podargus.UI.Controls.WinForms.ModernDialogs.Helpers
 {
     /// <summary>
     /// Base layered window with mathematically accurate premultiplied alpha rendering.

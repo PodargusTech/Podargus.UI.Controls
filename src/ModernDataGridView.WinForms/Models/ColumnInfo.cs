@@ -1,11 +1,11 @@
-﻿using GRIT.UI.Controls.WinForms.DataGrid.Enums;
+﻿using Podargus.UI.Controls.WinForms.DataGrid.Enums;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace GRIT.UI.Controls.WinForms.DataGrid.Models
+namespace Podargus.UI.Controls.WinForms.DataGrid.Models
 {
     public class ColumnInfo
     {

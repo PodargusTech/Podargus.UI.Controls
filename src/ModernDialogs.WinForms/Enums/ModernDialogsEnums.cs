@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace GRIT.UI.Controls.WinForms.ModernDialogs.Enums
+namespace Podargus.UI.Controls.WinForms.ModernDialogs.Enums
 {
     public enum ModernMessageIcon 
     { 

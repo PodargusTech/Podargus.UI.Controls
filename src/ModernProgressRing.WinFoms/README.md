@@ -9,10 +9,10 @@
 **An ultra-smooth, hardware-accelerated circular progress bar and indeterminate loading spinner for Windows Forms.**
 
 ## ModernProgressRing Theme Demo
-![ModernProgressRing Demo](https://raw.githubusercontent.com/COxRIPMIZO/GRIT.UI.Controls.Assets/main/WinForms/ModernProgressRing.WinForms/ThemeAndStyleDemo.gif)
+![ModernProgressRing Demo](https://raw.githubusercontent.com/COxRIPMIZO/Podargus.UI.Controls.Assets/main/WinForms/ModernProgressRing.WinForms/ThemeAndStyleDemo.gif)
 
 ## ModernProgressRing Animation Demo
-![ModernProgressRing Demo](https://raw.githubusercontent.com/COxRIPMIZO/GRIT.UI.Controls.Assets/main/WinForms/ModernProgressRing.WinForms/ProgressRingSpinnerDemo.gif)
+![ModernProgressRing Demo](https://raw.githubusercontent.com/COxRIPMIZO/Podargus.UI.Controls.Assets/main/WinForms/ModernProgressRing.WinForms/ProgressRingSpinnerDemo.gif)
 
 ---
 
@@ -33,7 +33,7 @@ Built for:
 
 * **✨ Dual Operating Modes:** Seamlessly toggle between Determinate (0–100% metric tracking) and Indeterminate (infinite loading spinner).
 * **🏎️ Smooth 60 FPS Value Interpolation:** Progress values animate smoothly between changes using built-in ease-out tweening.
-* **🎨 2 Theme Modes & 5 Core Styles:** Full support for the GRIT Design Matrix (`Dark`/`Light` × `DashboardPremium`, `FluentGlass`, `MaterialFlat`, `SoftNeumorphic`, `Cyberpunk`).
+* **🎨 2 Theme Modes & 5 Core Styles:** Full support for the Podargus Design Matrix (`Dark`/`Light` × `DashboardPremium`, `FluentGlass`, `MaterialFlat`, `SoftNeumorphic`, `Cyberpunk`).
 * **🌈 Dual-Tone Gradient Trails:** Renders vivid linear gradient sweeps along active progress arcs without pixel clipping.
 * **🛠️ Full Visual Studio Designer Support:** Real-time design canvas preview, live property updates, and full toolbox serialization.
 * **📦 Zero External Dependencies:** Built with pure C# and native .NET Drawing assemblies.
@@ -77,8 +77,8 @@ dotnet add package ModernProgressRing.WinForms
 
 #### Percentage Progress Mode (Determinate)
 ```csharp
-using GRIT.UI.Controls.WinForms.ProgressRing;
-using GRIT.UI.Controls.WinForms.ProgressRing.Enums;
+using Podargus.UI.Controls.WinForms.ProgressRing;
+using Podargus.UI.Controls.WinForms.ProgressRing.Enums;
 
 var progressRing = new ModernProgressRing
 {
@@ -145,6 +145,6 @@ Distributed under the **MIT License**. See the repository `LICENSE` file for det
 
 ---
 
-### Developed under the GRIT Ecosystem
+### Developed under the Podargus Ecosystem
 **Growth • Resilience • Intensity • Tenacity**  
 *Building zero-dependency, ultra-performance developer workflows and premium component layouts.*

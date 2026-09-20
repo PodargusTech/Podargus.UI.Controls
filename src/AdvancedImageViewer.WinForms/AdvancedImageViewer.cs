@@ -14,7 +14,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
-namespace GRIT.UI.Controls.WinForms.AdvancedImageViewer
+namespace Podargus.UI.Controls.WinForms.AdvancedImageViewer
 {
     #region Public Enums
 

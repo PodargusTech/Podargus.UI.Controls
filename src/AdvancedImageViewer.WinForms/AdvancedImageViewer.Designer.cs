@@ -1,4 +1,4 @@
-﻿namespace GRIT.UI.Controls.WinForms.AdvancedImageViewer
+﻿namespace Podargus.UI.Controls.WinForms.AdvancedImageViewer
 {
     partial class AdvancedImageViewer
     {

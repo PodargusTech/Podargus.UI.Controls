@@ -1,4 +1,4 @@
-﻿namespace GRIT.UI.Controls.WinForms.ModernTrackBar
+﻿namespace Podargus.UI.Controls.WinForms.ModernTrackBar
 {
     partial class ModernTrackBar
     {

@@ -1,5 +1,5 @@
-﻿using GRIT.UI.Controls.WinForms.ProgressRing;
-using GRIT.UI.Controls.WinForms.ProgressRing.Enums;
+﻿using Podargus.UI.Controls.WinForms.ProgressRing;
+using Podargus.UI.Controls.WinForms.ProgressRing.Enums;
 using System;
 using System.Collections.Generic;
 using System.Drawing;
@@ -45,7 +45,7 @@ namespace WinForm.Client8._0
         private void InitializeDemoUI()
         {
             // Window Settings
-            this.Text = "GRIT ModernProgressRing — Interactive Showcase";
+            this.Text = "Podargus ModernProgressRing — Interactive Showcase";
             this.Size = new Size(920, 640);
             this.StartPosition = FormStartPosition.CenterScreen;
             this.Font = new Font("Segoe UI", 9.5f, FontStyle.Regular);
@@ -64,7 +64,7 @@ namespace WinForm.Client8._0
 
             lblHeaderTitle = new Label
             {
-                Text = "⚡ GRIT ModernProgressRing Showcase",
+                Text = "⚡ Podargus ModernProgressRing Showcase",
                 Font = new Font("Segoe UI", 15f, FontStyle.Bold),
                 AutoSize = true,
                 Location = new Point(20, 15)

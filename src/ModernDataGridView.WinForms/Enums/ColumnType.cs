@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace GRIT.UI.Controls.WinForms.DataGrid.Enums
+namespace Podargus.UI.Controls.WinForms.DataGrid.Enums
 {
     public enum ColumnType { Text, DataBar, Sparkline }
 }

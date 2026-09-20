@@ -14,7 +14,7 @@
 		<LangVersion>latest</LangVersion>
 
 		<!-- Namespace Root -->
-		<RootNamespace>GRIT.UI.Controls.WinForms.ModernTrackBar</RootNamespace>
+		<RootNamespace>Podargus.UI.Controls.WinForms.ModernTrackBar</RootNamespace>
 
 		<!-- Package Version (SemVer 2.0) -->
 		<Version>1.0.2</Version>
@@ -28,13 +28,13 @@
 
 		<!-- Discoverability Description -->
 		<Description>
-			ModernTrackBar.WinForms is an ultra-smooth, anti-aliased TrackBar and Slider control for C# Windows Forms applications. Features include dynamic linear gradient tracks, live floating value displays, responsive hover/focus interactions, built-in themes (NeonBlue, EmeraldGreen, DarkMode, LightMode, GRITSpecial), and seamless Visual Studio Designer toolbox integration. Multi-targeted for .NET Framework 4.7.2, 4.8, .NET 6 Windows, and .NET 8 Windows.
+			ModernTrackBar.WinForms is an ultra-smooth, anti-aliased TrackBar and Slider control for C# Windows Forms applications. Features include dynamic linear gradient tracks, live floating value displays, responsive hover/focus interactions, built-in themes (NeonBlue, EmeraldGreen, DarkMode, LightMode, PodargusSpecial), and seamless Visual Studio Designer toolbox integration. Multi-targeted for .NET Framework 4.7.2, 4.8, .NET 6 Windows, and .NET 8 Windows.
 		</Description>
 
 		<!-- Authors & Branding -->
-		<Authors>GRIT</Authors>
-		<Company>GRIT Ecosystem</Company>
-		<Copyright>Copyright © 2026 GRIT. All rights reserved.</Copyright>
+		<Authors>Podargus</Authors>
+		<Company>Podargus Ecosystem</Company>
+		<Copyright>Copyright © 2026 Podargus. All rights reserved.</Copyright>
 
 		<!-- NuGet Search Tags -->
 		<PackageTags>
@@ -76,8 +76,8 @@
 
 		<!-- Correct Repository Links -->
 		<RepositoryType>git</RepositoryType>
-		<RepositoryUrl>https://github.com/COxRIPMIZO/GRIT.UI.Controls</RepositoryUrl>
-		<PackageProjectUrl>https://github.com/COxRIPMIZO/GRIT.UI.Controls</PackageProjectUrl>
+		<RepositoryUrl>https://github.com/COxRIPMIZO/Podargus.UI.Controls</RepositoryUrl>
+		<PackageProjectUrl>https://github.com/COxRIPMIZO/Podargus.UI.Controls</PackageProjectUrl>
 
 		<!-- Release Notes for 1.0.2 -->
 		<PackageReleaseNotes>

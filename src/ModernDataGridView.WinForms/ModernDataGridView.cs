@@ -1,5 +1,5 @@
-﻿using GRIT.UI.Controls.WinForms.DataGrid.Enums;
-using GRIT.UI.Controls.WinForms.DataGrid.Models;
+﻿using Podargus.UI.Controls.WinForms.DataGrid.Enums;
+using Podargus.UI.Controls.WinForms.DataGrid.Models;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -22,7 +22,7 @@ using System.Xml.Linq;
 
 using MethodInvoker = System.Windows.Forms.MethodInvoker;
 
-namespace GRIT.UI.Controls.WinForms.DataGrid
+namespace Podargus.UI.Controls.WinForms.DataGrid
 {
     [DebuggerStepThrough]
     [ToolboxItem(true)]

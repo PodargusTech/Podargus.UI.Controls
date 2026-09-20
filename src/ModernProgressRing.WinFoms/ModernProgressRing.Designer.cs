@@ -1,4 +1,4 @@
-﻿namespace GRIT.UI.Controls.WinForms.ProgressRing
+﻿namespace Podargus.UI.Controls.WinForms.ProgressRing
 {
     partial class ModernProgressRing
     {

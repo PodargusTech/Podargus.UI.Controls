@@ -1,4 +1,4 @@
-﻿namespace GRIT.UI.Controls.WinForms.DataGrid
+﻿namespace Podargus.UI.Controls.WinForms.DataGrid
 {
     partial class ModernDataGridView
     {

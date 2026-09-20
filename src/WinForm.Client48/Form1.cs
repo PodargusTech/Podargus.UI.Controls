@@ -1,4 +1,4 @@
-﻿using GRIT.UI.Controls.WinForms.ModernTrackBar.Enums;
+﻿using Podargus.UI.Controls.WinForms.ModernTrackBar.Enums;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;

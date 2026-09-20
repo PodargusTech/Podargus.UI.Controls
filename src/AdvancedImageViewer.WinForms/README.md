@@ -9,10 +9,10 @@
 **High-performance image viewer for Windows Forms with smooth pan, precision zoom, dynamic scaling, themes, and optimized rendering.**
 
 ## Advanced Image Viewer Demo Theme Demo
-![Advanced Image Viewer Demo Theme Demo](https://raw.githubusercontent.com/COxRIPMIZO/GRIT.UI.Controls.Assets/main/WinForms/AdvancedImageViewer.WinForm/Theme&Style.gif)
+![Advanced Image Viewer Demo Theme Demo](https://raw.githubusercontent.com/COxRIPMIZO/Podargus.UI.Controls.Assets/main/WinForms/AdvancedImageViewer.WinForm/Theme&Style.gif)
 
 ## Advanced Image Viewer Demo Other Demo
-![Advanced Image Viewer Demo Other Demo](https://raw.githubusercontent.com/COxRIPMIZO/GRIT.UI.Controls.Assets/main/WinForms/AdvancedImageViewer.WinForm/ImageLoad&Features.gif)
+![Advanced Image Viewer Demo Other Demo](https://raw.githubusercontent.com/COxRIPMIZO/Podargus.UI.Controls.Assets/main/WinForms/AdvancedImageViewer.WinForm/ImageLoad&Features.gif)
 
 ---
 
@@ -75,7 +75,7 @@ dotnet add package AdvancedImageViewer.WinForms
 
 ### Create Viewer
 ```csharp
-using GRIT.UI.WinForms;
+using Podargus.UI.WinForms;
 
 var viewer = new AdvancedImageViewer();
 viewer.Dock = DockStyle.Fill;
@@ -163,6 +163,6 @@ viewer.OverlayPaint += (s, e) =>
 
 ---
 
-### Developed under the GRIT Ecosystem
+### Developed under the Podargus Ecosystem
 **Growth • Resilience • Intensity • Tenacity**  
 *Building zero-dependency, ultra-performance developer workflows and premium component layouts.*

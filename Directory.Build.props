@@ -8,15 +8,15 @@
 		<PackageVersion>1.0.2</PackageVersion>
 
 		<!-- Author & Branding -->
-		<Authors>GRIT</Authors>
-		<Company>GRIT</Company>
-		<Copyright>Copyright © 2026 GRIT. All rights reserved.</Copyright>
+		<Authors>Podargus</Authors>
+		<Company>Podargus</Company>
+		<Copyright>Copyright © 2026 Podargus. All rights reserved.</Copyright>
 
 		<!-- Legal & Repository Links -->
 		<PackageLicenseExpression>MIT</PackageLicenseExpression>
 		<RepositoryType>git</RepositoryType>
-		<RepositoryUrl>https://github.com/COxRIPMIZO/GRIT.UI.Controls</RepositoryUrl>
-		<PackageProjectUrl>https://github.com/COxRIPMIZO/GRIT.UI.Controls</PackageProjectUrl>
+		<RepositoryUrl>https://github.com/COxRIPMIZO/Podargus.UI.Controls</RepositoryUrl>
+		<PackageProjectUrl>https://github.com/COxRIPMIZO/Podargus.UI.Controls</PackageProjectUrl>
 
 		<!-- Compiler Standards -->
 		<LangVersion>latest</LangVersion>

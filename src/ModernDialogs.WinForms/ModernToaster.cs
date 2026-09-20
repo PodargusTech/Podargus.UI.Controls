@@ -1,5 +1,5 @@
-﻿using GRIT.UI.Controls.WinForms.ModernDialogs.Enums;
-using GRIT.UI.Controls.WinForms.ModernDialogs.Helpers;
+﻿using Podargus.UI.Controls.WinForms.ModernDialogs.Enums;
+using Podargus.UI.Controls.WinForms.ModernDialogs.Helpers;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
@@ -7,7 +7,7 @@ using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Windows.Forms;
 
-namespace GRIT.UI.Controls.WinForms.ModernDialogs
+namespace Podargus.UI.Controls.WinForms.ModernDialogs
 {
     /// <summary>
     /// Public static API for displaying non-blocking toast notifications.

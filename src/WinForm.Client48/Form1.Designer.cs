@@ -28,10 +28,10 @@
         /// </summary>
         private void InitializeComponent()
         {
-            this.modernTrackBar1 = new GRIT.UI.Controls.WinForms.ModernTrackBar.ModernTrackBar();
+            this.modernTrackBar1 = new Podargus.UI.Controls.WinForms.ModernTrackBar.ModernTrackBar();
             this.comboBox1 = new System.Windows.Forms.ComboBox();
-            this.modernTrackBar2 = new GRIT.UI.Controls.WinForms.ModernTrackBar.ModernTrackBar();
-            this.modernDataGridView1 = new GRIT.UI.Controls.WinForms.DataGrid.ModernDataGridView();
+            this.modernTrackBar2 = new Podargus.UI.Controls.WinForms.ModernTrackBar.ModernTrackBar();
+            this.modernDataGridView1 = new Podargus.UI.Controls.WinForms.DataGrid.ModernDataGridView();
             this.SuspendLayout();
             // 
             // modernTrackBar1
@@ -42,7 +42,7 @@
             this.modernTrackBar1.Name = "modernTrackBar1";
             this.modernTrackBar1.Size = new System.Drawing.Size(409, 87);
             this.modernTrackBar1.TabIndex = 0;
-            this.modernTrackBar1.Theme = GRIT.UI.Controls.WinForms.ModernTrackBar.Enums.Themes.Custom;
+            this.modernTrackBar1.Theme = Podargus.UI.Controls.WinForms.ModernTrackBar.Enums.Themes.Custom;
             this.modernTrackBar1.ThumbBorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(218)))), ((int)(((byte)(37)))), ((int)(((byte)(29)))));
             this.modernTrackBar1.ThumbColor = System.Drawing.Color.White;
             this.modernTrackBar1.TrackEmptyColor = System.Drawing.Color.FromArgb(((int)(((byte)(220)))), ((int)(((byte)(220)))), ((int)(((byte)(225)))));
@@ -67,7 +67,7 @@
             this.modernTrackBar2.Name = "modernTrackBar2";
             this.modernTrackBar2.Size = new System.Drawing.Size(434, 87);
             this.modernTrackBar2.TabIndex = 2;
-            this.modernTrackBar2.Theme = GRIT.UI.Controls.WinForms.ModernTrackBar.Enums.Themes.Custom;
+            this.modernTrackBar2.Theme = Podargus.UI.Controls.WinForms.ModernTrackBar.Enums.Themes.Custom;
             this.modernTrackBar2.ThumbBorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(218)))), ((int)(((byte)(37)))), ((int)(((byte)(29)))));
             this.modernTrackBar2.ThumbColor = System.Drawing.Color.White;
             this.modernTrackBar2.TrackEmptyColor = System.Drawing.Color.FromArgb(((int)(((byte)(220)))), ((int)(((byte)(220)))), ((int)(((byte)(225)))));
@@ -105,10 +105,10 @@
 
         #endregion
 
-        private GRIT.UI.Controls.WinForms.ModernTrackBar.ModernTrackBar modernTrackBar1;
+        private Podargus.UI.Controls.WinForms.ModernTrackBar.ModernTrackBar modernTrackBar1;
         private System.Windows.Forms.ComboBox comboBox1;
-        private GRIT.UI.Controls.WinForms.ModernTrackBar.ModernTrackBar modernTrackBar2;
-        private GRIT.UI.Controls.WinForms.DataGrid.ModernDataGridView modernDataGridView1;
+        private Podargus.UI.Controls.WinForms.ModernTrackBar.ModernTrackBar modernTrackBar2;
+        private Podargus.UI.Controls.WinForms.DataGrid.ModernDataGridView modernDataGridView1;
     }
 }
 

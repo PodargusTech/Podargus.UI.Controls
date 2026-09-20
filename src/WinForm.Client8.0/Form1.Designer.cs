@@ -31,22 +31,22 @@
             flowLayoutPanel1 = new FlowLayoutPanel();
             tableLayoutPanel1 = new TableLayoutPanel();
             label1 = new Label();
-            modernTrackBar1 = new GRIT.UI.Controls.WinForms.ModernTrackBar.ModernTrackBar();
+            modernTrackBar1 = new Podargus.UI.Controls.WinForms.ModernTrackBar.ModernTrackBar();
             tableLayoutPanel2 = new TableLayoutPanel();
             label2 = new Label();
-            modernTrackBar2 = new GRIT.UI.Controls.WinForms.ModernTrackBar.ModernTrackBar();
+            modernTrackBar2 = new Podargus.UI.Controls.WinForms.ModernTrackBar.ModernTrackBar();
             tableLayoutPanel3 = new TableLayoutPanel();
             label3 = new Label();
-            modernTrackBar3 = new GRIT.UI.Controls.WinForms.ModernTrackBar.ModernTrackBar();
+            modernTrackBar3 = new Podargus.UI.Controls.WinForms.ModernTrackBar.ModernTrackBar();
             tableLayoutPanel4 = new TableLayoutPanel();
             label4 = new Label();
-            modernTrackBar4 = new GRIT.UI.Controls.WinForms.ModernTrackBar.ModernTrackBar();
+            modernTrackBar4 = new Podargus.UI.Controls.WinForms.ModernTrackBar.ModernTrackBar();
             tableLayoutPanel5 = new TableLayoutPanel();
             label5 = new Label();
-            modernTrackBar5 = new GRIT.UI.Controls.WinForms.ModernTrackBar.ModernTrackBar();
+            modernTrackBar5 = new Podargus.UI.Controls.WinForms.ModernTrackBar.ModernTrackBar();
             tableLayoutPanel6 = new TableLayoutPanel();
             label6 = new Label();
-            modernTrackBar6 = new GRIT.UI.Controls.WinForms.ModernTrackBar.ModernTrackBar();
+            modernTrackBar6 = new Podargus.UI.Controls.WinForms.ModernTrackBar.ModernTrackBar();
             flowLayoutPanel1.SuspendLayout();
             tableLayoutPanel1.SuspendLayout();
             tableLayoutPanel2.SuspendLayout();
@@ -93,7 +93,7 @@
             label1.Name = "label1";
             label1.Size = new Size(448, 47);
             label1.TabIndex = 0;
-            label1.Text = "GRITSpecial";
+            label1.Text = "PodargusSpecial";
             label1.TextAlign = ContentAlignment.MiddleCenter;
             label1.UseCompatibleTextRendering = true;
             // 
@@ -107,7 +107,7 @@
             modernTrackBar1.Name = "modernTrackBar1";
             modernTrackBar1.Size = new Size(448, 96);
             modernTrackBar1.TabIndex = 1;
-            modernTrackBar1.Theme = GRIT.UI.Controls.WinForms.ModernTrackBar.Enums.Themes.Custom;
+            modernTrackBar1.Theme = Podargus.UI.Controls.WinForms.ModernTrackBar.Enums.Themes.Custom;
             modernTrackBar1.ThumbBorderColor = Color.FromArgb(218, 37, 29);
             modernTrackBar1.ThumbColor = Color.White;
             modernTrackBar1.TrackEmptyColor = Color.FromArgb(220, 220, 225);
@@ -152,7 +152,7 @@
             modernTrackBar2.Name = "modernTrackBar2";
             modernTrackBar2.Size = new Size(448, 96);
             modernTrackBar2.TabIndex = 1;
-            modernTrackBar2.Theme = GRIT.UI.Controls.WinForms.ModernTrackBar.Enums.Themes.Custom;
+            modernTrackBar2.Theme = Podargus.UI.Controls.WinForms.ModernTrackBar.Enums.Themes.Custom;
             modernTrackBar2.ThumbBorderColor = Color.FromArgb(0, 212, 255);
             modernTrackBar2.ThumbColor = Color.FromArgb(30, 30, 30);
             modernTrackBar2.TrackEmptyColor = Color.FromArgb(50, 50, 50);
@@ -197,7 +197,7 @@
             modernTrackBar3.Name = "modernTrackBar3";
             modernTrackBar3.Size = new Size(448, 96);
             modernTrackBar3.TabIndex = 1;
-            modernTrackBar3.Theme = GRIT.UI.Controls.WinForms.ModernTrackBar.Enums.Themes.Custom;
+            modernTrackBar3.Theme = Podargus.UI.Controls.WinForms.ModernTrackBar.Enums.Themes.Custom;
             modernTrackBar3.ThumbBorderColor = Color.FromArgb(100, 100, 100);
             modernTrackBar3.ThumbColor = Color.White;
             modernTrackBar3.TrackEmptyColor = Color.FromArgb(230, 230, 230);
@@ -242,7 +242,7 @@
             modernTrackBar4.Name = "modernTrackBar4";
             modernTrackBar4.Size = new Size(448, 96);
             modernTrackBar4.TabIndex = 1;
-            modernTrackBar4.Theme = GRIT.UI.Controls.WinForms.ModernTrackBar.Enums.Themes.Custom;
+            modernTrackBar4.Theme = Podargus.UI.Controls.WinForms.ModernTrackBar.Enums.Themes.Custom;
             modernTrackBar4.ThumbBorderColor = Color.FromArgb(0, 242, 254);
             modernTrackBar4.ThumbColor = Color.White;
             modernTrackBar4.TrackEmptyColor = Color.FromArgb(30, 40, 50);
@@ -287,7 +287,7 @@
             modernTrackBar5.Name = "modernTrackBar5";
             modernTrackBar5.Size = new Size(448, 96);
             modernTrackBar5.TabIndex = 1;
-            modernTrackBar5.Theme = GRIT.UI.Controls.WinForms.ModernTrackBar.Enums.Themes.Custom;
+            modernTrackBar5.Theme = Podargus.UI.Controls.WinForms.ModernTrackBar.Enums.Themes.Custom;
             modernTrackBar5.ThumbBorderColor = Color.FromArgb(17, 153, 142);
             modernTrackBar5.ThumbColor = Color.White;
             modernTrackBar5.TrackEmptyColor = Color.FromArgb(220, 235, 225);
@@ -332,7 +332,7 @@
             modernTrackBar6.Name = "modernTrackBar6";
             modernTrackBar6.Size = new Size(448, 96);
             modernTrackBar6.TabIndex = 1;
-            modernTrackBar6.Theme = GRIT.UI.Controls.WinForms.ModernTrackBar.Enums.Themes.Custom;
+            modernTrackBar6.Theme = Podargus.UI.Controls.WinForms.ModernTrackBar.Enums.Themes.Custom;
             modernTrackBar6.ThumbBorderColor = Color.Indigo;
             modernTrackBar6.ThumbColor = Color.Yellow;
             modernTrackBar6.TrackEmptyColor = Color.LightSeaGreen;
@@ -365,21 +365,21 @@
         private FlowLayoutPanel flowLayoutPanel1;
         private TableLayoutPanel tableLayoutPanel1;
         private Label label1;
-        private GRIT.UI.Controls.WinForms.ModernTrackBar.ModernTrackBar modernTrackBar1;
+        private Podargus.UI.Controls.WinForms.ModernTrackBar.ModernTrackBar modernTrackBar1;
         private TableLayoutPanel tableLayoutPanel2;
         private Label label2;
-        private GRIT.UI.Controls.WinForms.ModernTrackBar.ModernTrackBar modernTrackBar2;
+        private Podargus.UI.Controls.WinForms.ModernTrackBar.ModernTrackBar modernTrackBar2;
         private TableLayoutPanel tableLayoutPanel3;
         private Label label3;
-        private GRIT.UI.Controls.WinForms.ModernTrackBar.ModernTrackBar modernTrackBar3;
+        private Podargus.UI.Controls.WinForms.ModernTrackBar.ModernTrackBar modernTrackBar3;
         private TableLayoutPanel tableLayoutPanel4;
         private Label label4;
-        private GRIT.UI.Controls.WinForms.ModernTrackBar.ModernTrackBar modernTrackBar4;
+        private Podargus.UI.Controls.WinForms.ModernTrackBar.ModernTrackBar modernTrackBar4;
         private TableLayoutPanel tableLayoutPanel5;
         private Label label5;
-        private GRIT.UI.Controls.WinForms.ModernTrackBar.ModernTrackBar modernTrackBar5;
+        private Podargus.UI.Controls.WinForms.ModernTrackBar.ModernTrackBar modernTrackBar5;
         private TableLayoutPanel tableLayoutPanel6;
         private Label label6;
-        private GRIT.UI.Controls.WinForms.ModernTrackBar.ModernTrackBar modernTrackBar6;
+        private Podargus.UI.Controls.WinForms.ModernTrackBar.ModernTrackBar modernTrackBar6;
     }
 }

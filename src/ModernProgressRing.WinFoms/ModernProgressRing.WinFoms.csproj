@@ -14,7 +14,7 @@
 		<LangVersion>latest</LangVersion>
 
 		<!-- Namespace Root -->
-		<RootNamespace>GRIT.UI.Controls.WinForms.ProgressRing</RootNamespace>
+		<RootNamespace>Podargus.UI.Controls.WinForms.ProgressRing</RootNamespace>
 
 		<!-- Package Version (SemVer 2.0) -->
 		<Version>1.0.0</Version>
@@ -32,9 +32,9 @@
 		</Description>
 
 		<!-- Author & Branding -->
-		<Authors>GRIT</Authors>
-		<Company>GRIT Ecosystem</Company>
-		<Copyright>Copyright © 2026 GRIT. All rights reserved.</Copyright>
+		<Authors>Podargus</Authors>
+		<Company>Podargus Ecosystem</Company>
+		<Copyright>Copyright © 2026 Podargus. All rights reserved.</Copyright>
 
 		<!-- NuGet Tags -->
 		<PackageTags>
@@ -64,8 +64,8 @@
 		<PackageReadmeFile>README.md</PackageReadmeFile>
 		<PackageIcon>icon.png</PackageIcon>
 		<RepositoryType>git</RepositoryType>
-		<RepositoryUrl>https://github.com/COxRIPMIZO/GRIT.UI.Controls</RepositoryUrl>
-		<PackageProjectUrl>https://github.com/COxRIPMIZO/GRIT.UI.Controls</PackageProjectUrl>
+		<RepositoryUrl>https://github.com/COxRIPMIZO/Podargus.UI.Controls</RepositoryUrl>
+		<PackageProjectUrl>https://github.com/COxRIPMIZO/Podargus.UI.Controls</PackageProjectUrl>
 
 		<!-- Release Notes -->
 		<PackageReleaseNotes>
@@ -73,7 +73,7 @@
 			- Hardware-accelerated circular progress bar with zero-flicker double buffering.
 			- Determinate percentage tracking with smooth 60 FPS ease-out interpolation.
 			- Indeterminate infinite loading spinner mode with rotating dynamic sweep arc.
-			- Full GRIT design matrix: 2 Theme Modes (Dark/Light) and 5 Design Styles.
+			- Full Podargus design matrix: 2 Theme Modes (Dark/Light) and 5 Design Styles.
 			- Multi-targeted for .NET Framework 4.7.2/4.8 and modern .NET 6.0/8.0 Windows.
 		</PackageReleaseNotes>
 

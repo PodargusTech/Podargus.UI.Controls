@@ -1,6 +1,6 @@
-using GRIT.UI.Controls.WinForms.ModernDialogs;
-using GRIT.UI.Controls.WinForms.ModernDialogs.Helpers;
-using GRIT.UI.Controls.WinForms.ModernTrackBar.Enums;
+using Podargus.UI.Controls.WinForms.ModernDialogs;
+using Podargus.UI.Controls.WinForms.ModernDialogs.Helpers;
+using Podargus.UI.Controls.WinForms.ModernTrackBar.Enums;
 using System.Drawing.Drawing2D;
 using Timer = System.Windows.Forms.Timer;
 
@@ -16,9 +16,9 @@ namespace WinForm.Client8._0
         private void Form1_Load(object sender, EventArgs e)
         {
             ////comboBox1.DataSource = Enum.GetValues(typeof(Themes));
-            //ModernNotificationConfig.Theme = GRIT.UI.Controls.WinForms.ModernDialogs.Enums.NotificationThemeMode.Light;
-            //ModernMessageBox.Show("This is a modern message box.", "Modern Message Box",MessageBoxButtons.YesNoCancel,GRIT.UI.Controls.WinForms.ModernDialogs.Enums.ModernMessageIcon.Error);
-            //ModernToast.Show("This is a modern toaster notification.", "Modern Toaster",GRIT.UI.Controls.WinForms.ModernDialogs.Enums.ToasterType.Info,3000);
+            //ModernNotificationConfig.Theme = Podargus.UI.Controls.WinForms.ModernDialogs.Enums.NotificationThemeMode.Light;
+            //ModernMessageBox.Show("This is a modern message box.", "Modern Message Box",MessageBoxButtons.YesNoCancel,Podargus.UI.Controls.WinForms.ModernDialogs.Enums.ModernMessageIcon.Error);
+            //ModernToast.Show("This is a modern toaster notification.", "Modern Toaster",Podargus.UI.Controls.WinForms.ModernDialogs.Enums.ToasterType.Info,3000);
 
            
 

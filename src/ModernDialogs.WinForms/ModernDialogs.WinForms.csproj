@@ -14,7 +14,7 @@
 		<LangVersion>latest</LangVersion>
 
 		<!-- Namespace Root -->
-		<RootNamespace>GRIT.UI.Controls.WinForms.ModernDialogs</RootNamespace>
+		<RootNamespace>Podargus.UI.Controls.WinForms.ModernDialogs</RootNamespace>
 
 		<!-- Package Version (SemVer) -->
 		<Version>1.0.0</Version>
@@ -32,9 +32,9 @@
 		</Description>
 
 		<!-- Author & Branding -->
-		<Authors>GRIT</Authors>
-		<Company>GRIT Ecosystem</Company>
-		<Copyright>Copyright © 2026 GRIT. All rights reserved.</Copyright>
+		<Authors>Podargus</Authors>
+		<Company>Podargus Ecosystem</Company>
+		<Copyright>Copyright © 2026 Podargus. All rights reserved.</Copyright>
 
 		<!-- NuGet Search Tags -->
 		<PackageTags>
@@ -68,8 +68,8 @@
 
 		<!-- Repository Links -->
 		<RepositoryType>git</RepositoryType>
-		<RepositoryUrl>https://github.com/COxRIPMIZO/GRIT.UI.Controls</RepositoryUrl>
-		<PackageProjectUrl>https://github.com/COxRIPMIZO/GRIT.UI.Controls</PackageProjectUrl>
+		<RepositoryUrl>https://github.com/COxRIPMIZO/Podargus.UI.Controls</RepositoryUrl>
+		<PackageProjectUrl>https://github.com/COxRIPMIZO/Podargus.UI.Controls</PackageProjectUrl>
 
 		<!-- Release Notes -->
 		<PackageReleaseNotes>

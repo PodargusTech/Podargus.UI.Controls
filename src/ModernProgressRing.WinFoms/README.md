@@ -9,10 +9,10 @@
 **An ultra-smooth, hardware-accelerated circular progress bar and indeterminate loading spinner for Windows Forms.**
 
 ## ModernProgressRing Theme Demo
-![ModernProgressRing Demo](https://raw.githubusercontent.com/COxRIPMIZO/Podargus.UI.Controls.Assets/main/WinForms/ModernProgressRing.WinForms/ThemeAndStyleDemo.gif)
+![ModernProgressRing Demo](https://raw.githubusercontent.com/COxRIPMIZO/GRIT.UI.Controls.Assets/main/WinForms/ModernProgressRing.WinForms/ThemeAndStyleDemo.gif)
 
 ## ModernProgressRing Animation Demo
-![ModernProgressRing Demo](https://raw.githubusercontent.com/COxRIPMIZO/Podargus.UI.Controls.Assets/main/WinForms/ModernProgressRing.WinForms/ProgressRingSpinnerDemo.gif)
+![ModernProgressRing Demo](https://raw.githubusercontent.com/COxRIPMIZO/GRIT.UI.Controls.Assets/main/WinForms/ModernProgressRing.WinForms/ProgressRingSpinnerDemo.gif)
 
 ---
 

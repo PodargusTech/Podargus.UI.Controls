@@ -6,7 +6,7 @@
 [![.NET Target](https://img.shields.io/badge/.NET-6.0%2B-512BD4.svg)](https://dotnet.microsoft.com/)
 [![.NET Framework Target](https://img.shields.io/badge/.NET_Framework-4.7.2%2B-0078D7.svg)](https://dotnet.microsoft.com/en-us/download/dotnet-framework)
 
-![ModernDialogs Showcase](https://raw.githubusercontent.com/COxRIPMIZO/Podargus.UI.Controls.Assets/main/WinForms/ModernDialogs.WinForms/ModernDialogs.Demo.gif)
+![ModernDialogs Showcase](https://raw.githubusercontent.com/COxRIPMIZO/GRIT.UI.Controls.Assets/main/WinForms/ModernDialogs.WinForms/ModernDialogs.Demo.gif)
 
 **A highly polished, hardware-accelerated MessageBox and Toast Notification library for Windows Forms applications.**
 

@@ -169,5 +169,6 @@ This framework utility is securely distributed under the **MIT License**. Check 
 ---
 
 ### Developed under the Podargus
-**Growth • Resilience • Intensity • Tenacity**  
 *Building zero-dependency, ultra-performance developer workflows and premium component layouts.*
+
+> 📢 **Brand Notice:** This package has officially transitioned from **GRIT** to **Podargus**. All future updates, performance enhancements, and developer tooling are maintained under the official **Podargus**.

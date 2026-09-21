@@ -1,0 +1,54 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<TargetFrameworks>net472;net48;net6.0-windows;net8.0-windows</TargetFrameworks>
+		<UseWindowsForms>true</UseWindowsForms>
+
+		<ImplicitUsings>disable</ImplicitUsings>
+		<Nullable>disable</Nullable>
+		<LangVersion>latest</LangVersion>
+		<RootNamespace>Podargus.UI.Controls.WinForms.ModernTextBox</RootNamespace>
+
+		<!-- Brand New Podargus Package -> Version 1.0.0 -->
+		<Version>1.0.0</Version>
+		<AssemblyVersion>1.0.0.0</AssemblyVersion>
+		<FileVersion>1.0.0.0</FileVersion>
+		<PackageVersion>1.0.0</PackageVersion>
+
+		<PackageId>ModernTextBox.WinForms</PackageId>
+		<Title>ModernTextBox.WinForms - Advanced Text Input Control for Windows Forms</Title>
+		
+		<Authors>Podargus</Authors>
+		<Company>Podargus</Company>
+		<Copyright>Copyright © 2026 Podargus. All rights reserved.</Copyright>
+
+		<Description>Stop using rigid, legacy inputs. ModernTextBox.WinForms provides a hardware-accelerated, anti-aliased text input control for Windows Forms. Features rounded corners, glowing focus rings, built-in search icons, interactive password reveal toggles, and integrated floating placeholders. Fully supports Podargus Dark/Light themes and 5 premium design styles (DashboardPremium, FluentGlass, MaterialFlat, SoftNeumorphic, Cyberpunk).</Description>
+
+		<PackageTags>WinForms;WindowsForms;TextBox;Input;Search-Bar;Password-Box;Placeholder;Watermark;Dark-Mode;GDI+;WinForms-UI;CSharp;DotNet;UI-Control;Custom-Control;Desktop;Modern-UI</PackageTags>
+
+		<PackageLicenseExpression>MIT</PackageLicenseExpression>
+		<!--<PackageReadmeFile>README.md</PackageReadmeFile>
+		<PackageIcon>icon.png</PackageIcon>-->
+		<RepositoryType>git</RepositoryType>
+		<RepositoryUrl>https://github.com/COxRIPMIZO/Podargus.UI.Controls</RepositoryUrl>
+		<PackageProjectUrl>https://github.com/COxRIPMIZO/Podargus.UI.Controls</PackageProjectUrl>
+
+		<PackageReleaseNotes>
+			v1.0.0 Initial Stable Release:
+			- Launched ModernTextBox with Standard, Search, and Password modes.
+			- Included interactive inline GDI+ icons (Search Glass, Password Eye, Clear Button).
+			- Implemented native Dark/Light mode integration with 5 Podargus design styles.
+			- Built-in placeholder/watermark text without Win32 interop hacks.
+			- High-DPI support and anti-aliased glowing focus borders.
+		</PackageReleaseNotes>
+
+		<GeneratePackageOnBuild>true</GeneratePackageOnBuild>
+		<IncludeSymbols>true</IncludeSymbols>
+		<SymbolPackageFormat>snupkg</SymbolPackageFormat>
+	</PropertyGroup>
+
+	<!--<ItemGroup>
+		<None Include="README.md" Pack="true" PackagePath="\" />
+		<None Include="icon.png" Pack="true" PackagePath="\" />
+	</ItemGroup>-->
+</Project>

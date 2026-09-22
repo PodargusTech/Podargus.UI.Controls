@@ -9,8 +9,9 @@
 **Stop using rigid, legacy inputs. Upgrade to a hardware-accelerated, highly customizable text input control for Windows Forms.**
 
 ## ModernTextBox Theme And Style
-<img src="https://raw.githubusercontent.com/COxRIPMIZO/Grit.UI.Controls.Assets/main/WinForms/ModernTextBox.WinForms/Theme.gif" width="400" height="400" alt="ModernTextBox Showcase"/>
-<img src="https://raw.githubusercontent.com/COxRIPMIZO/Grit.UI.Controls.Assets/main/WinForms/ModernTextBox.WinForms/Styles.gif" width="400" height="400" alt="ModernTextBox Showcase"/>
+
+![Theme Demo](https://raw.githubusercontent.com/COxRIPMIZO/Grit.UI.Controls.Assets/main/WinForms/ModernTextBox.WinForms/Theme.gif)
+![Style Demo](https://raw.githubusercontent.com/COxRIPMIZO/Grit.UI.Controls.Assets/main/WinForms/ModernTextBox.WinForms/Styles.gif)
 
 ---
 

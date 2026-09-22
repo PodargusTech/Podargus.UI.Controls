@@ -33,6 +33,7 @@
             modernTextBox3 = new Podargus.UI.Controls.WinForms.ModernTextBox.ModernTextBox();
             modernTextBox4 = new Podargus.UI.Controls.WinForms.ModernTextBox.ModernTextBox();
             modernTextBox5 = new Podargus.UI.Controls.WinForms.ModernTextBox.ModernTextBox();
+            modernTextBox6 = new Podargus.UI.Controls.WinForms.ModernTextBox.ModernTextBox();
             SuspendLayout();
             // 
             // modernTextBox1
@@ -104,11 +105,24 @@
             modernTextBox5.Text = "modernTextBox5";
             modernTextBox5.Theme = Podargus.UI.Controls.WinForms.ModernTextBox.Enums.ThemeMode.Light;
             // 
+            // modernTextBox6
+            // 
+            modernTextBox6.BackColor = Color.Transparent;
+            modernTextBox6.Font = new Font("Segoe UI", 10F);
+            modernTextBox6.Location = new Point(225, 191);
+            modernTextBox6.Name = "modernTextBox6";
+            modernTextBox6.Padding = new Padding(15, 10, 40, 10);
+            modernTextBox6.PlaceholderText = "Enter text...";
+            modernTextBox6.Size = new Size(312, 52);
+            modernTextBox6.TabIndex = 5;
+            modernTextBox6.Text = "modernTextBox6";
+            // 
             // ModernTextBoxDemoForm
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(800, 450);
+            Controls.Add(modernTextBox6);
             Controls.Add(modernTextBox5);
             Controls.Add(modernTextBox4);
             Controls.Add(modernTextBox3);
@@ -126,5 +140,6 @@
         private Podargus.UI.Controls.WinForms.ModernTextBox.ModernTextBox modernTextBox3;
         private Podargus.UI.Controls.WinForms.ModernTextBox.ModernTextBox modernTextBox4;
         private Podargus.UI.Controls.WinForms.ModernTextBox.ModernTextBox modernTextBox5;
+        private Podargus.UI.Controls.WinForms.ModernTextBox.ModernTextBox modernTextBox6;
     }
 }

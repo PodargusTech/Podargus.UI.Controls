@@ -99,13 +99,13 @@ namespace WinForm.Client8._0
             };
 
             Label lblTheme = new Label { Text = "THEME MODE:", Font = new Font("Segoe UI", 8.5f, FontStyle.Bold), ForeColor = Color.Gray, Location = new Point(20, 23), AutoSize = true };
-            cmbTheme = new ComboBox { Location = new Point(125, 19), Width = 140, DropDownStyle = ComboBoxStyle.DropDownList, FlatStyle = FlatStyle.Flat };
+            cmbTheme = new ComboBox { Location = new Point(135, 19), Width = 140, DropDownStyle = ComboBoxStyle.DropDownList, FlatStyle = FlatStyle.Flat };
             cmbTheme.Items.AddRange(Enum.GetNames(typeof(ThemeMode)));
             cmbTheme.SelectedItem = ThemeMode.Dark.ToString();
             cmbTheme.SelectedIndexChanged += (s, e) => UpdateThemeAndStyle();
 
             Label lblStyle = new Label { Text = "DESIGN STYLE:", Font = new Font("Segoe UI", 8.5f, FontStyle.Bold), ForeColor = Color.Gray, Location = new Point(290, 23), AutoSize = true };
-            cmbStyle = new ComboBox { Location = new Point(395, 19), Width = 220, DropDownStyle = ComboBoxStyle.DropDownList, FlatStyle = FlatStyle.Flat };
+            cmbStyle = new ComboBox { Location = new Point(410, 19), Width = 220, DropDownStyle = ComboBoxStyle.DropDownList, FlatStyle = FlatStyle.Flat };
             cmbStyle.Items.AddRange(Enum.GetNames(typeof(TextBoxStyle)));
             cmbStyle.SelectedItem = TextBoxStyle.DashboardPremium.ToString();
             cmbStyle.SelectedIndexChanged += (s, e) => UpdateThemeAndStyle();

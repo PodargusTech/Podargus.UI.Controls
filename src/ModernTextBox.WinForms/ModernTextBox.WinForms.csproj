@@ -24,7 +24,9 @@
 
 		<Description>Stop using rigid, legacy inputs. ModernTextBox.WinForms provides a hardware-accelerated, anti-aliased text input control for Windows Forms. Features rounded corners, glowing focus rings, built-in search icons, interactive password reveal toggles, and integrated floating placeholders. Fully supports Podargus Dark/Light themes and 5 premium design styles (DashboardPremium, FluentGlass, MaterialFlat, SoftNeumorphic, Cyberpunk).</Description>
 
-		<PackageTags>WinForms;WindowsForms;TextBox;Input;Search-Bar;Password-Box;Placeholder;Watermark;Dark-Mode;GDI+;WinForms-UI;CSharp;DotNet;UI-Control;Custom-Control;Desktop;Modern-UI</PackageTags>
+		<!--<PackageTags>WinForms;WindowsForms;TextBox;Input;Search-Bar;Password-Box;Placeholder;Watermark;Dark-Mode;GDI+;WinForms-UI;CSharp;DotNet;UI-Control;Custom-Control;Desktop;Modern-UI</PackageTags>-->
+
+		<PackageTags>WinForms;WindowsForms;Windows-Forms;TextBox;WinForms-TextBox;Input;Search-Bar;Password-Box;Placeholder;Watermark;Hint-Text;Cue-Banner;Dark-Mode;GDI+;WinForms-UI;CSharp;DotNet;UI-Control;Custom-Control;Desktop;Modern-UI;Rounded-TextBox;Rounded-Corners;TextBox-Icon;Clear-Button;Reveal-Password;Focus-Ring;Material-Design;Fluent-Design;Dashboard;GUI;Component</PackageTags>
 
 		<PackageLicenseExpression>MIT</PackageLicenseExpression>
 		<!--<PackageReadmeFile>README.md</PackageReadmeFile>

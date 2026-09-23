@@ -53,7 +53,7 @@ dotnet add package ModernTextBox.WinForms
 Instantly switch the look of your inputs to match your application's aesthetic.
 
 ```csharp
-using Podargus.UI.WinForms.ModernTextBox.Enums;
+using Podargus.UI.Controls.WinForms.ModernTextBox.Enums;
 
 txtUsername.Theme = ThemeMode.Dark;
 txtUsername.Style = TextBoxStyle.FluentGlass;
@@ -63,8 +63,8 @@ txtUsername.Style = TextBoxStyle.FluentGlass;
 Creates a sleek input with floating watermark text.
 
 ```csharp
-using Podargus.UI.WinForms.ModernTextBox;
-using Podargus.UI.WinForms.ModernTextBox.Enums;
+using Podargus.UI.Controls.WinForms.ModernTextBox;
+using Podargus.UI.Controls.WinForms.ModernTextBox.Enums;
 
 var txtEmail = new ModernTextBox
 {

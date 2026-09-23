@@ -86,6 +86,7 @@ namespace WinForm.Client8._0
             mainTabControl = new ModernTabControl
             {
                 Location = new Point(25, 190),
+                
                 Size = new Size(935, 450),
                 Theme = ThemeMode.Dark,
                 Style = TabDesignStyle.DashboardPremium,

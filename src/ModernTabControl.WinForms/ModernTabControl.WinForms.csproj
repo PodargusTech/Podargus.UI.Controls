@@ -23,11 +23,13 @@
 
 		<Description>Stop using the ugly 3D gray WinForms TabControl. ModernTabControl.WinForms is a hardware-accelerated, fully customizable routing and navigation control. Features 3 Layout Modes (Top Underline, Top Pill, and Sidebar Navigation), 60 FPS smooth sliding tab indicators, native Dark/Light mode integration, and 5 premium design styles. Instantly modernize your application routing with zero dependencies.</Description>
 
-		<PackageTags>WinForms;WindowsForms;TabControl;Tabs;Sidebar;Navigation;Routing;Menu;Animated-Tabs;Dark-Mode;GDI+;WinForms-UI;CSharp;DotNet;UI-Control;Custom-Control;Desktop;Modern-UI;Fluent-Design;Dashboard</PackageTags>
+		<!--<PackageTags>WinForms;WindowsForms;TabControl;Tabs;Sidebar;Navigation;Routing;Menu;Animated-Tabs;Dark-Mode;GDI+;WinForms-UI;CSharp;DotNet;UI-Control;Custom-Control;Desktop;Modern-UI;Fluent-Design;Dashboard</PackageTags>-->
+
+		<PackageTags>WinForms;WindowsForms;Windows-Forms;TabControl;Tabs;Sidebar;Side-Menu;Navigation;Navigation-Bar;Vertical-Tabs;Custom-TabControl;Borderless-Tabs;Routing;Menu;Animated-Tabs;Wizard;Material-Tabs;Dark-Mode;GDI+;WinForms-UI;CSharp;DotNet;UI-Control;Custom-Control;Desktop;Modern-UI;Fluent-Design;Dashboard;GUI;Component</PackageTags>
 
 		<PackageLicenseExpression>MIT</PackageLicenseExpression>
-		<!--<PackageReadmeFile>README.md</PackageReadmeFile>
-		<PackageIcon>icon.png</PackageIcon>-->
+		<PackageReadmeFile>README.md</PackageReadmeFile>
+		<PackageIcon>icon.png</PackageIcon>
 		<RepositoryType>git</RepositoryType>
 		<RepositoryUrl>https://github.com/COxRIPMIZO/Podargus.UI.Controls</RepositoryUrl>
 		<PackageProjectUrl>https://github.com/COxRIPMIZO/Podargus.UI.Controls</PackageProjectUrl>
@@ -46,9 +48,9 @@
 		<SymbolPackageFormat>snupkg</SymbolPackageFormat>
 	</PropertyGroup>
 
-	<!--<ItemGroup>
+	<ItemGroup>
 		<None Include="README.md" Pack="true" PackagePath="\" />
 		<None Include="icon.png" Pack="true" PackagePath="\" />
-	</ItemGroup>-->
+	</ItemGroup>
 
 </Project>

@@ -6,7 +6,7 @@
 
 **Stop using the ugly 3D gray WinForms TabControl. Upgrade to a hardware-accelerated, animated routing control with built-in Sidebar Navigation support.**
 
-![ModernTabControl Showcase](https://raw.githubusercontent.com/COxRIPMIZO/Podargus.UI.Controls.Assets/main/WinForms/ModernTabControl.WinForms/ModernTabControlDemo.gif)
+![ModernTabControl Showcase](https://raw.githubusercontent.com/COxRIPMIZO/Grit.UI.Controls.Assets/main/WinForms/ModernTabControl.WinForms/ThemeAndStyle.gif)
 
 ---
 

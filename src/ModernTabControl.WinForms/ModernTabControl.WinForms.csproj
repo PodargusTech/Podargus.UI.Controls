@@ -1,0 +1,54 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<TargetFrameworks>net472;net48;net6.0-windows;net8.0-windows</TargetFrameworks>
+		<UseWindowsForms>true</UseWindowsForms>
+
+		<ImplicitUsings>disable</ImplicitUsings>
+		<Nullable>disable</Nullable>
+		<LangVersion>latest</LangVersion>
+		<RootNamespace>Podargus.UI.Controls.WinForms.ModernTabControl</RootNamespace>
+
+		<!-- Brand New Package -> Version 1.0.0 -->
+		<Version>1.0.0</Version>
+		<AssemblyVersion>1.0.0.0</AssemblyVersion>
+		<FileVersion>1.0.0.0</FileVersion>
+		<PackageVersion>1.0.0</PackageVersion>
+
+		<PackageId>ModernTabControl.WinForms</PackageId>
+		<Title>ModernTabControl.WinForms - Animated Tabs and Sidebar Navigation for Windows Forms</Title>
+		<Authors>Podargus</Authors>
+		<Company>Podargus Inc.</Company>
+		<Copyright>Copyright © 2026 Podargus. All rights reserved.</Copyright>
+
+		<Description>Stop using the ugly 3D gray WinForms TabControl. ModernTabControl.WinForms is a hardware-accelerated, fully customizable routing and navigation control. Features 3 Layout Modes (Top Underline, Top Pill, and Sidebar Navigation), 60 FPS smooth sliding tab indicators, native Dark/Light mode integration, and 5 premium design styles. Instantly modernize your application routing with zero dependencies.</Description>
+
+		<PackageTags>WinForms;WindowsForms;TabControl;Tabs;Sidebar;Navigation;Routing;Menu;Animated-Tabs;Dark-Mode;GDI+;WinForms-UI;CSharp;DotNet;UI-Control;Custom-Control;Desktop;Modern-UI;Fluent-Design;Dashboard</PackageTags>
+
+		<PackageLicenseExpression>MIT</PackageLicenseExpression>
+		<!--<PackageReadmeFile>README.md</PackageReadmeFile>
+		<PackageIcon>icon.png</PackageIcon>-->
+		<RepositoryType>git</RepositoryType>
+		<RepositoryUrl>https://github.com/COxRIPMIZO/Podargus.UI.Controls</RepositoryUrl>
+		<PackageProjectUrl>https://github.com/COxRIPMIZO/Podargus.UI.Controls</PackageProjectUrl>
+
+		<PackageReleaseNotes>
+			v1.0.0 Initial Stable Release:
+			- Launched ModernTabControl with 3 routing modes (TopUnderline, TopPill, Sidebar).
+			- Integrated 60 FPS smooth ease-out kinetic animation for active tab transitions.
+			- Implemented native Dark/Light mode integration with 5 Podargus design styles.
+			- Eliminated legacy Win32 3D borders using deep UserPaint GDI+ overrides.
+			- Fully compatible with the Visual Studio Windows Forms Designer for dragging and dropping TabPages.
+		</PackageReleaseNotes>
+
+		<GeneratePackageOnBuild>true</GeneratePackageOnBuild>
+		<IncludeSymbols>true</IncludeSymbols>
+		<SymbolPackageFormat>snupkg</SymbolPackageFormat>
+	</PropertyGroup>
+
+	<!--<ItemGroup>
+		<None Include="README.md" Pack="true" PackagePath="\" />
+		<None Include="icon.png" Pack="true" PackagePath="\" />
+	</ItemGroup>-->
+
+</Project>

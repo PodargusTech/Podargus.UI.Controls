@@ -53,10 +53,19 @@
     <Compile Include="Form1.Designer.cs">
       <DependentUpon>Form1.cs</DependentUpon>
     </Compile>
+    <Compile Include="ModernTabControlDemoForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ModernTabControlDemoForm.Designer.cs">
+      <DependentUpon>ModernTabControlDemoForm.cs</DependentUpon>
+    </Compile>
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <EmbeddedResource Include="Form1.resx">
       <DependentUpon>Form1.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ModernTabControlDemoForm.resx">
+      <DependentUpon>ModernTabControlDemoForm.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>
@@ -84,6 +93,10 @@
     <ProjectReference Include="..\ModernDataGridView.WinForms\ModernDataGridView.WinForms.csproj">
       <Project>{BA379D36-FC20-4D9C-9704-1091C9133B65}</Project>
       <Name>ModernDataGridView.WinForms</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\ModernTabControl.WinForms\ModernTabControl.WinForms.csproj">
+      <Project>{082A0221-39F9-4235-81D5-CED4C5458980}</Project>
+      <Name>ModernTabControl.WinForms</Name>
     </ProjectReference>
     <ProjectReference Include="..\ModernTrackBar.WinForms\ModernTrackBar.WinForms.csproj">
       <Project>{CB0A5988-6355-4239-AC30-4EDAE3FC5B61}</Project>

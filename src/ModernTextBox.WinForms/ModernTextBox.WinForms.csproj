@@ -10,10 +10,10 @@
 		<RootNamespace>Podargus.UI.Controls.WinForms.ModernTextBox</RootNamespace>
 
 		<!-- Brand New Podargus Package -> Version 1.0.0 -->
-		<Version>1.0.1</Version>
-		<AssemblyVersion>1.0.0.1</AssemblyVersion>
-		<FileVersion>1.0.0.1</FileVersion>
-		<PackageVersion>1.0.1</PackageVersion>
+		<Version>1.0.2</Version>
+		<AssemblyVersion>1.0.0.2</AssemblyVersion>
+		<FileVersion>1.0.0.2</FileVersion>
+		<PackageVersion>1.0.2</PackageVersion>
 
 		<PackageId>ModernTextBox.WinForms</PackageId>
 		<Title>ModernTextBox.WinForms - Advanced Text Input Control for Windows Forms</Title>
@@ -36,12 +36,8 @@
 		<PackageProjectUrl>https://github.com/COxRIPMIZO/Podargus.UI.Controls</PackageProjectUrl>
 
 		<PackageReleaseNotes>
-			v1.0.0 Initial Stable Release:
-			- Launched ModernTextBox with Standard, Search, and Password modes.
-			- Included interactive inline GDI+ icons (Search Glass, Password Eye, Clear Button).
-			- Implemented native Dark/Light mode integration with 5 Podargus design styles.
-			- Built-in placeholder/watermark text without Win32 interop hacks.
-			- High-DPI support and anti-aliased glowing focus borders.
+			v1.0.2 Initial Stable Release:
+			- Fix Namespace issue in example code of readme.			
 		</PackageReleaseNotes>
 
 		<GeneratePackageOnBuild>true</GeneratePackageOnBuild>

@@ -3,6 +3,8 @@
 [![NuGet Version](https://img.shields.io/nuget/v/ModernTabControl.WinForms?style=for-the-badge)](https://www.nuget.org/packages/ModernTabControl.WinForms/)
 [![NuGet Downloads](https://img.shields.io/nuget/dt/ModernTabControl.WinForms?style=for-the-badge)](https://www.nuget.org/packages/ModernTabControl.WinForms/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=for-the-badge)](https://opensource.org/licenses/MIT)
+[![.NET Target](https://img.shields.io/badge/.NET-6.0%2B-512BD4.svg?style=for-the-badge)](https://dotnet.microsoft.com/)
+[![.NET Framework Target](https://img.shields.io/badge/.NET_Framework-4.7.2%2B-0078D7.svg?style=for-the-badge)](https://dotnet.microsoft.com/en-us/download/dotnet-framework)
 
 **Stop using the ugly 3D gray WinForms TabControl. Upgrade to a hardware-accelerated, animated routing control with built-in Sidebar Navigation support.**
 

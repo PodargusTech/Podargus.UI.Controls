@@ -90,6 +90,10 @@
     <None Include="App.config" />
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="..\ModernButtons.WinForms\ModernButtons.WinForms.csproj">
+      <Project>{FACC481C-ECE6-4E0D-A922-31074228DF9C}</Project>
+      <Name>ModernButtons.WinForms</Name>
+    </ProjectReference>
     <ProjectReference Include="..\ModernDataGridView.WinForms\ModernDataGridView.WinForms.csproj">
       <Project>{BA379D36-FC20-4D9C-9704-1091C9133B65}</Project>
       <Name>ModernDataGridView.WinForms</Name>

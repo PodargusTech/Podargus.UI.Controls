@@ -1,0 +1,62 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<!-- Target Frameworks -->
+		<TargetFrameworks>net472;net48;net6.0-windows;net8.0-windows</TargetFrameworks>
+		<UseWindowsForms>true</UseWindowsForms>
+
+		<!-- C# Standards -->
+		<ImplicitUsings>disable</ImplicitUsings>
+		<Nullable>disable</Nullable>
+		<LangVersion>latest</LangVersion>
+
+		<!-- STRICT NAMESPACE ALIGNMENT -->
+		<RootNamespace>Podargus.UI.Controls.WinForms.ModernButtons</RootNamespace>
+
+		<!-- Brand New Package -> Version 1.0.0 -->
+		<Version>1.0.0</Version>
+		<AssemblyVersion>1.0.0.0</AssemblyVersion>
+		<FileVersion>1.0.0.0</FileVersion>
+		<PackageVersion>1.0.0</PackageVersion>
+
+		<!-- Package Identity & Branding -->
+		<PackageId>ModernButtons.WinForms</PackageId>
+		<Title>ModernButtons.WinForms - Hardware-Accelerated Modern Buttons</Title>
+		<Authors>Podargus</Authors>
+		<Company>Podargus</Company>
+		<Copyright>Copyright © 2026 Podargus. All rights reserved.</Copyright>
+
+		<!-- Discoverability Description -->
+		<Description>Stop using legacy 3D gray WinForms buttons. ModernButtons.WinForms provides hardware-accelerated, anti-aliased Modern Buttons for Windows Forms. Features smooth rounded corners, glowing hover and press state animations, native Dark Mode, and 5 premium design styles. Seamlessly inherits native WinForms Button properties for perfect DialogResult routing, Click events, and AcceptButton/CancelButton form integration.</Description>
+
+		<!-- Maximized SEO Tags -->
+		<PackageTags>WinForms;WindowsForms;Windows-Forms;Button;Rounded-Button;Animated-Button;Flat-Button;Dark-Mode;GDI+;WinForms-UI;CSharp;DotNet;UI-Control;Custom-Control;Desktop;Modern-UI;Fluent-Design;Material-Design;Dashboard</PackageTags>
+
+		<!-- Licensing & Links -->
+		<PackageLicenseExpression>MIT</PackageLicenseExpression>
+		<!--<PackageReadmeFile>README.md</PackageReadmeFile>
+		<PackageIcon>icon.png</PackageIcon>-->
+		<RepositoryType>git</RepositoryType>
+		<RepositoryUrl>https://github.com/COxRIPMIZO/Podargus.UI.Controls</RepositoryUrl>
+		<PackageProjectUrl>https://github.com/COxRIPMIZO/Podargus.UI.Controls</PackageProjectUrl>
+
+		<PackageReleaseNotes>
+			v1.0.0 Initial Stable Release:
+			- Launched ModernButton featuring anti-aliased rounded corners, hover/press state animations, and native DialogResult routing.
+			- Supports Primary (filled) and Secondary (outlined) rendering modes.
+			- Native Dark/Light mode integration with 5 Podargus core design styles.
+			- High-DPI support and zero-flicker double-buffered rendering.
+		</PackageReleaseNotes>
+
+		<!-- Build & Debugging -->
+		<GeneratePackageOnBuild>true</GeneratePackageOnBuild>
+		<IncludeSymbols>true</IncludeSymbols>
+		<SymbolPackageFormat>snupkg</SymbolPackageFormat>
+	</PropertyGroup>
+
+	<!--<ItemGroup>
+		<None Include="README.md" Pack="true" PackagePath="\" />
+		<None Include="icon.png" Pack="true" PackagePath="\" />
+	</ItemGroup>-->
+
+</Project>

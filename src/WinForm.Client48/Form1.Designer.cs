@@ -32,6 +32,7 @@
             this.comboBox1 = new System.Windows.Forms.ComboBox();
             this.modernTrackBar2 = new Podargus.UI.Controls.WinForms.ModernTrackBar.ModernTrackBar();
             this.modernDataGridView1 = new Podargus.UI.Controls.WinForms.DataGrid.ModernDataGridView();
+            this.modernButton1 = new Podargus.UI.Controls.WinForms.ModernButtons.ModernButton();
             this.SuspendLayout();
             // 
             // modernTrackBar1
@@ -79,19 +80,34 @@
             // 
             this.modernDataGridView1.AllowDrop = true;
             this.modernDataGridView1.BackColor = System.Drawing.Color.Transparent;
-            this.modernDataGridView1.DataSource = null;
             this.modernDataGridView1.Location = new System.Drawing.Point(12, 41);
             this.modernDataGridView1.Name = "modernDataGridView1";
-            this.modernDataGridView1.SearchQuery = "";
-            this.modernDataGridView1.Size = new System.Drawing.Size(858, 520);
+            this.modernDataGridView1.Size = new System.Drawing.Size(676, 240);
             this.modernDataGridView1.TabIndex = 3;
             this.modernDataGridView1.Text = "modernDataGridView1";
+            // 
+            // modernButton1
+            // 
+            this.modernButton1.BackColor = System.Drawing.Color.LightGoldenrodYellow;
+            this.modernButton1.BorderRadius = 10;
+            this.modernButton1.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.modernButton1.FlatAppearance.BorderSize = 0;
+            this.modernButton1.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.modernButton1.Font = new System.Drawing.Font("Segoe UI Semibold", 9.5F);
+            this.modernButton1.Location = new System.Drawing.Point(415, 492);
+            this.modernButton1.Name = "modernButton1";
+            this.modernButton1.Size = new System.Drawing.Size(139, 45);
+            this.modernButton1.TabIndex = 4;
+            this.modernButton1.Text = "Test Button";
+            this.modernButton1.UseCompatibleTextRendering = true;
+            this.modernButton1.UseVisualStyleBackColor = false;
             // 
             // Form1
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(991, 627);
+            this.Controls.Add(this.modernButton1);
             this.Controls.Add(this.modernDataGridView1);
             this.Controls.Add(this.modernTrackBar2);
             this.Controls.Add(this.comboBox1);
@@ -109,6 +125,7 @@
         private System.Windows.Forms.ComboBox comboBox1;
         private Podargus.UI.Controls.WinForms.ModernTrackBar.ModernTrackBar modernTrackBar2;
         private Podargus.UI.Controls.WinForms.DataGrid.ModernDataGridView modernDataGridView1;
+        private Podargus.UI.Controls.WinForms.ModernButtons.ModernButton modernButton1;
     }
 }
 

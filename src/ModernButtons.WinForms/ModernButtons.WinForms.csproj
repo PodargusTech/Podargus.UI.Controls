@@ -30,7 +30,8 @@
 		<Description>Stop using legacy 3D gray WinForms buttons. ModernButtons.WinForms provides hardware-accelerated, anti-aliased Modern Buttons for Windows Forms. Features smooth rounded corners, glowing hover and press state animations, native Dark Mode, and 5 premium design styles. Seamlessly inherits native WinForms Button properties for perfect DialogResult routing, Click events, and AcceptButton/CancelButton form integration.</Description>
 
 		<!-- Maximized SEO Tags -->
-		<PackageTags>WinForms;WindowsForms;Windows-Forms;Button;Rounded-Button;Animated-Button;Flat-Button;Dark-Mode;GDI+;WinForms-UI;CSharp;DotNet;UI-Control;Custom-Control;Desktop;Modern-UI;Fluent-Design;Material-Design;Dashboard</PackageTags>
+		<!-- Maximized SEO Tags for Ultimate Discoverability -->
+		<PackageTags>WinForms;WindowsForms;Windows-Forms;Button;Rounded-Button;Animated-Button;Flat-Button;Outline-Button;Primary-Button;Hover-Effect;OwnerDraw;Dark-Mode;GDI+;WinForms-UI;CSharp;DotNet;UI-Control;Custom-Control;Custom-Button;Desktop;Modern-UI;Fluent-Design;Material-Design;Dashboard;GUI;UI-Library;Component-Library;Styling;Theming</PackageTags>
 
 		<!-- Licensing & Links -->
 		<PackageLicenseExpression>MIT</PackageLicenseExpression>

@@ -110,90 +110,90 @@
             // tabPage1
             // 
             this.tabPage1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(248)))), ((int)(((byte)(250)))), ((int)(((byte)(252)))));
-            this.tabPage1.Location = new System.Drawing.Point(4, 164);
+            this.tabPage1.Location = new System.Drawing.Point(4, 49);
             this.tabPage1.Name = "tabPage1";
             this.tabPage1.Padding = new System.Windows.Forms.Padding(3);
-            this.tabPage1.Size = new System.Drawing.Size(770, 395);
+            this.tabPage1.Size = new System.Drawing.Size(770, 510);
             this.tabPage1.TabIndex = 4;
             this.tabPage1.Text = "tabPage1";
             // 
             // tabPage5
             // 
             this.tabPage5.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(248)))), ((int)(((byte)(250)))), ((int)(((byte)(252)))));
-            this.tabPage5.Location = new System.Drawing.Point(4, 164);
+            this.tabPage5.Location = new System.Drawing.Point(4, 49);
             this.tabPage5.Name = "tabPage5";
             this.tabPage5.Padding = new System.Windows.Forms.Padding(3);
-            this.tabPage5.Size = new System.Drawing.Size(770, 395);
+            this.tabPage5.Size = new System.Drawing.Size(770, 510);
             this.tabPage5.TabIndex = 5;
             this.tabPage5.Text = "tabPage5";
             // 
             // tabPage6
             // 
             this.tabPage6.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(248)))), ((int)(((byte)(250)))), ((int)(((byte)(252)))));
-            this.tabPage6.Location = new System.Drawing.Point(4, 164);
+            this.tabPage6.Location = new System.Drawing.Point(4, 49);
             this.tabPage6.Name = "tabPage6";
             this.tabPage6.Padding = new System.Windows.Forms.Padding(3);
-            this.tabPage6.Size = new System.Drawing.Size(770, 395);
+            this.tabPage6.Size = new System.Drawing.Size(770, 510);
             this.tabPage6.TabIndex = 6;
             this.tabPage6.Text = "tabPage6";
             // 
             // tabPage7
             // 
             this.tabPage7.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(248)))), ((int)(((byte)(250)))), ((int)(((byte)(252)))));
-            this.tabPage7.Location = new System.Drawing.Point(4, 164);
+            this.tabPage7.Location = new System.Drawing.Point(4, 49);
             this.tabPage7.Name = "tabPage7";
             this.tabPage7.Padding = new System.Windows.Forms.Padding(3);
-            this.tabPage7.Size = new System.Drawing.Size(770, 395);
+            this.tabPage7.Size = new System.Drawing.Size(770, 510);
             this.tabPage7.TabIndex = 7;
             this.tabPage7.Text = "tabPage7";
             // 
             // tabPage8
             // 
             this.tabPage8.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(248)))), ((int)(((byte)(250)))), ((int)(((byte)(252)))));
-            this.tabPage8.Location = new System.Drawing.Point(4, 164);
+            this.tabPage8.Location = new System.Drawing.Point(4, 49);
             this.tabPage8.Name = "tabPage8";
             this.tabPage8.Padding = new System.Windows.Forms.Padding(3);
-            this.tabPage8.Size = new System.Drawing.Size(770, 395);
+            this.tabPage8.Size = new System.Drawing.Size(770, 510);
             this.tabPage8.TabIndex = 8;
             this.tabPage8.Text = "tabPage8";
             // 
             // tabPage9
             // 
             this.tabPage9.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(248)))), ((int)(((byte)(250)))), ((int)(((byte)(252)))));
-            this.tabPage9.Location = new System.Drawing.Point(4, 164);
+            this.tabPage9.Location = new System.Drawing.Point(4, 49);
             this.tabPage9.Name = "tabPage9";
             this.tabPage9.Padding = new System.Windows.Forms.Padding(3);
-            this.tabPage9.Size = new System.Drawing.Size(770, 395);
+            this.tabPage9.Size = new System.Drawing.Size(770, 510);
             this.tabPage9.TabIndex = 9;
             this.tabPage9.Text = "tabPage9";
             // 
             // tabPage10
             // 
             this.tabPage10.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(248)))), ((int)(((byte)(250)))), ((int)(((byte)(252)))));
-            this.tabPage10.Location = new System.Drawing.Point(4, 164);
+            this.tabPage10.Location = new System.Drawing.Point(4, 49);
             this.tabPage10.Name = "tabPage10";
             this.tabPage10.Padding = new System.Windows.Forms.Padding(3);
-            this.tabPage10.Size = new System.Drawing.Size(770, 395);
+            this.tabPage10.Size = new System.Drawing.Size(770, 510);
             this.tabPage10.TabIndex = 10;
             this.tabPage10.Text = "tabPage10";
             // 
             // tabPage11
             // 
             this.tabPage11.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(248)))), ((int)(((byte)(250)))), ((int)(((byte)(252)))));
-            this.tabPage11.Location = new System.Drawing.Point(4, 164);
+            this.tabPage11.Location = new System.Drawing.Point(4, 49);
             this.tabPage11.Name = "tabPage11";
             this.tabPage11.Padding = new System.Windows.Forms.Padding(3);
-            this.tabPage11.Size = new System.Drawing.Size(770, 395);
+            this.tabPage11.Size = new System.Drawing.Size(770, 510);
             this.tabPage11.TabIndex = 11;
             this.tabPage11.Text = "tabPage11";
             // 
             // tabPage12
             // 
             this.tabPage12.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(248)))), ((int)(((byte)(250)))), ((int)(((byte)(252)))));
-            this.tabPage12.Location = new System.Drawing.Point(4, 164);
+            this.tabPage12.Location = new System.Drawing.Point(4, 49);
             this.tabPage12.Name = "tabPage12";
             this.tabPage12.Padding = new System.Windows.Forms.Padding(3);
-            this.tabPage12.Size = new System.Drawing.Size(770, 395);
+            this.tabPage12.Size = new System.Drawing.Size(770, 510);
             this.tabPage12.TabIndex = 12;
             this.tabPage12.Text = "tabPage12";
             // 
@@ -210,20 +210,20 @@
             // tabPage14
             // 
             this.tabPage14.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(248)))), ((int)(((byte)(250)))), ((int)(((byte)(252)))));
-            this.tabPage14.Location = new System.Drawing.Point(4, 164);
+            this.tabPage14.Location = new System.Drawing.Point(4, 49);
             this.tabPage14.Name = "tabPage14";
             this.tabPage14.Padding = new System.Windows.Forms.Padding(3);
-            this.tabPage14.Size = new System.Drawing.Size(770, 395);
+            this.tabPage14.Size = new System.Drawing.Size(770, 510);
             this.tabPage14.TabIndex = 14;
             this.tabPage14.Text = "tabPage14";
             // 
             // tabPage15
             // 
             this.tabPage15.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(248)))), ((int)(((byte)(250)))), ((int)(((byte)(252)))));
-            this.tabPage15.Location = new System.Drawing.Point(4, 164);
+            this.tabPage15.Location = new System.Drawing.Point(4, 49);
             this.tabPage15.Name = "tabPage15";
             this.tabPage15.Padding = new System.Windows.Forms.Padding(3);
-            this.tabPage15.Size = new System.Drawing.Size(770, 395);
+            this.tabPage15.Size = new System.Drawing.Size(770, 510);
             this.tabPage15.TabIndex = 15;
             this.tabPage15.Text = "tabPage15";
             // 

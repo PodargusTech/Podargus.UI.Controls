@@ -27,6 +27,7 @@
     <ProjectReference Include="..\ModernProgressRing.WinFoms\ModernProgressRing.WinFoms.csproj" />
     <ProjectReference Include="..\ModernTabControl.WinForms\ModernTabControl.WinForms.csproj" />
     <ProjectReference Include="..\ModernTextBox.WinForms\ModernTextBox.WinForms.csproj" />
+    <ProjectReference Include="..\ModernToggle.WinForms\ModernToggle.WinForms.csproj" />
     <ProjectReference Include="..\ModernTrackBar.WinForms\ModernTrackBar.WinForms.csproj" />
   </ItemGroup>
 

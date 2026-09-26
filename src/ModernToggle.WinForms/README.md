@@ -8,7 +8,7 @@
 
 **Stop using legacy square WinForms checkboxes. Upgrade to a 60 FPS hardware-accelerated animated toggle switch.**
 
-![ModernToggle Showcase](https://raw.githubusercontent.com/COxRIPMIZO/Podargus.UI.Controls.Assets/main/WinForms/ModernToggle.WinForms/ModernToggleDemo.gif)
+![ModernToggle Showcase](https://raw.githubusercontent.com/COxRIPMIZO/GRIT.UI.Controls.Assets/main/WinForms/ModernToggle.WinForms/ThemeAndStyle.gif)
 
 ---
 

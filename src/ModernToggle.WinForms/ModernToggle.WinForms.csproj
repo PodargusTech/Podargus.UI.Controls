@@ -19,14 +19,15 @@
 		<PackageVersion>1.0.0</PackageVersion>
 
 		<!-- Package Identity & Branding -->
-		<PackageId>ModernToggle.WinForms</PackageId>
-		<Title>ModernToggle.WinForms - Hardware-Accelerated Animated Toggle Switch</Title>
+		<PackageId>Podargus.ModernToggle.WinForms</PackageId>
+		<Title>Podargus.ModernToggle.WinForms - Hardware-Accelerated Animated Toggle Switch</Title>
 		<Authors>Podargus</Authors>
 		<Company>Podargus</Company>
 		<Copyright>Copyright © 2026 Podargus. All rights reserved.</Copyright>
 
 		<!-- Discoverability Description -->
-		<Description>Stop using legacy square WinForms checkboxes. ModernToggle.WinForms provides a hardware-accelerated, anti-aliased, 60 FPS animated sliding switch for Windows Forms. Features smooth ease-out transitions, tactile hover feedback, native Dark/Light mode integration, and 5 premium design styles plus full custom color overrides. Inherits directly from native CheckBox for seamless databinding and CheckedChanged event routing.</Description>
+		<!-- Updated: -->
+		<Description>Stop using legacy square WinForms checkboxes. Podargus.ModernToggle.WinForms provides a hardware-accelerated, anti-aliased, 60 FPS animated sliding switch for Windows Forms. Features smooth ease-out transitions, tactile hover feedback, native Dark/Light mode integration, and 5 premium design styles plus full custom color overrides. Inherits directly from native CheckBox for seamless databinding and CheckedChanged event routing.</Description>
 
 		<!-- Maximized SEO Tags -->
 		<PackageTags>WinForms;WindowsForms;Windows-Forms;Toggle;Toggle-Switch;Switch;CheckBox;Animated-Switch;Sliding-Switch;Dark-Mode;GDI+;WinForms-UI;CSharp;DotNet;UI-Control;Custom-Control;Desktop;Modern-UI;Fluent-Design;Material-Design;Dashboard</PackageTags>

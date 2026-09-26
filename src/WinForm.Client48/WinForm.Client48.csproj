@@ -102,6 +102,10 @@
       <Project>{082A0221-39F9-4235-81D5-CED4C5458980}</Project>
       <Name>ModernTabControl.WinForms</Name>
     </ProjectReference>
+    <ProjectReference Include="..\ModernToggle.WinForms\ModernToggle.WinForms.csproj">
+      <Project>{81E49D41-A235-4AA9-B5D6-4DF235CDED61}</Project>
+      <Name>ModernToggle.WinForms</Name>
+    </ProjectReference>
     <ProjectReference Include="..\ModernTrackBar.WinForms\ModernTrackBar.WinForms.csproj">
       <Project>{CB0A5988-6355-4239-AC30-4EDAE3FC5B61}</Project>
       <Name>ModernTrackBar.WinForms</Name>

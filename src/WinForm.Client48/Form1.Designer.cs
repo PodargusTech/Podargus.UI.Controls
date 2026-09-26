@@ -33,6 +33,7 @@
             this.modernDataGridView1 = new Podargus.UI.Controls.WinForms.DataGrid.ModernDataGridView();
             this.modernTrackBar2 = new Podargus.UI.Controls.WinForms.ModernTrackBar.ModernTrackBar();
             this.modernTrackBar1 = new Podargus.UI.Controls.WinForms.ModernTrackBar.ModernTrackBar();
+            this.modernToggle1 = new Podargus.UI.Controls.WinForms.ModernToggle.ModernToggle();
             this.SuspendLayout();
             // 
             // comboBox1
@@ -107,11 +108,26 @@
             this.modernTrackBar1.TrackerGradientStart = System.Drawing.Color.FromArgb(((int)(((byte)(218)))), ((int)(((byte)(37)))), ((int)(((byte)(29)))));
             this.modernTrackBar1.ValueTextColor = System.Drawing.Color.FromArgb(((int)(((byte)(40)))), ((int)(((byte)(40)))), ((int)(((byte)(40)))));
             // 
+            // modernToggle1
+            // 
+            this.modernToggle1.BackColor = System.Drawing.Color.Transparent;
+            this.modernToggle1.Checked = true;
+            this.modernToggle1.CheckState = System.Windows.Forms.CheckState.Checked;
+            this.modernToggle1.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.modernToggle1.Location = new System.Drawing.Point(870, 279);
+            this.modernToggle1.Name = "modernToggle1";
+            this.modernToggle1.Size = new System.Drawing.Size(84, 30);
+            this.modernToggle1.TabIndex = 5;
+            this.modernToggle1.Text = "modernToggle1";
+            this.modernToggle1.UseVisualStyleBackColor = false;
+            this.modernToggle1.CheckedChanged += new System.EventHandler(this.modernToggle1_CheckedChanged);
+            // 
             // Form1
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(991, 627);
+            this.Controls.Add(this.modernToggle1);
             this.Controls.Add(this.modernButton1);
             this.Controls.Add(this.modernDataGridView1);
             this.Controls.Add(this.modernTrackBar2);
@@ -131,6 +147,7 @@
         private Podargus.UI.Controls.WinForms.ModernTrackBar.ModernTrackBar modernTrackBar2;
         private Podargus.UI.Controls.WinForms.DataGrid.ModernDataGridView modernDataGridView1;
         private Podargus.UI.Controls.WinForms.ModernButtons.ModernButton modernButton1;
+        private Podargus.UI.Controls.WinForms.ModernToggle.ModernToggle modernToggle1;
     }
 }
 

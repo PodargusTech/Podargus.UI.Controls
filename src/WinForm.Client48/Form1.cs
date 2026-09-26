@@ -44,5 +44,10 @@ namespace WinForm.Client48
         {
             modernTrackBar1.Theme = (Themes)comboBox1.SelectedItem;
         }
+
+        private void modernToggle1_CheckedChanged(object sender, EventArgs e)
+        {
+
+        }
     }
 }

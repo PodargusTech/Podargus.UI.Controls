@@ -1,0 +1,87 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<TargetFrameworks>net472;net48;net6.0-windows;net8.0-windows</TargetFrameworks>
+		<UseWindowsForms>true</UseWindowsForms>
+
+		<ImplicitUsings>disable</ImplicitUsings>
+		<Nullable>disable</Nullable>
+		<LangVersion>latest</LangVersion>
+		<RootNamespace>Podargus.UI.WinForms</RootNamespace>
+
+		<!-- Suite Version 1.0.0 -->
+		<Version>1.0.0</Version>
+		<AssemblyVersion>1.0.0.0</AssemblyVersion>
+		<FileVersion>1.0.0.0</FileVersion>
+		<PackageVersion>1.0.0</PackageVersion>
+
+		<!-- Brand Identity -->
+		<PackageId>Podargus.UI.WinForms</PackageId>
+		<Title>Podargus UI - The Complete Modern Windows Forms Component Suite</Title>
+		<Authors>Podargus</Authors>
+		<Company>Podargus</Company>
+		<Copyright>Copyright © 2026 Podargus. All rights reserved.</Copyright>
+
+		<!-- Discoverability -->
+		<Description>The official, all-in-one Podargus UI component suite. Stop importing piecemeal libraries. This zero-dependency flagship package contains 10 hardware-accelerated, anti-aliased controls to completely modernize your Windows Forms applications. Includes: ModernDataGridView, ModernTabControl, ModernTextBox, ModernButton, ModernToggle, ModernTrackBar, ModernProgressRing, AdvancedImageViewer, SpeedoMeter, and ModernDialogs. Features global Dark/Light mode routing, 5 premium design styles, and full Visual Studio Designer support.</Description>
+
+		<!-- SEO Tags -->
+		<PackageTags>WinForms;WindowsForms;UI-Suite;Component-Library;UI-Framework;DataGridView;DataGrid;TabControl;Sidebar;TextBox;Button;Toggle;Switch;TrackBar;Slider;ProgressRing;Spinner;MessageBox;Toast;Notification;ImageViewer;Gauge;Speedometer;Dark-Mode;GDI+;WinForms-UI;CSharp;DotNet;Custom-Control;Desktop;Modern-UI;Fluent-Design;Material-Design;Dashboard</PackageTags>
+
+		<!-- Links & Assets -->
+		<PackageLicenseExpression>MIT</PackageLicenseExpression>
+		<!--<PackageReadmeFile>README.md</PackageReadmeFile>
+		<PackageIcon>icon.png</PackageIcon>-->
+		<RepositoryType>git</RepositoryType>
+		<RepositoryUrl>https://github.com/PodargusTech/Podargus.UI.Controls</RepositoryUrl>
+		<PackageProjectUrl>https://github.com/PodargusTech/Podargus.UI.Controls</PackageProjectUrl>
+
+		<GeneratePackageOnBuild>true</GeneratePackageOnBuild>
+		<IncludeSymbols>true</IncludeSymbols>
+		<SymbolPackageFormat>snupkg</SymbolPackageFormat>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<Reference Include="System.ComponentModel.DataAnnotations" />
+		<Reference Include="System.Design" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <Compile Update="Components\ModernButton.cs">
+	    <SubType>Component</SubType>
+	  </Compile>
+	  <Compile Update="Components\ModernDataGridView.cs">
+	    <SubType>Component</SubType>
+	  </Compile>
+	  <Compile Update="Components\ModernProgressRing.cs">
+	    <SubType>Component</SubType>
+	  </Compile>
+	  <Compile Update="Components\ModernTabControl.cs">
+	    <SubType>Component</SubType>
+	  </Compile>
+	  <Compile Update="Components\ModernTextBox.cs">
+	    <SubType>UserControl</SubType>
+	  </Compile>
+	  <Compile Update="Components\ModernToggle.cs">
+	    <SubType>Component</SubType>
+	  </Compile>
+	  <Compile Update="Components\ModernTrackBar.cs">
+	    <SubType>UserControl</SubType>
+	  </Compile>
+	  <Compile Update="Helpers\FlatSlider.cs">
+	    <SubType>Component</SubType>
+	  </Compile>
+	  <Compile Update="Helpers\LayeredForm.cs">
+	    <SubType>Form</SubType>
+	  </Compile>
+	  <Compile Update="Helpers\ToasterForm.cs">
+	    <SubType>Form</SubType>
+	  </Compile>
+	</ItemGroup>
+
+	<!--<ItemGroup>
+		<None Include="README.md" Pack="true" PackagePath="\" />
+		<None Include="icon.png" Pack="true" PackagePath="\" />
+	</ItemGroup>-->
+
+</Project>

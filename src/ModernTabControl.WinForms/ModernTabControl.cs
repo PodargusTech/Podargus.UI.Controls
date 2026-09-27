@@ -14,16 +14,6 @@ using System.Windows.Forms;
 
 namespace Podargus.UI.Controls.WinForms.ModernTabControl
 {
-    //public partial class ModernTabControl : UserControl
-    //{
-    //    public ModernTabControl()
-    //    {
-    //        InitializeComponent();
-    //    }
-    //}
-
-
-
     [DebuggerStepThrough]
     [ToolboxItem(true)]
     [Description("An advanced, hardware-accelerated TabControl with animated indicators and Sidebar modes.")]

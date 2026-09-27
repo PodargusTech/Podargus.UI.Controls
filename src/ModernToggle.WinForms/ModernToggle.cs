@@ -1,28 +1,4 @@
-﻿//using System;
-//using System.Collections.Generic;
-//using System.ComponentModel;
-//using System.Data;
-//using System.Drawing;
-//using System.Linq;
-//using System.Text;
-//using System.Threading.Tasks;
-//using System.Windows.Forms;
-
-//namespace Podargus.UI.Controls.WinForms.ModernToggle
-//{
-//    public partial class ModernToggle : UserControl
-//    {
-//        public ModernToggle()
-//        {
-//            InitializeComponent();
-//        }
-//    }
-//}
-
-
-
-
-using Podargus.UI.Controls.WinForms.ModernToggle.Enums;
+﻿using Podargus.UI.Controls.WinForms.ModernToggle.Enums;
 using System;
 using System.ComponentModel;
 using System.Diagnostics;

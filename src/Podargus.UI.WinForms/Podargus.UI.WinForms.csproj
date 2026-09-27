@@ -47,35 +47,35 @@
 	</ItemGroup>
 
 	<ItemGroup>
-	  <Compile Update="Components\ModernButton.cs">
+	  <Compile Update="Button\ModernButton.cs">
 	    <SubType>Component</SubType>
 	  </Compile>
-	  <Compile Update="Components\ModernDataGridView.cs">
+	  <Compile Update="DataGridView\ModernDataGridView.cs">
 	    <SubType>Component</SubType>
 	  </Compile>
-	  <Compile Update="Components\ModernProgressRing.cs">
-	    <SubType>Component</SubType>
-	  </Compile>
-	  <Compile Update="Components\ModernTabControl.cs">
-	    <SubType>Component</SubType>
-	  </Compile>
-	  <Compile Update="Components\ModernTextBox.cs">
-	    <SubType>UserControl</SubType>
-	  </Compile>
-	  <Compile Update="Components\ModernToggle.cs">
-	    <SubType>Component</SubType>
-	  </Compile>
-	  <Compile Update="Components\ModernTrackBar.cs">
-	    <SubType>UserControl</SubType>
-	  </Compile>
-	  <Compile Update="Helpers\FlatSlider.cs">
-	    <SubType>Component</SubType>
-	  </Compile>
-	  <Compile Update="Helpers\LayeredForm.cs">
+	  <Compile Update="ModernDialogs\Helpers\LayeredForm.cs">
 	    <SubType>Form</SubType>
 	  </Compile>
-	  <Compile Update="Helpers\ToasterForm.cs">
+	  <Compile Update="ModernDialogs\Helpers\ToasterForm.cs">
 	    <SubType>Form</SubType>
+	  </Compile>
+	  <Compile Update="ProgressRing\ModernProgressRing.cs">
+	    <SubType>Component</SubType>
+	  </Compile>
+	  <Compile Update="TabControl\ModernTabControl.cs">
+	    <SubType>Component</SubType>
+	  </Compile>
+	  <Compile Update="TextBox\ModernTextBox.cs">
+	    <SubType>UserControl</SubType>
+	  </Compile>
+	  <Compile Update="Toggle\ModernToggle.cs">
+	    <SubType>Component</SubType>
+	  </Compile>
+	  <Compile Update="TrackBar\Controls\FlatSlider.cs">
+	    <SubType>Component</SubType>
+	  </Compile>
+	  <Compile Update="TrackBar\ModernTrackBar.cs">
+	    <SubType>UserControl</SubType>
 	  </Compile>
 	</ItemGroup>
 

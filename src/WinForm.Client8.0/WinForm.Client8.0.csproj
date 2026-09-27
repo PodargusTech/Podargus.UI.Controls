@@ -29,6 +29,7 @@
     <ProjectReference Include="..\ModernTextBox.WinForms\ModernTextBox.WinForms.csproj" />
     <ProjectReference Include="..\ModernToggle.WinForms\ModernToggle.WinForms.csproj" />
     <ProjectReference Include="..\ModernTrackBar.WinForms\ModernTrackBar.WinForms.csproj" />
+    <ProjectReference Include="..\Podargus.UI.WinForms\Podargus.UI.WinForms.csproj" />
   </ItemGroup>
 
 </Project>

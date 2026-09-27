@@ -30,15 +30,58 @@
 
 		<!-- Links & Assets -->
 		<PackageLicenseExpression>MIT</PackageLicenseExpression>
-		<!--<PackageReadmeFile>README.md</PackageReadmeFile>
-		<PackageIcon>icon.png</PackageIcon>-->
+		<PackageReadmeFile>README.md</PackageReadmeFile>
+		<PackageIcon>icon.png</PackageIcon>
 		<RepositoryType>git</RepositoryType>
 		<RepositoryUrl>https://github.com/PodargusTech/Podargus.UI.Controls</RepositoryUrl>
 		<PackageProjectUrl>https://github.com/PodargusTech/Podargus.UI.Controls</PackageProjectUrl>
+		
+		
+		<!-- Release Notes for the Flagship Suite -->
+		<PackageReleaseNotes>
+			v1.0.0 Initial Flagship Release:
+			- Consolidated the entire Podargus ecosystem (10 controls) into a single, high-performance UI suite.
+			- Unified namespaces to Podargus.UI.WinForms for seamless developer onboarding.
+			- Integrated global 2-Theme (Dark/Light) and 5-Style design matrix across all components.
+			- Includes: ModernDataGridView, ModernTabControl, ModernTextBox, ModernButton, ModernToggle, ModernTrackBar, ModernProgressRing, AdvancedImageViewer, SpeedoMeter, and ModernDialogs.
+			- Zero external dependencies with native multi-targeting for .NET Framework 4.7.2+ and .NET 6.0/8.0+.
+		</PackageReleaseNotes>
 
 		<GeneratePackageOnBuild>true</GeneratePackageOnBuild>
 		<IncludeSymbols>true</IncludeSymbols>
 		<SymbolPackageFormat>snupkg</SymbolPackageFormat>
+	</PropertyGroup>
+
+	<PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Debug|net472|AnyCPU'">
+	  <DebugType>none</DebugType>
+	</PropertyGroup>
+
+	<PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Debug|net48|AnyCPU'">
+	  <DebugType>none</DebugType>
+	</PropertyGroup>
+
+	<PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Debug|net6.0-windows|AnyCPU'">
+	  <DebugType>none</DebugType>
+	</PropertyGroup>
+
+	<PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Debug|net8.0-windows|AnyCPU'">
+	  <DebugType>none</DebugType>
+	</PropertyGroup>
+
+	<PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Release|net472|AnyCPU'">
+	  <DebugType>none</DebugType>
+	</PropertyGroup>
+
+	<PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Release|net48|AnyCPU'">
+	  <DebugType>none</DebugType>
+	</PropertyGroup>
+
+	<PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Release|net6.0-windows|AnyCPU'">
+	  <DebugType>none</DebugType>
+	</PropertyGroup>
+
+	<PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Release|net8.0-windows|AnyCPU'">
+	  <DebugType>none</DebugType>
 	</PropertyGroup>
 
 	<ItemGroup>
@@ -79,9 +122,9 @@
 	  </Compile>
 	</ItemGroup>
 
-	<!--<ItemGroup>
+	<ItemGroup>
 		<None Include="README.md" Pack="true" PackagePath="\" />
 		<None Include="icon.png" Pack="true" PackagePath="\" />
-	</ItemGroup>-->
+	</ItemGroup>
 
 </Project>

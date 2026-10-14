@@ -35,12 +35,12 @@
             this.modernTrackBar2 = new Podargus.UI.Controls.WinForms.ModernTrackBar.ModernTrackBar();
             this.modernTrackBar1 = new Podargus.UI.Controls.WinForms.ModernTrackBar.ModernTrackBar();
             this.modernExpander1 = new Podargus.UI.Controls.WinForms.ModernExpander.ModernExpander();
-            this.pictureBox1 = new System.Windows.Forms.PictureBox();
             this.tableLayoutPanel1 = new System.Windows.Forms.TableLayoutPanel();
             this.button1 = new System.Windows.Forms.Button();
+            this.pictureBox1 = new System.Windows.Forms.PictureBox();
             this.modernExpander1.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             this.tableLayoutPanel1.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             this.SuspendLayout();
             // 
             // comboBox1
@@ -131,27 +131,21 @@
             // 
             // modernExpander1
             // 
+            this.modernExpander1.ActionCancelText = "esdfbg";
+            this.modernExpander1.ActionSaveText = "esrdg";
             this.modernExpander1.BackColor = System.Drawing.Color.Transparent;
             this.modernExpander1.Controls.Add(this.tableLayoutPanel1);
             this.modernExpander1.Controls.Add(this.pictureBox1);
             this.modernExpander1.ExpandedHeight = 616;
             this.modernExpander1.Font = new System.Drawing.Font("Segoe UI", 10F);
-            this.modernExpander1.Location = new System.Drawing.Point(710, 81);
+            this.modernExpander1.Location = new System.Drawing.Point(694, 22);
             this.modernExpander1.Name = "modernExpander1";
-            this.modernExpander1.Padding = new System.Windows.Forms.Padding(2, 47, 2, 2);
+            this.modernExpander1.Padding = new System.Windows.Forms.Padding(2, 47, 2, 55);
             this.modernExpander1.PrimaryText = "jkhcgf";
             this.modernExpander1.SecondaryText = "xdfcgvbhn";
             this.modernExpander1.Size = new System.Drawing.Size(496, 616);
             this.modernExpander1.TabIndex = 6;
             this.modernExpander1.Theme = Podargus.UI.Controls.WinForms.ModernExpander.Enums.ThemeMode.Light;
-            // 
-            // pictureBox1
-            // 
-            this.pictureBox1.Location = new System.Drawing.Point(41, 69);
-            this.pictureBox1.Name = "pictureBox1";
-            this.pictureBox1.Size = new System.Drawing.Size(388, 245);
-            this.pictureBox1.TabIndex = 0;
-            this.pictureBox1.TabStop = false;
             // 
             // tableLayoutPanel1
             // 
@@ -176,6 +170,14 @@
             this.button1.Text = "button1";
             this.button1.UseVisualStyleBackColor = true;
             // 
+            // pictureBox1
+            // 
+            this.pictureBox1.Location = new System.Drawing.Point(41, 69);
+            this.pictureBox1.Name = "pictureBox1";
+            this.pictureBox1.Size = new System.Drawing.Size(388, 245);
+            this.pictureBox1.TabIndex = 0;
+            this.pictureBox1.TabStop = false;
+            // 
             // Form1
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
@@ -192,8 +194,8 @@
             this.Text = "Form1";
             this.Load += new System.EventHandler(this.Form1_Load);
             this.modernExpander1.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
             this.tableLayoutPanel1.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
             this.ResumeLayout(false);
 
         }

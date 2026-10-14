@@ -1,0 +1,57 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<TargetFrameworks>net472;net48;net6.0-windows;net8.0-windows</TargetFrameworks>
+		<UseWindowsForms>true</UseWindowsForms>
+
+		<ImplicitUsings>disable</ImplicitUsings>
+		<Nullable>disable</Nullable>
+		<LangVersion>latest</LangVersion>
+		<RootNamespace>Podargus.UI.Controls.WinForms.ModernExpander</RootNamespace>
+
+		<Version>1.0.0</Version>
+		<AssemblyVersion>1.0.0.0</AssemblyVersion>
+		<FileVersion>1.0.0.0</FileVersion>
+		<PackageVersion>1.0.0</PackageVersion>
+
+		<PackageId>Podargus.ModernExpander.WinForms</PackageId>
+		<Title>Podargus.ModernExpander.WinForms - Hardware-Accelerated Collapsible Panel</Title>
+		<Authors>Podargus</Authors>
+		<Company>Podargus</Company>
+		<Copyright>Copyright © 2026 Podargus. All rights reserved.</Copyright>
+
+		<Description>ModernExpander.WinForms provides a hardware-accelerated, fully animated collapsible panel for Windows Forms. Organize complex UIs with sleek expanding regions. Features smooth 60 FPS height transitions, mathematically rotating chevron icons, primary and secondary header text, native Dark Mode, and 5 premium design styles. Fully supports Visual Studio ParentControlDesigner for drag-and-drop child control hosting.</Description>
+
+		<PackageTags>WinForms;WindowsForms;Windows-Forms;Expander;Accordion;Collapsible-Panel;Expandable-Panel;Panel;Container;Animated-Panel;Dark-Mode;GDI+;WinForms-UI;CSharp;DotNet;UI-Control;Custom-Control;Desktop;Modern-UI;Fluent-Design;Dashboard</PackageTags>
+
+		<PackageLicenseExpression>MIT</PackageLicenseExpression>
+		<!--<PackageReadmeFile>README.md</PackageReadmeFile>
+		<PackageIcon>icon.png</PackageIcon>-->
+		<RepositoryType>git</RepositoryType>
+		<RepositoryUrl>https://github.com/PodargusTech/Podargus.UI.Controls</RepositoryUrl>
+		<PackageProjectUrl>https://github.com/PodargusTech/Podargus.UI.Controls</PackageProjectUrl>
+
+		<PackageReleaseNotes>
+			v1.0.0 Initial Stable Release:
+			- Launched ModernExpander featuring 60 FPS smooth height expansion and chevron rotation animations.
+			- Implemented System.Windows.Forms.Design.ParentControlDesigner for native Visual Studio drag-and-drop child hosting.
+			- Added dual-text headers (Primary Heading + Secondary Description) with dynamic contrast handling.
+			- Integrated Podargus 2-Theme (Dark/Light) and 5-Style matrix.
+		</PackageReleaseNotes>
+
+		<GeneratePackageOnBuild>true</GeneratePackageOnBuild>
+		<IncludeSymbols>true</IncludeSymbols>
+		<SymbolPackageFormat>snupkg</SymbolPackageFormat>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<!-- Required for ParentControlDesigner support -->
+		<Reference Include="System.Design" />
+	</ItemGroup>
+
+	<!--<ItemGroup>
+		<None Include="README.md" Pack="true" PackagePath="\" />
+		<None Include="icon.png" Pack="true" PackagePath="\" />
+	</ItemGroup>-->
+
+</Project>

@@ -92,6 +92,10 @@
       <Project>{BA379D36-FC20-4D9C-9704-1091C9133B65}</Project>
       <Name>ModernDataGridView.WinForms</Name>
     </ProjectReference>
+    <ProjectReference Include="..\ModernExpander.WinForms\ModernExpander.WinForms.csproj">
+      <Project>{6F1BEE01-A337-4F0F-93FF-CE3CCD85F91C}</Project>
+      <Name>ModernExpander.WinForms</Name>
+    </ProjectReference>
     <ProjectReference Include="..\ModernTabControl.WinForms\ModernTabControl.WinForms.csproj">
       <Project>{082A0221-39F9-4235-81D5-CED4C5458980}</Project>
       <Name>ModernTabControl.WinForms</Name>

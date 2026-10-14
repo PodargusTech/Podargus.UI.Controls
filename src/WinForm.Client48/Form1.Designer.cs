@@ -29,11 +29,18 @@
         private void InitializeComponent()
         {
             this.comboBox1 = new System.Windows.Forms.ComboBox();
+            this.modernToggle1 = new Podargus.UI.Controls.WinForms.ModernToggle.ModernToggle();
             this.modernButton1 = new Podargus.UI.Controls.WinForms.ModernButtons.ModernButton();
             this.modernDataGridView1 = new Podargus.UI.Controls.WinForms.DataGrid.ModernDataGridView();
             this.modernTrackBar2 = new Podargus.UI.Controls.WinForms.ModernTrackBar.ModernTrackBar();
             this.modernTrackBar1 = new Podargus.UI.Controls.WinForms.ModernTrackBar.ModernTrackBar();
-            this.modernToggle1 = new Podargus.UI.Controls.WinForms.ModernToggle.ModernToggle();
+            this.modernExpander1 = new Podargus.UI.Controls.WinForms.ModernExpander.ModernExpander();
+            this.pictureBox1 = new System.Windows.Forms.PictureBox();
+            this.tableLayoutPanel1 = new System.Windows.Forms.TableLayoutPanel();
+            this.button1 = new System.Windows.Forms.Button();
+            this.modernExpander1.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
+            this.tableLayoutPanel1.SuspendLayout();
             this.SuspendLayout();
             // 
             // comboBox1
@@ -44,6 +51,20 @@
             this.comboBox1.Size = new System.Drawing.Size(121, 24);
             this.comboBox1.TabIndex = 1;
             this.comboBox1.SelectedIndexChanged += new System.EventHandler(this.comboBox1_SelectedIndexChanged);
+            // 
+            // modernToggle1
+            // 
+            this.modernToggle1.BackColor = System.Drawing.Color.Transparent;
+            this.modernToggle1.Checked = true;
+            this.modernToggle1.CheckState = System.Windows.Forms.CheckState.Checked;
+            this.modernToggle1.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.modernToggle1.Location = new System.Drawing.Point(171, 391);
+            this.modernToggle1.Name = "modernToggle1";
+            this.modernToggle1.Size = new System.Drawing.Size(84, 30);
+            this.modernToggle1.TabIndex = 5;
+            this.modernToggle1.Text = "modernToggle1";
+            this.modernToggle1.UseVisualStyleBackColor = false;
+            this.modernToggle1.CheckedChanged += new System.EventHandler(this.modernToggle1_CheckedChanged);
             // 
             // modernButton1
             // 
@@ -57,7 +78,7 @@
             this.modernButton1.FlatAppearance.BorderSize = 0;
             this.modernButton1.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.modernButton1.Font = new System.Drawing.Font("Segoe UI Semibold", 9.5F);
-            this.modernButton1.Location = new System.Drawing.Point(415, 492);
+            this.modernButton1.Location = new System.Drawing.Point(26, 391);
             this.modernButton1.Name = "modernButton1";
             this.modernButton1.Size = new System.Drawing.Size(139, 45);
             this.modernButton1.Style = Podargus.UI.Controls.WinForms.ModernButtons.Enums.ButtonDesignStyle.Custom;
@@ -79,7 +100,7 @@
             // modernTrackBar2
             // 
             this.modernTrackBar2.BackColor = System.Drawing.Color.Transparent;
-            this.modernTrackBar2.Location = new System.Drawing.Point(273, 364);
+            this.modernTrackBar2.Location = new System.Drawing.Point(26, 287);
             this.modernTrackBar2.MinMaxTextColor = System.Drawing.Color.Gray;
             this.modernTrackBar2.Name = "modernTrackBar2";
             this.modernTrackBar2.Size = new System.Drawing.Size(434, 87);
@@ -108,25 +129,59 @@
             this.modernTrackBar1.TrackerGradientStart = System.Drawing.Color.FromArgb(((int)(((byte)(218)))), ((int)(((byte)(37)))), ((int)(((byte)(29)))));
             this.modernTrackBar1.ValueTextColor = System.Drawing.Color.FromArgb(((int)(((byte)(40)))), ((int)(((byte)(40)))), ((int)(((byte)(40)))));
             // 
-            // modernToggle1
+            // modernExpander1
             // 
-            this.modernToggle1.BackColor = System.Drawing.Color.Transparent;
-            this.modernToggle1.Checked = true;
-            this.modernToggle1.CheckState = System.Windows.Forms.CheckState.Checked;
-            this.modernToggle1.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.modernToggle1.Location = new System.Drawing.Point(870, 279);
-            this.modernToggle1.Name = "modernToggle1";
-            this.modernToggle1.Size = new System.Drawing.Size(84, 30);
-            this.modernToggle1.TabIndex = 5;
-            this.modernToggle1.Text = "modernToggle1";
-            this.modernToggle1.UseVisualStyleBackColor = false;
-            this.modernToggle1.CheckedChanged += new System.EventHandler(this.modernToggle1_CheckedChanged);
+            this.modernExpander1.BackColor = System.Drawing.Color.Transparent;
+            this.modernExpander1.Controls.Add(this.tableLayoutPanel1);
+            this.modernExpander1.Controls.Add(this.pictureBox1);
+            this.modernExpander1.ExpandedHeight = 616;
+            this.modernExpander1.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.modernExpander1.Location = new System.Drawing.Point(710, 81);
+            this.modernExpander1.Name = "modernExpander1";
+            this.modernExpander1.Padding = new System.Windows.Forms.Padding(2, 47, 2, 2);
+            this.modernExpander1.PrimaryText = "jkhcgf";
+            this.modernExpander1.SecondaryText = "xdfcgvbhn";
+            this.modernExpander1.Size = new System.Drawing.Size(496, 616);
+            this.modernExpander1.TabIndex = 6;
+            this.modernExpander1.Theme = Podargus.UI.Controls.WinForms.ModernExpander.Enums.ThemeMode.Light;
+            // 
+            // pictureBox1
+            // 
+            this.pictureBox1.Location = new System.Drawing.Point(41, 69);
+            this.pictureBox1.Name = "pictureBox1";
+            this.pictureBox1.Size = new System.Drawing.Size(388, 245);
+            this.pictureBox1.TabIndex = 0;
+            this.pictureBox1.TabStop = false;
+            // 
+            // tableLayoutPanel1
+            // 
+            this.tableLayoutPanel1.ColumnCount = 2;
+            this.tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 50F));
+            this.tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 50F));
+            this.tableLayoutPanel1.Controls.Add(this.button1, 0, 0);
+            this.tableLayoutPanel1.Location = new System.Drawing.Point(41, 333);
+            this.tableLayoutPanel1.Name = "tableLayoutPanel1";
+            this.tableLayoutPanel1.RowCount = 2;
+            this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 50F));
+            this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 50F));
+            this.tableLayoutPanel1.Size = new System.Drawing.Size(431, 239);
+            this.tableLayoutPanel1.TabIndex = 1;
+            // 
+            // button1
+            // 
+            this.button1.Location = new System.Drawing.Point(3, 3);
+            this.button1.Name = "button1";
+            this.button1.Size = new System.Drawing.Size(200, 108);
+            this.button1.TabIndex = 0;
+            this.button1.Text = "button1";
+            this.button1.UseVisualStyleBackColor = true;
             // 
             // Form1
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(991, 627);
+            this.ClientSize = new System.Drawing.Size(1231, 743);
+            this.Controls.Add(this.modernExpander1);
             this.Controls.Add(this.modernToggle1);
             this.Controls.Add(this.modernButton1);
             this.Controls.Add(this.modernDataGridView1);
@@ -136,6 +191,9 @@
             this.Name = "Form1";
             this.Text = "Form1";
             this.Load += new System.EventHandler(this.Form1_Load);
+            this.modernExpander1.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
+            this.tableLayoutPanel1.ResumeLayout(false);
             this.ResumeLayout(false);
 
         }
@@ -148,6 +206,10 @@
         private Podargus.UI.Controls.WinForms.DataGrid.ModernDataGridView modernDataGridView1;
         private Podargus.UI.Controls.WinForms.ModernButtons.ModernButton modernButton1;
         private Podargus.UI.Controls.WinForms.ModernToggle.ModernToggle modernToggle1;
+        private Podargus.UI.Controls.WinForms.ModernExpander.ModernExpander modernExpander1;
+        private System.Windows.Forms.TableLayoutPanel tableLayoutPanel1;
+        private System.Windows.Forms.Button button1;
+        private System.Windows.Forms.PictureBox pictureBox1;
     }
 }
 

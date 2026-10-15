@@ -131,6 +131,8 @@
             // 
             // modernExpander1
             // 
+            this.modernExpander1.ActionCancelText = "esdfbg";
+            this.modernExpander1.ActionSaveText = "esrdg";
             this.modernExpander1.BackColor = System.Drawing.Color.Transparent;
             this.modernExpander1.Controls.Add(this.tableLayoutPanel1);
             this.modernExpander1.Controls.Add(this.pictureBox1);
@@ -138,7 +140,7 @@
             this.modernExpander1.Font = new System.Drawing.Font("Segoe UI", 10F);
             this.modernExpander1.Location = new System.Drawing.Point(504, 24);
             this.modernExpander1.Name = "modernExpander1";
-            this.modernExpander1.Padding = new System.Windows.Forms.Padding(2, 47, 2, 2);
+            this.modernExpander1.Padding = new System.Windows.Forms.Padding(2, 47, 2, 55);
             this.modernExpander1.PrimaryText = "jkhcgf";
             this.modernExpander1.SecondaryText = "xdfcgvbhn";
             this.modernExpander1.Size = new System.Drawing.Size(696, 633);

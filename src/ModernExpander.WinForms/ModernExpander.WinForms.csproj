@@ -1,57 +1,66 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
-	<PropertyGroup>
-		<TargetFrameworks>net472;net48;net6.0-windows;net8.0-windows</TargetFrameworks>
-		<UseWindowsForms>true</UseWindowsForms>
+  <PropertyGroup>
+    <TargetFrameworks>net472;net48;net6.0-windows;net8.0-windows</TargetFrameworks>
+    <UseWindowsForms>true</UseWindowsForms>
 
-		<ImplicitUsings>disable</ImplicitUsings>
-		<Nullable>disable</Nullable>
-		<LangVersion>latest</LangVersion>
-		<RootNamespace>Podargus.UI.Controls.WinForms.ModernExpander</RootNamespace>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <LangVersion>latest</LangVersion>
 
-		<Version>1.0.0</Version>
-		<AssemblyVersion>1.0.0.0</AssemblyVersion>
-		<FileVersion>1.0.0.0</FileVersion>
-		<PackageVersion>1.0.0</PackageVersion>
+    <RootNamespace>Podargus.UI.Controls.WinForms.ModernExpander</RootNamespace>
+    <AssemblyName>Podargus.ModernExpander.WinForms</AssemblyName>
 
-		<PackageId>Podargus.ModernExpander.WinForms</PackageId>
-		<Title>Podargus.ModernExpander.WinForms - Hardware-Accelerated Collapsible Panel</Title>
-		<Authors>Podargus</Authors>
-		<Company>Podargus</Company>
-		<Copyright>Copyright © 2026 Podargus. All rights reserved.</Copyright>
+    <Version>1.0.0</Version>
+    <AssemblyVersion>1.0.0.0</AssemblyVersion>
+    <FileVersion>1.0.0.0</FileVersion>
 
-		<Description>ModernExpander.WinForms provides a hardware-accelerated, fully animated collapsible panel for Windows Forms. Organize complex UIs with sleek expanding regions. Features smooth 60 FPS height transitions, mathematically rotating chevron icons, primary and secondary header text, native Dark Mode, and 5 premium design styles. Fully supports Visual Studio ParentControlDesigner for drag-and-drop child control hosting.</Description>
+    <PackageId>Podargus.ModernExpander.WinForms</PackageId>
+    <Title>WinForms Expander &amp; Accordion Control — 60 FPS Animated Collapsible Panel</Title>
+    <Authors>Podargus</Authors>
+    <Company>Podargus</Company>
+    <Owners>Podargus</Owners>
+    <Copyright>Copyright © 2025 Podargus. All rights reserved.</Copyright>
+    <RequireLicenseAcceptance>false</RequireLicenseAcceptance>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
 
-		<PackageTags>WinForms;WindowsForms;Windows-Forms;Expander;Accordion;Collapsible-Panel;Expandable-Panel;Panel;Container;Animated-Panel;Dark-Mode;GDI+;WinForms-UI;CSharp;DotNet;UI-Control;Custom-Control;Desktop;Modern-UI;Fluent-Design;Dashboard</PackageTags>
+    <Description>A fully animated Expander (collapsible accordion panel) for Windows Forms with smooth 60 FPS height transitions, a rotating anti-aliased chevron and dual-text headers. Includes native Dark and Light themes, 6 design styles (DashboardPremium, FluentGlass, MaterialFlat, SoftNeumorphic, Cyberpunk, Custom) with a complete custom color palette, brand AccentColor, adjustable AnimationDuration and keyboard toggling. Drag-and-drop child controls directly in the Visual Studio Designer via ParentControlDesigner. Zero external dependencies — pure GDI+ and WinForms. Targets .NET Framework 4.7.2/4.8 and .NET 6/8 (Windows).</Description>
 
-		<PackageLicenseExpression>MIT</PackageLicenseExpression>
-		<!--<PackageReadmeFile>README.md</PackageReadmeFile>
-		<PackageIcon>icon.png</PackageIcon>-->
-		<RepositoryType>git</RepositoryType>
-		<RepositoryUrl>https://github.com/PodargusTech/Podargus.UI.Controls</RepositoryUrl>
-		<PackageProjectUrl>https://github.com/PodargusTech/Podargus.UI.Controls</PackageProjectUrl>
+    <PackageTags>WinForms;WindowsForms;Expander;Accordion;Collapsible-Panel;Expandable-Panel;Animated-Panel;Sidebar;Settings-Panel;Dark-Mode;Neumorphic;Cyberpunk;Fluent;GDI+;WinForms-UI;CSharp;DotNet;UI-Control;Custom-Control;Desktop;Modern-UI;Dashboard</PackageTags>
 
-		<PackageReleaseNotes>
-			v1.0.0 Initial Stable Release:
-			- Launched ModernExpander featuring 60 FPS smooth height expansion and chevron rotation animations.
-			- Implemented System.Windows.Forms.Design.ParentControlDesigner for native Visual Studio drag-and-drop child hosting.
-			- Added dual-text headers (Primary Heading + Secondary Description) with dynamic contrast handling.
-			- Integrated Podargus 2-Theme (Dark/Light) and 5-Style matrix.
-		</PackageReleaseNotes>
+    <PackageReleaseNotes>
+      v1.0.0 Initial Stable Release:
+      - 60 FPS ease-out height expansion with a synchronized rotating chevron.
+      - Dual-text headers (Primary + Secondary) with electric cyan hover glow.
+      - ThemeMode (Dark/Light) x 6 styles, including a fully customizable Custom palette.
+      - AccentColor branding (#00F0FF) and AnimationDuration (50-2000 ms).
+      - Keyboard support: Space/Enter toggling with accessible role.
+      - ParentControlDesigner drag-and-drop child hosting in Visual Studio.
+      - Flicker-free: WS_EX_COMPOSITED | WS_CLIPCHILDREN + single-pass rendering.
+    </PackageReleaseNotes>
 
-		<GeneratePackageOnBuild>true</GeneratePackageOnBuild>
-		<IncludeSymbols>true</IncludeSymbols>
-		<SymbolPackageFormat>snupkg</SymbolPackageFormat>
-	</PropertyGroup>
+    <PackageIcon>icon.png</PackageIcon>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
 
-	<ItemGroup>
-		<!-- Required for ParentControlDesigner support -->
-		<Reference Include="System.Design" />
-	</ItemGroup>
+    <RepositoryType>git</RepositoryType>
+    <RepositoryUrl>https://github.com/PodargusTech/Podargus.UI.Controls</RepositoryUrl>
+    <PackageProjectUrl>https://github.com/PodargusTech/Podargus.UI.Controls</PackageProjectUrl>
+    <PublishRepositoryUrl>true</PublishRepositoryUrl>
 
-	<!--<ItemGroup>
-		<None Include="README.md" Pack="true" PackagePath="\" />
-		<None Include="icon.png" Pack="true" PackagePath="\" />
-	</ItemGroup>-->
+    <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
+    <IncludeSymbols>true</IncludeSymbols>
+    <SymbolPackageFormat>snupkg</SymbolPackageFormat>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
 
-</Project>
+  <!-- No System.Design reference required: the [Designer(...)] attribute is string-based
+       and resolved by Visual Studio at design time from the consuming project.
+       Omitting it keeps the net6.0/net8.0 builds warning-free. -->
+
+  <ItemGroup>
+    <None Include="README.md" Pack="true" PackagePath="\" />
+    <None Include="icon.png" Pack="true" PackagePath="\" />
+  </ItemGroup>
+
+</Project>	
+

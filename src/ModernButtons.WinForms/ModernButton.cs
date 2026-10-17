@@ -33,13 +33,16 @@ namespace Podargus.UI.Controls.WinForms.ModernButtons
     public partial class ModernButton : Button
     {
         private ThemeMode _themeMode = ThemeMode.Dark;
-        private ButtonDesignStyle _colorStyle = ButtonDesignStyle.DashboardPremium; // Renamed from _controlStyle
-        private ButtonAppearanceStyle _shapeStyle = ButtonAppearanceStyle.Standard; // The new Structural Style
+        private ButtonDesignStyle _colorStyle = ButtonDesignStyle.DashboardPremium;
+        private ButtonAppearanceStyle _shapeStyle = ButtonAppearanceStyle.Standard;
 
         private bool _isPrimary = true;
         private bool _isHovered = false;
         private bool _isPressed = false;
+
+        // Global Shape & Outline Variables
         private int _borderRadius = 6;
+        private float _borderWidth = 1.5f;
 
         // Custom Color Overrides - Extreme Configuration Variables
         private Color _customPrimaryColor = Color.DodgerBlue;
@@ -55,7 +58,6 @@ namespace Podargus.UI.Controls.WinForms.ModernButtons
         private Color _customBorderColor = Color.DodgerBlue;
         private Color _customHoverBorderColor = Color.RoyalBlue;
         private Color _customPressedBorderColor = Color.DarkBlue;
-        private float _customBorderWidth = 1.5f;
 
         public ModernButton()
         {
@@ -92,7 +94,13 @@ namespace Podargus.UI.Controls.WinForms.ModernButtons
 
         [Category("Modern Appearance")]
         [DefaultValue(6)]
+        [Description("The corner rounding radius. Applies universally to applicable shapes.")]
         public int BorderRadius { get => _borderRadius; set { _borderRadius = value; Invalidate(); } }
+
+        [Category("Modern Appearance")]
+        [DefaultValue(1.5f)]
+        [Description("The thickness of the button's border. Applies to all styles unconditionally.")]
+        public float BorderWidth { get => _borderWidth; set { _borderWidth = value; Invalidate(); } }
 
         #endregion
 
@@ -122,9 +130,6 @@ namespace Podargus.UI.Controls.WinForms.ModernButtons
         public Color CustomHoverBorderColor { get => _customHoverBorderColor; set { _customHoverBorderColor = value; Invalidate(); } }
         [Category("Modern Custom Borders")]
         public Color CustomPressedBorderColor { get => _customPressedBorderColor; set { _customPressedBorderColor = value; Invalidate(); } }
-        [Category("Modern Custom Borders")]
-        [DefaultValue(1.5f)]
-        public float CustomBorderWidth { get => _customBorderWidth; set { _customBorderWidth = value; Invalidate(); } }
 
         #endregion
 
@@ -206,7 +211,7 @@ namespace Podargus.UI.Controls.WinForms.ModernButtons
             }
 
             // 2. DRAW BACKGROUND & BORDERS
-            float bWidth = (_colorStyle == ButtonDesignStyle.Custom) ? _customBorderWidth : 1.5f;
+            float bWidth = _borderWidth; // Applied unconditionally now
 
             using (GraphicsPath path = GetButtonPath(rect))
             {
@@ -214,7 +219,7 @@ namespace Podargus.UI.Controls.WinForms.ModernButtons
                 {
                     Color ulColor = _isHovered ? ControlPaint.Light(baseColor) : baseColor;
                     if (_isPressed) ulColor = ControlPaint.Dark(baseColor);
-                    int thickness = _isHovered ? 4 : 2;
+                    float thickness = _isHovered ? Math.Max(4f, bWidth * 2) : Math.Max(2f, bWidth);
                     using (Pen ulPen = new Pen(ulColor, thickness))
                         g.DrawLine(ulPen, rect.X, rect.Bottom - thickness, rect.Right, rect.Bottom - thickness);
                 }
@@ -227,9 +232,15 @@ namespace Podargus.UI.Controls.WinForms.ModernButtons
                             using (SolidBrush bgBrush = new SolidBrush(bgColor)) g.FillPath(bgBrush, path);
 
                         // Outline logic
-                        if ((_colorStyle == ButtonDesignStyle.Custom && bWidth > 0) || (isGhost && !_isHovered && !_isPressed && this.Enabled))
+                        float activeBorderWidth = bWidth;
+
+                        // Ensure ghost buttons are always visible if BorderWidth is set to 0
+                        if (isGhost && !_isHovered && !_isPressed && this.Enabled && activeBorderWidth <= 0)
+                            activeBorderWidth = 1.5f;
+
+                        if (activeBorderWidth > 0)
                         {
-                            using (Pen borderPen = new Pen(borderColor, isGhost ? 2f : bWidth))
+                            using (Pen borderPen = new Pen(borderColor, activeBorderWidth))
                                 g.DrawPath(borderPen, path);
                         }
 
@@ -252,6 +263,7 @@ namespace Podargus.UI.Controls.WinForms.ModernButtons
                     }
                     else
                     {
+                        // Secondary Button (Outline Mode)
                         using (SolidBrush bgBrush = new SolidBrush(Color.FromArgb(15, bgColor))) g.FillPath(bgBrush, path);
                         if (bWidth > 0) using (Pen borderPen = new Pen(borderColor, bWidth)) g.DrawPath(borderPen, path);
                     }
@@ -296,13 +308,14 @@ namespace Podargus.UI.Controls.WinForms.ModernButtons
             GraphicsPath path = new GraphicsPath();
             if (rect.Width <= 0 || rect.Height <= 0) return path;
 
+            // Applies unconditionally to all eligible shapes now
             int r = Math.Max(0, Math.Min(_borderRadius, Math.Min(rect.Width, rect.Height) / 2));
             int c = 12; // Cut radius for specialized shapes
 
             switch (_shapeStyle)
             {
                 case ButtonAppearanceStyle.Pill:
-                    r = rect.Height / 2;
+                    r = rect.Height / 2; // Pill overrides radius naturally
                     path.AddArc(rect.X, rect.Y, r * 2, r * 2, 90, 180);
                     path.AddArc(rect.Right - r * 2, rect.Y, r * 2, r * 2, 270, 180);
                     path.CloseFigure();
@@ -352,7 +365,6 @@ namespace Podargus.UI.Controls.WinForms.ModernButtons
                 case ButtonAppearanceStyle.Ghost:
                 case ButtonAppearanceStyle.Elevated3D:
                 default:
-                    if (_colorStyle == ButtonDesignStyle.Cyberpunk) r = 0; // Legacy override
                     if (r <= 0) { path.AddRectangle(rect); return path; }
                     path.AddArc(rect.X, rect.Y, r * 2, r * 2, 180, 90);
                     path.AddArc(rect.Right - r * 2, rect.Y, r * 2, r * 2, 270, 90);

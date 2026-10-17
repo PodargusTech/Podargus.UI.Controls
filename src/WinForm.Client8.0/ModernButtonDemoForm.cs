@@ -524,7 +524,8 @@ namespace WinForm.Client8._0
                 Text = "Generate Random Brand Color",
                 Location = new Point(20, 50),
                 Size = new Size(350, 45),
-                Style = ButtonDesignStyle.Custom, // LOCK to custom mode
+                //Style = ButtonDesignStyle.Custom, // LOCK to custom mode
+                //ColorStyle = ButtonDesignStyle.Custom, // LOCK to custom mode
                 CustomPrimaryColor = Color.Crimson,
                 CustomHoverColor = ControlPaint.Light(Color.Crimson, 0.15f),
                 CustomPressedColor = ControlPaint.Dark(Color.Crimson, 0.1f)
@@ -594,8 +595,8 @@ namespace WinForm.Client8._0
             var style = (ButtonDesignStyle)Enum.Parse(typeof(ButtonDesignStyle), cmbStyle.SelectedItem.ToString());
 
             // 1. Update Buttons
-            btnDeploy.Theme = themeMode; btnDeploy.Style = style;
-            btnCancel.Theme = themeMode; btnCancel.Style = style;
+            //btnDeploy.Theme = themeMode; btnDeploy.Style = style;
+            //btnCancel.Theme = themeMode; btnCancel.Style = style;
 
             // 2. Sync the TrackBar Theme
             tbRadius.Theme = themeMode == ThemeMode.Dark ? Themes.DarkMode : Themes.LightMode;

@@ -7,16 +7,34 @@ using System.Drawing.Drawing2D;
 using System.Drawing.Text;
 using System.Windows.Forms;
 
+namespace Podargus.UI.Controls.WinForms.ModernButtons.Enums
+{
+    public enum ButtonAppearanceStyle
+    {
+        Standard,
+        Pill,
+        Leaf,
+        CutCorners,
+        Hexagon,
+        TearDrop,
+        Trapezoid,
+        Underline,
+        Ghost,
+        Elevated3D
+    }
+}
+
 namespace Podargus.UI.Controls.WinForms.ModernButtons
 {
     [DebuggerStepThrough]
     [ToolboxItem(true)]
     [DefaultEvent("Click")]
-    [Description("A hardware-accelerated modern button with hover states, vector rendering, and full image relations.")]
+    [Description("A hardware-accelerated modern button with 10 unique structural styles and extreme state configuration.")]
     public partial class ModernButton : Button
     {
         private ThemeMode _themeMode = ThemeMode.Dark;
-        private ButtonDesignStyle _controlStyle = ButtonDesignStyle.DashboardPremium;
+        private ButtonDesignStyle _colorStyle = ButtonDesignStyle.DashboardPremium; // Renamed from _controlStyle
+        private ButtonAppearanceStyle _shapeStyle = ButtonAppearanceStyle.Standard; // The new Structural Style
 
         private bool _isPrimary = true;
         private bool _isHovered = false;
@@ -59,8 +77,13 @@ namespace Podargus.UI.Controls.WinForms.ModernButtons
 
         [Category("Modern Appearance")]
         [DefaultValue(ButtonDesignStyle.DashboardPremium)]
-        [Description("Set to 'Custom' to unlock full manual color overrides for every state.")]
-        public ButtonDesignStyle Style { get => _controlStyle; set { _controlStyle = value; Invalidate(); } }
+        [Description("The color palette to use. Set to 'Custom' to unlock full manual color overrides.")]
+        public ButtonDesignStyle ColorStyle { get => _colorStyle; set { _colorStyle = value; Invalidate(); } }
+
+        [Category("Modern Appearance")]
+        [DefaultValue(ButtonAppearanceStyle.Standard)]
+        [Description("The physical shape, layout, and appearance behavior of the button.")]
+        public ButtonAppearanceStyle Style { get => _shapeStyle; set { _shapeStyle = value; Invalidate(); } }
 
         [Category("Modern Appearance")]
         [DefaultValue(true)]
@@ -123,21 +146,21 @@ namespace Podargus.UI.Controls.WinForms.ModernButtons
             g.Clear(Parent?.BackColor ?? Color.Transparent);
 
             Rectangle rect = new Rectangle(1, 1, Width - 3, Height - 3);
-            int radius = _controlStyle == ButtonDesignStyle.Cyberpunk ? 0 : _borderRadius;
 
             Color baseColor = _isPrimary ? GetAccentColor() : GetSecondaryColor();
             Color bgColor = baseColor;
-            Color textColor = _isPrimary || _controlStyle == ButtonDesignStyle.Cyberpunk ? Color.White : GetSecondaryTextColor();
+            Color textColor = _isPrimary || _colorStyle == ButtonDesignStyle.Cyberpunk ? Color.White : GetSecondaryTextColor();
             Color borderColor = baseColor;
+
+            bool isGhost = (_shapeStyle == ButtonAppearanceStyle.Ghost);
+            bool isUnderline = (_shapeStyle == ButtonAppearanceStyle.Underline);
 
             // 1. RESOLVE STATE COLORS (Normal, Hover, Pressed, Disabled)
             if (!this.Enabled)
             {
-                if (_controlStyle == ButtonDesignStyle.Custom)
+                if (_colorStyle == ButtonDesignStyle.Custom)
                 {
-                    bgColor = _customDisabledColor;
-                    textColor = _customDisabledTextColor;
-                    borderColor = _customDisabledColor;
+                    bgColor = _customDisabledColor; textColor = _customDisabledTextColor; borderColor = _customDisabledColor;
                 }
                 else
                 {
@@ -148,7 +171,7 @@ namespace Podargus.UI.Controls.WinForms.ModernButtons
             }
             else
             {
-                if (_controlStyle == ButtonDesignStyle.Custom)
+                if (_colorStyle == ButtonDesignStyle.Custom)
                 {
                     if (_isPressed) { bgColor = _customPressedColor; textColor = _customPressedTextColor; borderColor = _customPressedBorderColor; }
                     else if (_isHovered) { bgColor = _customHoverColor; textColor = _customHoverTextColor; borderColor = _customHoverBorderColor; }
@@ -156,45 +179,81 @@ namespace Podargus.UI.Controls.WinForms.ModernButtons
                 }
                 else
                 {
-                    if (_isPressed) bgColor = ControlPaint.Dark(baseColor, 0.1f);
-                    else if (_isHovered) bgColor = ControlPaint.Light(baseColor, 0.15f);
-                    borderColor = bgColor;
+                    if (isGhost)
+                    {
+                        if (_isPressed) { bgColor = ControlPaint.Dark(baseColor, 0.1f); textColor = Color.White; }
+                        else if (_isHovered) { bgColor = ControlPaint.Light(baseColor, 0.15f); textColor = Color.White; }
+                        else { bgColor = Color.Transparent; textColor = baseColor; borderColor = baseColor; }
+                    }
+                    else if (isUnderline)
+                    {
+                        bgColor = Color.Transparent;
+                        textColor = _isHovered ? ControlPaint.Light(baseColor) : (_themeMode == ThemeMode.Light ? Color.Black : Color.White);
+                    }
+                    else
+                    {
+                        if (_isPressed) bgColor = ControlPaint.Dark(baseColor, 0.1f);
+                        else if (_isHovered) bgColor = ControlPaint.Light(baseColor, 0.15f);
+                    }
+                }
+
+                // Force transparent backgrounds on specific styles when not interacted with in Custom mode
+                if (_colorStyle == ButtonDesignStyle.Custom)
+                {
+                    if (isGhost && !_isPressed && !_isHovered) bgColor = Color.Transparent;
+                    if (isUnderline) bgColor = Color.Transparent;
                 }
             }
 
             // 2. DRAW BACKGROUND & BORDERS
-            float bWidth = (_controlStyle == ButtonDesignStyle.Custom) ? _customBorderWidth : 1.5f;
+            float bWidth = (_colorStyle == ButtonDesignStyle.Custom) ? _customBorderWidth : 1.5f;
 
-            using (GraphicsPath path = GetRoundedPath(rect, radius))
+            using (GraphicsPath path = GetButtonPath(rect))
             {
-                if (_isPrimary)
+                if (isUnderline)
                 {
-                    using (SolidBrush bgBrush = new SolidBrush(bgColor))
-                        g.FillPath(bgBrush, path);
-
-                    // Add Custom Outline on Primary if user forces a Custom border width > 0
-                    if (_controlStyle == ButtonDesignStyle.Custom && bWidth > 0)
-                    {
-                        using (Pen borderPen = new Pen(borderColor, bWidth))
-                            g.DrawPath(borderPen, path);
-                    }
-
-                    if (_isHovered && this.Enabled && _controlStyle == ButtonDesignStyle.Cyberpunk)
-                    {
-                        using (Pen glowPen = new Pen(Color.FromArgb(80, bgColor), 4))
-                            g.DrawPath(glowPen, path);
-                    }
+                    Color ulColor = _isHovered ? ControlPaint.Light(baseColor) : baseColor;
+                    if (_isPressed) ulColor = ControlPaint.Dark(baseColor);
+                    int thickness = _isHovered ? 4 : 2;
+                    using (Pen ulPen = new Pen(ulColor, thickness))
+                        g.DrawLine(ulPen, rect.X, rect.Bottom - thickness, rect.Right, rect.Bottom - thickness);
                 }
                 else
                 {
-                    // Secondary Button (Outline Style)
-                    using (SolidBrush bgBrush = new SolidBrush(Color.FromArgb(15, bgColor)))
-                        g.FillPath(bgBrush, path);
-
-                    if (bWidth > 0)
+                    if (_isPrimary || isGhost)
                     {
-                        using (Pen borderPen = new Pen(borderColor, bWidth))
-                            g.DrawPath(borderPen, path);
+                        // Fill
+                        if (bgColor != Color.Transparent)
+                            using (SolidBrush bgBrush = new SolidBrush(bgColor)) g.FillPath(bgBrush, path);
+
+                        // Outline logic
+                        if ((_colorStyle == ButtonDesignStyle.Custom && bWidth > 0) || (isGhost && !_isHovered && !_isPressed && this.Enabled))
+                        {
+                            using (Pen borderPen = new Pen(borderColor, isGhost ? 2f : bWidth))
+                                g.DrawPath(borderPen, path);
+                        }
+
+                        // 3D Elevated Highlights
+                        if (_shapeStyle == ButtonAppearanceStyle.Elevated3D && this.Enabled && bgColor != Color.Transparent)
+                        {
+                            using (Pen lightPen = new Pen(Color.FromArgb(90, Color.White), 2f))
+                            using (Pen darkPen = new Pen(Color.FromArgb(90, Color.Black), 2f))
+                            {
+                                g.DrawLine(lightPen, rect.X + 2, rect.Bottom - 2, rect.X + 2, rect.Y + 2); // Left
+                                g.DrawLine(lightPen, rect.X + 2, rect.Y + 2, rect.Right - 2, rect.Y + 2);  // Top
+                                g.DrawLine(darkPen, rect.Right - 2, rect.Y + 2, rect.Right - 2, rect.Bottom - 2); // Right
+                                g.DrawLine(darkPen, rect.Right - 2, rect.Bottom - 2, rect.X + 2, rect.Bottom - 2); // Bottom
+                            }
+                        }
+
+                        // Cyberpunk Color Style glow
+                        if (_isHovered && this.Enabled && _colorStyle == ButtonDesignStyle.Cyberpunk)
+                            using (Pen glowPen = new Pen(Color.FromArgb(80, bgColor), 4)) g.DrawPath(glowPen, path);
+                    }
+                    else
+                    {
+                        using (SolidBrush bgBrush = new SolidBrush(Color.FromArgb(15, bgColor))) g.FillPath(bgBrush, path);
+                        if (bWidth > 0) using (Pen borderPen = new Pen(borderColor, bWidth)) g.DrawPath(borderPen, path);
                     }
                 }
             }
@@ -202,36 +261,110 @@ namespace Podargus.UI.Controls.WinForms.ModernButtons
             // 3. TEXTIMAGERELATION LAYOUT ENGINE
             CalculateImageAndTextBounds(g, rect, out Rectangle imgRect, out Rectangle textRect);
 
-            // Apply slight push down on press
+            // Apply push down on press (Elevated 3D gets a deeper push for realism)
             if (_isPressed && this.Enabled)
             {
-                imgRect.Y += 1;
-                textRect.Y += 1;
+                int pushOffset = (_shapeStyle == ButtonAppearanceStyle.Elevated3D) ? 2 : 1;
+                imgRect.Y += pushOffset;
+                textRect.Y += pushOffset;
             }
 
             // 4. DRAW IMAGE
             if (this.Image != null)
             {
-                if (!this.Enabled)
-                    ControlPaint.DrawImageDisabled(g, this.Image, imgRect.X, imgRect.Y, bgColor);
-                else
-                    g.DrawImage(this.Image, imgRect);
+                if (!this.Enabled) ControlPaint.DrawImageDisabled(g, this.Image, imgRect.X, imgRect.Y, bgColor);
+                else g.DrawImage(this.Image, imgRect);
             }
 
             // 5. DRAW TEXT
             using (SolidBrush textBrush = new SolidBrush(textColor))
             using (StringFormat sf = GetStringFormat(this.TextAlign))
             {
-                // If it's not overlaid, force text to perfectly center within its assigned block space
                 if (this.TextImageRelation != TextImageRelation.Overlay && this.Image != null)
                 {
                     sf.Alignment = StringAlignment.Center;
                     sf.LineAlignment = StringAlignment.Center;
                 }
-
                 g.DrawString(this.Text, this.Font, textBrush, textRect, sf);
             }
         }
+
+        #region GEOMETRY ENGINE (10 UNIQUE SHAPES)
+
+        private GraphicsPath GetButtonPath(Rectangle rect)
+        {
+            GraphicsPath path = new GraphicsPath();
+            if (rect.Width <= 0 || rect.Height <= 0) return path;
+
+            int r = Math.Max(0, Math.Min(_borderRadius, Math.Min(rect.Width, rect.Height) / 2));
+            int c = 12; // Cut radius for specialized shapes
+
+            switch (_shapeStyle)
+            {
+                case ButtonAppearanceStyle.Pill:
+                    r = rect.Height / 2;
+                    path.AddArc(rect.X, rect.Y, r * 2, r * 2, 90, 180);
+                    path.AddArc(rect.Right - r * 2, rect.Y, r * 2, r * 2, 270, 180);
+                    path.CloseFigure();
+                    break;
+                case ButtonAppearanceStyle.Leaf:
+                    if (r == 0) r = 12;
+                    path.AddArc(rect.X, rect.Y, r * 2, r * 2, 180, 90);
+                    path.AddLine(rect.X + r, rect.Y, rect.Right, rect.Y);
+                    path.AddArc(rect.Right - r * 2, rect.Bottom - r * 2, r * 2, r * 2, 0, 90);
+                    path.AddLine(rect.Right - r, rect.Bottom, rect.X, rect.Bottom);
+                    path.CloseFigure();
+                    break;
+                case ButtonAppearanceStyle.CutCorners:
+                    path.AddPolygon(new Point[] {
+                        new Point(rect.X + c, rect.Y), new Point(rect.Right - c, rect.Y),
+                        new Point(rect.Right, rect.Y + c), new Point(rect.Right, rect.Bottom - c),
+                        new Point(rect.Right - c, rect.Bottom), new Point(rect.X + c, rect.Bottom),
+                        new Point(rect.X, rect.Bottom - c), new Point(rect.X, rect.Y + c)
+                    });
+                    break;
+                case ButtonAppearanceStyle.Hexagon:
+                    c = rect.Height / 3;
+                    path.AddPolygon(new Point[] {
+                        new Point(rect.X + c, rect.Y), new Point(rect.Right - c, rect.Y),
+                        new Point(rect.Right, rect.Y + (rect.Height/2)),
+                        new Point(rect.Right - c, rect.Bottom), new Point(rect.X + c, rect.Bottom),
+                        new Point(rect.X, rect.Y + (rect.Height/2))
+                    });
+                    break;
+                case ButtonAppearanceStyle.TearDrop:
+                    if (r == 0) r = 14;
+                    path.AddLine(rect.X, rect.Y, rect.Right - r, rect.Y);
+                    path.AddArc(rect.Right - r * 2, rect.Y, r * 2, r * 2, 270, 90);
+                    path.AddArc(rect.Right - r * 2, rect.Bottom - r * 2, r * 2, r * 2, 0, 90);
+                    path.AddArc(rect.X, rect.Bottom - r * 2, r * 2, r * 2, 90, 90);
+                    path.CloseFigure();
+                    break;
+                case ButtonAppearanceStyle.Trapezoid:
+                    int slant = rect.Height / 3;
+                    path.AddPolygon(new Point[] {
+                        new Point(rect.X + slant, rect.Y), new Point(rect.Right - slant, rect.Y),
+                        new Point(rect.Right, rect.Bottom), new Point(rect.X, rect.Bottom)
+                    });
+                    break;
+                case ButtonAppearanceStyle.Standard:
+                case ButtonAppearanceStyle.Underline:
+                case ButtonAppearanceStyle.Ghost:
+                case ButtonAppearanceStyle.Elevated3D:
+                default:
+                    if (_colorStyle == ButtonDesignStyle.Cyberpunk) r = 0; // Legacy override
+                    if (r <= 0) { path.AddRectangle(rect); return path; }
+                    path.AddArc(rect.X, rect.Y, r * 2, r * 2, 180, 90);
+                    path.AddArc(rect.Right - r * 2, rect.Y, r * 2, r * 2, 270, 90);
+                    path.AddArc(rect.Right - r * 2, rect.Bottom - r * 2, r * 2, r * 2, 0, 90);
+                    path.AddArc(rect.X, rect.Bottom - r * 2, r * 2, r * 2, 90, 90);
+                    path.CloseFigure();
+                    break;
+            }
+            return path;
+        }
+
+        #endregion
 
         #region LAYOUT CALCULATORS
 
@@ -247,7 +380,7 @@ namespace Podargus.UI.Controls.WinForms.ModernButtons
             Size imgSize = this.Image.Size;
             SizeF measuredSize = g.MeasureString(this.Text, this.Font);
             Size txtSize = new Size((int)Math.Ceiling(measuredSize.Width), (int)Math.Ceiling(measuredSize.Height));
-            int spacing = 6; // Spacing between Image and Text
+            int spacing = 6;
 
             if (this.TextImageRelation == TextImageRelation.Overlay || string.IsNullOrEmpty(this.Text))
             {
@@ -256,7 +389,6 @@ namespace Podargus.UI.Controls.WinForms.ModernButtons
                 return;
             }
 
-            // Calculate Combined Size for non-overlay relations
             Size combinedSize = Size.Empty;
             switch (this.TextImageRelation)
             {
@@ -270,10 +402,8 @@ namespace Podargus.UI.Controls.WinForms.ModernButtons
                     break;
             }
 
-            // Figure out exactly where to place the combined block based on TextAlign
             Rectangle combinedRect = AlignRectangle(rect, combinedSize, this.TextAlign);
 
-            // Split the block based on the layout rule
             switch (this.TextImageRelation)
             {
                 case TextImageRelation.ImageBeforeText:
@@ -303,15 +433,11 @@ namespace Podargus.UI.Controls.WinForms.ModernButtons
         {
             int x = container.X, y = container.Y;
 
-            if (alignment == ContentAlignment.TopCenter || alignment == ContentAlignment.MiddleCenter || alignment == ContentAlignment.BottomCenter)
-                x += (container.Width - item.Width) / 2;
-            else if (alignment == ContentAlignment.TopRight || alignment == ContentAlignment.MiddleRight || alignment == ContentAlignment.BottomRight)
-                x += container.Width - item.Width;
+            if (alignment == ContentAlignment.TopCenter || alignment == ContentAlignment.MiddleCenter || alignment == ContentAlignment.BottomCenter) x += (container.Width - item.Width) / 2;
+            else if (alignment == ContentAlignment.TopRight || alignment == ContentAlignment.MiddleRight || alignment == ContentAlignment.BottomRight) x += container.Width - item.Width;
 
-            if (alignment == ContentAlignment.MiddleLeft || alignment == ContentAlignment.MiddleCenter || alignment == ContentAlignment.MiddleRight)
-                y += (container.Height - item.Height) / 2;
-            else if (alignment == ContentAlignment.BottomLeft || alignment == ContentAlignment.BottomCenter || alignment == ContentAlignment.BottomRight)
-                y += container.Height - item.Height;
+            if (alignment == ContentAlignment.MiddleLeft || alignment == ContentAlignment.MiddleCenter || alignment == ContentAlignment.MiddleRight) y += (container.Height - item.Height) / 2;
+            else if (alignment == ContentAlignment.BottomLeft || alignment == ContentAlignment.BottomCenter || alignment == ContentAlignment.BottomRight) y += container.Height - item.Height;
 
             return new Rectangle(x, y, item.Width, item.Height);
         }
@@ -336,13 +462,11 @@ namespace Podargus.UI.Controls.WinForms.ModernButtons
 
         #endregion
 
-        #region COLORS & GEOMETRY
+        #region COLORS LOOKUP
 
-        private Color GetAccentColor() { switch (_controlStyle) { case ButtonDesignStyle.Custom: return _customPrimaryColor; case ButtonDesignStyle.DashboardPremium: return Color.FromArgb(0, 120, 212); case ButtonDesignStyle.FluentGlass: return Color.FromArgb(0, 180, 255); case ButtonDesignStyle.MaterialFlat: return Color.FromArgb(98, 0, 238); case ButtonDesignStyle.SoftNeumorphic: return Color.FromArgb(255, 87, 51); case ButtonDesignStyle.Cyberpunk: return Color.FromArgb(0, 255, 204); default: return Color.Blue; } }
-        private Color GetSecondaryColor() { if (_controlStyle == ButtonDesignStyle.Custom) return _customPrimaryColor; return _themeMode == ThemeMode.Light ? Color.FromArgb(180, 185, 195) : Color.FromArgb(70, 75, 85); }
+        private Color GetAccentColor() { switch (_colorStyle) { case ButtonDesignStyle.Custom: return _customPrimaryColor; case ButtonDesignStyle.DashboardPremium: return Color.FromArgb(0, 120, 212); case ButtonDesignStyle.FluentGlass: return Color.FromArgb(0, 180, 255); case ButtonDesignStyle.MaterialFlat: return Color.FromArgb(98, 0, 238); case ButtonDesignStyle.SoftNeumorphic: return Color.FromArgb(255, 87, 51); case ButtonDesignStyle.Cyberpunk: return Color.FromArgb(0, 255, 204); default: return Color.Blue; } }
+        private Color GetSecondaryColor() { if (_colorStyle == ButtonDesignStyle.Custom) return _customPrimaryColor; return _themeMode == ThemeMode.Light ? Color.FromArgb(180, 185, 195) : Color.FromArgb(70, 75, 85); }
         private Color GetSecondaryTextColor() { return _themeMode == ThemeMode.Light ? Color.FromArgb(40, 40, 40) : Color.FromArgb(230, 230, 230); }
-
-        private GraphicsPath GetRoundedPath(Rectangle rect, int radius) { GraphicsPath path = new GraphicsPath(); if (rect.Width <= 0 || rect.Height <= 0) return path; int r = Math.Max(0, Math.Min(radius, Math.Min(rect.Width, rect.Height) / 2)); if (r <= 0) { path.AddRectangle(rect); return path; } path.AddArc(rect.X, rect.Y, r * 2, r * 2, 180, 90); path.AddArc(rect.Right - r * 2, rect.Y, r * 2, r * 2, 270, 90); path.AddArc(rect.Right - r * 2, rect.Bottom - r * 2, r * 2, r * 2, 0, 90); path.AddArc(rect.X, rect.Bottom - r * 2, r * 2, r * 2, 90, 90); path.CloseFigure(); return path; }
 
         #endregion
     }

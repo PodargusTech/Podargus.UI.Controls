@@ -300,11 +300,11 @@ namespace WinForm.Client8._0
                 ExpandedHeight = 220,
                 IsExpanded = true,
                 Margin = new Padding(0, 0, 0, 15),
-                ShowActionFooter = true,
-                ActionSaveText = "Apply Changes",
-                CollapseOnSave = true
+                //ShowActionFooter = true,
+                //ActionSaveText = "Apply Changes",
+                //CollapseOnSave = true
             };
-            expAccount.SaveClicked += (s, e) => MessageBox.Show("Settings Applied successfully!");
+            //expAccount.SaveClicked += (s, e) => MessageBox.Show("Settings Applied successfully!");
             AddDummyContent(expAccount, "Username:", "coxripmizo", "Email Address:", "podargus.tech@gmail.com");
             pnlAccordion.Controls.Add(expAccount);
 
@@ -317,11 +317,11 @@ namespace WinForm.Client8._0
                 ExpandedHeight = 220,
                 IsExpanded = false,
                 Margin = new Padding(0, 0, 0, 15),
-                ShowActionFooter = true,
-                ActionSaveText = "Save Config",
-                CollapseOnSave = true
+                //ShowActionFooter = true,
+                //ActionSaveText = "Save Config",
+                //CollapseOnSave = true
             };
-            expNetwork.SaveClicked += (s, e) => MessageBox.Show("Network saved and restarted!");
+            //expNetwork.SaveClicked += (s, e) => MessageBox.Show("Network saved and restarted!");
             AddDummyContent(expNetwork, "IPv4 Address:", "192.168.1.100", "Primary DNS:", "1.1.1.1");
             pnlAccordion.Controls.Add(expNetwork);
 
@@ -334,7 +334,7 @@ namespace WinForm.Client8._0
                 ExpandedHeight = 150,
                 IsExpanded = false,
                 Margin = new Padding(0, 0, 0, 15),
-                ShowActionFooter = false // Prove we can hide it!
+                //ShowActionFooter = false // Prove we can hide it!
             };
             Button btnRevoke = new Button { Text = "Revoke All Sessions", Location = new Point(30, 70), Size = new Size(200, 40), FlatStyle = FlatStyle.Flat, BackColor = Color.Crimson, ForeColor = Color.White, Cursor = Cursors.Hand };
             btnRevoke.FlatAppearance.BorderSize = 0;

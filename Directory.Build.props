@@ -2,10 +2,10 @@
 
 	<PropertyGroup>
 		<!-- Package & Assembly Versioning (SemVer) -->
-		<Version>2.0.0</Version>
-		<AssemblyVersion>2.0.0.0</AssemblyVersion>
-		<FileVersion>2.0.0.0</FileVersion>
-		<PackageVersion>2.0.0</PackageVersion>
+		<Version>1.0.0</Version>
+		<AssemblyVersion>1.0.0.0</AssemblyVersion>
+		<FileVersion>1.0.0.0</FileVersion>
+		<PackageVersion>1.0.0</PackageVersion>
 
 		<!-- Author & Branding -->
 		<Authors>Podargus</Authors>

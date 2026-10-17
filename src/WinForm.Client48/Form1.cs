@@ -47,7 +47,7 @@ namespace WinForm.Client48
 
         private void modernToggle1_CheckedChanged(object sender, EventArgs e)
         {
-
+            modernButton1.Enabled = modernToggle1.Checked;
         }
     }
 }

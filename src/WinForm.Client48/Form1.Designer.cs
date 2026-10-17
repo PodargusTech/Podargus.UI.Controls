@@ -35,8 +35,8 @@
             this.modernTrackBar1 = new Podargus.UI.Controls.WinForms.ModernTrackBar.ModernTrackBar();
             this.tableLayoutPanel1 = new System.Windows.Forms.TableLayoutPanel();
             this.button1 = new System.Windows.Forms.Button();
-            this.modernButton1 = new Podargus.UI.Controls.WinForms.ModernButtons.ModernButton();
             this.pictureBox1 = new System.Windows.Forms.PictureBox();
+            this.modernButton1 = new Podargus.UI.Controls.WinForms.ModernButtons.ModernButton();
             this.tableLayoutPanel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             this.SuspendLayout();
@@ -129,31 +129,6 @@
             this.button1.Text = "button1";
             this.button1.UseVisualStyleBackColor = true;
             // 
-            // modernButton1
-            // 
-            this.modernButton1.BackColor = System.Drawing.Color.LightGoldenrodYellow;
-            this.modernButton1.BorderRadius = 15;
-            this.modernButton1.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.modernButton1.CustomHoverColor = System.Drawing.Color.Red;
-            this.modernButton1.CustomPressedColor = System.Drawing.Color.Crimson;
-            this.modernButton1.CustomPrimaryColor = System.Drawing.Color.Firebrick;
-            this.modernButton1.CustomTextColor = System.Drawing.Color.WhiteSmoke;
-            this.modernButton1.FlatAppearance.BorderSize = 0;
-            this.modernButton1.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.modernButton1.Font = new System.Drawing.Font("Segoe UI Semibold", 9.5F);
-            this.modernButton1.Image = global::WinForm.Client48.Properties.Resources.icons8_add_image_35;
-            this.modernButton1.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.modernButton1.Location = new System.Drawing.Point(657, 133);
-            this.modernButton1.Name = "modernButton1";
-            this.modernButton1.Size = new System.Drawing.Size(176, 50);
-            this.modernButton1.Style = Podargus.UI.Controls.WinForms.ModernButtons.Enums.ButtonDesignStyle.Custom;
-            this.modernButton1.TabIndex = 4;
-            this.modernButton1.Text = "Test Button";
-            this.modernButton1.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
-            this.modernButton1.Theme = Podargus.UI.Controls.WinForms.ModernButtons.Enums.ThemeMode.Light;
-            this.modernButton1.UseCompatibleTextRendering = true;
-            this.modernButton1.UseVisualStyleBackColor = false;
-            // 
             // pictureBox1
             // 
             this.pictureBox1.Location = new System.Drawing.Point(41, 69);
@@ -161,6 +136,38 @@
             this.pictureBox1.Size = new System.Drawing.Size(388, 245);
             this.pictureBox1.TabIndex = 0;
             this.pictureBox1.TabStop = false;
+            // 
+            // modernButton1
+            // 
+            this.modernButton1.BackColor = System.Drawing.Color.LightSkyBlue;
+            this.modernButton1.BorderRadius = 15;
+            this.modernButton1.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.modernButton1.CustomBorderColor = System.Drawing.Color.DodgerBlue;
+            this.modernButton1.CustomDisabledColor = System.Drawing.Color.Red;
+            this.modernButton1.CustomDisabledTextColor = System.Drawing.Color.FromArgb(((int)(((byte)(128)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
+            this.modernButton1.CustomHoverBorderColor = System.Drawing.Color.Silver;
+            this.modernButton1.CustomHoverColor = System.Drawing.Color.Salmon;
+            this.modernButton1.CustomHoverTextColor = System.Drawing.SystemColors.WindowFrame;
+            this.modernButton1.CustomPressedBorderColor = System.Drawing.Color.DarkGray;
+            this.modernButton1.CustomPressedColor = System.Drawing.Color.Fuchsia;
+            this.modernButton1.CustomPressedTextColor = System.Drawing.Color.YellowGreen;
+            this.modernButton1.CustomPrimaryColor = System.Drawing.Color.Fuchsia;
+            this.modernButton1.CustomTextColor = System.Drawing.SystemColors.WindowText;
+            this.modernButton1.FlatAppearance.BorderSize = 0;
+            this.modernButton1.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.modernButton1.Font = new System.Drawing.Font("Segoe UI Semibold", 9.5F);
+            this.modernButton1.Image = global::WinForm.Client48.Properties.Resources.icons8_add_image_35;
+            this.modernButton1.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.modernButton1.Location = new System.Drawing.Point(657, 133);
+            this.modernButton1.Name = "modernButton1";
+            this.modernButton1.Size = new System.Drawing.Size(171, 50);
+            this.modernButton1.Style = Podargus.UI.Controls.WinForms.ModernButtons.Enums.ButtonDesignStyle.Custom;
+            this.modernButton1.TabIndex = 4;
+            this.modernButton1.Text = "Test Button";
+            this.modernButton1.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
+            this.modernButton1.Theme = Podargus.UI.Controls.WinForms.ModernButtons.Enums.ThemeMode.Light;
+            this.modernButton1.UseCompatibleTextRendering = true;
+            this.modernButton1.UseVisualStyleBackColor = false;
             // 
             // Form1
             // 

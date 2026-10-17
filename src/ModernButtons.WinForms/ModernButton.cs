@@ -1,191 +1,4 @@
-﻿//using Podargus.UI.Controls.WinForms.ModernButtons.Enums;
-//using System;
-//using System.ComponentModel;
-//using System.Diagnostics;
-//using System.Drawing;
-//using System.Drawing.Drawing2D;
-//using System.Drawing.Text;
-//using System.Windows.Forms;
-
-//namespace Podargus.UI.Controls.WinForms.ModernButtons
-//{
-//    [DebuggerStepThrough]
-//    [ToolboxItem(true)]
-//    [DefaultEvent("Click")]
-//    [Description("A hardware-accelerated modern button with hover states and vector rendering.")]
-//    public partial class ModernButton : Button
-//    {
-//        private ThemeMode _themeMode = ThemeMode.Dark;
-//        private ButtonDesignStyle _controlStyle = ButtonDesignStyle.DashboardPremium;
-
-//        private bool _isPrimary = true;
-//        private bool _isHovered = false;
-//        private bool _isPressed = false;
-//        private int _borderRadius = 6;
-
-//        // Custom Color Overrides
-//        private Color _customPrimaryColor = Color.DodgerBlue;
-//        private Color _customHoverColor = Color.RoyalBlue;
-//        private Color _customPressedColor = Color.DarkBlue;
-//        private Color _customTextColor = Color.White;
-
-//        public ModernButton()
-//        {
-//            SetStyle(ControlStyles.UserPaint | ControlStyles.AllPaintingInWmPaint | ControlStyles.OptimizedDoubleBuffer | ControlStyles.SupportsTransparentBackColor | ControlStyles.ResizeRedraw, true);
-//            BackColor = Color.Transparent;
-//            Font = new Font("Segoe UI Semibold", 9.5f);
-//            Size = new Size(130, 40);
-//            Cursor = Cursors.Hand;
-//            FlatStyle = FlatStyle.Flat;
-//            FlatAppearance.BorderSize = 0;
-//        }
-
-//        #region PROPERTIES
-
-//        [Category("Modern Appearance")]
-//        [DefaultValue(ThemeMode.Dark)]
-//        public ThemeMode Theme { get => _themeMode; set { _themeMode = value; Invalidate(); } }
-
-//        [Category("Modern Appearance")]
-//        [DefaultValue(ButtonDesignStyle.DashboardPremium)]
-//        [Description("Set to 'Custom' to unlock full manual color overrides.")]
-//        public ButtonDesignStyle Style { get => _controlStyle; set { _controlStyle = value; Invalidate(); } }
-
-//        [Category("Modern Appearance")]
-//        [DefaultValue(true)]
-//        [Description("If true, fills with accent color. If false, acts as a secondary/outline button.")]
-//        public bool IsPrimary { get => _isPrimary; set { _isPrimary = value; Invalidate(); } }
-
-//        [Category("Modern Appearance")]
-//        [DefaultValue(6)]
-//        public int BorderRadius { get => _borderRadius; set { _borderRadius = value; Invalidate(); } }
-
-//        #endregion
-
-//        #region CUSTOM COLOR OVERRIDES
-
-//        [Category("Modern Custom Colors")]
-//        [DefaultValue(typeof(Color), "DodgerBlue")]
-//        [Description("The base background color when Style is set to Custom.")]
-//        public Color CustomPrimaryColor { get => _customPrimaryColor; set { _customPrimaryColor = value; Invalidate(); } }
-
-//        [Category("Modern Custom Colors")]
-//        [DefaultValue(typeof(Color), "RoyalBlue")]
-//        [Description("The background color during mouse hover when Style is set to Custom.")]
-//        public Color CustomHoverColor { get => _customHoverColor; set { _customHoverColor = value; Invalidate(); } }
-
-//        [Category("Modern Custom Colors")]
-//        [DefaultValue(typeof(Color), "DarkBlue")]
-//        [Description("The background color during mouse click when Style is set to Custom.")]
-//        public Color CustomPressedColor { get => _customPressedColor; set { _customPressedColor = value; Invalidate(); } }
-
-//        [Category("Modern Custom Colors")]
-//        [DefaultValue(typeof(Color), "White")]
-//        [Description("The text color when Style is set to Custom.")]
-//        public Color CustomTextColor { get => _customTextColor; set { _customTextColor = value; Invalidate(); } }
-
-//        #endregion
-
-//        #region MOUSE EVENTS
-
-//        protected override void OnMouseEnter(EventArgs e) { base.OnMouseEnter(e); _isHovered = true; Invalidate(); }
-//        protected override void OnMouseLeave(EventArgs e) { base.OnMouseLeave(e); _isHovered = false; _isPressed = false; Invalidate(); }
-//        protected override void OnMouseDown(MouseEventArgs e) { base.OnMouseDown(e); _isPressed = true; Invalidate(); }
-//        protected override void OnMouseUp(MouseEventArgs e) { base.OnMouseUp(e); _isPressed = false; Invalidate(); }
-
-//        #endregion
-
-//        protected override void OnPaint(PaintEventArgs pevent)
-//        {
-//            Graphics g = pevent.Graphics;
-//            g.SmoothingMode = SmoothingMode.AntiAlias;
-//            g.TextRenderingHint = TextRenderingHint.ClearTypeGridFit;
-//            g.Clear(Parent?.BackColor ?? Color.Transparent);
-
-//            Rectangle rect = new Rectangle(1, 1, Width - 3, Height - 3);
-//            int radius = _controlStyle == ButtonDesignStyle.Cyberpunk ? 0 : _borderRadius;
-
-//            Color baseColor = _isPrimary ? GetAccentColor() : GetSecondaryColor();
-//            Color bgColor = baseColor;
-
-//            // Determine Text Color
-//            Color textColor = _isPrimary || _controlStyle == ButtonDesignStyle.Cyberpunk ? Color.White : GetSecondaryTextColor();
-//            if (_controlStyle == ButtonDesignStyle.Custom) textColor = _customTextColor;
-
-//            // Handle Interaction States (Hover / Press)
-//            if (_controlStyle == ButtonDesignStyle.Custom && _isPrimary)
-//            {
-//                if (_isPressed) bgColor = _customPressedColor;
-//                else if (_isHovered) bgColor = _customHoverColor;
-//            }
-//            else
-//            {
-//                if (_isPressed) bgColor = ControlPaint.Dark(baseColor, 0.1f);
-//                else if (_isHovered) bgColor = ControlPaint.Light(baseColor, 0.15f);
-//            }
-
-//            // Draw Background and Borders
-//            using (GraphicsPath path = GetRoundedPath(rect, radius))
-//            {
-//                if (_isPrimary)
-//                {
-//                    using (SolidBrush bgBrush = new SolidBrush(bgColor))
-//                        g.FillPath(bgBrush, path);
-
-//                    if (_isHovered && _controlStyle == ButtonDesignStyle.Cyberpunk)
-//                    {
-//                        using (Pen glowPen = new Pen(Color.FromArgb(80, bgColor), 4))
-//                            g.DrawPath(glowPen, path);
-//                    }
-//                }
-//                else
-//                {
-//                    // Secondary Button (Outline Style)
-//                    using (SolidBrush bgBrush = new SolidBrush(Color.FromArgb(15, bgColor)))
-//                        g.FillPath(bgBrush, path);
-
-//                    using (Pen borderPen = new Pen(bgColor, 1.5f))
-//                        g.DrawPath(borderPen, path);
-//                }
-//            }
-
-//            // Draw Text
-//            using (SolidBrush textBrush = new SolidBrush(textColor))
-//            using (StringFormat sf = new StringFormat { Alignment = StringAlignment.Center, LineAlignment = StringAlignment.Center })
-//            {
-//                Rectangle textRect = _isPressed ? new Rectangle(rect.X, rect.Y + 1, rect.Width, rect.Height) : rect;
-//                g.DrawString(this.Text, this.Font, textBrush, textRect, sf);
-//            }
-//        }
-
-//        #region COLORS & GEOMETRY
-
-//        private Color GetAccentColor() { switch (_controlStyle) { case ButtonDesignStyle.Custom: return _customPrimaryColor; case ButtonDesignStyle.DashboardPremium: return Color.FromArgb(0, 120, 212); case ButtonDesignStyle.FluentGlass: return Color.FromArgb(0, 180, 255); case ButtonDesignStyle.MaterialFlat: return Color.FromArgb(98, 0, 238); case ButtonDesignStyle.SoftNeumorphic: return Color.FromArgb(255, 87, 51); case ButtonDesignStyle.Cyberpunk: return Color.FromArgb(0, 255, 204); default: return Color.Blue; } }
-//        private Color GetSecondaryColor() { if (_controlStyle == ButtonDesignStyle.Custom) return _customPrimaryColor; return _themeMode == ThemeMode.Light ? Color.FromArgb(180, 185, 195) : Color.FromArgb(70, 75, 85); }
-//        private Color GetSecondaryTextColor() { return _themeMode == ThemeMode.Light ? Color.FromArgb(40, 40, 40) : Color.FromArgb(230, 230, 230); }
-
-//        private GraphicsPath GetRoundedPath(Rectangle rect, int radius) { GraphicsPath path = new GraphicsPath(); if (rect.Width <= 0 || rect.Height <= 0) return path; int r = Math.Max(0, Math.Min(radius, Math.Min(rect.Width, rect.Height) / 2)); if (r <= 0) { path.AddRectangle(rect); return path; } path.AddArc(rect.X, rect.Y, r * 2, r * 2, 180, 90); path.AddArc(rect.Right - r * 2, rect.Y, r * 2, r * 2, 270, 90); path.AddArc(rect.Right - r * 2, rect.Bottom - r * 2, r * 2, r * 2, 0, 90); path.AddArc(rect.X, rect.Bottom - r * 2, r * 2, r * 2, 90, 90); path.CloseFigure(); return path; }
-
-//        #endregion
-//    }
-//}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-using Podargus.UI.Controls.WinForms.ModernButtons.Enums;
+﻿using Podargus.UI.Controls.WinForms.ModernButtons.Enums;
 using System;
 using System.ComponentModel;
 using System.Diagnostics;
@@ -199,7 +12,7 @@ namespace Podargus.UI.Controls.WinForms.ModernButtons
     [DebuggerStepThrough]
     [ToolboxItem(true)]
     [DefaultEvent("Click")]
-    [Description("A hardware-accelerated modern button with hover states and vector rendering.")]
+    [Description("A hardware-accelerated modern button with hover states, vector rendering, and full image relations.")]
     public partial class ModernButton : Button
     {
         private ThemeMode _themeMode = ThemeMode.Dark;
@@ -210,11 +23,21 @@ namespace Podargus.UI.Controls.WinForms.ModernButtons
         private bool _isPressed = false;
         private int _borderRadius = 6;
 
-        // Custom Color Overrides
+        // Custom Color Overrides - Extreme Configuration Variables
         private Color _customPrimaryColor = Color.DodgerBlue;
         private Color _customHoverColor = Color.RoyalBlue;
         private Color _customPressedColor = Color.DarkBlue;
+        private Color _customDisabledColor = Color.FromArgb(204, 204, 204);
+
         private Color _customTextColor = Color.White;
+        private Color _customHoverTextColor = Color.White;
+        private Color _customPressedTextColor = Color.White;
+        private Color _customDisabledTextColor = Color.FromArgb(160, 160, 160);
+
+        private Color _customBorderColor = Color.DodgerBlue;
+        private Color _customHoverBorderColor = Color.RoyalBlue;
+        private Color _customPressedBorderColor = Color.DarkBlue;
+        private float _customBorderWidth = 1.5f;
 
         public ModernButton()
         {
@@ -225,6 +48,7 @@ namespace Podargus.UI.Controls.WinForms.ModernButtons
             Cursor = Cursors.Hand;
             FlatStyle = FlatStyle.Flat;
             FlatAppearance.BorderSize = 0;
+            TextImageRelation = TextImageRelation.Overlay; // Default WinForms Behavior
         }
 
         #region PROPERTIES
@@ -235,7 +59,7 @@ namespace Podargus.UI.Controls.WinForms.ModernButtons
 
         [Category("Modern Appearance")]
         [DefaultValue(ButtonDesignStyle.DashboardPremium)]
-        [Description("Set to 'Custom' to unlock full manual color overrides.")]
+        [Description("Set to 'Custom' to unlock full manual color overrides for every state.")]
         public ButtonDesignStyle Style { get => _controlStyle; set { _controlStyle = value; Invalidate(); } }
 
         [Category("Modern Appearance")]
@@ -249,38 +73,44 @@ namespace Podargus.UI.Controls.WinForms.ModernButtons
 
         #endregion
 
-        #region CUSTOM COLOR OVERRIDES
+        #region CUSTOM COLOR OVERRIDES (EXTREME CONFIGURATION)
 
-        [Category("Modern Custom Colors")]
-        [DefaultValue(typeof(Color), "DodgerBlue")]
-        [Description("The base background color when Style is set to Custom.")]
+        [Category("Modern Custom States")]
         public Color CustomPrimaryColor { get => _customPrimaryColor; set { _customPrimaryColor = value; Invalidate(); } }
-
-        [Category("Modern Custom Colors")]
-        [DefaultValue(typeof(Color), "RoyalBlue")]
-        [Description("The background color during mouse hover when Style is set to Custom.")]
+        [Category("Modern Custom States")]
         public Color CustomHoverColor { get => _customHoverColor; set { _customHoverColor = value; Invalidate(); } }
-
-        [Category("Modern Custom Colors")]
-        [DefaultValue(typeof(Color), "DarkBlue")]
-        [Description("The background color during mouse click when Style is set to Custom.")]
+        [Category("Modern Custom States")]
         public Color CustomPressedColor { get => _customPressedColor; set { _customPressedColor = value; Invalidate(); } }
+        [Category("Modern Custom States")]
+        public Color CustomDisabledColor { get => _customDisabledColor; set { _customDisabledColor = value; Invalidate(); } }
 
-        [Category("Modern Custom Colors")]
-        [DefaultValue(typeof(Color), "White")]
-        [Description("The text color when Style is set to Custom.")]
+        [Category("Modern Custom Text")]
         public Color CustomTextColor { get => _customTextColor; set { _customTextColor = value; Invalidate(); } }
+        [Category("Modern Custom Text")]
+        public Color CustomHoverTextColor { get => _customHoverTextColor; set { _customHoverTextColor = value; Invalidate(); } }
+        [Category("Modern Custom Text")]
+        public Color CustomPressedTextColor { get => _customPressedTextColor; set { _customPressedTextColor = value; Invalidate(); } }
+        [Category("Modern Custom Text")]
+        public Color CustomDisabledTextColor { get => _customDisabledTextColor; set { _customDisabledTextColor = value; Invalidate(); } }
+
+        [Category("Modern Custom Borders")]
+        public Color CustomBorderColor { get => _customBorderColor; set { _customBorderColor = value; Invalidate(); } }
+        [Category("Modern Custom Borders")]
+        public Color CustomHoverBorderColor { get => _customHoverBorderColor; set { _customHoverBorderColor = value; Invalidate(); } }
+        [Category("Modern Custom Borders")]
+        public Color CustomPressedBorderColor { get => _customPressedBorderColor; set { _customPressedBorderColor = value; Invalidate(); } }
+        [Category("Modern Custom Borders")]
+        [DefaultValue(1.5f)]
+        public float CustomBorderWidth { get => _customBorderWidth; set { _customBorderWidth = value; Invalidate(); } }
 
         #endregion
 
-        #region EVENT OVERRIDES (MOUSE & STATE)
+        #region EVENT OVERRIDES
 
         protected override void OnMouseEnter(EventArgs e) { base.OnMouseEnter(e); _isHovered = true; Invalidate(); }
         protected override void OnMouseLeave(EventArgs e) { base.OnMouseLeave(e); _isHovered = false; _isPressed = false; Invalidate(); }
         protected override void OnMouseDown(MouseEventArgs e) { base.OnMouseDown(e); _isPressed = true; Invalidate(); }
         protected override void OnMouseUp(MouseEventArgs e) { base.OnMouseUp(e); _isPressed = false; Invalidate(); }
-
-        // Added this so the control immediately redraws itself when Enabled/Disabled
         protected override void OnEnabledChanged(EventArgs e) { base.OnEnabledChanged(e); Invalidate(); }
 
         #endregion
@@ -297,47 +127,57 @@ namespace Podargus.UI.Controls.WinForms.ModernButtons
 
             Color baseColor = _isPrimary ? GetAccentColor() : GetSecondaryColor();
             Color bgColor = baseColor;
-
-            // Determine Text Color
             Color textColor = _isPrimary || _controlStyle == ButtonDesignStyle.Cyberpunk ? Color.White : GetSecondaryTextColor();
-            if (_controlStyle == ButtonDesignStyle.Custom) textColor = _customTextColor;
+            Color borderColor = baseColor;
 
-            // 1. HANDLE DISABLED STATE VISUALS
+            // 1. RESOLVE STATE COLORS (Normal, Hover, Pressed, Disabled)
             if (!this.Enabled)
             {
-                if (_themeMode == ThemeMode.Light)
+                if (_controlStyle == ButtonDesignStyle.Custom)
                 {
-                    bgColor = Color.FromArgb(204, 204, 204); // Light Gray
-                    textColor = Color.FromArgb(160, 160, 160);
+                    bgColor = _customDisabledColor;
+                    textColor = _customDisabledTextColor;
+                    borderColor = _customDisabledColor;
                 }
                 else
                 {
-                    bgColor = Color.FromArgb(60, 60, 60);    // Dark Gray
-                    textColor = Color.FromArgb(120, 120, 120);
+                    bgColor = _themeMode == ThemeMode.Light ? Color.FromArgb(204, 204, 204) : Color.FromArgb(60, 60, 60);
+                    textColor = _themeMode == ThemeMode.Light ? Color.FromArgb(160, 160, 160) : Color.FromArgb(120, 120, 120);
+                    borderColor = bgColor;
                 }
             }
             else
             {
-                // Handle Interaction States (Hover / Press)
-                if (_controlStyle == ButtonDesignStyle.Custom && _isPrimary)
+                if (_controlStyle == ButtonDesignStyle.Custom)
                 {
-                    if (_isPressed) bgColor = _customPressedColor;
-                    else if (_isHovered) bgColor = _customHoverColor;
+                    if (_isPressed) { bgColor = _customPressedColor; textColor = _customPressedTextColor; borderColor = _customPressedBorderColor; }
+                    else if (_isHovered) { bgColor = _customHoverColor; textColor = _customHoverTextColor; borderColor = _customHoverBorderColor; }
+                    else { bgColor = _customPrimaryColor; textColor = _customTextColor; borderColor = _customBorderColor; }
                 }
                 else
                 {
                     if (_isPressed) bgColor = ControlPaint.Dark(baseColor, 0.1f);
                     else if (_isHovered) bgColor = ControlPaint.Light(baseColor, 0.15f);
+                    borderColor = bgColor;
                 }
             }
 
-            // Draw Background and Borders
+            // 2. DRAW BACKGROUND & BORDERS
+            float bWidth = (_controlStyle == ButtonDesignStyle.Custom) ? _customBorderWidth : 1.5f;
+
             using (GraphicsPath path = GetRoundedPath(rect, radius))
             {
                 if (_isPrimary)
                 {
                     using (SolidBrush bgBrush = new SolidBrush(bgColor))
                         g.FillPath(bgBrush, path);
+
+                    // Add Custom Outline on Primary if user forces a Custom border width > 0
+                    if (_controlStyle == ButtonDesignStyle.Custom && bWidth > 0)
+                    {
+                        using (Pen borderPen = new Pen(borderColor, bWidth))
+                            g.DrawPath(borderPen, path);
+                    }
 
                     if (_isHovered && this.Enabled && _controlStyle == ButtonDesignStyle.Cyberpunk)
                     {
@@ -351,53 +191,150 @@ namespace Podargus.UI.Controls.WinForms.ModernButtons
                     using (SolidBrush bgBrush = new SolidBrush(Color.FromArgb(15, bgColor)))
                         g.FillPath(bgBrush, path);
 
-                    using (Pen borderPen = new Pen(bgColor, 1.5f))
-                        g.DrawPath(borderPen, path);
+                    if (bWidth > 0)
+                    {
+                        using (Pen borderPen = new Pen(borderColor, bWidth))
+                            g.DrawPath(borderPen, path);
+                    }
                 }
             }
 
-            // 2. HANDLE IMAGE RENDERING
+            // 3. TEXTIMAGERELATION LAYOUT ENGINE
+            CalculateImageAndTextBounds(g, rect, out Rectangle imgRect, out Rectangle textRect);
+
+            // Apply slight push down on press
+            if (_isPressed && this.Enabled)
+            {
+                imgRect.Y += 1;
+                textRect.Y += 1;
+            }
+
+            // 4. DRAW IMAGE
             if (this.Image != null)
             {
-                Rectangle imgRect = new Rectangle(0, 0, this.Image.Width, this.Image.Height);
-
-                // Align Image based on standard ImageAlign property
-                switch (this.ImageAlign)
-                {
-                    case ContentAlignment.TopLeft: imgRect.X = rect.X + 8; imgRect.Y = rect.Y + 8; break;
-                    case ContentAlignment.TopCenter: imgRect.X = rect.X + (rect.Width - imgRect.Width) / 2; imgRect.Y = rect.Y + 8; break;
-                    case ContentAlignment.TopRight: imgRect.X = rect.Right - imgRect.Width - 8; imgRect.Y = rect.Y + 8; break;
-                    case ContentAlignment.MiddleLeft: imgRect.X = rect.X + 8; imgRect.Y = rect.Y + (rect.Height - imgRect.Height) / 2; break;
-                    case ContentAlignment.MiddleCenter: imgRect.X = rect.X + (rect.Width - imgRect.Width) / 2; imgRect.Y = rect.Y + (rect.Height - imgRect.Height) / 2; break;
-                    case ContentAlignment.MiddleRight: imgRect.X = rect.Right - imgRect.Width - 8; imgRect.Y = rect.Y + (rect.Height - imgRect.Height) / 2; break;
-                    case ContentAlignment.BottomLeft: imgRect.X = rect.X + 8; imgRect.Y = rect.Bottom - imgRect.Height - 8; break;
-                    case ContentAlignment.BottomCenter: imgRect.X = rect.X + (rect.Width - imgRect.Width) / 2; imgRect.Y = rect.Bottom - imgRect.Height - 8; break;
-                    case ContentAlignment.BottomRight: imgRect.X = rect.Right - imgRect.Width - 8; imgRect.Y = rect.Bottom - imgRect.Height - 8; break;
-                    default: imgRect.X = rect.X + (rect.Width - imgRect.Width) / 2; imgRect.Y = rect.Y + (rect.Height - imgRect.Height) / 2; break;
-                }
-
-                // Add pressing shift effect
-                if (_isPressed && this.Enabled) imgRect.Y += 1;
-
                 if (!this.Enabled)
-                {
-                    // Natively draws a disabled (grayed out) version of the image
                     ControlPaint.DrawImageDisabled(g, this.Image, imgRect.X, imgRect.Y, bgColor);
-                }
                 else
-                {
                     g.DrawImage(this.Image, imgRect);
-                }
             }
 
-            // Draw Text
+            // 5. DRAW TEXT
             using (SolidBrush textBrush = new SolidBrush(textColor))
-            using (StringFormat sf = new StringFormat { Alignment = StringAlignment.Center, LineAlignment = StringAlignment.Center })
+            using (StringFormat sf = GetStringFormat(this.TextAlign))
             {
-                Rectangle textRect = (_isPressed && this.Enabled) ? new Rectangle(rect.X, rect.Y + 1, rect.Width, rect.Height) : rect;
+                // If it's not overlaid, force text to perfectly center within its assigned block space
+                if (this.TextImageRelation != TextImageRelation.Overlay && this.Image != null)
+                {
+                    sf.Alignment = StringAlignment.Center;
+                    sf.LineAlignment = StringAlignment.Center;
+                }
+
                 g.DrawString(this.Text, this.Font, textBrush, textRect, sf);
             }
         }
+
+        #region LAYOUT CALCULATORS
+
+        private void CalculateImageAndTextBounds(Graphics g, Rectangle rect, out Rectangle imgRect, out Rectangle txtRect)
+        {
+            if (this.Image == null)
+            {
+                imgRect = Rectangle.Empty;
+                txtRect = rect;
+                return;
+            }
+
+            Size imgSize = this.Image.Size;
+            SizeF measuredSize = g.MeasureString(this.Text, this.Font);
+            Size txtSize = new Size((int)Math.Ceiling(measuredSize.Width), (int)Math.Ceiling(measuredSize.Height));
+            int spacing = 6; // Spacing between Image and Text
+
+            if (this.TextImageRelation == TextImageRelation.Overlay || string.IsNullOrEmpty(this.Text))
+            {
+                imgRect = AlignRectangle(rect, imgSize, this.ImageAlign);
+                txtRect = rect;
+                return;
+            }
+
+            // Calculate Combined Size for non-overlay relations
+            Size combinedSize = Size.Empty;
+            switch (this.TextImageRelation)
+            {
+                case TextImageRelation.ImageBeforeText:
+                case TextImageRelation.TextBeforeImage:
+                    combinedSize = new Size(imgSize.Width + spacing + txtSize.Width, Math.Max(imgSize.Height, txtSize.Height));
+                    break;
+                case TextImageRelation.ImageAboveText:
+                case TextImageRelation.TextAboveImage:
+                    combinedSize = new Size(Math.Max(imgSize.Width, txtSize.Width), imgSize.Height + spacing + txtSize.Height);
+                    break;
+            }
+
+            // Figure out exactly where to place the combined block based on TextAlign
+            Rectangle combinedRect = AlignRectangle(rect, combinedSize, this.TextAlign);
+
+            // Split the block based on the layout rule
+            switch (this.TextImageRelation)
+            {
+                case TextImageRelation.ImageBeforeText:
+                    imgRect = new Rectangle(combinedRect.X, combinedRect.Y + (combinedRect.Height - imgSize.Height) / 2, imgSize.Width, imgSize.Height);
+                    txtRect = new Rectangle(imgRect.Right + spacing, combinedRect.Y, txtSize.Width, combinedRect.Height);
+                    break;
+                case TextImageRelation.TextBeforeImage:
+                    txtRect = new Rectangle(combinedRect.X, combinedRect.Y, txtSize.Width, combinedRect.Height);
+                    imgRect = new Rectangle(txtRect.Right + spacing, combinedRect.Y + (combinedRect.Height - imgSize.Height) / 2, imgSize.Width, imgSize.Height);
+                    break;
+                case TextImageRelation.ImageAboveText:
+                    imgRect = new Rectangle(combinedRect.X + (combinedRect.Width - imgSize.Width) / 2, combinedRect.Y, imgSize.Width, imgSize.Height);
+                    txtRect = new Rectangle(combinedRect.X, imgRect.Bottom + spacing, combinedRect.Width, txtSize.Height);
+                    break;
+                case TextImageRelation.TextAboveImage:
+                    txtRect = new Rectangle(combinedRect.X, combinedRect.Y, combinedRect.Width, txtSize.Height);
+                    imgRect = new Rectangle(combinedRect.X + (combinedRect.Width - imgSize.Width) / 2, txtRect.Bottom + spacing, imgSize.Width, imgSize.Height);
+                    break;
+                default:
+                    imgRect = Rectangle.Empty;
+                    txtRect = rect;
+                    break;
+            }
+        }
+
+        private Rectangle AlignRectangle(Rectangle container, Size item, ContentAlignment alignment)
+        {
+            int x = container.X, y = container.Y;
+
+            if (alignment == ContentAlignment.TopCenter || alignment == ContentAlignment.MiddleCenter || alignment == ContentAlignment.BottomCenter)
+                x += (container.Width - item.Width) / 2;
+            else if (alignment == ContentAlignment.TopRight || alignment == ContentAlignment.MiddleRight || alignment == ContentAlignment.BottomRight)
+                x += container.Width - item.Width;
+
+            if (alignment == ContentAlignment.MiddleLeft || alignment == ContentAlignment.MiddleCenter || alignment == ContentAlignment.MiddleRight)
+                y += (container.Height - item.Height) / 2;
+            else if (alignment == ContentAlignment.BottomLeft || alignment == ContentAlignment.BottomCenter || alignment == ContentAlignment.BottomRight)
+                y += container.Height - item.Height;
+
+            return new Rectangle(x, y, item.Width, item.Height);
+        }
+
+        private StringFormat GetStringFormat(ContentAlignment alignment)
+        {
+            StringFormat sf = new StringFormat();
+            switch (alignment)
+            {
+                case ContentAlignment.TopLeft: sf.Alignment = StringAlignment.Near; sf.LineAlignment = StringAlignment.Near; break;
+                case ContentAlignment.TopCenter: sf.Alignment = StringAlignment.Center; sf.LineAlignment = StringAlignment.Near; break;
+                case ContentAlignment.TopRight: sf.Alignment = StringAlignment.Far; sf.LineAlignment = StringAlignment.Near; break;
+                case ContentAlignment.MiddleLeft: sf.Alignment = StringAlignment.Near; sf.LineAlignment = StringAlignment.Center; break;
+                case ContentAlignment.MiddleCenter: sf.Alignment = StringAlignment.Center; sf.LineAlignment = StringAlignment.Center; break;
+                case ContentAlignment.MiddleRight: sf.Alignment = StringAlignment.Far; sf.LineAlignment = StringAlignment.Center; break;
+                case ContentAlignment.BottomLeft: sf.Alignment = StringAlignment.Near; sf.LineAlignment = StringAlignment.Far; break;
+                case ContentAlignment.BottomCenter: sf.Alignment = StringAlignment.Center; sf.LineAlignment = StringAlignment.Far; break;
+                case ContentAlignment.BottomRight: sf.Alignment = StringAlignment.Far; sf.LineAlignment = StringAlignment.Far; break;
+            }
+            return sf;
+        }
+
+        #endregion
 
         #region COLORS & GEOMETRY
 

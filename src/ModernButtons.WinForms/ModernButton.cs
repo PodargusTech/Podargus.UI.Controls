@@ -160,19 +160,11 @@ namespace Podargus.UI.Controls.WinForms.ModernButtons
             bool isGhost = (_shapeStyle == ButtonAppearanceStyle.Ghost);
             bool isUnderline = (_shapeStyle == ButtonAppearanceStyle.Underline);
 
-            // 1. RESOLVE STATE COLORS (Normal, Hover, Pressed, Disabled)
+            // 1. RESOLVE STATE COLORS
             if (!this.Enabled)
             {
-                if (_colorStyle == ButtonDesignStyle.Custom)
-                {
-                    bgColor = _customDisabledColor; textColor = _customDisabledTextColor; borderColor = _customDisabledColor;
-                }
-                else
-                {
-                    bgColor = _themeMode == ThemeMode.Light ? Color.FromArgb(204, 204, 204) : Color.FromArgb(60, 60, 60);
-                    textColor = _themeMode == ThemeMode.Light ? Color.FromArgb(160, 160, 160) : Color.FromArgb(120, 120, 120);
-                    borderColor = bgColor;
-                }
+                if (_colorStyle == ButtonDesignStyle.Custom) { bgColor = _customDisabledColor; textColor = _customDisabledTextColor; borderColor = _customDisabledColor; }
+                else { bgColor = _themeMode == ThemeMode.Light ? Color.FromArgb(204, 204, 204) : Color.FromArgb(60, 60, 60); textColor = _themeMode == ThemeMode.Light ? Color.FromArgb(160, 160, 160) : Color.FromArgb(120, 120, 120); borderColor = bgColor; }
             }
             else
             {
@@ -190,11 +182,7 @@ namespace Podargus.UI.Controls.WinForms.ModernButtons
                         else if (_isHovered) { bgColor = ControlPaint.Light(baseColor, 0.15f); textColor = Color.White; }
                         else { bgColor = Color.Transparent; textColor = baseColor; borderColor = baseColor; }
                     }
-                    else if (isUnderline)
-                    {
-                        bgColor = Color.Transparent;
-                        textColor = _isHovered ? ControlPaint.Light(baseColor) : (_themeMode == ThemeMode.Light ? Color.Black : Color.White);
-                    }
+                    else if (isUnderline) { bgColor = Color.Transparent; textColor = _isHovered ? ControlPaint.Light(baseColor) : (_themeMode == ThemeMode.Light ? Color.Black : Color.White); }
                     else
                     {
                         if (_isPressed) bgColor = ControlPaint.Dark(baseColor, 0.1f);
@@ -202,7 +190,6 @@ namespace Podargus.UI.Controls.WinForms.ModernButtons
                     }
                 }
 
-                // Force transparent backgrounds on specific styles when not interacted with in Custom mode
                 if (_colorStyle == ButtonDesignStyle.Custom)
                 {
                     if (isGhost && !_isPressed && !_isHovered) bgColor = Color.Transparent;
@@ -210,13 +197,15 @@ namespace Podargus.UI.Controls.WinForms.ModernButtons
                 }
             }
 
-            // 2. DRAW BACKGROUND & BORDERS
-            float bWidth = _borderWidth; // Applied unconditionally now
+            // 2. DRAW BACKGROUND, IMAGES, & BORDERS
+            float bWidth = _borderWidth;
 
             using (GraphicsPath path = GetButtonPath(rect))
             {
                 if (isUnderline)
                 {
+                    RenderBackgroundImageInsidePath(g, path, rect); // Render BackgroundImage if any
+
                     Color ulColor = _isHovered ? ControlPaint.Light(baseColor) : baseColor;
                     if (_isPressed) ulColor = ControlPaint.Dark(baseColor);
                     float thickness = _isHovered ? Math.Max(4f, bWidth * 2) : Math.Max(2f, bWidth);
@@ -225,46 +214,49 @@ namespace Podargus.UI.Controls.WinForms.ModernButtons
                 }
                 else
                 {
+                    // 2a. Solid Background Fills
                     if (_isPrimary || isGhost)
                     {
-                        // Fill
                         if (bgColor != Color.Transparent)
                             using (SolidBrush bgBrush = new SolidBrush(bgColor)) g.FillPath(bgBrush, path);
+                    }
+                    else
+                    {
+                        using (SolidBrush bgBrush = new SolidBrush(Color.FromArgb(15, bgColor))) g.FillPath(bgBrush, path);
+                    }
 
-                        // Outline logic
+                    // 2b. Background Image Support (Clips perfectly to the shape)
+                    RenderBackgroundImageInsidePath(g, path, rect);
+
+                    // 2c. Outline logic
+                    if (_isPrimary || isGhost)
+                    {
                         float activeBorderWidth = bWidth;
-
-                        // Ensure ghost buttons are always visible if BorderWidth is set to 0
                         if (isGhost && !_isHovered && !_isPressed && this.Enabled && activeBorderWidth <= 0)
                             activeBorderWidth = 1.5f;
 
                         if (activeBorderWidth > 0)
                         {
-                            using (Pen borderPen = new Pen(borderColor, activeBorderWidth))
-                                g.DrawPath(borderPen, path);
+                            using (Pen borderPen = new Pen(borderColor, activeBorderWidth)) g.DrawPath(borderPen, path);
                         }
 
-                        // 3D Elevated Highlights
                         if (_shapeStyle == ButtonAppearanceStyle.Elevated3D && this.Enabled && bgColor != Color.Transparent)
                         {
                             using (Pen lightPen = new Pen(Color.FromArgb(90, Color.White), 2f))
                             using (Pen darkPen = new Pen(Color.FromArgb(90, Color.Black), 2f))
                             {
-                                g.DrawLine(lightPen, rect.X + 2, rect.Bottom - 2, rect.X + 2, rect.Y + 2); // Left
-                                g.DrawLine(lightPen, rect.X + 2, rect.Y + 2, rect.Right - 2, rect.Y + 2);  // Top
-                                g.DrawLine(darkPen, rect.Right - 2, rect.Y + 2, rect.Right - 2, rect.Bottom - 2); // Right
-                                g.DrawLine(darkPen, rect.Right - 2, rect.Bottom - 2, rect.X + 2, rect.Bottom - 2); // Bottom
+                                g.DrawLine(lightPen, rect.X + 2, rect.Bottom - 2, rect.X + 2, rect.Y + 2);
+                                g.DrawLine(lightPen, rect.X + 2, rect.Y + 2, rect.Right - 2, rect.Y + 2);
+                                g.DrawLine(darkPen, rect.Right - 2, rect.Y + 2, rect.Right - 2, rect.Bottom - 2);
+                                g.DrawLine(darkPen, rect.Right - 2, rect.Bottom - 2, rect.X + 2, rect.Bottom - 2);
                             }
                         }
 
-                        // Cyberpunk Color Style glow
                         if (_isHovered && this.Enabled && _colorStyle == ButtonDesignStyle.Cyberpunk)
                             using (Pen glowPen = new Pen(Color.FromArgb(80, bgColor), 4)) g.DrawPath(glowPen, path);
                     }
                     else
                     {
-                        // Secondary Button (Outline Mode)
-                        using (SolidBrush bgBrush = new SolidBrush(Color.FromArgb(15, bgColor))) g.FillPath(bgBrush, path);
                         if (bWidth > 0) using (Pen borderPen = new Pen(borderColor, bWidth)) g.DrawPath(borderPen, path);
                     }
                 }
@@ -273,7 +265,6 @@ namespace Podargus.UI.Controls.WinForms.ModernButtons
             // 3. TEXTIMAGERELATION LAYOUT ENGINE
             CalculateImageAndTextBounds(g, rect, out Rectangle imgRect, out Rectangle textRect);
 
-            // Apply push down on press (Elevated 3D gets a deeper push for realism)
             if (_isPressed && this.Enabled)
             {
                 int pushOffset = (_shapeStyle == ButtonAppearanceStyle.Elevated3D) ? 2 : 1;
@@ -281,16 +272,16 @@ namespace Podargus.UI.Controls.WinForms.ModernButtons
                 textRect.Y += pushOffset;
             }
 
-            // 4. DRAW IMAGE
+            // 4. DRAW FOREGROUND IMAGE
             if (this.Image != null)
             {
                 if (!this.Enabled) ControlPaint.DrawImageDisabled(g, this.Image, imgRect.X, imgRect.Y, bgColor);
                 else g.DrawImage(this.Image, imgRect);
             }
 
-            // 5. DRAW TEXT
+            // 5. DRAW TEXT (Respecting AutoEllipsis)
             using (SolidBrush textBrush = new SolidBrush(textColor))
-            using (StringFormat sf = GetStringFormat(this.TextAlign))
+            using (StringFormat sf = GetStringFormat(this.TextAlign, this.AutoEllipsis))
             {
                 if (this.TextImageRelation != TextImageRelation.Overlay && this.Image != null)
                 {
@@ -301,6 +292,61 @@ namespace Podargus.UI.Controls.WinForms.ModernButtons
             }
         }
 
+        #region BACKGROUND IMAGE RENDERER
+
+        private void RenderBackgroundImageInsidePath(Graphics g, GraphicsPath path, Rectangle rect)
+        {
+            if (this.BackgroundImage == null) return;
+
+            Region originalClip = g.Clip;
+            g.SetClip(path, CombineMode.Intersect);
+
+            switch (this.BackgroundImageLayout)
+            {
+                case ImageLayout.None:
+                    g.DrawImageUnscaled(this.BackgroundImage, rect.X, rect.Y);
+                    break;
+                case ImageLayout.Tile:
+                    using (TextureBrush brush = new TextureBrush(this.BackgroundImage))
+                    {
+                        brush.TranslateTransform(rect.X, rect.Y);
+                        g.FillRectangle(brush, rect);
+                    }
+                    break;
+                case ImageLayout.Center:
+                    Rectangle centerRect = new Rectangle(
+                        rect.X + (rect.Width - this.BackgroundImage.Width) / 2,
+                        rect.Y + (rect.Height - this.BackgroundImage.Height) / 2,
+                        this.BackgroundImage.Width, this.BackgroundImage.Height);
+                    g.DrawImageUnscaled(this.BackgroundImage, centerRect);
+                    break;
+                case ImageLayout.Stretch:
+                    g.DrawImage(this.BackgroundImage, rect);
+                    break;
+                case ImageLayout.Zoom:
+                    float ratio = Math.Min((float)rect.Width / this.BackgroundImage.Width, (float)rect.Height / this.BackgroundImage.Height);
+                    int nw = (int)(this.BackgroundImage.Width * ratio);
+                    int nh = (int)(this.BackgroundImage.Height * ratio);
+                    Rectangle zoomRect = new Rectangle(
+                        rect.X + (rect.Width - nw) / 2,
+                        rect.Y + (rect.Height - nh) / 2,
+                        nw, nh);
+                    g.DrawImage(this.BackgroundImage, zoomRect);
+                    break;
+            }
+
+            // Apply a slight translucent overlay if hovered/pressed so hover effects are not totally invisible
+            if (this.Enabled && (_isHovered || _isPressed))
+            {
+                Color overlayColor = _isPressed ? Color.FromArgb(60, Color.Black) : Color.FromArgb(30, Color.White);
+                using (SolidBrush overlayBrush = new SolidBrush(overlayColor)) g.FillPath(overlayBrush, path);
+            }
+
+            g.Clip = originalClip;
+        }
+
+        #endregion
+
         #region GEOMETRY ENGINE (10 UNIQUE SHAPES)
 
         private GraphicsPath GetButtonPath(Rectangle rect)
@@ -308,77 +354,29 @@ namespace Podargus.UI.Controls.WinForms.ModernButtons
             GraphicsPath path = new GraphicsPath();
             if (rect.Width <= 0 || rect.Height <= 0) return path;
 
-            // Applies unconditionally to all eligible shapes now
             int r = Math.Max(0, Math.Min(_borderRadius, Math.Min(rect.Width, rect.Height) / 2));
-            int c = 12; // Cut radius for specialized shapes
+            int c = 12;
 
             switch (_shapeStyle)
             {
-                case ButtonAppearanceStyle.Pill:
-                    r = rect.Height / 2; // Pill overrides radius naturally
-                    path.AddArc(rect.X, rect.Y, r * 2, r * 2, 90, 180);
-                    path.AddArc(rect.Right - r * 2, rect.Y, r * 2, r * 2, 270, 180);
-                    path.CloseFigure();
-                    break;
-                case ButtonAppearanceStyle.Leaf:
-                    if (r == 0) r = 12;
-                    path.AddArc(rect.X, rect.Y, r * 2, r * 2, 180, 90);
-                    path.AddLine(rect.X + r, rect.Y, rect.Right, rect.Y);
-                    path.AddArc(rect.Right - r * 2, rect.Bottom - r * 2, r * 2, r * 2, 0, 90);
-                    path.AddLine(rect.Right - r, rect.Bottom, rect.X, rect.Bottom);
-                    path.CloseFigure();
-                    break;
-                case ButtonAppearanceStyle.CutCorners:
-                    path.AddPolygon(new Point[] {
-                        new Point(rect.X + c, rect.Y), new Point(rect.Right - c, rect.Y),
-                        new Point(rect.Right, rect.Y + c), new Point(rect.Right, rect.Bottom - c),
-                        new Point(rect.Right - c, rect.Bottom), new Point(rect.X + c, rect.Bottom),
-                        new Point(rect.X, rect.Bottom - c), new Point(rect.X, rect.Y + c)
-                    });
-                    break;
-                case ButtonAppearanceStyle.Hexagon:
-                    c = rect.Height / 3;
-                    path.AddPolygon(new Point[] {
-                        new Point(rect.X + c, rect.Y), new Point(rect.Right - c, rect.Y),
-                        new Point(rect.Right, rect.Y + (rect.Height/2)),
-                        new Point(rect.Right - c, rect.Bottom), new Point(rect.X + c, rect.Bottom),
-                        new Point(rect.X, rect.Y + (rect.Height/2))
-                    });
-                    break;
-                case ButtonAppearanceStyle.TearDrop:
-                    if (r == 0) r = 14;
-                    path.AddLine(rect.X, rect.Y, rect.Right - r, rect.Y);
-                    path.AddArc(rect.Right - r * 2, rect.Y, r * 2, r * 2, 270, 90);
-                    path.AddArc(rect.Right - r * 2, rect.Bottom - r * 2, r * 2, r * 2, 0, 90);
-                    path.AddArc(rect.X, rect.Bottom - r * 2, r * 2, r * 2, 90, 90);
-                    path.CloseFigure();
-                    break;
-                case ButtonAppearanceStyle.Trapezoid:
-                    int slant = rect.Height / 3;
-                    path.AddPolygon(new Point[] {
-                        new Point(rect.X + slant, rect.Y), new Point(rect.Right - slant, rect.Y),
-                        new Point(rect.Right, rect.Bottom), new Point(rect.X, rect.Bottom)
-                    });
-                    break;
+                case ButtonAppearanceStyle.Pill: r = rect.Height / 2; path.AddArc(rect.X, rect.Y, r * 2, r * 2, 90, 180); path.AddArc(rect.Right - r * 2, rect.Y, r * 2, r * 2, 270, 180); path.CloseFigure(); break;
+                case ButtonAppearanceStyle.Leaf: if (r == 0) r = 12; path.AddArc(rect.X, rect.Y, r * 2, r * 2, 180, 90); path.AddLine(rect.X + r, rect.Y, rect.Right, rect.Y); path.AddArc(rect.Right - r * 2, rect.Bottom - r * 2, r * 2, r * 2, 0, 90); path.AddLine(rect.Right - r, rect.Bottom, rect.X, rect.Bottom); path.CloseFigure(); break;
+                case ButtonAppearanceStyle.CutCorners: path.AddPolygon(new Point[] { new Point(rect.X + c, rect.Y), new Point(rect.Right - c, rect.Y), new Point(rect.Right, rect.Y + c), new Point(rect.Right, rect.Bottom - c), new Point(rect.Right - c, rect.Bottom), new Point(rect.X + c, rect.Bottom), new Point(rect.X, rect.Bottom - c), new Point(rect.X, rect.Y + c) }); break;
+                case ButtonAppearanceStyle.Hexagon: c = rect.Height / 3; path.AddPolygon(new Point[] { new Point(rect.X + c, rect.Y), new Point(rect.Right - c, rect.Y), new Point(rect.Right, rect.Y + (rect.Height / 2)), new Point(rect.Right - c, rect.Bottom), new Point(rect.X + c, rect.Bottom), new Point(rect.X, rect.Y + (rect.Height / 2)) }); break;
+                case ButtonAppearanceStyle.TearDrop: if (r == 0) r = 14; path.AddLine(rect.X, rect.Y, rect.Right - r, rect.Y); path.AddArc(rect.Right - r * 2, rect.Y, r * 2, r * 2, 270, 90); path.AddArc(rect.Right - r * 2, rect.Bottom - r * 2, r * 2, r * 2, 0, 90); path.AddArc(rect.X, rect.Bottom - r * 2, r * 2, r * 2, 90, 90); path.CloseFigure(); break;
+                case ButtonAppearanceStyle.Trapezoid: int slant = rect.Height / 3; path.AddPolygon(new Point[] { new Point(rect.X + slant, rect.Y), new Point(rect.Right - slant, rect.Y), new Point(rect.Right, rect.Bottom), new Point(rect.X, rect.Bottom) }); break;
                 case ButtonAppearanceStyle.Standard:
                 case ButtonAppearanceStyle.Underline:
                 case ButtonAppearanceStyle.Ghost:
                 case ButtonAppearanceStyle.Elevated3D:
-                default:
-                    if (r <= 0) { path.AddRectangle(rect); return path; }
-                    path.AddArc(rect.X, rect.Y, r * 2, r * 2, 180, 90);
-                    path.AddArc(rect.Right - r * 2, rect.Y, r * 2, r * 2, 270, 90);
-                    path.AddArc(rect.Right - r * 2, rect.Bottom - r * 2, r * 2, r * 2, 0, 90);
-                    path.AddArc(rect.X, rect.Bottom - r * 2, r * 2, r * 2, 90, 90);
-                    path.CloseFigure();
-                    break;
+                default: if (r <= 0) { path.AddRectangle(rect); return path; } path.AddArc(rect.X, rect.Y, r * 2, r * 2, 180, 90); path.AddArc(rect.Right - r * 2, rect.Y, r * 2, r * 2, 270, 90); path.AddArc(rect.Right - r * 2, rect.Bottom - r * 2, r * 2, r * 2, 0, 90); path.AddArc(rect.X, rect.Bottom - r * 2, r * 2, r * 2, 90, 90); path.CloseFigure(); break;
             }
             return path;
         }
 
         #endregion
 
-        #region LAYOUT CALCULATORS
+        #region LAYOUT & STRING FORMATTERS
 
         private void CalculateImageAndTextBounds(Graphics g, Rectangle rect, out Rectangle imgRect, out Rectangle txtRect)
         {
@@ -398,6 +396,9 @@ namespace Podargus.UI.Controls.WinForms.ModernButtons
             {
                 imgRect = AlignRectangle(rect, imgSize, this.ImageAlign);
                 txtRect = rect;
+
+                // Force Trimming Box 
+                txtRect.Intersect(rect);
                 return;
             }
 
@@ -439,6 +440,9 @@ namespace Podargus.UI.Controls.WinForms.ModernButtons
                     txtRect = rect;
                     break;
             }
+
+            // Crucial for AutoEllipsis: Prevent text boundaries from exceeding physical bounds!
+            txtRect.Intersect(rect);
         }
 
         private Rectangle AlignRectangle(Rectangle container, Size item, ContentAlignment alignment)
@@ -454,7 +458,7 @@ namespace Podargus.UI.Controls.WinForms.ModernButtons
             return new Rectangle(x, y, item.Width, item.Height);
         }
 
-        private StringFormat GetStringFormat(ContentAlignment alignment)
+        private StringFormat GetStringFormat(ContentAlignment alignment, bool applyEllipsis)
         {
             StringFormat sf = new StringFormat();
             switch (alignment)
@@ -469,6 +473,17 @@ namespace Podargus.UI.Controls.WinForms.ModernButtons
                 case ContentAlignment.BottomCenter: sf.Alignment = StringAlignment.Center; sf.LineAlignment = StringAlignment.Far; break;
                 case ContentAlignment.BottomRight: sf.Alignment = StringAlignment.Far; sf.LineAlignment = StringAlignment.Far; break;
             }
+
+            if (applyEllipsis)
+            {
+                sf.Trimming = StringTrimming.EllipsisCharacter;
+                sf.FormatFlags |= StringFormatFlags.LineLimit;
+            }
+            else
+            {
+                sf.Trimming = StringTrimming.None;
+            }
+
             return sf;
         }
 

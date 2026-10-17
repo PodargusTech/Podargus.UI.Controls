@@ -13,23 +13,23 @@
 ---
 
 ## 🛑 The Problem with Standard WinForms Buttons
-The default WinForms `Button` is infamous for its harsh gray 3D borders. Achieving smooth rounded corners, custom hover states, and dynamic dark mode styling using the native control is virtually impossible without breaking the click boundaries or losing native routing support.
+The default WinForms `Button` is infamous for its harsh gray borders and rigid layout. Achieving smooth rounded corners, custom geometry, image-text relations, and dynamic dark mode styling using the native control is virtually impossible without breaking the click boundaries or losing native routing support.
 
 ## 🟢 The Podargus Solution
-`ModernButtons.WinForms` provides a premium, **zero-dependency** input. It completely overrides the GDI+ drawing engine to deliver flawless rounded edges and tactile hover/press animations, while perfectly maintaining inheritance from the native `System.Windows.Forms.Button` class. 
+`ModernButtons.WinForms` provides a premium, **zero-dependency** input. It completely overrides the GDI+ drawing engine to deliver flawless geometry, tactile hover/press animations, and an advanced Layout Engine, while perfectly maintaining inheritance from the native `System.Windows.Forms.Button` class. 
 
-This means features like `DialogResult`, `AcceptButton`, `CancelButton`, and standard click events work exactly as expected out of the box!
+This means features like `DialogResult`, `AcceptButton`, `CancelButton`, `AutoEllipsis`, and `TextImageRelation` work perfectly out of the box!
 
 ---
 
 ## 🚀 Key Features
 
-* **🎨 Primary & Secondary Modes:** Easily toggle between filled accent buttons (`IsPrimary = true`) and outlined secondary buttons (`IsPrimary = false`).
-* **✨ Smooth Rounded Corners:** Anti-aliased corner rendering with customizable border radii.
-* **👆 Tactile Animations:** Backgrounds dynamically lighten on hover and darken with a tactile shift when pressed.
-* **🏢 Enterprise Branding:** Set Style to `Custom` to unlock 100% control over Primary, Hover, Pressed, and Text hex colors to perfectly match your corporate brand guidelines.
-* **🌗 Native Dark Mode:** Automatically adapts text and background contrast based on your active Theme mode.
-* **🎭 5 Core Styles:** Full support for the Podargus Design Matrix (`Dark`/`Light` × `DashboardPremium`, `FluentGlass`, `MaterialFlat`, `SoftNeumorphic`, `Cyberpunk`).
+* **💠 10 Unique Geometric Shapes:** Change the physical shape instantly using the `Style` property (`Pill`, `Leaf`, `Hexagon`, `TearDrop`, `Ghost`, `Elevated3D`, etc.).
+* **🎨 5 Core Color Palettes:** Full support for the Podargus Design Matrix (`Dark`/`Light` × `DashboardPremium`, `FluentGlass`, `MaterialFlat`, `SoftNeumorphic`, `Cyberpunk`) using the `ColorStyle` property.
+* **🖼️ Advanced Layout Engine:** Flawless support for `TextImageRelation`, `ImageAlign`, and `TextAlign` alongside native `AutoEllipsis` and clipped `BackgroundImage` support.
+* **🎛️ Extreme Customization:** Set `ColorStyle` to `Custom` to unlock 16 independent color properties controlling the Background, Text, and Borders across Normal, Hover, Pressed, and Disabled states.
+* **✨ Smooth Vector Graphics:** Anti-aliased corner rendering with globally customizable `BorderRadius` and `BorderWidth`.
+* **⛔ Perfect Disabled States:** Automatically calculates sleek grayscale layouts for backgrounds, text, and even foreground images when `Enabled = false`.
 
 ---
 
@@ -38,7 +38,6 @@ This means features like `DialogResult`, `AcceptButton`, `CancelButton`, and sta
 ### Package Manager Console
 ```powershell
 Install-Package ModernButtons.WinForms
-```
 
 ### .NET CLI
 ```bash
@@ -56,11 +55,12 @@ Instantly switch the look of your inputs to match your application's aesthetic.
 using Podargus.UI.Controls.WinForms.ModernButtons.Enums;
 
 btnSubmit.Theme = ThemeMode.Dark;
-btnSubmit.Style = ButtonDesignStyle.DashboardPremium;
+btnSubmit.ColorStyle = ButtonDesignStyle.DashboardPremium;
+btnSubmit.Style = ButtonAppearanceStyle.Pill; // Changes the shape!
 ```
 
-### 2. Creating a Primary Action Button
-Creates a solid, glowing accent button intended for main actions (e.g., Save, Submit, Deploy).
+### 2. Creating an Image + Text Action Button
+Creates a solid, glowing accent button with an icon perfectly positioned next to the text.
 
 ```csharp
 using Podargus.UI.Controls.WinForms.ModernButtons;
@@ -69,53 +69,69 @@ using Podargus.UI.Controls.WinForms.ModernButtons.Enums;
 var btnSave = new ModernButton
 {
     Text = "Save Changes",
+    Image = Properties.Resources.SaveIcon,
+    TextImageRelation = TextImageRelation.ImageBeforeText,
     IsPrimary = true,
-    BorderRadius = 6,
     Theme = ThemeMode.Dark,
-    Style = ButtonDesignStyle.DashboardPremium,
-    Size = new Size(150, 40)
+    ColorStyle = ButtonDesignStyle.FluentGlass,
+    Style = ButtonAppearanceStyle.Leaf, // Beautiful asymmetric rounded corners
+    Size = new Size(160, 45)
 };
 
 btnSave.Click += (s, e) => MessageBox.Show("Saved successfully!");
 this.Controls.Add(btnSave);
 ```
 
-### 3. Creating a Secondary Outline Button
-Creates an outlined button intended for secondary or dismissive actions (e.g., Cancel, Close).
+### 3. Creating a Ghost Outline Button
+Creates a transparent "Ghost" button that acts as a secondary/outline button until hovered..
 
 ```csharp
 var btnCancel = new ModernButton
 {
     Text = "Cancel",
-    IsPrimary = false, // Renders as an outline button
+    IsPrimary = false,
     DialogResult = DialogResult.Cancel, // Works natively with WinForms!
     Theme = ThemeMode.Dark,
+    Style = ButtonAppearanceStyle.Ghost, // Invisible background until hover
+    ColorStyle = ButtonDesignStyle.DashboardPremium,
     Size = new Size(100, 40)
 };
 
 this.Controls.Add(btnCancel);
 ```
 
-### 4. Fully Custom Branding
-Need to match exact corporate hex codes? Use the `Custom` style to unlock manual color overrides.
+### 4. Extreme Custom Branding
+Need to match exact corporate hex codes for every interaction state? Unlock extreme configuration using ColorStyle.Custom.
 
 ```csharp
 var btnBrand = new ModernButton
 {
     Text = "Custom Brand Button",
-    Style = ButtonDesignStyle.Custom,
+    ColorStyle = ButtonDesignStyle.Custom,
+    Style = ButtonAppearanceStyle.Hexagon, // Sharp geometric shape
+    
+    // Base Colors
     CustomPrimaryColor = Color.Crimson,
-    CustomHoverColor = Color.LightCoral,
-    CustomPressedColor = Color.DarkRed,
     CustomTextColor = Color.White,
-    BorderRadius = 12
+    CustomBorderColor = Color.DarkRed,
+    
+    // Hover Colors
+    CustomHoverColor = Color.LightCoral,
+    CustomHoverTextColor = Color.White,
+    
+    // Pressed Colors
+    CustomPressedColor = Color.Maroon,
+    CustomPressedTextColor = Color.LightGray,
+    
+    BorderWidth = 2f,
+    BorderRadius = 10
 };
 this.Controls.Add(btnBrand);
 ```
 
 ---
 
-## 🎨 Theme & Style Matrix
+## 🎨 Color Palettes (ColorStyle)
 
 | Design Style | Aesthetic Concept | Key Visual Characteristics |
 | :--- | :--- | :--- |
@@ -125,6 +141,26 @@ this.Controls.Add(btnBrand);
 | **`SoftNeumorphic`** | Soft Embossed Surfaces | High-radius pill buttons with warm coral/orange accent colors. |
 | **`Cyberpunk`** | High-Voltage Industrial | Stealth black 0px-radius buttons with high-contrast glowing neon emerald borders on hover. |
 | **`Custom`** | Unlocked Enterprise | Full manual control over hover, press, and background hex colors. |
+
+---
+
+## 🎨 Appearance & Color Matrix
+
+| Geometry Style | Visual Characteristics |
+| :--- | :--- |
+|**Standard**| The classic hardware-accelerated rounded rectangle. |
+|**Pill**| 100% rounded ends, popular in modern web UIs. |
+|**Leaf**| Asymmetric rounding (top-left & bottom-right). |
+|**Hexagon**| Aggressive, sharp-cut side angles. |
+|**CutCorners**| 45-degree chamfered sci-fi corners. |
+|**TearDrop**| Pointed top-left corner, fully rounded everywhere else. |
+|**Trapezoid**| Slanted sides forming a stable base geometry. |
+|**Underline**| Minimalist text button with an animated bottom accent bar. |
+|**Ghost**| Transparent border-only button that fills on hover. |
+|**Elevated3D**| Classic rounded button with subtle 3D highlight/shadow edges. |
+
+
+---
 
 ---
 

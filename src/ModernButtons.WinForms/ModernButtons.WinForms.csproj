@@ -13,11 +13,11 @@
 		<!-- STRICT NAMESPACE ALIGNMENT -->
 		<RootNamespace>Podargus.UI.Controls.WinForms.ModernButtons</RootNamespace>
 
-		<!-- Brand New Package -> Version 1.0.0 -->
-		<Version>1.0.0</Version>
-		<AssemblyVersion>1.0.0.0</AssemblyVersion>
-		<FileVersion>1.0.0.0</FileVersion>
-		<PackageVersion>1.0.0</PackageVersion>
+		<!-- Version 1.1.0 - Massive Layout & Customization Update -->
+		<Version>1.1.0</Version>
+		<AssemblyVersion>1.1.0.0</AssemblyVersion>
+		<FileVersion>1.1.0.0</FileVersion>
+		<PackageVersion>1.1.0</PackageVersion>
 
 		<!-- Package Identity & Branding -->
 		<PackageId>ModernButtons.WinForms</PackageId>
@@ -27,10 +27,9 @@
 		<Copyright>Copyright © 2026 Podargus. All rights reserved.</Copyright>
 
 		<!-- Discoverability Description -->
-		<Description>Stop using legacy 3D gray WinForms buttons. ModernButtons.WinForms provides hardware-accelerated, anti-aliased Modern Buttons for Windows Forms. Features smooth rounded corners, glowing hover and press state animations, native Dark Mode, and 5 premium design styles. Seamlessly inherits native WinForms Button properties for perfect DialogResult routing, Click events, and AcceptButton/CancelButton form integration.</Description>
+		<Description>Stop using legacy 3D gray WinForms buttons. ModernButtons.WinForms provides hardware-accelerated, anti-aliased Modern Buttons for Windows Forms. Features 10 unique geometric shapes (Pill, Leaf, Hexagon, etc.), an advanced Text/Image layout engine, native AutoEllipsis, glowing animations, native Dark Mode, and extreme state customization. Seamlessly inherits native WinForms Button properties for perfect DialogResult routing, Click events, and Image layout integration.</Description>
 
 		<!-- Maximized SEO Tags -->
-		<!-- Maximized SEO Tags for Ultimate Discoverability -->
 		<PackageTags>WinForms;WindowsForms;Windows-Forms;Button;Rounded-Button;Animated-Button;Flat-Button;Outline-Button;Primary-Button;Hover-Effect;OwnerDraw;Dark-Mode;GDI+;WinForms-UI;CSharp;DotNet;UI-Control;Custom-Control;Custom-Button;Desktop;Modern-UI;Fluent-Design;Material-Design;Dashboard;GUI;UI-Library;Component-Library;Styling;Theming</PackageTags>
 
 		<!-- Licensing & Links -->
@@ -42,11 +41,14 @@
 		<PackageProjectUrl>https://github.com/COxRIPMIZO/Podargus.UI.Controls</PackageProjectUrl>
 
 		<PackageReleaseNotes>
-			v1.0.0 Initial Stable Release:
-			- Launched ModernButton featuring anti-aliased rounded corners, hover/press state animations, and native DialogResult routing.
-			- Supports Primary (filled) and Secondary (outlined) rendering modes.
-			- Native Dark/Light mode integration with 5 Podargus core design styles.
-			- High-DPI support and zero-flicker double-buffered rendering.
+			v1.1.0 Massive Layout &amp; Customization Update:
+			- Introduced 10 brand new physical shapes (Pill, Leaf, Hexagon, TearDrop, CutCorners, Trapezoid, Underline, Ghost, Elevated3D, Standard).
+			- Decoupled colors from shapes: Use `ColorStyle` for palettes and `Style` for structural geometry.
+			- Brand new Layout Engine fully supporting `TextImageRelation`, `ImageAlign`, and `TextAlign`.
+			- Perfected Disabled state rendering (auto-grayscales background, text, and foreground images natively).
+			- Fixed `AutoEllipsis` text trimming and `BackgroundImage` rendering (images perfectly clip to custom shapes).
+			- Unlocked `BorderRadius` and `BorderWidth` globally for all styles.
+			- Extreme Customization Mode: Added 16 new color properties allowing full manual control over Normal, Hover, Pressed, and Disabled states for Backgrounds, Text, and Borders.
 		</PackageReleaseNotes>
 
 		<!-- Build & Debugging -->

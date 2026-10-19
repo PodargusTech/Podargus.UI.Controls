@@ -1,4 +1,3 @@
-using Podargus.UI.Controls.WinForms.Demo;
 
 namespace WinForm.Client8._0
 {

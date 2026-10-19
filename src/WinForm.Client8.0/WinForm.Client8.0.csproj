@@ -20,16 +20,6 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\AdvancedImageViewer.WinForms\AdvancedImageViewer.WinForms.csproj" />
-    <ProjectReference Include="..\ModernButtons.WinForms\ModernButtons.WinForms.csproj" />
-    <ProjectReference Include="..\ModernDataGridView.WinForms\ModernDataGridView.WinForms.csproj" />
-    <ProjectReference Include="..\ModernDialogs.WinForms\ModernDialogs.WinForms.csproj" />
-    <ProjectReference Include="..\ModernExpander.WinForms\ModernExpander.WinForms.csproj" />
-    <ProjectReference Include="..\ModernProgressRing.WinFoms\ModernProgressRing.WinFoms.csproj" />
-    <ProjectReference Include="..\ModernTabControl.WinForms\ModernTabControl.WinForms.csproj" />
-    <ProjectReference Include="..\ModernTextBox.WinForms\ModernTextBox.WinForms.csproj" />
-    <ProjectReference Include="..\ModernToggle.WinForms\ModernToggle.WinForms.csproj" />
-    <ProjectReference Include="..\ModernTrackBar.WinForms\ModernTrackBar.WinForms.csproj" />
     <ProjectReference Include="..\Podargus.UI.WinForms\Podargus.UI.WinForms.csproj" />
   </ItemGroup>
 

@@ -33,24 +33,24 @@ namespace WinForm.Client8._0
 
         private void PodargusSuite_Load(object sender, EventArgs e)
         {
-            // 1. Setup Main Window
-            this.Text = "Podargus Enterprise UI Suite — Master Showcase";
-            this.Size = new Size(1300, 850);
-            this.StartPosition = FormStartPosition.CenterScreen;
-            this.BackColor = Color.FromArgb(24, 24, 30);
-            this.Font = new Font("Segoe UI", 9.5f, FontStyle.Regular);
+            //// 1. Setup Main Window
+            //this.Text = "Podargus Enterprise UI Suite — Master Showcase";
+            //this.Size = new Size(1300, 850);
+            //this.StartPosition = FormStartPosition.CenterScreen;
+            //this.BackColor = Color.FromArgb(24, 24, 30);
+            //this.Font = new Font("Segoe UI", 9.5f, FontStyle.Regular);
 
-            BuildConfigurationHeader();
-            OrganizeLayout();
+            //BuildConfigurationHeader();
+            //OrganizeLayout();
 
-            // Initialize Behaviors
-            SetupDataGridAndSearch();
-            SetupTrackBarAndProgressRing();
-            SetupImageViewer();
-            SetupButtonAndToggle();
+            //// Initialize Behaviors
+            //SetupDataGridAndSearch();
+            //SetupTrackBarAndProgressRing();
+            //SetupImageViewer();
+            //SetupButtonAndToggle();
 
-            // Apply Initial Theme
-            UpdateGlobalThemeAndStyle();
+            //// Apply Initial Theme
+            //UpdateGlobalThemeAndStyle();
         }
 
         #region 1. HEADER & CONFIGURATION TOOLBAR

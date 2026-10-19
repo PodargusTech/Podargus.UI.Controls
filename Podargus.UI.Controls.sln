@@ -3,8 +3,6 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
 VisualStudioVersion = 17.14.37012.4
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ModernTrackBar.WinForms", "src\ModernTrackBar.WinForms\ModernTrackBar.WinForms.csproj", "{CB0A5988-6355-4239-AC30-4EDAE3FC5B61}"
-EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WinForm.Client8.0", "src\WinForm.Client8.0\WinForm.Client8.0.csproj", "{EBCCC166-AA79-41A8-A305-0D937946DE00}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WinForm.Client48", "src\WinForm.Client48\WinForm.Client48.csproj", "{FF7F9D39-34EF-49BE-B11E-2A44DA8EFE80}"
@@ -14,27 +12,7 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution 
 		Directory.Build.props = Directory.Build.props
 	EndProjectSection
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ModernDialogs.WinForms", "src\ModernDialogs.WinForms\ModernDialogs.WinForms.csproj", "{97D14D29-F9D9-4BFB-8D56-DC527E1371E1}"
-EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AdvancedImageViewer.WinForms", "src\AdvancedImageViewer.WinForms\AdvancedImageViewer.WinForms.csproj", "{99106760-9525-3B3F-7FBE-9058A43E5406}"
-EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ModernProgressRing.WinFoms", "src\ModernProgressRing.WinFoms\ModernProgressRing.WinFoms.csproj", "{5946718B-B933-46AA-9A18-BA8F4B738B4D}"
-EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ModernDataGridView.WinForms", "src\ModernDataGridView.WinForms\ModernDataGridView.WinForms.csproj", "{BA379D36-FC20-4D9C-9704-1091C9133B65}"
-EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ModernTextBox.WinForms", "src\ModernTextBox.WinForms\ModernTextBox.WinForms.csproj", "{A13021C2-57E9-4BEB-9DE0-67D6475DE9A7}"
-EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ModernTabControl.WinForms", "src\ModernTabControl.WinForms\ModernTabControl.WinForms.csproj", "{082A0221-39F9-4235-81D5-CED4C5458980}"
-EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ModernButtons.WinForms", "src\ModernButtons.WinForms\ModernButtons.WinForms.csproj", "{FACC481C-ECE6-4E0D-A922-31074228DF9C}"
-EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ModernToggle.WinForms", "src\ModernToggle.WinForms\ModernToggle.WinForms.csproj", "{81E49D41-A235-4AA9-B5D6-4DF235CDED61}"
-EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Podargus.UI.WinForms", "src\Podargus.UI.WinForms\Podargus.UI.WinForms.csproj", "{074925EF-452B-4A56-B4EE-1B3B2CFBF810}"
-EndProject
-Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Suite", "Suite", "{02EA681E-C7D8-13C7-8484-4AC65E1B71E8}"
-EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ModernExpander.WinForms", "src\ModernExpander.WinForms\ModernExpander.WinForms.csproj", "{6F1BEE01-A337-4F0F-93FF-CE3CCD85F91C}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -42,10 +20,6 @@ Global
 		Release|Any CPU = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
-		{CB0A5988-6355-4239-AC30-4EDAE3FC5B61}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{CB0A5988-6355-4239-AC30-4EDAE3FC5B61}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{CB0A5988-6355-4239-AC30-4EDAE3FC5B61}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{CB0A5988-6355-4239-AC30-4EDAE3FC5B61}.Release|Any CPU.Build.0 = Release|Any CPU
 		{EBCCC166-AA79-41A8-A305-0D937946DE00}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{EBCCC166-AA79-41A8-A305-0D937946DE00}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{EBCCC166-AA79-41A8-A305-0D937946DE00}.Release|Any CPU.ActiveCfg = Release|Any CPU
@@ -54,52 +28,13 @@ Global
 		{FF7F9D39-34EF-49BE-B11E-2A44DA8EFE80}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{FF7F9D39-34EF-49BE-B11E-2A44DA8EFE80}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{FF7F9D39-34EF-49BE-B11E-2A44DA8EFE80}.Release|Any CPU.Build.0 = Release|Any CPU
-		{97D14D29-F9D9-4BFB-8D56-DC527E1371E1}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{97D14D29-F9D9-4BFB-8D56-DC527E1371E1}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{97D14D29-F9D9-4BFB-8D56-DC527E1371E1}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{97D14D29-F9D9-4BFB-8D56-DC527E1371E1}.Release|Any CPU.Build.0 = Release|Any CPU
-		{99106760-9525-3B3F-7FBE-9058A43E5406}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{99106760-9525-3B3F-7FBE-9058A43E5406}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{99106760-9525-3B3F-7FBE-9058A43E5406}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{99106760-9525-3B3F-7FBE-9058A43E5406}.Release|Any CPU.Build.0 = Release|Any CPU
-		{5946718B-B933-46AA-9A18-BA8F4B738B4D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{5946718B-B933-46AA-9A18-BA8F4B738B4D}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{5946718B-B933-46AA-9A18-BA8F4B738B4D}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{5946718B-B933-46AA-9A18-BA8F4B738B4D}.Release|Any CPU.Build.0 = Release|Any CPU
-		{BA379D36-FC20-4D9C-9704-1091C9133B65}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{BA379D36-FC20-4D9C-9704-1091C9133B65}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{BA379D36-FC20-4D9C-9704-1091C9133B65}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{BA379D36-FC20-4D9C-9704-1091C9133B65}.Release|Any CPU.Build.0 = Release|Any CPU
-		{A13021C2-57E9-4BEB-9DE0-67D6475DE9A7}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{A13021C2-57E9-4BEB-9DE0-67D6475DE9A7}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{A13021C2-57E9-4BEB-9DE0-67D6475DE9A7}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{A13021C2-57E9-4BEB-9DE0-67D6475DE9A7}.Release|Any CPU.Build.0 = Release|Any CPU
-		{082A0221-39F9-4235-81D5-CED4C5458980}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{082A0221-39F9-4235-81D5-CED4C5458980}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{082A0221-39F9-4235-81D5-CED4C5458980}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{082A0221-39F9-4235-81D5-CED4C5458980}.Release|Any CPU.Build.0 = Release|Any CPU
-		{FACC481C-ECE6-4E0D-A922-31074228DF9C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{FACC481C-ECE6-4E0D-A922-31074228DF9C}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{FACC481C-ECE6-4E0D-A922-31074228DF9C}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{FACC481C-ECE6-4E0D-A922-31074228DF9C}.Release|Any CPU.Build.0 = Release|Any CPU
-		{81E49D41-A235-4AA9-B5D6-4DF235CDED61}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{81E49D41-A235-4AA9-B5D6-4DF235CDED61}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{81E49D41-A235-4AA9-B5D6-4DF235CDED61}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{81E49D41-A235-4AA9-B5D6-4DF235CDED61}.Release|Any CPU.Build.0 = Release|Any CPU
 		{074925EF-452B-4A56-B4EE-1B3B2CFBF810}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{074925EF-452B-4A56-B4EE-1B3B2CFBF810}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{074925EF-452B-4A56-B4EE-1B3B2CFBF810}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{074925EF-452B-4A56-B4EE-1B3B2CFBF810}.Release|Any CPU.Build.0 = Release|Any CPU
-		{6F1BEE01-A337-4F0F-93FF-CE3CCD85F91C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{6F1BEE01-A337-4F0F-93FF-CE3CCD85F91C}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{6F1BEE01-A337-4F0F-93FF-CE3CCD85F91C}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{6F1BEE01-A337-4F0F-93FF-CE3CCD85F91C}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
-	EndGlobalSection
-	GlobalSection(NestedProjects) = preSolution
-		{074925EF-452B-4A56-B4EE-1B3B2CFBF810} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {41613F4A-4972-4C99-A8DD-B8ACDB16F4E6}

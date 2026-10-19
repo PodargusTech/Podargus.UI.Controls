@@ -220,7 +220,7 @@ namespace WinForm.Client8._0
             modernButton2.CustomDisabledColor = Color.FromArgb(204, 204, 204);
             modernButton2.CustomDisabledTextColor = Color.FromArgb(160, 160, 160);
             modernButton2.CustomHoverBorderColor = Color.RoyalBlue;
-            modernButton2.CustomHoverColor = Color.RoyalBlue;
+            modernButton2.CustomHoverColor = Color.SandyBrown;
             modernButton2.CustomHoverTextColor = Color.White;
             modernButton2.CustomPressedBorderColor = Color.DarkBlue;
             modernButton2.CustomPressedColor = Color.DarkBlue;

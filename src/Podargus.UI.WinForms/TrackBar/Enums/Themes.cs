@@ -6,6 +6,18 @@ using System.Threading.Tasks;
 
 namespace Podargus.UI.WinForms.TrackBar.Enums
 {
+    //public enum ThemeMode
+    //{
+    //    Custom,
+    //    PodargusSpecial,
+    //    DarkMode,
+    //    LightMode,
+    //    NeonBlue,
+    //    EmeraldGreen
+    //}
+
+
+    // Your exact legacy theme enum!
     public enum ThemeMode
     {
         Custom,
@@ -14,5 +26,20 @@ namespace Podargus.UI.WinForms.TrackBar.Enums
         LightMode,
         NeonBlue,
         EmeraldGreen
+    }
+
+    // The 10 New Physical Thumb Shapes
+    public enum TrackBarAppearanceStyle
+    {
+        Standard,
+        Pill,
+        Leaf,
+        CutCorners,
+        Hexagon,
+        TearDrop,
+        Trapezoid,
+        Underline,
+        Ghost,
+        Elevated3D
     }
 }

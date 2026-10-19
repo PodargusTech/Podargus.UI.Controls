@@ -112,12 +112,8 @@
 	  <Compile Update="Toggle\ModernToggle.cs">
 	    <SubType>Component</SubType>
 	  </Compile>
-	  <Compile Update="TrackBar\Controls\FlatSlider.cs">
-	    <SubType>Component</SubType>
-	  </Compile>
-	  <Compile Update="TrackBar\ModernTrackBar.cs">
-	    <SubType>UserControl</SubType>
-	  </Compile>
+	  <Compile Update="TrackBar\Controls\FlatSlider.cs" />
+	  <Compile Update="TrackBar\ModernTrackBar.cs" />
 	</ItemGroup>
 
 	<ItemGroup>

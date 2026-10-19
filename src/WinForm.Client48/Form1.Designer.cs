@@ -28,40 +28,36 @@
         /// </summary>
         private void InitializeComponent()
         {
-            this.modernButton1 = new Podargus.UI.WinForms.Button.ModernButton();
+            this.modernTrackBar1 = new Podargus.UI.WinForms.TrackBar.ModernTrackBar();
             this.SuspendLayout();
             // 
-            // modernButton1
+            // modernTrackBar1
             // 
-            this.modernButton1.BackColor = System.Drawing.Color.Transparent;
-            this.modernButton1.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.modernButton1.CustomBorderColor = System.Drawing.Color.DodgerBlue;
-            this.modernButton1.CustomDisabledColor = System.Drawing.Color.FromArgb(((int)(((byte)(204)))), ((int)(((byte)(204)))), ((int)(((byte)(204)))));
-            this.modernButton1.CustomDisabledTextColor = System.Drawing.Color.FromArgb(((int)(((byte)(160)))), ((int)(((byte)(160)))), ((int)(((byte)(160)))));
-            this.modernButton1.CustomHoverBorderColor = System.Drawing.Color.RoyalBlue;
-            this.modernButton1.CustomHoverColor = System.Drawing.Color.RoyalBlue;
-            this.modernButton1.CustomHoverTextColor = System.Drawing.Color.White;
-            this.modernButton1.CustomPressedBorderColor = System.Drawing.Color.DarkBlue;
-            this.modernButton1.CustomPressedColor = System.Drawing.Color.DarkBlue;
-            this.modernButton1.CustomPressedTextColor = System.Drawing.Color.White;
-            this.modernButton1.CustomPrimaryColor = System.Drawing.Color.DodgerBlue;
-            this.modernButton1.CustomTextColor = System.Drawing.Color.White;
-            this.modernButton1.FlatAppearance.BorderSize = 0;
-            this.modernButton1.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.modernButton1.Font = new System.Drawing.Font("Segoe UI Semibold", 9.5F);
-            this.modernButton1.Location = new System.Drawing.Point(435, 68);
-            this.modernButton1.Name = "modernButton1";
-            this.modernButton1.Size = new System.Drawing.Size(130, 40);
-            this.modernButton1.TabIndex = 0;
-            this.modernButton1.Text = "modernButton1";
-            this.modernButton1.UseVisualStyleBackColor = false;
+            this.modernTrackBar1.BackColor = System.Drawing.Color.Transparent;
+            this.modernTrackBar1.BorderRadius = 1;
+            this.modernTrackBar1.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.modernTrackBar1.BorderWidth = 5F;
+            this.modernTrackBar1.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.modernTrackBar1.IsRoundOfValue = true;
+            this.modernTrackBar1.Location = new System.Drawing.Point(193, 74);
+            this.modernTrackBar1.MinMaxTextColor = System.Drawing.Color.Gray;
+            this.modernTrackBar1.Name = "modernTrackBar1";
+            this.modernTrackBar1.Size = new System.Drawing.Size(372, 98);
+            this.modernTrackBar1.Style = Podargus.UI.WinForms.TrackBar.Enums.TrackBarAppearanceStyle.Underline;
+            this.modernTrackBar1.TabIndex = 0;
+            this.modernTrackBar1.ThumbBorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(218)))), ((int)(((byte)(37)))), ((int)(((byte)(29)))));
+            this.modernTrackBar1.ThumbColor = System.Drawing.Color.White;
+            this.modernTrackBar1.TrackEmptyColor = System.Drawing.Color.FromArgb(((int)(((byte)(220)))), ((int)(((byte)(220)))), ((int)(((byte)(225)))));
+            this.modernTrackBar1.TrackerGradientEnd = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(87)))), ((int)(((byte)(34)))));
+            this.modernTrackBar1.TrackerGradientStart = System.Drawing.Color.FromArgb(((int)(((byte)(218)))), ((int)(((byte)(37)))), ((int)(((byte)(29)))));
+            this.modernTrackBar1.ValueTextColor = System.Drawing.Color.FromArgb(((int)(((byte)(40)))), ((int)(((byte)(40)))), ((int)(((byte)(40)))));
             // 
             // Form1
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(800, 450);
-            this.Controls.Add(this.modernButton1);
+            this.Controls.Add(this.modernTrackBar1);
             this.Name = "Form1";
             this.Text = "Form1";
             this.ResumeLayout(false);
@@ -70,6 +66,6 @@
 
         #endregion
 
-        private Podargus.UI.WinForms.Button.ModernButton modernButton1;
+        private Podargus.UI.WinForms.TrackBar.ModernTrackBar modernTrackBar1;
     }
 }

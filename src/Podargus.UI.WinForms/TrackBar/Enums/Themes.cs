@@ -42,4 +42,6 @@ namespace Podargus.UI.WinForms.TrackBar.Enums
         Ghost,
         Elevated3D
     }
+    // BRAND NEW: Layout Mode for Compact / Expanded views
+    public enum TrackBarLayoutMode { Expanded, Compact }
 }

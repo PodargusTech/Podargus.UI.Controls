@@ -14,8 +14,8 @@ namespace WinForm.Client8._0
             // see https://aka.ms/applicationconfiguration.
             ApplicationConfiguration.Initialize();
             //Application.Run(new ModernButtonsDemoForm());
-            //Application.Run(new PodargusSuite());
-            Application.Run(new ModernExpanderDemoForm());
+            Application.Run(new PodargusSuite());
+            //Application.Run(new ModernExpanderDemoForm());
         }
     }
 }

@@ -328,7 +328,7 @@ namespace WinForm.Client8._0
             modernToggle1.Style = (Podargus.UI.WinForms.Toggle.Enums.ToggleStyle)styleIndex;
 
             modernButton1.Theme = isDark ? Podargus.UI.WinForms.Button.Enums.ThemeMode.Dark : Podargus.UI.WinForms.Button.Enums.ThemeMode.Light;
-            modernButton1.Style = (Podargus.UI.WinForms.Button.Enums.ButtonDesignStyle)styleIndex;
+            modernButton1.ColorStyle = (Podargus.UI.WinForms.Button.Enums.ButtonDesignStyle)styleIndex;
         }
         #endregion
 

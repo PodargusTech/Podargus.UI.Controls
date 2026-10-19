@@ -90,9 +90,7 @@
 	</ItemGroup>
 
 	<ItemGroup>
-	  <Compile Update="Button\ModernButton.cs">
-	    <SubType>Component</SubType>
-	  </Compile>
+	  <Compile Update="Button\ModernButton.cs" />
 	  <Compile Update="DataGridView\ModernDataGridView.cs">
 	    <SubType>Component</SubType>
 	  </Compile>

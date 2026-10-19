@@ -77,6 +77,7 @@ namespace WinForm.Client8._0
             modernTextBox1 = new Podargus.UI.WinForms.TextBox.ModernTextBox();
             modernToggle1 = new Podargus.UI.WinForms.Toggle.ModernToggle();
             modernTrackBar1 = new Podargus.UI.WinForms.TrackBar.ModernTrackBar();
+            modernButton2 = new Podargus.UI.WinForms.Button.ModernButton();
             modernTabControl1.SuspendLayout();
             SuspendLayout();
             // 
@@ -94,6 +95,17 @@ namespace WinForm.Client8._0
             // 
             modernButton1.BackColor = Color.Transparent;
             modernButton1.Cursor = Cursors.Hand;
+            modernButton1.CustomBorderColor = Color.DodgerBlue;
+            modernButton1.CustomDisabledColor = Color.FromArgb(204, 204, 204);
+            modernButton1.CustomDisabledTextColor = Color.FromArgb(160, 160, 160);
+            modernButton1.CustomHoverBorderColor = Color.RoyalBlue;
+            modernButton1.CustomHoverColor = Color.RoyalBlue;
+            modernButton1.CustomHoverTextColor = Color.White;
+            modernButton1.CustomPressedBorderColor = Color.DarkBlue;
+            modernButton1.CustomPressedColor = Color.DarkBlue;
+            modernButton1.CustomPressedTextColor = Color.White;
+            modernButton1.CustomPrimaryColor = Color.DodgerBlue;
+            modernButton1.CustomTextColor = Color.White;
             modernButton1.FlatAppearance.BorderSize = 0;
             modernButton1.FlatStyle = FlatStyle.Flat;
             modernButton1.Font = new Font("Segoe UI Semibold", 9.5F);
@@ -198,11 +210,45 @@ namespace WinForm.Client8._0
             modernTrackBar1.TrackerGradientStart = Color.FromArgb(218, 37, 29);
             modernTrackBar1.ValueTextColor = Color.FromArgb(40, 40, 40);
             // 
+            // modernButton2
+            // 
+            modernButton2.BackColor = Color.Transparent;
+            modernButton2.BorderRadius = 10;
+            modernButton2.BorderWidth = 1F;
+            modernButton2.ColorStyle = Podargus.UI.WinForms.Button.Enums.ButtonDesignStyle.Custom;
+            modernButton2.CustomBorderColor = Color.ForestGreen;
+            modernButton2.CustomDisabledColor = Color.FromArgb(204, 204, 204);
+            modernButton2.CustomDisabledTextColor = Color.FromArgb(160, 160, 160);
+            modernButton2.CustomHoverBorderColor = Color.RoyalBlue;
+            modernButton2.CustomHoverColor = Color.RoyalBlue;
+            modernButton2.CustomHoverTextColor = Color.White;
+            modernButton2.CustomPressedBorderColor = Color.DarkBlue;
+            modernButton2.CustomPressedColor = Color.DarkBlue;
+            modernButton2.CustomPressedTextColor = Color.White;
+            modernButton2.CustomPrimaryColor = Color.Firebrick;
+            modernButton2.CustomTextColor = Color.Black;
+            modernButton2.FlatAppearance.BorderSize = 0;
+            modernButton2.FlatStyle = FlatStyle.Flat;
+            modernButton2.Font = new Font("Segoe UI Semibold", 9.5F);
+            modernButton2.Image = Properties.Resources.icons8_template_30;
+            modernButton2.ImageAlign = ContentAlignment.MiddleLeft;
+            modernButton2.Location = new Point(899, 368);
+            modernButton2.Name = "modernButton2";
+            modernButton2.Size = new Size(212, 60);
+            modernButton2.Style = Podargus.UI.WinForms.Button.Enums.ButtonAppearanceStyle.Ghost;
+            modernButton2.TabIndex = 8;
+            modernButton2.Text = "modernButton2";
+            modernButton2.TextImageRelation = TextImageRelation.ImageBeforeText;
+            modernButton2.Theme = Podargus.UI.WinForms.Button.Enums.ThemeMode.Light;
+            modernButton2.UseCompatibleTextRendering = true;
+            modernButton2.UseVisualStyleBackColor = false;
+            // 
             // PodargusSuite
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1200, 1000);
+            Controls.Add(modernButton2);
             Controls.Add(modernTrackBar1);
             Controls.Add(modernToggle1);
             Controls.Add(modernTextBox1);
@@ -230,5 +276,6 @@ namespace WinForm.Client8._0
         private Podargus.UI.WinForms.TextBox.ModernTextBox modernTextBox1;
         private Podargus.UI.WinForms.Toggle.ModernToggle modernToggle1;
         private Podargus.UI.WinForms.TrackBar.ModernTrackBar modernTrackBar1;
+        private Podargus.UI.WinForms.Button.ModernButton modernButton2;
     }
 }

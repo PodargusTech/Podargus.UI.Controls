@@ -15,15 +15,15 @@ namespace WinForm.Client8._0
     public partial class PodargusSuite : Form
     {
         // Layout Panels
-        private Panel pnlHeader;
-        private Panel pnlConfig;
-        private Label lblHeaderTitle;
-        private Label lblHeaderSubtitle;
-        private ComboBox cmbTheme;
-        private ComboBox cmbStyle;
+        private Panel? pnlHeader;
+        private Panel? pnlConfig;
+        private Label? lblHeaderTitle;
+        private Label? lblHeaderSubtitle;
+        private ComboBox? cmbTheme;
+        private ComboBox? cmbStyle;
 
         // Data
-        private List<ServerMetric> _serverData;
+        private List<ServerMetric>? _serverData;
 
         public PodargusSuite()
         {
@@ -31,7 +31,7 @@ namespace WinForm.Client8._0
             this.Load += PodargusSuite_Load;
         }
 
-        private void PodargusSuite_Load(object sender, EventArgs e)
+        private void PodargusSuite_Load(object? sender, EventArgs e)
         {
             //// 1. Setup Main Window
             //this.Text = "Podargus Enterprise UI Suite — Master Showcase";
@@ -292,20 +292,20 @@ namespace WinForm.Client8._0
         #region 6. DYNAMIC GLOBAL THEMING ENGINE
         private void UpdateGlobalThemeAndStyle()
         {
-            bool isDark = cmbTheme.SelectedIndex == 0;
-            int styleIndex = cmbStyle.SelectedIndex;
+            bool isDark = cmbTheme!.SelectedIndex == 0;
+            int styleIndex = cmbStyle!.SelectedIndex;
 
             this.BackColor = isDark ? Color.FromArgb(24, 24, 30) : Color.FromArgb(240, 243, 246);
-            pnlHeader.BackColor = isDark ? Color.FromArgb(18, 18, 22) : Color.FromArgb(248, 250, 252);
-            pnlConfig.BackColor = isDark ? Color.FromArgb(32, 32, 40) : Color.FromArgb(255, 255, 255);
+            pnlHeader!.BackColor = isDark ? Color.FromArgb(18, 18, 22) : Color.FromArgb(248, 250, 252);
+            pnlConfig!.BackColor = isDark ? Color.FromArgb(32, 32, 40) : Color.FromArgb(255, 255, 255);
             tabPage1.BackColor = this.BackColor;
             tabPage2.BackColor = this.BackColor;
 
-            lblHeaderTitle.ForeColor = isDark ? Color.FromArgb(0, 240, 255) : Color.FromArgb(0, 120, 212);
-            lblHeaderSubtitle.ForeColor = isDark ? Color.FromArgb(160, 165, 180) : Color.FromArgb(100, 110, 125);
+            lblHeaderTitle!.ForeColor = isDark ? Color.FromArgb(0, 240, 255) : Color.FromArgb(0, 120, 212);
+            lblHeaderSubtitle!.ForeColor = isDark ? Color.FromArgb(160, 165, 180) : Color.FromArgb(100, 110, 125);
             cmbTheme.BackColor = isDark ? Color.FromArgb(45, 45, 55) : Color.White;
             cmbTheme.ForeColor = isDark ? Color.White : Color.Black;
-            cmbStyle.BackColor = cmbTheme.BackColor;
+            cmbStyle!.BackColor = cmbTheme.BackColor;
             cmbStyle.ForeColor = cmbTheme.ForeColor;
 
             // Strict Enum Casts matching your Exact Namespaces
@@ -334,11 +334,11 @@ namespace WinForm.Client8._0
 
         public class ServerMetric
         {
-            public string ServerID { get; set; }
-            public string Region { get; set; }
-            public string Status { get; set; }
+            public string? ServerID { get; set; }
+            public string? Region { get; set; }
+            public string? Status { get; set; }
             public int CpuLoad { get; set; }
-            public string PingHistory { get; set; }
+            public string? PingHistory { get; set; }
         }
     }
 }

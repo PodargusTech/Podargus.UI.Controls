@@ -13,10 +13,10 @@ env:
   NUGET_PACKAGES: ${{ github.workspace }}/.nuget/packages
 
 jobs:
-  build-and-test:
-    name: Build & Test (${{ matrix.target-framework }})
+  build-core-library:
+    name: Build Core Library (${{ matrix.target-framework }})
     runs-on: windows-latest
-    timeout-minutes: 20
+    timeout-minutes: 15
     strategy:
       fail-fast: false
       matrix:
@@ -45,14 +45,14 @@ jobs:
           cache: true
 
       - name: Restore
-        run: dotnet restore Podargus.UI.Controls.sln
+        run: dotnet restore src/Podargus.UI.WinForms/Podargus.UI.WinForms.csproj
 
       - name: Build
-        run: dotnet build Podargus.UI.Controls.sln --configuration ${{ matrix.configuration }} --framework ${{ matrix.target-framework }} --no-restore -warnaserror
+        run: dotnet build src/Podargus.UI.WinForms/Podargus.UI.WinForms.csproj --configuration ${{ matrix.configuration }} --framework ${{ matrix.target-framework }} --no-restore -warnaserror
 
       - name: Test
         if: matrix.configuration == 'Release'
-        run: dotnet test Podargus.UI.Controls.sln --configuration ${{ matrix.configuration }} --framework ${{ matrix.target-framework }} --no-build --collect:"XPlat Code Coverage" --results-directory TestResults/${{ matrix.target-framework }}
+        run: dotnet test src/Podargus.UI.WinForms/Podargus.UI.WinForms.csproj --configuration ${{ matrix.configuration }} --framework ${{ matrix.target-framework }} --no-build --collect:"XPlat Code Coverage" --results-directory TestResults/${{ matrix.target-framework }}
         continue-on-error: true  # Tests may not exist yet
 
       - name: Upload coverage
@@ -63,10 +63,38 @@ jobs:
           path: TestResults/${{ matrix.target-framework }}/*.cobertura.xml
           retention-days: 7
 
+  build-demo-app:
+    name: Build Demo App (${{ matrix.target-framework }})
+    runs-on: windows-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        target-framework: [net8.0-windows]
+        configuration: [Debug, Release]
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+          cache: true
+
+      - name: Restore
+        run: dotnet restore src/WinForm.Client8.0/WinForm.Client8.0.csproj
+
+      - name: Build
+        run: dotnet build src/WinForm.Client8.0/WinForm.Client8.0.csproj --configuration ${{ matrix.configuration }} --framework ${{ matrix.target-framework }} --no-restore -warnaserror
+
   pack:
     name: Pack NuGet
     runs-on: windows-latest
-    needs: build-and-test
+    needs: [build-core-library, build-demo-app]
     if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
     timeout-minutes: 10
     steps:
@@ -82,10 +110,10 @@ jobs:
           cache: true
 
       - name: Restore
-        run: dotnet restore Podargus.UI.Controls.sln
+        run: dotnet restore src/Podargus.UI.WinForms/Podargus.UI.WinForms.csproj
 
       - name: Pack flagship library
-        run: dotnet pack src/Podargus.UI.WinForms/Podargus.UI.WinForms.csproj --configuration Release --no-restore -o artifacts --include-symbols --symbol-package-format snupkg
+        run: dotnet pack src/Podargus.UI.WinForms/Podargus.UI.WinForms.csproj --configuration Release --no-restore -o artifacts --include-symbols -p:SymbolPackageFormat=snupkg
 
       - name: Pack individual control packages
         run: |
@@ -103,7 +131,7 @@ jobs:
           )
           foreach ($proj in $projects) {
             if (Test-Path $proj) {
-              dotnet pack $proj --configuration Release --no-restore -o artifacts --include-symbols --symbol-package-format snupkg
+              dotnet pack $proj --configuration Release --no-restore -o artifacts --include-symbols -p:SymbolPackageFormat=snupkg
             }
           }
 

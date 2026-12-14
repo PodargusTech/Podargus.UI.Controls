@@ -103,7 +103,6 @@ namespace Podargus.UI.WinForms.DataGridView
 
         private object _dataSource;
         private bool _isLoading = false;
-        private bool _debugMode = false;
         private bool _enableGhostRow = true;
 
         private bool _allowPagination = false;

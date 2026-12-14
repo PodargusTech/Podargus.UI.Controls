@@ -7,6 +7,6 @@
         MaterialFlat,
         SoftNeumorphic,
         Cyberpunk,
-        Custom 
+        Custom
     }
 }

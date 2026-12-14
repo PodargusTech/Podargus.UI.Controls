@@ -84,7 +84,7 @@
 	  <DebugType>none</DebugType>
 	</PropertyGroup>
 
-	<ItemGroup>
+	<ItemGroup Condition="$(TargetFramework.StartsWith('net4'))">
 		<Reference Include="System.ComponentModel.DataAnnotations" />
 		<Reference Include="System.Design" />
 	</ItemGroup>

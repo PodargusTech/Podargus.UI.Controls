@@ -27,7 +27,6 @@ namespace Podargus.UI.WinForms.TabControl
         private Timer _animTimer;
         private RectangleF _currentIndicatorRect;
         private RectangleF _targetIndicatorRect;
-        private bool _isAnimating = false;
 
         private int _hoveredTabIndex = -1;
 
@@ -114,7 +113,6 @@ namespace Podargus.UI.WinForms.TabControl
             }
             else
             {
-                _isAnimating = true;
                 _animTimer.Start();
             }
         }
@@ -151,7 +149,6 @@ namespace Podargus.UI.WinForms.TabControl
                 Math.Abs(_targetIndicatorRect.Width - _currentIndicatorRect.Width) < 1f)
             {
                 _currentIndicatorRect = _targetIndicatorRect;
-                _isAnimating = false;
                 _animTimer.Stop();
             }
             Invalidate();

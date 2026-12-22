@@ -90,6 +90,9 @@
 
 	<ItemGroup>
 	  <Compile Update="Button\ModernButton.cs" />
+	  <Compile Update="ComboBox\ModernComboBox.cs" />
+	  <Compile Update="ComboBox\Enums\ThemeMode.cs" />
+	  <Compile Update="ComboBox\Enums\ComboBoxStyle.cs" />
 	  <Compile Update="DataGridView\ModernDataGridView.cs">
 	    <SubType>Component</SubType>
 	  </Compile>

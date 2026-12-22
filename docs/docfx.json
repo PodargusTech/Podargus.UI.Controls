@@ -1,0 +1,81 @@
+{
+  "metadata": [
+    {
+      "src": [
+        {
+          "files": [
+            "src/Podargus.UI.WinForms/**/*.cs",
+            "src/Podargus.UI.Analyzers/**/*.cs"
+          ],
+          "exclude": [
+            "**/bin/**",
+            "**/obj/**",
+            "**/*.Designer.cs",
+            "**/*.g.cs"
+          ],
+          "src": "../"
+        }
+      ],
+      "dest": "api",
+      "properties": {
+        "TargetFrameworks": "net8.0-windows",
+        "Configuration": "Release"
+      }
+    }
+  ],
+  "build": {
+    "content": [
+      {
+        "files": [
+          "**/*.md",
+          "**/*.yml"
+        ],
+        "exclude": [
+          "obj/**",
+          "bin/**",
+          "_site/**"
+        ]
+      }
+    ],
+    "resource": [
+      {
+        "files": [
+          "images/**",
+          "assets/**"
+        ]
+      }
+    ],
+    "overwrite": [
+      {
+        "files": [
+          "apidoc/**"
+        ]
+      }
+    ],
+    "dest": "_site",
+    "globalMetadata": {
+      "title": "Podargus UI Controls Documentation",
+      "description": "Complete documentation for Podargus UI WinForms component suite",
+      "author": "Podargus",
+      "ms.topic": "overview",
+      "ms.prod": "podargus-ui",
+      "ms.technology": "winforms"
+    },
+    "fileMetadata": {
+      "README.md": {
+        "tocPath": "Home",
+        "ms.topic": "overview"
+      }
+    }
+  },
+  "template": [
+    "default",
+    "modern"
+  ],
+  "theme": "modern",
+  "markdownEngineName": "markdig",
+  "markdownEngineProperties": {
+    "enableEmoji": true,
+    "enableTaskList": true
+  }
+}

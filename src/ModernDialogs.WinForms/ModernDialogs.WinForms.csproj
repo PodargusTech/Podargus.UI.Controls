@@ -1,4 +1,4 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
 	<PropertyGroup>
 
@@ -10,7 +10,6 @@
 
 		<!-- C# Language Standards -->
 		<ImplicitUsings>disable</ImplicitUsings>
-		<Nullable>disable</Nullable>
 		<LangVersion>latest</LangVersion>
 
 		<!-- Namespace Root -->
@@ -34,7 +33,7 @@
 		<!-- Author & Branding -->
 		<Authors>Podargus</Authors>
 		<Company>Podargus</Company>
-		<Copyright>Copyright © 2026 Podargus. All rights reserved.</Copyright>
+		<Copyright>Copyright � 2026 Podargus. All rights reserved.</Copyright>
 
 		<!-- NuGet Search Tags -->
 		<PackageTags>

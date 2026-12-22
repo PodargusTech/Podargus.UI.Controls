@@ -1,4 +1,4 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
 	<PropertyGroup>
 		<!-- Target Frameworks -->
@@ -7,7 +7,6 @@
 
 		<!-- C# Standards -->
 		<ImplicitUsings>disable</ImplicitUsings>
-		<Nullable>disable</Nullable>
 		<LangVersion>latest</LangVersion>
 
 		<RootNamespace>Podargus.UI.Controls.WinForms.ModernToggle</RootNamespace>
@@ -23,7 +22,7 @@
 		<Title>Podargus.ModernToggle.WinForms - Hardware-Accelerated Animated Toggle Switch</Title>
 		<Authors>Podargus</Authors>
 		<Company>Podargus</Company>
-		<Copyright>Copyright © 2026 Podargus. All rights reserved.</Copyright>
+		<Copyright>Copyright � 2026 Podargus. All rights reserved.</Copyright>
 
 		<!-- Discoverability Description -->
 		<!-- Updated: -->
@@ -60,3 +59,4 @@
 	</ItemGroup>
 
 </Project>
+

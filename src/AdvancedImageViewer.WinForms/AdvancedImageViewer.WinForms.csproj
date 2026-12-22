@@ -1,4 +1,4 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
 	<PropertyGroup>
 		<!-- Target Frameworks -->
@@ -7,7 +7,6 @@
 
 		<!-- C# Standards -->
 		<ImplicitUsings>disable</ImplicitUsings>
-		<Nullable>disable</Nullable>
 		<LangVersion>latest</LangVersion>
 		<RootNamespace>Podargus.UI.Controls.WinForms.AdvancedImageViewer</RootNamespace>
 
@@ -23,7 +22,7 @@
 		<Authors>Podargus</Authors>
 		<Company>Podargus</Company>
 		<Product>Podargus Advanced Image Viewer</Product>
-		<Copyright>Copyright © 2026 Podargus. All rights reserved.</Copyright>
+		<Copyright>Copyright � 2026 Podargus. All rights reserved.</Copyright>
 
 		<!-- Search / Discoverability Description -->
 		<Description>

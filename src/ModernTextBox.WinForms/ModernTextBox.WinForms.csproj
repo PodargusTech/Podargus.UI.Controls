@@ -1,11 +1,10 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
 	<PropertyGroup>
 		<TargetFrameworks>net472;net48;net6.0-windows;net8.0-windows</TargetFrameworks>
 		<UseWindowsForms>true</UseWindowsForms>
 
 		<ImplicitUsings>disable</ImplicitUsings>
-		<Nullable>disable</Nullable>
 		<LangVersion>latest</LangVersion>
 		<RootNamespace>Podargus.UI.Controls.WinForms.ModernTextBox</RootNamespace>
 
@@ -20,7 +19,7 @@
 		
 		<Authors>Podargus</Authors>
 		<Company>Podargus</Company>
-		<Copyright>Copyright © 2026 Podargus. All rights reserved.</Copyright>
+		<Copyright>Copyright � 2026 Podargus. All rights reserved.</Copyright>
 
 		<Description>Stop using rigid, legacy inputs. ModernTextBox.WinForms provides a hardware-accelerated, anti-aliased text input control for Windows Forms. Features rounded corners, glowing focus rings, built-in search icons, interactive password reveal toggles, and integrated floating placeholders. Fully supports Podargus Dark/Light themes and 5 premium design styles (DashboardPremium, FluentGlass, MaterialFlat, SoftNeumorphic, Cyberpunk).</Description>
 

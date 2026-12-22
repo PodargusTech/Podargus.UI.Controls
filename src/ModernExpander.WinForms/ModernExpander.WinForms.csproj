@@ -1,11 +1,10 @@
-ï»¿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
 	<PropertyGroup>
 		<TargetFrameworks>net472;net48;net6.0-windows;net8.0-windows</TargetFrameworks>
 		<UseWindowsForms>true</UseWindowsForms>
 
 		<ImplicitUsings>disable</ImplicitUsings>
-		<Nullable>disable</Nullable>
 		<LangVersion>latest</LangVersion>
 
 		<RootNamespace>Podargus.UI.Controls.WinForms.ModernExpander</RootNamespace>
@@ -16,15 +15,15 @@
 		<FileVersion>1.0.0.0</FileVersion>
 
 		<PackageId>Podargus.ModernExpander.WinForms</PackageId>
-		<Title>WinForms Expander &amp; Accordion Control â€” 60 FPS Animated Collapsible Panel</Title>
+		<Title>WinForms Expander &amp; Accordion Control — 60 FPS Animated Collapsible Panel</Title>
 		<Authors>Podargus</Authors>
 		<Company>Podargus</Company>
 		<Owners>Podargus</Owners>
-		<Copyright>Copyright Â© 2026 Podargus. All rights reserved.</Copyright>
+		<Copyright>Copyright © 2026 Podargus. All rights reserved.</Copyright>
 		<RequireLicenseAcceptance>false</RequireLicenseAcceptance>
 		<PackageLicenseExpression>MIT</PackageLicenseExpression>
 
-		<Description>A fully animated Expander (collapsible accordion panel) for Windows Forms with smooth 60 FPS height transitions, a rotating anti-aliased chevron and dual-text headers. Includes native Dark and Light themes, 6 design styles (DashboardPremium, FluentGlass, MaterialFlat, SoftNeumorphic, Cyberpunk, Custom) with a complete custom color palette, brand AccentColor, adjustable AnimationDuration and keyboard toggling. Drag-and-drop child controls directly in the Visual Studio Designer via ParentControlDesigner. Zero external dependencies â€” pure GDI+ and WinForms. Targets .NET Framework 4.7.2/4.8 and .NET 6/8 (Windows).</Description>
+		<Description>A fully animated Expander (collapsible accordion panel) for Windows Forms with smooth 60 FPS height transitions, a rotating anti-aliased chevron and dual-text headers. Includes native Dark and Light themes, 6 design styles (DashboardPremium, FluentGlass, MaterialFlat, SoftNeumorphic, Cyberpunk, Custom) with a complete custom color palette, brand AccentColor, adjustable AnimationDuration and keyboard toggling. Drag-and-drop child controls directly in the Visual Studio Designer via ParentControlDesigner. Zero external dependencies — pure GDI+ and WinForms. Targets .NET Framework 4.7.2/4.8 and .NET 6/8 (Windows).</Description>
 
 		<PackageTags>WinForms;WindowsForms;Expander;Accordion;Collapsible-Panel;Expandable-Panel;Animated-Panel;Sidebar;Settings-Panel;Dark-Mode;Neumorphic;Cyberpunk;Fluent;GDI+;WinForms-UI;CSharp;DotNet;UI-Control;Custom-Control;Desktop;Modern-UI;Dashboard</PackageTags>
 

@@ -1,4 +1,4 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
 	<PropertyGroup>
 		<!-- Target Frameworks -->
@@ -7,7 +7,6 @@
 
 		<!-- C# Standards -->
 		<ImplicitUsings>disable</ImplicitUsings>
-		<Nullable>disable</Nullable>
 		<LangVersion>latest</LangVersion>
 		<RootNamespace>Podargus.UI.Controls.WinForms.DataGrid</RootNamespace>
 
@@ -22,7 +21,7 @@
 		<Title>ModernDataGridView.WinForms - High-Performance DataGrid with Sparklines, Pagination, and Export</Title>
 		<Authors>Podargus</Authors>
 		<Company>Podargus</Company>
-		<Copyright>Copyright © 2026 Podargus. All rights reserved.</Copyright>
+		<Copyright>Copyright � 2026 Podargus. All rights reserved.</Copyright>
 
 		<!-- Search / Discoverability Description -->
 		<Description>Stop fighting the legacy WinForms DataGridView. ModernDataGridView.WinForms is the ultimate zero-dependency, hardware-accelerated replacement. It eliminates flickering and slow rendering by using a custom GDI+ engine. Includes built-in Pagination, smartphone-style Kinetic Scrolling, in-cell Sparklines and DataBars, conditional formatting, Master-Detail row expansion, and one-click data export to CSV/JSON/XML/PDF. Features native Dark Mode and 5 premium design styles out of the box. Drop it in and instantly modernize your enterprise desktop apps.</Description>

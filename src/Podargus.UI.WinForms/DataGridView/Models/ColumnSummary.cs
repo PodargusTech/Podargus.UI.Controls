@@ -9,7 +9,7 @@ namespace Podargus.UI.WinForms.DataGridView.Models
 {
     public class ColumnSummary
     {
-        public string ColumnName { get; set; }
+        public required string ColumnName { get; set; }
         public SummaryType SummaryType { get; set; }
     }
 }

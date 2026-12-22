@@ -32,7 +32,7 @@ namespace Podargus.UI.WinForms.TextBox
         private bool _iconRightHovered = false;
         private bool _passwordRevealed = false;
 
-        public new event EventHandler TextChanged;
+        public new event EventHandler? TextChanged;
 
         public ModernTextBox()
         {
@@ -86,8 +86,8 @@ namespace Podargus.UI.WinForms.TextBox
             get => _textBox != null ? _textBox.Text : base.Text;
             set
             {
-                if (_textBox != null) _textBox.Text = value;
-                base.Text = value;
+                if (_textBox != null) _textBox.Text = value ?? string.Empty;
+                base.Text = value ?? string.Empty;
                 UpdatePlaceholderState();
                 Invalidate();
             }

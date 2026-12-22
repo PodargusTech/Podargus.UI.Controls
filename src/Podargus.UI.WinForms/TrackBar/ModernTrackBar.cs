@@ -66,7 +66,7 @@ namespace Podargus.UI.WinForms.TrackBar
         private Color _customMinMaxTextColor = Color.Gray;
         private Color _customDisabledColor = Color.FromArgb(160, 160, 160);
 
-        public event EventHandler ValueChanged;
+        public event EventHandler? ValueChanged;
 
         public ModernTrackBar()
         {
@@ -84,7 +84,7 @@ namespace Podargus.UI.WinForms.TrackBar
         [DesignerSerializationVisibility(DesignerSerializationVisibility.Visible)]
         [Bindable(true)]
         [Category("Modern Data"), Description("The text displayed on the left side when in Compact layout.")]
-        public override string Text { get => base.Text; set { base.Text = value; Invalidate(); } }
+        public override string Text { get => base.Text; set { base.Text = value ?? string.Empty; Invalidate(); } }
 
         [Category("Modern Data"), DefaultValue(0.0)]
         public double Minimum { get => _minimum; set { _minimum = value; if (_minimum > _maximum) _maximum = _minimum; Value = _value; Invalidate(); } }

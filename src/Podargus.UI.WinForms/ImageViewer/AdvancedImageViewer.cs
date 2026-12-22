@@ -124,7 +124,7 @@ namespace Podargus.UI.WinForms.ImageViewer
     {
         #region Core Data & State Fields
 
-        private Bitmap _image;
+        private Bitmap? _image;
         private float _zoom = 1f;
         private PointF _pan = PointF.Empty;
         private bool _needsAutoFit = true;
@@ -148,7 +148,7 @@ namespace Podargus.UI.WinForms.ImageViewer
         private float _maxZoom = 100f;
         private float _dpiScale = 1f;
 
-        private Bitmap _chromeCache;
+        private Bitmap? _chromeCache;
 
         private string _hudZoomText = "100 %";
         private string _hudSourceText = "—";
@@ -156,16 +156,16 @@ namespace Podargus.UI.WinForms.ImageViewer
         private int _probeX = int.MinValue;
         private int _probeY = int.MinValue;
 
-        private string _mCapSrc; private SizeF _szCapSrc;
-        private string _mValSrc; private SizeF _szValSrc;
-        private string _mCapZoom; private SizeF _szCapZoom;
-        private string _mValZoom; private SizeF _szValZoom;
-        private string _mCapProbe; private SizeF _szCapProbe;
-        private string _mValProbe; private SizeF _szValProbe;
+        private string? _mCapSrc; private SizeF _szCapSrc;
+        private string? _mValSrc; private SizeF _szValSrc;
+        private string? _mCapZoom; private SizeF _szCapZoom;
+        private string? _mValZoom; private SizeF _szValZoom;
+        private string? _mCapProbe; private SizeF _szCapProbe;
+        private string? _mValProbe; private SizeF _szValProbe;
 
         private readonly Dictionary<string, Font> _fontCache = new Dictionary<string, Font>();
-        private static string _uiFamily;
-        private static string _monoFamily;
+        private static string? _uiFamily;
+        private static string? _monoFamily;
 
         private static readonly string[] UiFontCandidates = { "Segoe UI Variable Display", "Segoe UI Workspace", "Segoe UI", "Arial" };
         private static readonly string[] MonoFontCandidates = { "Cascadia Code", "Cascadia Mono", "JetBrains Mono", "Consolas", "Courier New" };
@@ -386,13 +386,13 @@ namespace Podargus.UI.WinForms.ImageViewer
         #region Events
 
         /// <summary>Legacy hook — Graphics in control-space (same signature as the previous control).</summary>
-        public event EventHandler<Graphics> OnCustomPaint;
+        public event EventHandler<Graphics>? OnCustomPaint;
 
         /// <summary>Modern overlay hook — Graphics, image bounds, zoom, pan, active palette.</summary>
-        public event EventHandler<OverlayPaintEventArgs> OverlayPaint;
+        public event EventHandler<OverlayPaintEventArgs>? OverlayPaint;
 
         /// <summary>Raised when the assigned bitmap was found dead at draw time.</summary>
-        public event EventHandler ImageLost;
+        public event EventHandler? ImageLost;
 
         #endregion
 

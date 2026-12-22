@@ -50,7 +50,7 @@ namespace Podargus.UI.WinForms.ProgressRing
 
         #region EVENTS
 
-        public event EventHandler ValueChanged;
+        public event EventHandler? ValueChanged;
 
         #endregion
 
@@ -286,7 +286,7 @@ namespace Podargus.UI.WinForms.ProgressRing
 
         #region ANIMATION TICK
 
-        private void AnimationTimer_Tick(object sender, EventArgs e)
+        private void AnimationTimer_Tick(object? sender, EventArgs e)
         {
             bool needsRedraw = false;
 

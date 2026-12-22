@@ -134,7 +134,7 @@ namespace Podargus.UI.WinForms.TabControl
             }
         }
 
-        private void AnimTimer_Tick(object sender, EventArgs e)
+        private void AnimTimer_Tick(object? sender, EventArgs e)
         {
             float ease = 0.25f; // Speed of the slide
 

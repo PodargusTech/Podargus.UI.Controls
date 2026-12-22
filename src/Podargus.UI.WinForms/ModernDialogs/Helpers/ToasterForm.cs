@@ -35,7 +35,7 @@ namespace Podargus.UI.WinForms.ModernDialogs.Helpers
 
         private int _state = 0; // 0 = Fade In, 1 = Counting, 2 = Fade Out
 
-        public Screen ScreenTarget { get; set; }
+        public Screen? ScreenTarget { get; set; }
 
         public ToasterForm(string title, string message, ToasterType type, int duration)
         {
@@ -101,7 +101,7 @@ namespace Podargus.UI.WinForms.ModernDialogs.Helpers
             }
         }
 
-        private void Timer_Tick(object sender, EventArgs e)
+        private void Timer_Tick(object? sender, EventArgs e)
         {
             if (IsDisposed) return;
             bool needsRedraw = false;

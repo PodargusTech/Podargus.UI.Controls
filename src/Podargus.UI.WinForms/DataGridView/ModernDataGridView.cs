@@ -81,11 +81,11 @@ namespace Podargus.UI.WinForms.DataGridView
         private int _resizingColIndex = -1;
         private float _initialColWidth = 0;
 
-        private Font _headerFont;
-        private Font _cellFont;
-        private ContextMenuStrip _headerMenu;
-        private ContextMenuStrip _cellMenu;
-        private Timer _kineticTimer;
+        private Font? _headerFont;
+        private Font? _cellFont;
+        private ContextMenuStrip? _headerMenu;
+        private ContextMenuStrip? _cellMenu;
+        private Timer? _kineticTimer;
         private float _kineticVelocity = 0;
 
         private bool _virtualMode = false;
@@ -101,7 +101,7 @@ namespace Podargus.UI.WinForms.DataGridView
         private List<ColumnSummary> _summaries = new List<ColumnSummary>();
         private Dictionary<string, List<string>> _activeFilters = new Dictionary<string, List<string>>();
 
-        private object _dataSource;
+        private object? _dataSource;
         private bool _isLoading = false;
         private bool _enableGhostRow = true;
 
@@ -113,10 +113,10 @@ namespace Podargus.UI.WinForms.DataGridView
         #endregion
 
         #region EVENTS
-        public event EventHandler DataBindingComplete;
-        public event Func<int, string[]> RetrieveVirtualItem;
-        public event Func<int, int> GetRowDetailsHeight;
-        public event Action<Graphics, Rectangle, int> DrawRowDetails;
+        public event EventHandler? DataBindingComplete;
+        public event Func<int, string[]>? RetrieveVirtualItem;
+        public event Func<int, int>? GetRowDetailsHeight;
+        public event Action<Graphics, Rectangle, int>? DrawRowDetails;
         #endregion
 
         #region PROPERTIES

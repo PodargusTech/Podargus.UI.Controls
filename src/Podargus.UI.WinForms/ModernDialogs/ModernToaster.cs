@@ -33,7 +33,7 @@ namespace Podargus.UI.WinForms.ModernDialogs
             int yOffset = 20;
             foreach (var t in _activeToasters)
             {
-                if (t.ScreenTarget == Screen.FromControl(mainForm))
+                if (t.ScreenTarget != null && t.ScreenTarget == Screen.FromControl(mainForm))
                     yOffset += t.Height + 10;
             }
 

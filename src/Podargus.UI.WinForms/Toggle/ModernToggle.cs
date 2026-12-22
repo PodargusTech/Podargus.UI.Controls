@@ -94,7 +94,7 @@ namespace Podargus.UI.WinForms.Toggle
         protected override void OnMouseEnter(EventArgs eventargs) { base.OnMouseEnter(eventargs); _isHovered = true; Invalidate(); }
         protected override void OnMouseLeave(EventArgs eventargs) { base.OnMouseLeave(eventargs); _isHovered = false; Invalidate(); }
 
-        private void AnimTimer_Tick(object sender, EventArgs e)
+        private void AnimTimer_Tick(object? sender, EventArgs e)
         {
             float target = Checked ? 1f : 0f;
             _animValue += (target - _animValue) * 0.32f; // Smooth ease-out

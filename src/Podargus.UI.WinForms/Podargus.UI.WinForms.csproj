@@ -112,6 +112,12 @@
 	    <SubType>Component</SubType>
 	  </Compile>
 	  <Compile Update="TrackBar\ModernTrackBar.cs" />
+	  <Compile Update="Theming\ThemeColorKeys.cs" />
+	  <Compile Update="Theming\ThemePalette.cs" />
+	  <Compile Update="Theming\ThemeManager.cs" />
+	  <Compile Update="Theming\ThemableControlBase.cs" />
+	  <Compile Update="Theming\ThemeColors.cs" />
+	  <Compile Update="Theming\Compat.cs" />
 	</ItemGroup>
 
 	<ItemGroup>

@@ -9,7 +9,7 @@ namespace Podargus.UI.WinForms.DataGridView.Models
 {
     public class ColumnInfo
     {
-        public required string Name { get; set; }
+        public string? Name { get; set; }
         public float Width { get; set; }
         public bool Visible { get; set; } = true;
         public string Format { get; set; } = "{0}";

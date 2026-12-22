@@ -22,6 +22,7 @@ namespace Podargus.UI.WinForms.ModernDialogs
             if (Application.OpenForms.Count == 0) return;
 
             var mainForm = Application.OpenForms[0];
+            if (mainForm == null) return;
             if (mainForm.InvokeRequired)
             {
                 mainForm.BeginInvoke((MethodInvoker)delegate { Show(title, message, type, duration); });

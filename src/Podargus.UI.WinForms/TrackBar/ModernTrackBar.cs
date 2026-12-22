@@ -2,6 +2,7 @@
 using System;
 using System.ComponentModel;
 using System.Diagnostics;
+using System.Diagnostics.CodeAnalysis;
 using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Drawing.Text;
@@ -84,7 +85,17 @@ namespace Podargus.UI.WinForms.TrackBar
         [DesignerSerializationVisibility(DesignerSerializationVisibility.Visible)]
         [Bindable(true)]
         [Category("Modern Data"), Description("The text displayed on the left side when in Compact layout.")]
-        public override string Text { get => base.Text; set { base.Text = value ?? string.Empty; Invalidate(); } }
+        public override string Text
+        {
+            get => base.Text;
+#nullable disable
+            set
+            {
+                if (value != null) base.Text = value; else base.Text = string.Empty;
+                Invalidate();
+            }
+#nullable restore
+        }
 
         [Category("Modern Data"), DefaultValue(0.0)]
         public double Minimum { get => _minimum; set { _minimum = value; if (_minimum > _maximum) _maximum = _minimum; Value = _value; Invalidate(); } }

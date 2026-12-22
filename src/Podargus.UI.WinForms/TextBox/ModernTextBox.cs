@@ -2,6 +2,7 @@
 using System;
 using System.ComponentModel;
 using System.Diagnostics;
+using System.Diagnostics.CodeAnalysis;
 using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Windows.Forms;
@@ -84,13 +85,16 @@ namespace Podargus.UI.WinForms.TextBox
         public override string Text
         {
             get => _textBox != null ? _textBox.Text : base.Text;
+#nullable disable
             set
             {
-                if (_textBox != null) _textBox.Text = value ?? string.Empty;
-                base.Text = value ?? string.Empty;
+                string safeValue = value ?? string.Empty;
+                if (_textBox != null) _textBox.Text = safeValue;
+                base.Text = safeValue;
                 UpdatePlaceholderState();
                 Invalidate();
             }
+#nullable restore
         }
 
         [Category("Modern Appearance")]

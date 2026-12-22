@@ -139,7 +139,7 @@ namespace Podargus.UI.WinForms.DataGridView
         [Category("Modern Data")]
         [AttributeProvider(typeof(IListSource))]
         [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)] // Prevent designer data embedding
-        public object DataSource
+        public object? DataSource
         {
 #if NET6_0_OR_GREATER
             [RequiresUnreferencedCode("Data binding requires runtime reflection which may not be compatible with trimming.")]
@@ -290,7 +290,7 @@ namespace Podargus.UI.WinForms.DataGridView
             _kineticTimer.Tick += (s, e) => { if (Math.Abs(_kineticVelocity) < 0.1f) { _kineticTimer.Stop(); return; } _scrollOffset -= (int)_kineticVelocity; _kineticVelocity *= 0.92f; ClampScroll(); Invalidate(); };
         }
 
-        private bool IsDesignerHosted { get { Control ctrl = this; while (ctrl != null) { if (ctrl.Site != null && ctrl.Site.DesignMode) return true; ctrl = ctrl.Parent; } return false; } }
+        private bool IsDesignerHosted { get { Control? ctrl = this; while (ctrl != null) { if (ctrl.Site?.DesignMode == true) return true; ctrl = ctrl.Parent; } return false; } }
         #endregion
 
         #region ASYNC DATA BINDING & FILTERING
@@ -323,7 +323,7 @@ namespace Podargus.UI.WinForms.DataGridView
                     }
                     else if (_dataSource is IEnumerable list)
                     {
-                        object firstItem = null; foreach (var item in list) { firstItem = item; break; }
+                        object? firstItem = null; foreach (var item in list) { firstItem = item; break; }
                         if (firstItem != null)
                         {
                             var type = firstItem.GetType();
@@ -481,7 +481,7 @@ namespace Podargus.UI.WinForms.DataGridView
             if (_virtualMode) return;
 
             string cellVal = _pagedRows[_menuRow][_menuCol];
-            string colName = _columns[_menuCol].Name;
+            string colName = _columns[_menuCol].Name!;
             _activeFilters[colName] = new List<string> { cellVal };
             _currentPage = 1;
             ApplyFiltersAndSearch();
@@ -513,7 +513,7 @@ namespace Podargus.UI.WinForms.DataGridView
             });
         }
 
-        public string[] GetRowData(int gridRowIndex)
+        public string[]? GetRowData(int gridRowIndex)
         {
             if (_virtualMode)
             {
@@ -646,14 +646,14 @@ namespace Podargus.UI.WinForms.DataGridView
                 int x = panelRect.X + 10;
                 foreach (var col in _groupedColumns)
                 {
-                    var size = g.MeasureString(col, _cellFont);
+                    var size = g.MeasureString(col, _cellFont!);
                     Rectangle tagRect = new Rectangle(x, panelRect.Y + 8, (int)size.Width + 20, 24);
                     using (var tagPath = GetRoundedPath(tagRect, 4))
                     using (var tagBrush = new SolidBrush(GetAccentColor()))
                     using (var textBrush = new SolidBrush(Color.White))
                     {
                         g.FillPath(tagBrush, tagPath);
-                        g.DrawString(col, _cellFont, textBrush, new RectangleF(x + 10, panelRect.Y + 8, size.Width, 24), sf);
+                        g.DrawString(col, _cellFont!, textBrush, new RectangleF(x + 10, panelRect.Y + 8, size.Width, 24), sf);
                     }
                     x += tagRect.Width + 8;
                 }
@@ -676,12 +676,12 @@ namespace Podargus.UI.WinForms.DataGridView
                     float width = 0;
                     for (int i = 0; i < _columns.Count; i++)
                     {
-                        if (band.Columns.Contains(_columns[i].Name)) width += _columns[i].Width;
+                        if (band.Columns.Contains(_columns[i].Name!)) width += _columns[i].Width;
                     }
                     Rectangle bandRect = new Rectangle(colX, y, (int)width, _bandHeight);
                     if (bandRect.Right > _contentBounds.X && bandRect.Left < _contentBounds.Right)
                     {
-                        g.DrawString(band.Name, _headerFont, brush, bandRect, sf);
+                        g.DrawString(band.Name, _headerFont!, brush, bandRect, sf);
                         g.DrawRectangle(pen, bandRect);
                     }
                     colX += (int)width;
@@ -729,7 +729,7 @@ namespace Podargus.UI.WinForms.DataGridView
                     RectangleF cellRect = new RectangleF(colX + 12, headerRect.Y, Math.Max(1, _columns[i].Width - 24), headerRect.Height);
                     if (cellRect.Right > headerRect.Left && cellRect.Left < headerRect.Right)
                     {
-                        g.DrawString(_columns[i].Name, _headerFont, textBrush, cellRect, sf);
+                        g.DrawString(_columns[i].Name, _headerFont!, textBrush, cellRect, sf);
                         if (_resizingColIndex == i) g.FillRectangle(new SolidBrush(GetAccentColor()), colX + _columns[i].Width - 4, headerRect.Y, 8, headerRect.Height);
                     }
                     colX += (int)_columns[i].Width;
@@ -836,7 +836,7 @@ namespace Podargus.UI.WinForms.DataGridView
             foreach (var rule in _formatRules)
             {
                 int colIdx = _columns.FindIndex(c => c.Name == rule.ColumnName);
-                if (colIdx >= 0 && rowData.Length > colIdx && EvaluateRule(rule.Operator, rowData[colIdx], rule.Value))
+                if (colIdx >= 0 && rowData.Length > colIdx && EvaluateRule(rule.Operator!, rowData[colIdx], rule.Value!))
                 {
                     if (rule.BackColor != Color.Empty) backColor = rule.BackColor;
                     if (rule.ForeColor != Color.Empty) foreColor = rule.ForeColor;
@@ -869,7 +869,7 @@ namespace Podargus.UI.WinForms.DataGridView
                             {
                                 g.FillRectangle(dataBarBrush, new RectangleF(cellRect.X, cellRect.Y + 4, barWidth, cellRect.Height - 8));
                             }
-                            g.DrawString(val, _cellFont, textBrush, cellRect, sf);
+                            g.DrawString(val, _cellFont!, textBrush, cellRect, sf);
                         }
                         else if (_columns[i].ColType == ColumnType.Sparkline && !string.IsNullOrWhiteSpace(val))
                         {
@@ -900,22 +900,22 @@ namespace Podargus.UI.WinForms.DataGridView
                                 string lowerVal = val.ToLower();
                                 string lowerQuery = _searchQuery.ToLower();
                                 int idx = lowerVal.IndexOf(lowerQuery);
-                                using (Font highlightFont = new Font(_cellFont, FontStyle.Bold))
+                                using (Font highlightFont = new Font(_cellFont!, FontStyle.Bold))
                                 using (SolidBrush highlightBrush = new SolidBrush(GetAccentColor()))
                                 {
                                     string before = val.Substring(0, idx);
                                     string match = val.Substring(idx, _searchQuery.Length);
                                     string after = val.Substring(idx + _searchQuery.Length);
-                                    g.DrawString(before, _cellFont, textBrush, cellRect, sf);
-                                    SizeF beforeSize = g.MeasureString(before, _cellFont);
+                                    g.DrawString(before, _cellFont!, textBrush, cellRect, sf);
+                                    SizeF beforeSize = g.MeasureString(before, _cellFont!);
                                     RectangleF matchRect = new RectangleF(cellRect.X + beforeSize.Width, cellRect.Y, Math.Max(1, cellRect.Width - beforeSize.Width), cellRect.Height);
                                     g.DrawString(match, highlightFont, highlightBrush, matchRect, sf);
                                     SizeF matchSize = g.MeasureString(match, highlightFont);
                                     RectangleF afterRect = new RectangleF(matchRect.X + matchSize.Width, cellRect.Y, Math.Max(1, cellRect.Width - (beforeSize.Width + matchSize.Width)), cellRect.Height);
-                                    g.DrawString(after, _cellFont, textBrush, afterRect, sf);
+                                    g.DrawString(after, _cellFont!, textBrush, afterRect, sf);
                                 }
                             }
-                            else g.DrawString(val, _cellFont, textBrush, cellRect, sf);
+                            else g.DrawString(val, _cellFont!, textBrush, cellRect, sf);
                         }
                     }
                     colX += (int)_columns[i].Width;
@@ -952,7 +952,7 @@ namespace Podargus.UI.WinForms.DataGridView
                                 {
                                     g.FillRectangle(dataBarBrush, new RectangleF(cellRect.X, cellRect.Y + 4, barWidth, cellRect.Height - 8));
                                 }
-                                g.DrawString(val, _cellFont, textBrush, cellRect, sf);
+                                g.DrawString(val, _cellFont!, textBrush, cellRect, sf);
                             }
                             else if (_columns[i].ColType == ColumnType.Sparkline && !string.IsNullOrWhiteSpace(val))
                             {
@@ -978,7 +978,7 @@ namespace Podargus.UI.WinForms.DataGridView
                             }
                             else
                             {
-                                g.DrawString(val, _cellFont, textBrush, cellRect, sf);
+                                g.DrawString(val, _cellFont!, textBrush, cellRect, sf);
                             }
                             fColX += (int)_columns[i].Width;
                         }
@@ -991,7 +991,7 @@ namespace Podargus.UI.WinForms.DataGridView
         {
             int colX = rowRect.X - _hScrollOffset;
             using (SolidBrush textBrush = new SolidBrush(Color.FromArgb(100, GetForegroundColor())))
-            using (Font italicFont = new Font(_cellFont, FontStyle.Italic))
+            using (Font italicFont = new Font(_cellFont!, FontStyle.Italic))
             {
                 for (int i = 0; i < _columns.Count; i++)
                 {
@@ -1018,7 +1018,7 @@ namespace Podargus.UI.WinForms.DataGridView
 
                 int totalCount = _virtualMode ? _virtualRowCount : _filteredRows.Count;
                 string pageText = $"Page {_currentPage} of {TotalPages}   ({totalCount} total rows)";
-                g.DrawString(pageText, _cellFont, textBrush, footerRect, sf);
+                g.DrawString(pageText, _cellFont!, textBrush, footerRect, sf);
 
                 _btnPrevPage = new Rectangle(footerRect.Right - 100, footerRect.Y + 5, 40, footerRect.Height - 10);
                 _btnNextPage = new Rectangle(footerRect.Right - 50, footerRect.Y + 5, 40, footerRect.Height - 10);
@@ -1026,8 +1026,8 @@ namespace Podargus.UI.WinForms.DataGridView
                 using (var btnBrush = new SolidBrush(GetAccentColor()))
                 using (var btnTextBrush = new SolidBrush(Color.White))
                 {
-                    if (_currentPage > 1) { g.FillPath(btnBrush, GetRoundedPath(_btnPrevPage, 4)); g.DrawString("<", _headerFont, btnTextBrush, _btnPrevPage, sf); }
-                    if (_currentPage < TotalPages) { g.FillPath(btnBrush, GetRoundedPath(_btnNextPage, 4)); g.DrawString(">", _headerFont, btnTextBrush, _btnNextPage, sf); }
+                    if (_currentPage > 1) { g.FillPath(btnBrush, GetRoundedPath(_btnPrevPage, 4)); g.DrawString("<", _headerFont!, btnTextBrush, _btnPrevPage, sf); }
+                    if (_currentPage < TotalPages) { g.FillPath(btnBrush, GetRoundedPath(_btnNextPage, 4)); g.DrawString(">", _headerFont!, btnTextBrush, _btnNextPage, sf); }
                 }
             }
         }
@@ -1039,7 +1039,7 @@ namespace Podargus.UI.WinForms.DataGridView
             using (var bgBrush = new SolidBrush(Color.FromArgb(_themeMode == ThemeMode.Light ? 240 : 30, GetBackgroundColor())))
             using (var pen = new Pen(GetHeaderSeparatorColor(), 1))
             using (var textBrush = new SolidBrush(GetForegroundColor()))
-            using (var boldFont = new Font(_cellFont, FontStyle.Bold))
+            using (var boldFont = new Font(_cellFont!, FontStyle.Bold))
             using (var sf = new StringFormat { LineAlignment = StringAlignment.Center, Alignment = StringAlignment.Near })
             {
                 g.FillPath(bgBrush, GetRoundedPath(footerRect, 4));
@@ -1147,7 +1147,7 @@ namespace Podargus.UI.WinForms.DataGridView
         public void ExportData(string filePath, DataFormat format) { try { if (format == DataFormat.CSV) ExportCSV(filePath); else if (format == DataFormat.JSON) ExportJSON(filePath); else if (format == DataFormat.XML) ExportXML(filePath); else if (format == DataFormat.PDF) ExportPDF(filePath); MessageBox.Show("Export successful!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information); } catch (Exception ex) { MessageBox.Show($"Export failed: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error); } }
         private void ExportCSV(string filePath) { var sb = new StringBuilder(); sb.AppendLine(string.Join(",", _columns.Select(c => c.Name))); foreach (var row in _filteredRows) sb.AppendLine(string.Join(",", row)); File.WriteAllText(filePath, sb.ToString()); }
         private void ExportJSON(string filePath) { var sb = new StringBuilder(); sb.Append("{\"headers\":["); sb.Append(string.Join(",", _columns.Select(c => $"\"{c.Name}\""))); sb.Append("],\"rows\":["); for (int i = 0; i < _filteredRows.Count; i++) { sb.Append("[" + string.Join(",", _filteredRows[i].Select(c => $"\"{c.Replace("\\", "\\\\").Replace("\"", "\\\"")}\"")) + "]"); if (i < _filteredRows.Count - 1) sb.Append(","); } sb.Append("]}"); File.WriteAllText(filePath, sb.ToString()); }
-        private void ExportXML(string filePath) { var doc = new XDocument(new XElement("GridData")); var headersEl = new XElement("Headers"); foreach (var c in _columns) headersEl.Add(new XElement("Header", c.Name)); doc.Root.Add(headersEl); var rowsEl = new XElement("Rows"); foreach (var row in _filteredRows) { var rowEl = new XElement("Row"); foreach (var cell in row) rowEl.Add(new XElement("Cell", cell)); rowsEl.Add(rowEl); } doc.Root.Add(rowsEl); doc.Save(filePath); }
+        private void ExportXML(string filePath) { var doc = new XDocument(new XElement("GridData")); var headersEl = new XElement("Headers"); foreach (var c in _columns) headersEl.Add(new XElement("Header", c.Name)); doc.Root!.Add(headersEl); var rowsEl = new XElement("Rows"); foreach (var row in _filteredRows) { var rowEl = new XElement("Row"); foreach (var cell in row) rowEl.Add(new XElement("Cell", cell)); rowsEl.Add(rowEl); } doc.Root!.Add(rowsEl); doc.Save(filePath); }
         private void ExportPDF(string filePath) { using (var stream = new FileStream(filePath, FileMode.Create)) using (var writer = new StreamWriter(stream)) { writer.Write("%PDF-1.4\n1 0 obj<</Type/Catalog/Pages 2 0 R>>endobj\n2 0 obj<</Type/Pages/Kids[3 0 R]/Count 1>>endobj\n3 0 obj<</Type/Page/Parent 2 0 R/MediaBox[0 0 612 792]/Contents 4 0 R/Resources<</Font<</F1 5 0 R>>>>>>endobj\n"); var content = new StringBuilder(); content.Append("BT /F1 12 Tf 50 750 Td 14 TL\n"); content.Append(string.Join("    ", _columns.Select(c => c.Name)) + " Tj T*\n"); foreach (var row in _filteredRows) content.Append(string.Join("    ", row) + " Tj T*\n"); content.Append("ET\n"); string contentStr = content.ToString(); writer.Write($"4 0 obj<</Length {contentStr.Length}>>stream\n{contentStr}endstream endobj\n5 0 obj<</Type/Font/Subtype/Type1/BaseFont/Helvetica>>endobj\nxref\n0 6\n0000000000 65535 f \n0000000009 00000 n \n0000000058 00000 n \n0000000115 00000 n \n0000000266 00000 n \n0000000356 00000 n \ntrailer<</Size 6/Root 1 0 R>>\nstartxref\n406\n%%EOF"); } }
 
         public string SaveLayout()
@@ -1157,7 +1157,7 @@ namespace Podargus.UI.WinForms.DataGridView
             sb.Append("\"columns\":[");
             for (int i = 0; i < _columns.Count; i++)
             {
-                sb.Append($"{{\"name\":\"{EscapeJson(_columns[i].Name)}\",\"width\":{_columns[i].Width},\"visible\":{_columns[i].Visible.ToString().ToLower()},\"displayIndex\":{_columns[i].DisplayIndex}}}");
+                sb.Append($"{{\"name\":\"{EscapeJson(_columns[i].Name!)}\",\"width\":{_columns[i].Width},\"visible\":{_columns[i].Visible.ToString().ToLower()},\"displayIndex\":{_columns[i].DisplayIndex}}}");
                 if (i < _columns.Count - 1) sb.Append(",");
             }
             sb.Append("],");
@@ -1348,11 +1348,11 @@ namespace Podargus.UI.WinForms.DataGridView
                 _menuCol = GetColIndexAtPosition(e.Location);
                 _menuRow = GetRowAtPosition(e.Location);
 
-                if (IsOnHeader(e.Location)) { _headerMenu.Show(this, e.Location); }
+                if (IsOnHeader(e.Location)) { _headerMenu?.Show(this, e.Location); }
                 else
                 {
                     if (_menuRow != -1) _selectedRowIndex = _menuRow;
-                    _cellMenu.Show(this, e.Location);
+                    _cellMenu?.Show(this, e.Location);
                 }
                 Invalidate();
                 return;
@@ -1407,7 +1407,7 @@ namespace Podargus.UI.WinForms.DataGridView
             else
             {
                 _kineticVelocity += e.Delta / 4f;
-                if (!_kineticTimer.Enabled) _kineticTimer.Start();
+                if (_kineticTimer != null && !_kineticTimer.Enabled) _kineticTimer.Start();
             }
         }
 

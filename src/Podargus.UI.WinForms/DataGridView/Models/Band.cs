@@ -8,7 +8,7 @@ namespace Podargus.UI.WinForms.DataGridView.Models
 {
     public class Band
     {
-        public required string Name { get; set; }
+        public string? Name { get; set; }
         public List<string> Columns { get; set; } = new List<string>();
     }
 }

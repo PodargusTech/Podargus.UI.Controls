@@ -163,7 +163,7 @@ namespace Podargus.UI.WinForms.ImageViewer
         private string? _mCapProbe; private SizeF _szCapProbe;
         private string? _mValProbe; private SizeF _szValProbe;
 
-        private readonly Dictionary<string, Font> _fontCache = new Dictionary<string, Font>();
+        private readonly Dictionary<string, Font?> _fontCache = new Dictionary<string, Font?>();
         private static string? _uiFamily;
         private static string? _monoFamily;
 
@@ -338,13 +338,13 @@ namespace Podargus.UI.WinForms.ImageViewer
         [Browsable(false)]
         [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         [Description("Displayed bitmap. Ownership transfers to the control; the previous bitmap is disposed on replacement.")]
-        public Bitmap Image
+        public Bitmap? Image
         {
             get { return _image; }
             set
             {
                 if (ReferenceEquals(_image, value)) return;
-                Bitmap old = _image;
+                Bitmap? old = _image;
                 _image = value;
 
                 if (_image != null && _needsAutoFit)
@@ -464,9 +464,9 @@ namespace Podargus.UI.WinForms.ImageViewer
         }
 
         /// <summary>Removes the current bitmap WITHOUT disposing it — ownership returns to the caller.</summary>
-        public Bitmap DetachImage()
+        public Bitmap? DetachImage()
         {
-            Bitmap bmp = _image;
+            Bitmap? bmp = _image;
             _image = null;
             _needsAutoFit = true;
             _hudSourceText = "—";
@@ -480,7 +480,7 @@ namespace Podargus.UI.WinForms.ImageViewer
         /// <summary>Clears the viewer back to the empty state.</summary>
         public void Clear()
         {
-            Bitmap old = _image;
+            Bitmap? old = _image;
             _image = null;
             _needsAutoFit = true;
             _hudSourceText = "—";
@@ -647,7 +647,7 @@ namespace Podargus.UI.WinForms.ImageViewer
                     g.DrawString("PANZOOMVIEWER — DESIGN-TIME PAINT FAILURE", f, t, 12f, 12f, fmt);
                     g.DrawString(ex.GetType().Name + ": " + ex.Message, f, w, 12f, 30f, fmt);
 
-                    string[] frames = ex.StackTrace.Split(new[] { "\r\n", "\n" }, StringSplitOptions.RemoveEmptyEntries);
+                    string[] frames = ex.StackTrace?.Split(new[] { "\r\n", "\n" }, StringSplitOptions.RemoveEmptyEntries) ?? Array.Empty<string>();
                     float y = 48f;
                     int shown = Math.Min(10, frames.Length);
                     for (int i = 0; i < shown; i++)
@@ -689,10 +689,10 @@ namespace Podargus.UI.WinForms.ImageViewer
             DrawZoomStrip(g, pal, lay);
             DrawContentLayer(g, pal, lay);
 
-            EventHandler<Graphics> legacy = OnCustomPaint;
+            EventHandler<Graphics>? legacy = OnCustomPaint;
             if (legacy != null) legacy(this, g);
 
-            EventHandler<OverlayPaintEventArgs> overlay = OverlayPaint;
+            EventHandler<OverlayPaintEventArgs>? overlay = OverlayPaint;
             if (overlay != null)
             {
                 OverlayPaintEventArgs args = new OverlayPaintEventArgs(
@@ -706,7 +706,7 @@ namespace Podargus.UI.WinForms.ImageViewer
             if (_imageLostPending)
             {
                 _imageLostPending = false;
-                EventHandler lost = ImageLost;
+                EventHandler? lost = ImageLost;
                 if (lost != null) lost(this, EventArgs.Empty);
             }
         }
@@ -1164,7 +1164,7 @@ namespace Podargus.UI.WinForms.ImageViewer
         }
 
         private SizeF MeasureCached(Graphics g, string text, Font font, StringFormat fmt,
-                                    ref string key, ref SizeF size)
+                                    ref string? key, ref SizeF size)
         {
             if (!ReferenceEquals(key, text))
             {
@@ -1867,7 +1867,7 @@ namespace Podargus.UI.WinForms.ImageViewer
             get
             {
                 if (_uiFamily == null) _uiFamily = ResolveFontFamily(UiFontCandidates);
-                return _uiFamily;
+                return _uiFamily!;
             }
         }
 
@@ -1876,7 +1876,7 @@ namespace Podargus.UI.WinForms.ImageViewer
             get
             {
                 if (_monoFamily == null) _monoFamily = ResolveFontFamily(MonoFontCandidates);
-                return _monoFamily;
+                return _monoFamily!;
             }
         }
 
@@ -1901,8 +1901,7 @@ namespace Podargus.UI.WinForms.ImageViewer
             string family = mono ? MonoFamily : UiFamily;
             string key = family + "|" + sizePt.ToString("0.###") + "|" + (int)style;
 
-            Font font;
-            if (_fontCache.TryGetValue(key, out font))
+            if (_fontCache.TryGetValue(key, out Font? font) && font != null)
                 return font;
 
             try
@@ -1914,7 +1913,7 @@ namespace Podargus.UI.WinForms.ImageViewer
                 font = new Font(FontFamily.GenericSansSerif, sizePt, style, GraphicsUnit.Point);
             }
             _fontCache[key] = font;
-            return font;
+            return font!;
         }
 
         #endregion
@@ -2063,7 +2062,7 @@ namespace Podargus.UI.WinForms.ImageViewer
         protected override void OnDragEnter(DragEventArgs e)
         {
             base.OnDragEnter(e);
-            if (e.Data.GetDataPresent(DataFormats.FileDrop)) e.Effect = DragDropEffects.Copy;
+            if (e.Data?.GetDataPresent(DataFormats.FileDrop) == true) e.Effect = DragDropEffects.Copy;
         }
 
         protected override void OnDragDrop(DragEventArgs e)
@@ -2071,7 +2070,7 @@ namespace Podargus.UI.WinForms.ImageViewer
             base.OnDragDrop(e);
             if (!Enabled) return;
 
-            string[] files = e.Data.GetData(DataFormats.FileDrop) as string[];
+            string[]? files = e.Data?.GetData(DataFormats.FileDrop) as string[];
             if (files != null && files.Length > 0)
             {
                 try { LoadFromFile(files[0]); }
@@ -2119,7 +2118,7 @@ namespace Podargus.UI.WinForms.ImageViewer
             if (disposing)
             {
                 if (_chromeCache != null) { _chromeCache.Dispose(); _chromeCache = null; }
-                foreach (Font font in _fontCache.Values) font.Dispose();
+                foreach (Font? font in _fontCache.Values) font?.Dispose();
                 _fontCache.Clear();
                 if (_image != null) { _image.Dispose(); _image = null; }
             }

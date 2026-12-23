@@ -78,6 +78,7 @@ namespace WinForm.Client8._0
             modernToggle1 = new Podargus.UI.WinForms.Toggle.ModernToggle();
             modernTrackBar1 = new Podargus.UI.WinForms.TrackBar.ModernTrackBar();
             modernButton2 = new Podargus.UI.WinForms.Button.ModernButton();
+            modernComboBox1 = new Podargus.UI.WinForms.ComboBox.ModernComboBox();
             modernTabControl1.SuspendLayout();
             SuspendLayout();
             // 
@@ -243,11 +244,28 @@ namespace WinForm.Client8._0
             modernButton2.UseCompatibleTextRendering = true;
             modernButton2.UseVisualStyleBackColor = false;
             // 
+            // modernComboBox1
+            // 
+            modernComboBox1.BackColor = Color.Transparent;
+            modernComboBox1.EnableSearch = true;
+            modernComboBox1.Font = new Font("Segoe UI", 10F);
+            modernComboBox1.Items.Add("sfdedg");
+            modernComboBox1.Items.Add("rdgthyjg");
+            modernComboBox1.Items.Add("esfdgfhh");
+            modernComboBox1.Items.Add("aersfgdf");
+            modernComboBox1.Location = new Point(858, 52);
+            modernComboBox1.Name = "modernComboBox1";
+            modernComboBox1.Size = new Size(250, 45);
+            modernComboBox1.Style = Podargus.UI.WinForms.ComboBox.Enums.ComboBoxStyle.Cyberpunk;
+            modernComboBox1.TabIndex = 9;
+            modernComboBox1.Text = "modernComboBox1";
+            // 
             // PodargusSuite
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1200, 1000);
+            Controls.Add(modernComboBox1);
             Controls.Add(modernButton2);
             Controls.Add(modernTrackBar1);
             Controls.Add(modernToggle1);
@@ -277,5 +295,6 @@ namespace WinForm.Client8._0
         private Podargus.UI.WinForms.Toggle.ModernToggle modernToggle1;
         private Podargus.UI.WinForms.TrackBar.ModernTrackBar modernTrackBar1;
         private Podargus.UI.WinForms.Button.ModernButton modernButton2;
+        private Podargus.UI.WinForms.ComboBox.ModernComboBox modernComboBox1;
     }
 }

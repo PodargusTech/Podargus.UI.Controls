@@ -69,6 +69,10 @@ namespace Podargus.UI.WinForms.ComboBox
         // Filtered items for search
         private List<int> _filteredIndices = new List<int>();
 
+        // Dropdown popup
+        private ToolStripDropDown? _dropdownPopup;
+        private DropdownControl? _dropdownControl;
+
         // Events
         public event EventHandler? SelectedIndexChanged;
         public event EventHandler? SelectedValueChanged;
@@ -90,7 +94,7 @@ namespace Podargus.UI.WinForms.ComboBox
 
             BackColor = Color.Transparent;
             Size = new Size(200, 36);
-            Font = new Font("Segoe UI", 10f, FontStyle.Regular);
+            Font = new Font("Segoe UI", 10f);
             TabStop = true;
             Cursor = Cursors.Hand;
 
@@ -99,6 +103,55 @@ namespace Podargus.UI.WinForms.ComboBox
 
             // Initialize filtered indices to all items
             _filteredIndices = Enumerable.Range(0, _items.Count).ToList();
+
+            // Create dropdown popup
+            CreateDropdownPopup();
+
+            // Handle global mouse clicks to close dropdown
+            this.MouseDown += (s, e) => { if (!_arrowBounds.Contains(e.Location)) { /* handled in OnMouseDown */ } };
+        }
+
+        private void CreateDropdownPopup()
+        {
+            _dropdownControl = new DropdownControl(this);
+            _dropdownPopup = new ToolStripDropDown
+            {
+                AutoClose = false,
+                AutoSize = false,
+                Padding = Padding.Empty,
+                Margin = Padding.Empty,
+                DropShadowEnabled = false
+            };
+            _dropdownPopup.Items.Add(new ToolStripControlHost(_dropdownControl));
+            _dropdownPopup.Opening += (s, e) =>
+            {
+                // Position the dropdown
+                var screenRect = this.RectangleToScreen(this.ClientRectangle);
+                int dropdownWidth = Math.Max(this.Width, 200);
+                int visibleCount = Math.Min(_filteredIndices.Count, MaxVisibleItems);
+                int dropdownHeight = visibleCount * ItemHeight;
+
+                int dropdownX = screenRect.X;
+                int dropdownY = screenRect.Bottom + 2;
+
+                // Check if we need to flip upward
+                if (dropdownY + dropdownHeight > Screen.FromControl(this).WorkingArea.Bottom)
+                {
+                    dropdownY = this.RectangleToScreen(this.ClientRectangle).Y - dropdownHeight - 2;
+                }
+
+                _dropdownPopup.SetBounds(dropdownX, dropdownY, dropdownWidth, dropdownHeight);
+            };
+            _dropdownPopup.Closed += (s, e) =>
+            {
+                _isDropdownOpen = false;
+                _dropdownProgress = 0f;
+                _searchText = string.Empty;
+                _lastKeyPress = DateTime.MinValue;
+                RefreshFilteredIndices();
+                OnDropDownClosed(EventArgs.Empty);
+                Invalidate();
+            };
         }
 
         #endregion
@@ -401,21 +454,38 @@ namespace Podargus.UI.WinForms.ComboBox
         private void OpenDropdown()
         {
             if (_isDropdownOpen || _items.Count == 0) return;
+
             _isDropdownOpen = true;
             _firstVisibleIndex = Math.Max(0, _filteredIndices.IndexOf(_selectedIndex) - 2);
+            _dropdownProgress = 0f;
             _dropdownAnimTimer.Start();
+
+            // Show the popup
+            if (_dropdownPopup != null && !_dropdownPopup.Visible && _dropdownControl != null)
+            {
+                _dropdownControl.Invalidate();
+                _dropdownPopup.Show(this, new Point(0, Height));
+            }
+
             OnDropDownOpened(EventArgs.Empty);
         }
 
         private void CloseDropdown()
         {
             if (!_isDropdownOpen) return;
+
+            if (_dropdownPopup != null && _dropdownPopup.Visible)
+            {
+                _dropdownPopup.Close();
+            }
+
             _isDropdownOpen = false;
-            _dropdownAnimTimer.Start();
+            _dropdownProgress = 1f;
             _searchText = string.Empty;
             _lastKeyPress = DateTime.MinValue;
             RefreshFilteredIndices();
             OnDropDownClosed(EventArgs.Empty);
+            Invalidate();
         }
 
         private void DropdownAnimTimer_Tick(object? sender, EventArgs e)
@@ -502,12 +572,6 @@ namespace Podargus.UI.WinForms.ComboBox
                     g.DrawString(_searchText + "|", Font, brush, searchRect, sf);
                 }
             }
-
-            // Draw dropdown if animating
-            if (_dropdownProgress > 0.01f)
-            {
-                DrawDropdown(g);
-            }
         }
 
         private void DrawArrow(Graphics g, Rectangle bounds, Color color)
@@ -525,115 +589,6 @@ namespace Podargus.UI.WinForms.ComboBox
                     new Point(cx, cy + 3)
                 };
                 g.FillPolygon(brush, points);
-            }
-        }
-
-        private void DrawDropdown(Graphics g)
-        {
-            if (_filteredIndices.Count == 0) return;
-
-            var screenRect = RectangleToScreen(ClientRectangle);
-            int dropdownWidth = Math.Max(Width, 200);
-            int visibleCount = Math.Min(_filteredIndices.Count, MaxVisibleItems);
-            int dropdownHeight = (int)(visibleCount * ItemHeight * _dropdownProgress);
-
-            if (dropdownHeight < 1) return;
-
-            // Calculate dropdown position (below control, flip if needed)
-            int dropdownX = screenRect.X;
-            int dropdownY = screenRect.Bottom + 2;
-
-            // Check if we need to flip upward
-            if (dropdownY + dropdownHeight > Screen.FromControl(this).WorkingArea.Bottom)
-            {
-                dropdownY = screenRect.Y - dropdownHeight - 2;
-            }
-
-            _dropdownBounds = new Rectangle(dropdownX, dropdownY, dropdownWidth, dropdownHeight);
-
-            // Convert to client coordinates for drawing
-            var clientDropdown = RectangleToClient(_dropdownBounds);
-
-            // Draw dropdown background
-            using (var path = GetRoundedPath(clientDropdown, 6))
-            using (var bgBrush = new SolidBrush(GetDropdownBackColor()))
-            {
-                g.FillPath(bgBrush, path);
-            }
-
-            // Draw dropdown border
-            using (var path = GetRoundedPath(clientDropdown, 6))
-            using (var pen = new Pen(GetDropdownBorderColor(), 1))
-            {
-                g.DrawPath(pen, path);
-            }
-
-            // Draw items
-            var sf = new StringFormat { LineAlignment = StringAlignment.Center, Trimming = StringTrimming.EllipsisCharacter };
-            var itemRect = new RectangleF(clientDropdown.X + 8, clientDropdown.Y + 2, clientDropdown.Width - 16, ItemHeight);
-
-            for (int i = 0; i < visibleCount; i++)
-            {
-                int itemIndex = _firstVisibleIndex + i;
-                if (itemIndex >= _filteredIndices.Count) break;
-
-                int dataIndex = _filteredIndices[itemIndex];
-                var item = _items[dataIndex];
-                string text = GetItemText(item);
-
-                // Update item rect position
-                itemRect.Y = clientDropdown.Y + 2 + i * ItemHeight;
-                itemRect.Height = ItemHeight;
-
-                // Draw hover/selected background
-                bool isHovered = (itemIndex == _hoveredItemIndex);
-                bool isSelected = (dataIndex == _selectedIndex);
-
-                if (isSelected || isHovered)
-                {
-                    using (var itemPath = GetRoundedPath(Rectangle.Round(itemRect), 4))
-                    using (var brush = new SolidBrush(isSelected ? GetItemSelectedColor() : GetItemHoverColor()))
-                    {
-                        g.FillPath(brush, itemPath);
-                    }
-                }
-
-                // Draw item text
-                var textColor = isSelected ? Color.White : GetItemTextColor();
-                using (var brush = new SolidBrush(textColor))
-                {
-                    g.DrawString(text, Font, brush, itemRect, sf);
-                }
-            }
-
-            // Draw scrollbar if needed
-            if (_filteredIndices.Count > MaxVisibleItems)
-            {
-                DrawScrollbar(g, clientDropdown);
-            }
-        }
-
-        private void DrawScrollbar(Graphics g, Rectangle dropdownRect)
-        {
-            int trackWidth = 8;
-            int trackX = dropdownRect.Right - trackWidth - 2;
-            int trackY = dropdownRect.Y + 2;
-            int trackHeight = dropdownRect.Height - 4;
-
-            float visibleRatio = (float)MaxVisibleItems / _filteredIndices.Count;
-            int thumbHeight = Math.Max(20, (int)(trackHeight * visibleRatio));
-            int thumbY = trackY + (int)((trackHeight - thumbHeight) * ((float)_firstVisibleIndex / Math.Max(1, _filteredIndices.Count - MaxVisibleItems)));
-
-            var trackRect = new Rectangle(trackX, trackY, trackWidth, trackHeight);
-            var thumbRect = new Rectangle(trackX, thumbY, trackWidth, thumbHeight);
-
-            using (var trackBrush = new SolidBrush(Color.FromArgb(30, GetTextColor())))
-            using (var thumbBrush = new SolidBrush(Color.FromArgb(120, GetTextColor())))
-            using (var trackPath = GetRoundedPath(trackRect, 4))
-            using (var thumbPath = GetRoundedPath(thumbRect, 4))
-            {
-                g.FillPath(trackBrush, trackPath);
-                g.FillPath(thumbBrush, thumbPath);
             }
         }
 
@@ -667,26 +622,6 @@ namespace Podargus.UI.WinForms.ComboBox
                     DroppedDown = !_isDropdownOpen;
                     Invalidate();
                 }
-                else if (_isDropdownOpen)
-                {
-                    // Check if clicked on an item
-                    var clientDropdown = RectangleToClient(_dropdownBounds);
-                    if (clientDropdown.Contains(e.Location))
-                    {
-                        int relativeY = e.Y - clientDropdown.Y - 2;
-                        int itemIndex = _firstVisibleIndex + relativeY / ItemHeight;
-                        if (itemIndex >= 0 && itemIndex < _filteredIndices.Count)
-                        {
-                            int dataIndex = _filteredIndices[itemIndex];
-                            SelectedIndex = dataIndex;
-                            CloseDropdown();
-                        }
-                    }
-                    else
-                    {
-                        CloseDropdown();
-                    }
-                }
             }
         }
 
@@ -704,25 +639,6 @@ namespace Podargus.UI.WinForms.ComboBox
             bool wasHovered = _isHovered;
             _isHovered = ClientRectangle.Contains(e.Location);
 
-            if (_isDropdownOpen)
-            {
-                var clientDropdown = RectangleToClient(_dropdownBounds);
-                if (clientDropdown.Contains(e.Location))
-                {
-                    int relativeY = e.Y - clientDropdown.Y - 2;
-                    int itemIndex = _firstVisibleIndex + relativeY / ItemHeight;
-                    _hoveredItemIndex = (itemIndex >= 0 && itemIndex < _filteredIndices.Count) ? itemIndex : -1;
-                }
-                else
-                {
-                    _hoveredItemIndex = -1;
-                }
-            }
-            else
-            {
-                _hoveredItemIndex = -1;
-            }
-
             if (wasHovered != _isHovered) Invalidate();
         }
 
@@ -730,7 +646,6 @@ namespace Podargus.UI.WinForms.ComboBox
         {
             base.OnMouseLeave(e);
             _isHovered = false;
-            _hoveredItemIndex = -1;
             Invalidate();
         }
 
@@ -741,7 +656,7 @@ namespace Podargus.UI.WinForms.ComboBox
 
             int delta = e.Delta > 0 ? -1 : 1;
             _firstVisibleIndex = Compat.Clamp(_firstVisibleIndex + delta, 0, _filteredIndices.Count - MaxVisibleItems);
-            Invalidate();
+            _dropdownControl?.Invalidate();
         }
 
         protected override void OnKeyDown(KeyEventArgs e)
@@ -793,6 +708,7 @@ namespace Podargus.UI.WinForms.ComboBox
                     {
                         SelectedIndex = _filteredIndices[0];
                         _firstVisibleIndex = 0;
+                        _dropdownControl?.Invalidate();
                     }
                     e.Handled = true;
                     break;
@@ -802,6 +718,7 @@ namespace Podargus.UI.WinForms.ComboBox
                     {
                         SelectedIndex = _filteredIndices[_filteredIndices.Count - 1];
                         _firstVisibleIndex = Math.Max(0, _filteredIndices.Count - MaxVisibleItems);
+                        _dropdownControl?.Invalidate();
                     }
                     e.Handled = true;
                     break;
@@ -843,7 +760,7 @@ namespace Podargus.UI.WinForms.ComboBox
                     _searchText = _searchText.Substring(0, _searchText.Length - 1);
                     RefreshFilteredIndices();
                     _firstVisibleIndex = 0;
-                    Invalidate();
+                    _dropdownControl?.Invalidate();
                 }
                 e.Handled = true;
             }
@@ -857,7 +774,7 @@ namespace Podargus.UI.WinForms.ComboBox
                 _lastKeyPress = DateTime.Now;
                 RefreshFilteredIndices();
                 _firstVisibleIndex = 0;
-                Invalidate();
+                _dropdownControl?.Invalidate();
                 e.Handled = true;
             }
         }
@@ -868,6 +785,7 @@ namespace Podargus.UI.WinForms.ComboBox
                 _firstVisibleIndex = filteredIndex;
             else if (filteredIndex >= _firstVisibleIndex + MaxVisibleItems)
                 _firstVisibleIndex = filteredIndex - MaxVisibleItems + 1;
+            _dropdownControl?.Invalidate();
         }
 
         #endregion
@@ -923,8 +841,173 @@ namespace Podargus.UI.WinForms.ComboBox
             if (disposing)
             {
                 _dropdownAnimTimer?.Dispose();
+                _dropdownPopup?.Dispose();
+                _dropdownControl?.Dispose();
             }
             base.Dispose(disposing);
+        }
+
+        #endregion
+
+        #region DROPDOWN CONTROL
+
+        /// <summary>
+        /// Internal control that renders the dropdown items inside the ToolStripDropDown
+        /// </summary>
+        private class DropdownControl : Control
+        {
+            private readonly ModernComboBox _parent;
+
+            public DropdownControl(ModernComboBox parent)
+            {
+                _parent = parent;
+                SetStyle(ControlStyles.UserPaint |
+                         ControlStyles.AllPaintingInWmPaint |
+                         ControlStyles.OptimizedDoubleBuffer |
+                         ControlStyles.ResizeRedraw, true);
+                DoubleBuffered = true;
+            }
+
+            protected override void OnPaint(PaintEventArgs e)
+            {
+                base.OnPaint(e);
+                if (_parent._filteredIndices.Count == 0) return;
+
+                var g = e.Graphics;
+                g.SmoothingMode = SmoothingMode.AntiAlias;
+                g.TextRenderingHint = System.Drawing.Text.TextRenderingHint.ClearTypeGridFit;
+
+                var clientRect = ClientRectangle;
+                int visibleCount = Math.Min(_parent._filteredIndices.Count, MaxVisibleItems);
+
+                // Draw dropdown background
+                using (var path = _parent.GetRoundedPath(ClientRectangle, 6))
+                using (var bgBrush = new SolidBrush(_parent.GetDropdownBackColor()))
+                {
+                    g.FillPath(bgBrush, path);
+                }
+
+                // Draw dropdown border
+                using (var path = _parent.GetRoundedPath(ClientRectangle, 6))
+                using (var pen = new Pen(_parent.GetDropdownBorderColor(), 1))
+                {
+                    g.DrawPath(pen, path);
+                }
+
+                // Draw items
+                var sf = new StringFormat { LineAlignment = StringAlignment.Center, Trimming = StringTrimming.EllipsisCharacter };
+                var itemRect = new RectangleF(8, 2, Width - 16, ItemHeight);
+
+                for (int i = 0; i < visibleCount; i++)
+                {
+                    int itemIndex = _parent._firstVisibleIndex + i;
+                    if (itemIndex >= _parent._filteredIndices.Count) break;
+
+                    int dataIndex = _parent._filteredIndices[itemIndex];
+                    var item = _parent._items[dataIndex];
+                    string text = _parent.GetItemText(item);
+
+                    // Update item rect position
+                    itemRect.Y = 2 + i * ItemHeight;
+                    itemRect.Height = ItemHeight;
+
+                    // Draw hover/selected background
+                    bool isHovered = (itemIndex == _parent._hoveredItemIndex);
+                    bool isSelected = (dataIndex == _parent._selectedIndex);
+
+                    if (isSelected || isHovered)
+                    {
+                        using (var itemPath = _parent.GetRoundedPath(Rectangle.Round(itemRect), 4))
+                        using (var brush = new SolidBrush(isSelected ? _parent.GetItemSelectedColor() : _parent.GetItemHoverColor()))
+                        {
+                            g.FillPath(brush, itemPath);
+                        }
+                    }
+
+                    // Draw item text
+                    var textColor = isSelected ? Color.White : _parent.GetItemTextColor();
+                    using (var brush = new SolidBrush(textColor))
+                    {
+                        g.DrawString(text, Font, brush, itemRect, sf);
+                    }
+                }
+
+                // Draw scrollbar if needed
+                if (_parent._filteredIndices.Count > MaxVisibleItems)
+                {
+                    DrawScrollbar(g);
+                }
+            }
+
+            private void DrawScrollbar(Graphics g)
+            {
+                int trackWidth = 8;
+                int trackX = Width - trackWidth - 2;
+                int trackY = 2;
+                int trackHeight = Height - 4;
+
+                float visibleRatio = (float)MaxVisibleItems / _parent._filteredIndices.Count;
+                int thumbHeight = Math.Max(20, (int)(trackHeight * visibleRatio));
+                int thumbY = trackY + (int)((trackHeight - thumbHeight) * ((float)_parent._firstVisibleIndex / Math.Max(1, _parent._filteredIndices.Count - MaxVisibleItems)));
+
+                var trackRect = new Rectangle(trackX, trackY, trackWidth, trackHeight);
+                var thumbRect = new Rectangle(trackX, thumbY, trackWidth, thumbHeight);
+
+                using (var trackBrush = new SolidBrush(Color.FromArgb(30, _parent.GetTextColor())))
+                using (var thumbBrush = new SolidBrush(Color.FromArgb(120, _parent.GetTextColor())))
+                using (var trackPath = _parent.GetRoundedPath(trackRect, 4))
+                using (var thumbPath = _parent.GetRoundedPath(thumbRect, 4))
+                {
+                    g.FillPath(trackBrush, trackPath);
+                    g.FillPath(thumbBrush, thumbPath);
+                }
+            }
+
+            protected override void OnMouseMove(MouseEventArgs e)
+            {
+                base.OnMouseMove(e);
+                if (!_parent.Enabled) return;
+
+                int relativeY = e.Y - 2;
+                int itemIndex = _parent._firstVisibleIndex + e.Y / ItemHeight;
+                _parent._hoveredItemIndex = (itemIndex >= 0 && itemIndex < _parent._filteredIndices.Count) ? itemIndex : -1;
+                Invalidate();
+            }
+
+            protected override void OnMouseLeave(EventArgs e)
+            {
+                base.OnMouseLeave(e);
+                _parent._hoveredItemIndex = -1;
+                Invalidate();
+            }
+
+            protected override void OnMouseDown(MouseEventArgs e)
+            {
+                base.OnMouseDown(e);
+                if (!_parent.Enabled) return;
+
+                if (e.Button == MouseButtons.Left)
+                {
+                    int relativeY = e.Y - 2;
+                    int itemIndex = _parent._firstVisibleIndex + e.Y / ItemHeight;
+                    if (itemIndex >= 0 && itemIndex < _parent._filteredIndices.Count)
+                    {
+                        int dataIndex = _parent._filteredIndices[itemIndex];
+                        _parent.SelectedIndex = dataIndex;
+                        _parent.CloseDropdown();
+                    }
+                }
+            }
+
+            protected override void OnMouseWheel(MouseEventArgs e)
+            {
+                base.OnMouseWheel(e);
+                if (_parent._filteredIndices.Count <= MaxVisibleItems) return;
+
+                int delta = e.Delta > 0 ? -1 : 1;
+                _parent._firstVisibleIndex = Compat.Clamp(_parent._firstVisibleIndex + delta, 0, _parent._filteredIndices.Count - MaxVisibleItems);
+                Invalidate();
+            }
         }
 
         #endregion

@@ -46,6 +46,7 @@ namespace Podargus.UI.WinForms.TabControl
 
             _animTimer = new Timer { Interval = 16 }; // ~60 FPS
             _animTimer.Tick += AnimTimer_Tick;
+            Disposed += (_, _) => { _animTimer.Stop(); _animTimer.Dispose(); Font?.Dispose(); };
 
             ApplyLayoutConfiguration();
         }
@@ -146,7 +147,8 @@ namespace Podargus.UI.WinForms.TabControl
             // Stop condition
             if (Math.Abs(_targetIndicatorRect.X - _currentIndicatorRect.X) < 1f &&
                 Math.Abs(_targetIndicatorRect.Y - _currentIndicatorRect.Y) < 1f &&
-                Math.Abs(_targetIndicatorRect.Width - _currentIndicatorRect.Width) < 1f)
+                Math.Abs(_targetIndicatorRect.Width - _currentIndicatorRect.Width) < 1f &&
+                Math.Abs(_targetIndicatorRect.Height - _currentIndicatorRect.Height) < 1f)
             {
                 _currentIndicatorRect = _targetIndicatorRect;
                 _animTimer.Stop();

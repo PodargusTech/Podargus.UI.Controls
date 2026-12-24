@@ -20,6 +20,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\src\Podargus.UI.WinForms\Podargus.UI.WinForms.csproj" />
+    <ProjectReference Include="..\..\src\WinForm.Client8.0\WinForm.Client8.0.csproj" />
   </ItemGroup>
 
 </Project>

@@ -42,6 +42,7 @@ namespace Podargus.UI.WinForms.TextBox
             Padding = new Padding(15, 10, 40, 10);
             Size = new Size(250, 42);
             Font = new Font("Segoe UI", 10f);
+            Disposed += (_, _) => Font?.Dispose();
 
             _textBox = new System.Windows.Forms.TextBox
             {
@@ -103,8 +104,8 @@ namespace Podargus.UI.WinForms.TextBox
             get => _placeholderText;
             set
             {
-                _placeholderText = value;
-                if (_lblPlaceholder != null) _lblPlaceholder.Text = value;
+                _placeholderText = value ?? string.Empty;
+                if (_lblPlaceholder != null) _lblPlaceholder.Text = _placeholderText;
                 Invalidate();
             }
         }
@@ -270,6 +271,7 @@ namespace Podargus.UI.WinForms.TextBox
         protected override void OnMouseDown(MouseEventArgs e)
         {
             base.OnMouseDown(e);
+            if (!Enabled) return;
             if (_iconRightBounds.Contains(e.Location))
             {
                 if (_textBoxType == TextBoxType.Search) { _textBox.Text = ""; }
@@ -294,6 +296,7 @@ namespace Podargus.UI.WinForms.TextBox
         private Color GetRightIconColor() { if (_iconRightHovered) return GetAccentColor(); return _themeMode == ThemeMode.Light ? Color.FromArgb(140, 150, 160) : Color.FromArgb(120, 130, 140); }
 
         private GraphicsPath GetRoundedPath(Rectangle rect, int radius) { GraphicsPath path = new GraphicsPath(); if (rect.Width <= 0 || rect.Height <= 0) return path; int r = Math.Max(0, Math.Min(radius, Math.Min(rect.Width, rect.Height) / 2)); if (r <= 0) { path.AddRectangle(rect); return path; } path.AddArc(rect.X, rect.Y, r * 2, r * 2, 180, 90); path.AddArc(rect.Right - r * 2, rect.Y, r * 2, r * 2, 270, 90); path.AddArc(rect.Right - r * 2, rect.Bottom - r * 2, r * 2, r * 2, 0, 90); path.AddArc(rect.X, rect.Bottom - r * 2, r * 2, r * 2, 90, 90); path.CloseFigure(); return path; }
+
         #endregion
     }
 }

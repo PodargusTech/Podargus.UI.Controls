@@ -55,6 +55,17 @@ namespace Podargus.UI.WinForms.ModernDialogs.Helpers
             _timer.Start();
         }
 
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing)
+            {
+                _timer?.Stop();
+                _timer?.Dispose();
+                Font?.Dispose();
+            }
+            base.Dispose(disposing);
+        }
+
         private void ApplyTheme()
         {
             bool isDark = ModernNotificationConfig.Theme == NotificationThemeMode.Dark;

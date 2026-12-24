@@ -103,6 +103,7 @@ namespace Podargus.UI.WinForms.DataGridView
 
         private object? _dataSource;
         private bool _isLoading = false;
+        private int _dataOperationVersion;
         private bool _enableGhostRow = true;
 
         private bool _allowPagination = false;
@@ -280,6 +281,7 @@ namespace Podargus.UI.WinForms.DataGridView
             var exportMenu = new ToolStripMenuItem("Export Data");
             exportMenu.DropDownItems.Add("To CSV...", null, (s, e) => ShowExportDialog(DataFormat.CSV));
             exportMenu.DropDownItems.Add("To JSON...", null, (s, e) => ShowExportDialog(DataFormat.JSON));
+            exportMenu.DropDownItems.Add("To XML...", null, (s, e) => ShowExportDialog(DataFormat.XML));
             exportMenu.DropDownItems.Add("To PDF...", null, (s, e) => ShowExportDialog(DataFormat.PDF));
             _cellMenu.Items.Add(exportMenu);
         }
@@ -297,11 +299,29 @@ namespace Podargus.UI.WinForms.DataGridView
 #if NET6_0_OR_GREATER
         [RequiresUnreferencedCode("Uses reflection to bind data.")]
 #endif
+        private void RunOnUi(Action action)
+        {
+            if (IsDisposed) return;
+            if (IsHandleCreated)
+            {
+                try
+                {
+                    BeginInvoke((MethodInvoker)(() => { if (!IsDisposed) action(); }));
+                    return;
+                }
+                catch (InvalidOperationException ex) { Debug.WriteLine(ex); }
+            }
+            if (!IsDisposed) action();
+        }
+
+        private bool IsCurrentOperation(int version) => !IsDisposed && version == _dataOperationVersion;
+
         private void ProcessDataSource()
         {
             if (IsDisposed || IsDesignerHosted || _virtualMode) return;
             if (_dataSource == null) { _columns.Clear(); Rows = new List<string[]>(); return; }
 
+            int version = ++_dataOperationVersion;
             IsLoading = true;
 
             Task.Run(() =>
@@ -355,20 +375,28 @@ namespace Podargus.UI.WinForms.DataGridView
                         }
                     }
 
+                    if (!IsCurrentOperation(version)) return;
+
                     lock (_dataLock)
                     {
+                        if (!IsCurrentOperation(version)) return;
                         _columns = newCols;
                         _rows = newRows;
                         _filteredRows = _rows.ToList();
                     }
 
-                    this.BeginInvoke((MethodInvoker)delegate
+                    RunOnUi(() =>
                     {
+                        if (!IsCurrentOperation(version)) return;
                         _selectedRowIndex = -1;
                         ApplyFiltersAndSearch();
                     });
                 }
-                catch { this.BeginInvoke((MethodInvoker)delegate { IsLoading = false; }); }
+                catch (Exception ex)
+                {
+                    Debug.WriteLine(ex);
+                    RunOnUi(() => { if (IsCurrentOperation(version)) IsLoading = false; });
+                }
             });
         }
 
@@ -382,48 +410,61 @@ namespace Podargus.UI.WinForms.DataGridView
                 return;
             }
 
+            int version = ++_dataOperationVersion;
             IsLoading = true;
 
             Task.Run(() =>
             {
-                lock (_dataLock)
+                try
                 {
-                    var result = _rows.AsEnumerable();
-
-                    if (!string.IsNullOrEmpty(_searchQuery))
-                        result = result.Where(r => r != null && r.Any(c => c != null && c.IndexOf(_searchQuery, StringComparison.OrdinalIgnoreCase) >= 0));
-
-                    if (_activeFilters != null && _activeFilters.Count > 0)
+                    lock (_dataLock)
                     {
-                        foreach (var filter in _activeFilters)
+                        if (!IsCurrentOperation(version)) return;
+
+                        var result = _rows.AsEnumerable();
+
+                        if (!string.IsNullOrEmpty(_searchQuery))
+                            result = result.Where(r => r != null && r.Any(c => c != null && c.IndexOf(_searchQuery, StringComparison.OrdinalIgnoreCase) >= 0));
+
+                        if (_activeFilters != null && _activeFilters.Count > 0)
                         {
-                            int colIndex = _columns.FindIndex(c => c.Name == filter.Key);
-                            if (colIndex >= 0) result = result.Where(r => r != null && r.Length > colIndex && filter.Value.Contains(r[colIndex]));
+                            foreach (var filter in _activeFilters)
+                            {
+                                int colIndex = _columns.FindIndex(c => c.Name == filter.Key);
+                                if (colIndex >= 0) result = result.Where(r => r != null && r.Length > colIndex && filter.Value.Contains(r[colIndex]));
+                            }
+                        }
+
+                        var resultList = result.ToList();
+                        if (!IsCurrentOperation(version)) return;
+                        _filteredRows = resultList;
+
+                        if (_allowPagination)
+                        {
+                            int maxPages = Math.Max(1, (int)Math.Ceiling((double)resultList.Count / Math.Max(1, _pageSize)));
+                            _currentPage = Math.Max(1, Math.Min(_currentPage, maxPages));
+                            _pagedRows = resultList.Skip((_currentPage - 1) * _pageSize).Take(_pageSize).ToList();
+                        }
+                        else
+                        {
+                            _pagedRows = resultList;
                         }
                     }
 
-                    var resultList = result.ToList();
-                    _filteredRows = resultList;
-
-                    if (_allowPagination)
+                    RunOnUi(() =>
                     {
-                        int maxPages = Math.Max(1, (int)Math.Ceiling((double)resultList.Count / Math.Max(1, _pageSize)));
-                        _currentPage = Math.Max(1, Math.Min(_currentPage, maxPages));
-                        _pagedRows = resultList.Skip((_currentPage - 1) * _pageSize).Take(_pageSize).ToList();
-                    }
-                    else
-                    {
-                        _pagedRows = resultList;
-                    }
+                        if (!IsCurrentOperation(version)) return;
+                        _scrollOffset = 0;
+                        IsLoading = false;
+                        Invalidate();
+                        DataBindingComplete?.Invoke(this, EventArgs.Empty);
+                    });
                 }
-
-                this.BeginInvoke((MethodInvoker)delegate
+                catch (Exception ex)
                 {
-                    _scrollOffset = 0;
-                    IsLoading = false;
-                    Invalidate();
-                    DataBindingComplete?.Invoke(this, EventArgs.Empty);
-                });
+                    Debug.WriteLine(ex);
+                    RunOnUi(() => { if (IsCurrentOperation(version)) IsLoading = false; });
+                }
             });
         }
 
@@ -433,42 +474,53 @@ namespace Podargus.UI.WinForms.DataGridView
             if (_virtualMode) return; // Database handles sorting in Virtual Mode
 
             int colIdx = _menuCol;
+            int version = ++_dataOperationVersion;
             IsLoading = true;
 
             Task.Run(() =>
             {
-                lock (_dataLock)
+                try
                 {
-                    bool isNumeric = _filteredRows.Take(20).Any(r => r.Length > colIdx && double.TryParse(r[colIdx], out _));
+                    lock (_dataLock)
+                    {
+                        if (!IsCurrentOperation(version)) return;
+                        bool isNumeric = _filteredRows.Take(20).Any(r => r.Length > colIdx && double.TryParse(r[colIdx], out _));
 
-                    if (isNumeric)
-                    {
-                        if (ascending) _filteredRows = _filteredRows.OrderBy(r => r.Length > colIdx && double.TryParse(r[colIdx], out double d) ? d : double.MinValue).ToList();
-                        else _filteredRows = _filteredRows.OrderByDescending(r => r.Length > colIdx && double.TryParse(r[colIdx], out double d) ? d : double.MinValue).ToList();
-                    }
-                    else
-                    {
-                        if (ascending) _filteredRows = _filteredRows.OrderBy(r => r.Length > colIdx ? r[colIdx] : "").ToList();
-                        else _filteredRows = _filteredRows.OrderByDescending(r => r.Length > colIdx ? r[colIdx] : "").ToList();
+                        if (isNumeric)
+                        {
+                            if (ascending) _filteredRows = _filteredRows.OrderBy(r => r.Length > colIdx && double.TryParse(r[colIdx], out double d) ? d : double.MinValue).ToList();
+                            else _filteredRows = _filteredRows.OrderByDescending(r => r.Length > colIdx && double.TryParse(r[colIdx], out double d) ? d : double.MinValue).ToList();
+                        }
+                        else
+                        {
+                            if (ascending) _filteredRows = _filteredRows.OrderBy(r => r.Length > colIdx ? r[colIdx] : "").ToList();
+                            else _filteredRows = _filteredRows.OrderByDescending(r => r.Length > colIdx ? r[colIdx] : "").ToList();
+                        }
+
+                        if (_allowPagination)
+                        {
+                            _currentPage = 1;
+                            _pagedRows = _filteredRows.Skip((_currentPage - 1) * _pageSize).Take(_pageSize).ToList();
+                        }
+                        else
+                        {
+                            _pagedRows = _filteredRows;
+                        }
                     }
 
-                    if (_allowPagination)
+                    RunOnUi(() =>
                     {
-                        _currentPage = 1;
-                        _pagedRows = _filteredRows.Skip((_currentPage - 1) * _pageSize).Take(_pageSize).ToList();
-                    }
-                    else
-                    {
-                        _pagedRows = _filteredRows;
-                    }
+                        if (!IsCurrentOperation(version)) return;
+                        _scrollOffset = 0;
+                        IsLoading = false;
+                        Invalidate();
+                    });
                 }
-
-                this.BeginInvoke((MethodInvoker)delegate
+                catch (Exception ex)
                 {
-                    _scrollOffset = 0;
-                    IsLoading = false;
-                    Invalidate();
-                });
+                    Debug.WriteLine(ex);
+                    RunOnUi(() => { if (IsCurrentOperation(version)) IsLoading = false; });
+                }
             });
         }
         #endregion
@@ -497,19 +549,33 @@ namespace Podargus.UI.WinForms.DataGridView
 
             Task.Run(() =>
             {
-                var data = RetrieveVirtualItem(actualRowIndex);
+                string[]? data = null;
+                try
+                {
+                    data = RetrieveVirtualItem(actualRowIndex);
+                }
+                catch (Exception ex)
+                {
+                    Debug.WriteLine(ex);
+                }
 
                 lock (_dataLock)
                 {
                     if (data != null)
                     {
+                        if (_virtualCache.Count > Math.Max(1000, _pageSize * 3))
+                        {
+                            // Evict oldest quarter instead of clearing all visible rows.
+                            int removeCount = Math.Max(1, _virtualCache.Count / 4);
+                            foreach (var key in _virtualCache.Keys.Take(removeCount).ToList())
+                                _virtualCache.Remove(key);
+                        }
                         _virtualCache[actualRowIndex] = data;
-                        if (_virtualCache.Count > Math.Max(1000, _pageSize * 3)) _virtualCache.Clear();
                     }
                     _pendingRequests.Remove(actualRowIndex);
                 }
 
-                this.BeginInvoke((MethodInvoker)delegate { Invalidate(); });
+                RunOnUi(Invalidate);
             });
         }
 
@@ -730,7 +796,7 @@ namespace Podargus.UI.WinForms.DataGridView
                     if (cellRect.Right > headerRect.Left && cellRect.Left < headerRect.Right)
                     {
                         g.DrawString(_columns[i].Name, _headerFont!, textBrush, cellRect, sf);
-                        if (_resizingColIndex == i) g.FillRectangle(new SolidBrush(GetAccentColor()), colX + _columns[i].Width - 4, headerRect.Y, 8, headerRect.Height);
+                        if (_resizingColIndex == i) using (var resizeBrush = new SolidBrush(GetAccentColor())) { g.FillRectangle(resizeBrush, colX + _columns[i].Width - 4, headerRect.Y, 8, headerRect.Height); }
                     }
                     colX += (int)_columns[i].Width;
                 }
@@ -1144,11 +1210,119 @@ namespace Podargus.UI.WinForms.DataGridView
             }
         }
 
-        public void ExportData(string filePath, DataFormat format) { try { if (format == DataFormat.CSV) ExportCSV(filePath); else if (format == DataFormat.JSON) ExportJSON(filePath); else if (format == DataFormat.XML) ExportXML(filePath); else if (format == DataFormat.PDF) ExportPDF(filePath); MessageBox.Show("Export successful!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information); } catch (Exception ex) { MessageBox.Show($"Export failed: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error); } }
-        private void ExportCSV(string filePath) { var sb = new StringBuilder(); sb.AppendLine(string.Join(",", _columns.Select(c => c.Name))); foreach (var row in _filteredRows) sb.AppendLine(string.Join(",", row)); File.WriteAllText(filePath, sb.ToString()); }
-        private void ExportJSON(string filePath) { var sb = new StringBuilder(); sb.Append("{\"headers\":["); sb.Append(string.Join(",", _columns.Select(c => $"\"{c.Name}\""))); sb.Append("],\"rows\":["); for (int i = 0; i < _filteredRows.Count; i++) { sb.Append("[" + string.Join(",", _filteredRows[i].Select(c => $"\"{c.Replace("\\", "\\\\").Replace("\"", "\\\"")}\"")) + "]"); if (i < _filteredRows.Count - 1) sb.Append(","); } sb.Append("]}"); File.WriteAllText(filePath, sb.ToString()); }
-        private void ExportXML(string filePath) { var doc = new XDocument(new XElement("GridData")); var headersEl = new XElement("Headers"); foreach (var c in _columns) headersEl.Add(new XElement("Header", c.Name)); doc.Root!.Add(headersEl); var rowsEl = new XElement("Rows"); foreach (var row in _filteredRows) { var rowEl = new XElement("Row"); foreach (var cell in row) rowEl.Add(new XElement("Cell", cell)); rowsEl.Add(rowEl); } doc.Root!.Add(rowsEl); doc.Save(filePath); }
-        private void ExportPDF(string filePath) { using (var stream = new FileStream(filePath, FileMode.Create)) using (var writer = new StreamWriter(stream)) { writer.Write("%PDF-1.4\n1 0 obj<</Type/Catalog/Pages 2 0 R>>endobj\n2 0 obj<</Type/Pages/Kids[3 0 R]/Count 1>>endobj\n3 0 obj<</Type/Page/Parent 2 0 R/MediaBox[0 0 612 792]/Contents 4 0 R/Resources<</Font<</F1 5 0 R>>>>>>endobj\n"); var content = new StringBuilder(); content.Append("BT /F1 12 Tf 50 750 Td 14 TL\n"); content.Append(string.Join("    ", _columns.Select(c => c.Name)) + " Tj T*\n"); foreach (var row in _filteredRows) content.Append(string.Join("    ", row) + " Tj T*\n"); content.Append("ET\n"); string contentStr = content.ToString(); writer.Write($"4 0 obj<</Length {contentStr.Length}>>stream\n{contentStr}endstream endobj\n5 0 obj<</Type/Font/Subtype/Type1/BaseFont/Helvetica>>endobj\nxref\n0 6\n0000000000 65535 f \n0000000009 00000 n \n0000000058 00000 n \n0000000115 00000 n \n0000000266 00000 n \n0000000356 00000 n \ntrailer<</Size 6/Root 1 0 R>>\nstartxref\n406\n%%EOF"); } }
+        public void ExportData(string filePath, DataFormat format)
+        {
+            try
+            {
+                if (format == DataFormat.CSV) ExportCSV(filePath);
+                else if (format == DataFormat.JSON) ExportJSON(filePath);
+                else if (format == DataFormat.XML) ExportXML(filePath);
+                else if (format == DataFormat.PDF) ExportPDF(filePath);
+                MessageBox.Show("Export successful!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+            catch (Exception ex)
+            {
+                Debug.WriteLine(ex);
+                MessageBox.Show($"Export failed: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private static string EscapeCsv(string? value)
+        {
+            string text = value ?? string.Empty;
+            if (text.IndexOfAny(new[] { ',', '"', '\r', '\n' }) >= 0)
+                return "\"" + text.Replace("\"", "\"\"") + "\"";
+            return text;
+        }
+
+        private void ExportCSV(string filePath)
+        {
+            var sb = new StringBuilder();
+            sb.AppendLine(string.Join(",", _columns.Select(c => EscapeCsv(c.Name))));
+            foreach (var row in _filteredRows)
+            {
+                var values = new string[Math.Max(_columns.Count, row.Length)];
+                for (int i = 0; i < values.Length; i++) values[i] = EscapeCsv(i < row.Length ? row[i] : "");
+                sb.AppendLine(string.Join(",", values));
+            }
+            File.WriteAllText(filePath, sb.ToString());
+        }
+
+        private void ExportJSON(string filePath)
+        {
+            var sb = new StringBuilder();
+            sb.Append("{\"headers\":[");
+            sb.Append(string.Join(",", _columns.Select(c => $"\"{EscapeJson(c.Name ?? string.Empty)}\"")));
+            sb.Append("],\"rows\":[");
+            for (int i = 0; i < _filteredRows.Count; i++)
+            {
+                sb.Append("[" + string.Join(",", _filteredRows[i].Select(c => $"\"{EscapeJson(c ?? string.Empty)}\"")) + "]");
+                if (i < _filteredRows.Count - 1) sb.Append(",");
+            }
+            sb.Append("]}");
+            File.WriteAllText(filePath, sb.ToString());
+        }
+
+        private void ExportXML(string filePath)
+        {
+            var doc = new XDocument(new XElement("GridData"));
+            var headersEl = new XElement("Headers");
+            foreach (var c in _columns) headersEl.Add(new XElement("Header", c.Name));
+            doc.Root!.Add(headersEl);
+            var rowsEl = new XElement("Rows");
+            foreach (var row in _filteredRows)
+            {
+                var rowEl = new XElement("Row");
+                foreach (var cell in row) rowEl.Add(new XElement("Cell", cell));
+                rowsEl.Add(rowEl);
+            }
+            doc.Root!.Add(rowsEl);
+            doc.Save(filePath);
+        }
+
+        private void ExportPDF(string filePath)
+        {
+            using (var stream = new FileStream(filePath, FileMode.Create))
+            using (var writer = new StreamWriter(stream))
+            {
+                var content = new StringBuilder();
+                content.Append("BT /F1 10 Tf 40 750 Td 14 TL\n");
+                string headerLine = EscapePdfText(string.Join("    ", _columns.Select(c => c.Name ?? string.Empty)));
+                content.Append($"({headerLine}) Tj T*\n");
+                foreach (var row in _filteredRows)
+                {
+                    string line = EscapePdfText(string.Join("    ", row));
+                    content.Append($"({line}) Tj T*\n");
+                }
+                content.Append("ET\n");
+                string contentStr = content.ToString();
+                string streamObj = $"4 0 obj\n<</Length {Encoding.UTF8.GetByteCount(contentStr)}>>\nstream\n{contentStr}endstream\nendobj\n";
+                string[] objects =
+                {
+                    "1 0 obj\n<</Type/Catalog/Pages 2 0 R>>\nendobj\n",
+                    "2 0 obj\n<</Type/Pages/Kids[3 0 R]/Count 1>>\nendobj\n",
+                    "3 0 obj\n<</Type/Page/Parent 2 0 R/MediaBox[0 0 612 792]/Contents 4 0 R/Resources<</Font<</F1 5 0 R>>>>>>\nendobj\n",
+                    streamObj,
+                    "5 0 obj\n<</Type/Font/Subtype/Type1/BaseFont/Helvetica>>\nendobj\n"
+                };
+
+                writer.Write("%PDF-1.4\n");
+                var offsets = new List<int> { 0 };
+                foreach (var obj in objects)
+                {
+                    offsets.Add((int)stream.Position);
+                    writer.Write(obj);
+                }
+                int xrefOffset = (int)stream.Position;
+                writer.Write($"xref\n0 {offsets.Count}\n");
+                writer.Write("0000000000 65535 f \n");
+                for (int i = 1; i < offsets.Count; i++) writer.Write($"{offsets[i]:D10} 00000 n \n");
+                writer.Write($"trailer\n<</Size {offsets.Count}/Root 1 0 R>>\nstartxref\n{xrefOffset}\n%%EOF");
+            }
+        }
+
+        private static string EscapePdfText(string text) =>
+            text.Replace("\\", "\\\\").Replace("(", "\\(").Replace(")", "\\)").Replace("\r", " ").Replace("\n", " ");
 
         public string SaveLayout()
         {
@@ -1193,11 +1367,11 @@ namespace Podargus.UI.WinForms.DataGridView
                 _columns = _columns.OrderBy(c => c.DisplayIndex).ToList();
                 Invalidate();
             }
-            catch { }
+            catch (Exception ex) { Debug.WriteLine(ex); }
         }
 
         private int ExtractInt(string json, string key) { var match = Regex.Match(json, $"\"{key}\":(?<val>\\d+)"); return match.Success ? int.Parse(match.Groups["val"].Value) : 0; }
-        private string EscapeJson(string val) => val.Replace("\\", "\\\\").Replace("\"", "\\\"");
+        private string EscapeJson(string val) => val.Replace("\\", "\\\\").Replace("\"", "\\\"").Replace("\r", "\\r").Replace("\n", "\\n").Replace("\t", "\\t").Replace("\b", "\\b").Replace("\f", "\\f");
         #endregion
 
         #region KEYBOARD, MOUSE, UNDO & CLIPBOARD
@@ -1230,13 +1404,15 @@ namespace Podargus.UI.WinForms.DataGridView
             if (_selectedRowIndex < 0 || _selectedRowIndex >= _pagedRows.Count) return;
             var row = _pagedRows[_selectedRowIndex];
             string data = string.Join("\t", row);
-            try { Clipboard.SetText(data); } catch { }
+            try { Clipboard.SetText(data); } catch (Exception ex) { Debug.WriteLine(ex); }
         }
 
         private void PasteFromClipboard()
         {
             if (_selectedRowIndex < 0 || !Clipboard.ContainsText()) return;
             string[] lines = Clipboard.GetText().Split(new[] { "\r\n", "\n" }, StringSplitOptions.RemoveEmptyEntries);
+            // Copy clipboard row references into working paged rows so edits mutate the visible buffer safely.
+            int processed = 0;
             for (int i = 0; i < lines.Length; i++)
             {
                 int targetRow = _selectedRowIndex + i;
@@ -1251,7 +1427,9 @@ namespace Podargus.UI.WinForms.DataGridView
                     _redoStack.Clear();
                     _dirtyRows.Add(targetRow);
                 }
+                processed++;
             }
+            if (processed == 0) return;
             Invalidate();
         }
 

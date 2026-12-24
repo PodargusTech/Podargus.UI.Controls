@@ -158,7 +158,7 @@ namespace Podargus.UI.WinForms.TrackBar
             set
             {
                 _layoutMode = value;
-                if (this.DesignMode) this.Height = (_layoutMode == TrackBarLayoutMode.Compact) ? 35 : 85;
+                Height = (_layoutMode == TrackBarLayoutMode.Compact) ? 35 : 85;
                 Invalidate();
             }
         }
@@ -261,6 +261,7 @@ namespace Podargus.UI.WinForms.TrackBar
             {
                 this.Focus();
                 _isDragging = true;
+                Capture = true;
                 UpdateValueFromMouse(e.X);
             }
         }
@@ -275,7 +276,7 @@ namespace Podargus.UI.WinForms.TrackBar
             if (_isDragging) UpdateValueFromMouse(e.X);
         }
 
-        protected override void OnMouseUp(MouseEventArgs e) { base.OnMouseUp(e); _isDragging = false; Invalidate(); }
+        protected override void OnMouseUp(MouseEventArgs e) { base.OnMouseUp(e); _isDragging = false; Capture = false; Invalidate(); }
         protected override void OnEnabledChanged(EventArgs e) { base.OnEnabledChanged(e); Invalidate(); }
         protected override void OnTextChanged(EventArgs e) { base.OnTextChanged(e); Invalidate(); }
 

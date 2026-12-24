@@ -707,7 +707,21 @@ namespace Podargus.UI.WinForms.ImageViewer
             {
                 _imageLostPending = false;
                 EventHandler? lost = ImageLost;
-                if (lost != null) lost(this, EventArgs.Empty);
+                if (lost != null)
+                {
+                    if (IsHandleCreated && !IsDisposed)
+                    {
+                        try
+                        {
+                            BeginInvoke((MethodInvoker)(() =>
+                            {
+                                if (!IsDisposed) ImageLost?.Invoke(this, EventArgs.Empty);
+                            }));
+                        }
+                        catch (InvalidOperationException ex) { System.Diagnostics.Debug.WriteLine(ex); }
+                    }
+                    else lost(this, EventArgs.Empty);
+                }
             }
         }
 
@@ -1028,8 +1042,10 @@ namespace Podargus.UI.WinForms.ImageViewer
                     drawn = true;
                 }
             }
-            catch (ArgumentException)
+            catch (ArgumentException ex)
             {
+                System.Diagnostics.Debug.WriteLine(ex);
+                _image?.Dispose();
                 _image = null;
                 _needsAutoFit = true;
                 _imageLostPending = true;
@@ -1998,10 +2014,9 @@ namespace Podargus.UI.WinForms.ImageViewer
 
         protected override void OnMouseWheel(MouseEventArgs e)
         {
+            if (_image == null || !Enabled) return;
             if (e is HandledMouseEventArgs hme) hme.Handled = true;
             base.OnMouseWheel(e);
-
-            if (!Enabled || _image == null) return;
 
             float factor = e.Delta > 0 ? 1.12f : 1f / 1.12f;
             SetZoom(_zoom * factor, new PointF(e.X, e.Y));
@@ -2074,7 +2089,7 @@ namespace Podargus.UI.WinForms.ImageViewer
             if (files != null && files.Length > 0)
             {
                 try { LoadFromFile(files[0]); }
-                catch { }
+                catch (Exception ex) { System.Diagnostics.Debug.WriteLine(ex); }
             }
         }
 
@@ -2092,7 +2107,7 @@ namespace Podargus.UI.WinForms.ImageViewer
                     _dpiScale = Math.Max(1f, probe.DpiX / 96f);
                 }
             }
-            catch { _dpiScale = 1f; }
+            catch (Exception ex) { System.Diagnostics.Debug.WriteLine(ex); _dpiScale = 1f; }
             InvalidateChrome();
         }
 

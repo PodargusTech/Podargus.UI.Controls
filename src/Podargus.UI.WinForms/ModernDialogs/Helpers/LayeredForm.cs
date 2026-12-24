@@ -60,28 +60,34 @@ namespace Podargus.UI.WinForms.ModernDialogs.Helpers
 
                 IntPtr hdcScreen = GetDC(IntPtr.Zero);
                 IntPtr hdcSrc = CreateCompatibleDC(hdcScreen);
-
-                // FIX 2: Explicitly pass Color.FromArgb(0, 0, 0, 0)
-                IntPtr hBitmap = bmp.GetHbitmap(Color.FromArgb(0, 0, 0, 0));
-                IntPtr hOldBitmap = SelectObject(hdcSrc, hBitmap);
-
-                BLENDFUNCTION blend = new BLENDFUNCTION
+                IntPtr hBitmap = IntPtr.Zero;
+                IntPtr hOldBitmap = IntPtr.Zero;
+                try
                 {
-                    BlendOp = AC_SRC_OVER,
-                    SourceConstantAlpha = (byte)(255 * Math.Max(0f, Math.Min(1f, _opacity))),
-                    AlphaFormat = AC_SRC_ALPHA
-                };
+                    // FIX 2: Explicitly pass Color.FromArgb(0, 0, 0, 0)
+                    hBitmap = bmp.GetHbitmap(Color.FromArgb(0, 0, 0, 0));
+                    hOldBitmap = SelectObject(hdcSrc, hBitmap);
 
-                Point ptDst = new Point(Left, Top);
-                Size sz = new Size(bmp.Width, bmp.Height);
-                Point ptSrc = new Point(0, 0);
+                    BLENDFUNCTION blend = new BLENDFUNCTION
+                    {
+                        BlendOp = AC_SRC_OVER,
+                        SourceConstantAlpha = (byte)(255 * Math.Max(0f, Math.Min(1f, _opacity))),
+                        AlphaFormat = AC_SRC_ALPHA
+                    };
 
-                UpdateLayeredWindow(this.Handle, hdcScreen, ref ptDst, ref sz, hdcSrc, ref ptSrc, 0, ref blend, ULW_ALPHA);
+                    Point ptDst = new Point(Left, Top);
+                    Size sz = new Size(bmp.Width, bmp.Height);
+                    Point ptSrc = new Point(0, 0);
 
-                SelectObject(hdcSrc, hOldBitmap);
-                DeleteObject(hBitmap);
-                ReleaseDC(IntPtr.Zero, hdcScreen);
-                DeleteDC(hdcSrc);
+                    UpdateLayeredWindow(this.Handle, hdcScreen, ref ptDst, ref sz, hdcSrc, ref ptSrc, 0, ref blend, ULW_ALPHA);
+                }
+                finally
+                {
+                    if (hOldBitmap != IntPtr.Zero) SelectObject(hdcSrc, hOldBitmap);
+                    if (hBitmap != IntPtr.Zero) DeleteObject(hBitmap);
+                    if (hdcSrc != IntPtr.Zero) DeleteDC(hdcSrc);
+                    if (hdcScreen != IntPtr.Zero) ReleaseDC(IntPtr.Zero, hdcScreen);
+                }
             }
         }
 

@@ -18,12 +18,13 @@ namespace Podargus.UI.WinForms.ModernDialogs
     {
         public static ModernDialogResult Show(string message, string title = "Message", MessageBoxButtons buttons = MessageBoxButtons.OK, ModernMessageIcon icon = ModernMessageIcon.None)
         {
-            using (var box = new MessageBoxForm(message, title, buttons, icon))
+            using (var box = new MessageBoxForm(message ?? string.Empty, title ?? "Message", buttons, icon))
             {
                 box.CalculateSize();
-                if (box.ShowDialog() == DialogResult.OK)
-                    return box.Result;
-                return ModernDialogResult.None;
+                Form? owner = Form.ActiveForm;
+                if (owner != null && owner != box && !owner.IsDisposed && owner.IsHandleCreated) box.ShowDialog(owner);
+                else box.ShowDialog();
+                return box.Result;
             }
         }
     }
@@ -63,6 +64,30 @@ namespace Podargus.UI.WinForms.ModernDialogs
             ApplyTheme();
             StartPosition = FormStartPosition.CenterParent;
             Font = new Font("Segoe UI Variable Display", 9f);
+            KeyPreview = true;
+        }
+
+        protected override void OnKeyDown(KeyEventArgs e)
+        {
+            base.OnKeyDown(e);
+            if (e.KeyCode == Keys.Escape)
+            {
+                Result = ModernDialogResult.Cancel;
+                DialogResult = DialogResult.Cancel;
+                e.Handled = true;
+            }
+            else if (e.KeyCode == Keys.Enter && _buttonResults.Count > 0)
+            {
+                Result = _buttonResults[_buttonResults.Count - 1];
+                DialogResult = DialogResult.OK;
+                e.Handled = true;
+            }
+        }
+
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing) Font?.Dispose();
+            base.Dispose(disposing);
         }
 
         private void ApplyTheme()
@@ -113,14 +138,19 @@ namespace Podargus.UI.WinForms.ModernDialogs
             using (var g = Graphics.FromHwnd(IntPtr.Zero))
             {
                 g.TextRenderingHint = TextRenderingHint.ClearTypeGridFit;
-                SizeF titleSize = g.MeasureString(_title, new Font(Font, FontStyle.Bold), 500);
-                SizeF msgSize = g.MeasureString(_message, Font, 400);
+                int width;
+                int height;
+                using (var titleFont = new Font(Font, FontStyle.Bold))
+                {
+                    SizeF titleSize = g.MeasureString(_title, titleFont, 500);
+                    SizeF msgSize = g.MeasureString(_message, Font, 400);
 
-                int width = Math.Max(400, (int)Math.Max(titleSize.Width, msgSize.Width) + 80);
-                int height = (int)msgSize.Height + 120;
+                    width = Math.Max(400, (int)Math.Max(titleSize.Width, msgSize.Width) + 80);
+                    height = (int)msgSize.Height + 120;
 
-                if (_icon != ModernMessageIcon.None) width += 60;
-                this.Size = new Size(width, height);
+                    if (_icon != ModernMessageIcon.None) width += 60;
+                    this.Size = new Size(width, height);
+                }
 
                 _buttonResults.Clear();
                 switch (_buttons)

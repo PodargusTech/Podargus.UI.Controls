@@ -117,7 +117,7 @@ namespace Podargus.UI.WinForms.ProgressRing
                 {
                     _targetValue = clamped;
 
-                    if (_animated && !IsIndeterminate && !DesignMode)
+                    if (_animated && !IsIndeterminate && !DesignMode && IsHandleCreated && Visible)
                     {
                         _animationTimer.Start();
                     }
@@ -145,9 +145,9 @@ namespace Podargus.UI.WinForms.ProgressRing
                 _isIndeterminate = value;
                 if (_isIndeterminate)
                 {
-                    _animationTimer.Start();
+                    if (!DesignMode && IsHandleCreated && Visible) _animationTimer.Start();
                 }
-                else if (!_animated || Math.Abs(_value - _targetValue) < 0.1)
+                else if (!_animated || Math.Abs(_value - _targetValue) < 0.1 || !Visible)
                 {
                     _animationTimer.Stop();
                 }
@@ -159,7 +159,39 @@ namespace Podargus.UI.WinForms.ProgressRing
         public bool Animated
         {
             get => _animated;
-            set => _animated = value;
+            set
+            {
+                _animated = value;
+                if (!_animated && !_isIndeterminate)
+                {
+                    _animationTimer.Stop();
+                    _value = _targetValue;
+                    Invalidate();
+                }
+                else if (_animated && !_isIndeterminate && IsHandleCreated && Visible && !DesignMode && Math.Abs(_value - _targetValue) > 0.01)
+                {
+                    _animationTimer.Start();
+                }
+            }
+        }
+
+        protected override void OnHandleCreated(EventArgs e)
+        {
+            base.OnHandleCreated(e);
+            if (!DesignMode && Visible && (_isIndeterminate || (_animated && Math.Abs(_value - _targetValue) > 0.01)))
+                _animationTimer.Start();
+        }
+
+        protected override void OnVisibleChanged(EventArgs e)
+        {
+            base.OnVisibleChanged(e);
+            if (!Visible || !IsHandleCreated)
+            {
+                _animationTimer.Stop();
+                return;
+            }
+            if (!DesignMode && (_isIndeterminate || (_animated && Math.Abs(_value - _targetValue) > 0.01)))
+                _animationTimer.Start();
         }
 
         [Category("Modern Progress - Styling"), DefaultValue(ThemeMode.Dark), Description("Select Dark or Light theme mode.")]
@@ -435,6 +467,7 @@ namespace Podargus.UI.WinForms.ProgressRing
             {
                 _animationTimer?.Stop();
                 _animationTimer?.Dispose();
+                Font?.Dispose();
             }
             base.Dispose(disposing);
         }

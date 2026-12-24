@@ -241,7 +241,7 @@ namespace WinForm.Client8._0
 
         private FlowLayoutPanel CreatePageRoot()
         {
-            return new FlowLayoutPanel
+            var root = new FlowLayoutPanel
             {
                 Dock = DockStyle.Fill,
                 FlowDirection = FlowDirection.TopDown,
@@ -251,6 +251,18 @@ namespace WinForm.Client8._0
                 BackColor = Color.FromArgb(24, 24, 30),
                 Tag = "surface"
             };
+            root.Resize += (_, _) => ResizeDirectContent(root);
+            return root;
+        }
+
+        private static void ResizeDirectContent(Control root)
+        {
+            int targetWidth = Math.Max(640, root.ClientSize.Width - 48);
+            foreach (Control child in root.Controls)
+            {
+                if ((child is FlowLayoutPanel || child is TableLayoutPanel) && !child.AutoSize && child.Width > 1000)
+                    child.Width = targetWidth;
+            }
         }
 
         private void AddTab(string title, FlowLayoutPanel content)
@@ -1560,12 +1572,15 @@ namespace WinForm.Client8._0
                     break;
 
                 case CheckBox checkBox:
+                    checkBox.BackColor = surface;
                     checkBox.ForeColor = text;
+                    checkBox.FlatStyle = FlatStyle.Flat;
                     break;
 
                 case NumericUpDown number:
                     number.BackColor = isDark ? Color.FromArgb(42, 46, 58) : Color.White;
                     number.ForeColor = text;
+                    number.BorderStyle = BorderStyle.FixedSingle;
                     break;
 
                 case ModernButton button:
@@ -1574,6 +1589,13 @@ namespace WinForm.Client8._0
                         button.Theme = isDark ? ButtonTheme.Dark : ButtonTheme.Light;
                         button.ColorStyle = (ButtonStyle)styleIndex;
                     }
+                    break;
+
+                case Button button:
+                    button.FlatStyle = FlatStyle.Flat;
+                    button.FlatAppearance.BorderColor = muted;
+                    button.BackColor = surface;
+                    button.ForeColor = text;
                     break;
 
                 case ModernTextBox textBox:

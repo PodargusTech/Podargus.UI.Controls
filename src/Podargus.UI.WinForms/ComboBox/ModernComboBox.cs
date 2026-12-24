@@ -54,6 +54,7 @@ namespace Podargus.UI.WinForms.ComboBox
         private string _displayMember = string.Empty;
         private string _valueMember = string.Empty;
         private int _selectedIndex = -1;
+        private int _selectionOnOpen = -1;
         private object? _selectedItem = null;
         private object? _selectedValue = null;
 
@@ -123,35 +124,43 @@ namespace Podargus.UI.WinForms.ComboBox
                 DropShadowEnabled = false
             };
             _dropdownPopup.Items.Add(new ToolStripControlHost(_dropdownControl));
-            _dropdownPopup.Opening += (s, e) =>
-            {
-                // Position the dropdown
-                var screenRect = this.RectangleToScreen(this.ClientRectangle);
-                int dropdownWidth = Math.Max(this.Width, 200);
-                int visibleCount = Math.Min(_filteredIndices.Count, MaxVisibleItems);
-                int dropdownHeight = visibleCount * ItemHeight;
+            _dropdownPopup.Closed += (s, e) => CompleteDropdownClose();
+        }
 
-                int dropdownX = screenRect.X;
-                int dropdownY = screenRect.Bottom + 2;
+        private void PositionDropdownPopup()
+        {
+            if (_dropdownPopup == null || _dropdownControl == null) return;
 
-                // Check if we need to flip upward
-                if (dropdownY + dropdownHeight > Screen.FromControl(this).WorkingArea.Bottom)
-                {
-                    dropdownY = this.RectangleToScreen(this.ClientRectangle).Y - dropdownHeight - 2;
-                }
+            RefreshFilteredIndices();
+            _hoveredItemIndex = -1;
 
-                _dropdownPopup.SetBounds(dropdownX, dropdownY, dropdownWidth, dropdownHeight);
-            };
-            _dropdownPopup.Closed += (s, e) =>
-            {
-                _isDropdownOpen = false;
-                _dropdownProgress = 0f;
-                _searchText = string.Empty;
-                _lastKeyPress = DateTime.MinValue;
-                RefreshFilteredIndices();
-                OnDropDownClosed(EventArgs.Empty);
-                Invalidate();
-            };
+            var screenRect = RectangleToScreen(ClientRectangle);
+            int dropdownWidth = Math.Max(Width, 200);
+            int visibleCount = GetVisibleItemCount();
+            int dropdownHeight = Math.Max(ItemHeight, visibleCount * ItemHeight + 2);
+
+            int dropdownX = screenRect.X;
+            int dropdownY = screenRect.Bottom + 2;
+
+            var workingArea = Screen.FromControl(this).WorkingArea;
+            if (dropdownY + dropdownHeight > workingArea.Bottom)
+                dropdownY = screenRect.Top - dropdownHeight - 2;
+            if (dropdownY < workingArea.Top)
+                dropdownY = workingArea.Top;
+            if (dropdownX + dropdownWidth > workingArea.Right)
+                dropdownX = Math.Max(workingArea.Left, workingArea.Right - dropdownWidth);
+
+            _dropdownControl.Font = Font;
+            _dropdownControl.Size = new Size(dropdownWidth, dropdownHeight);
+            _dropdownPopup.MinimumSize = new Size(dropdownWidth, dropdownHeight);
+            _dropdownPopup.SetBounds(dropdownX, dropdownY, dropdownWidth, dropdownHeight);
+        }
+
+        private int GetVisibleItemCount()
+        {
+            int maxByHeight = Math.Max(1, _targetDropdownHeight / ItemHeight);
+            int maxVisible = Math.Min(MaxVisibleItems, maxByHeight);
+            return Math.Min(_filteredIndices.Count, maxVisible);
         }
 
         #endregion
@@ -218,13 +227,13 @@ namespace Podargus.UI.WinForms.ComboBox
             get => _selectedIndex;
             set
             {
-                if (value >= -1 && value < _items.Count)
-                {
-                    _selectedIndex = value;
-                    UpdateSelectedItem();
-                    Invalidate();
-                    OnSelectedIndexChanged(EventArgs.Empty);
-                }
+                if (value < -1 || value >= _items.Count) return;
+                if (_selectedIndex == value) return;
+
+                _selectedIndex = value;
+                UpdateSelectedItem();
+                Invalidate();
+                OnSelectedIndexChanged(EventArgs.Empty);
             }
         }
 
@@ -235,11 +244,14 @@ namespace Podargus.UI.WinForms.ComboBox
             get => _selectedItem;
             set
             {
-                _selectedItem = value;
-                _selectedIndex = value != null ? _items.IndexOf(value) : -1;
-                UpdateSelectedItem();
-                Invalidate();
-                OnSelectedIndexChanged(EventArgs.Empty);
+                if (value == null)
+                {
+                    SelectedIndex = -1;
+                    return;
+                }
+
+                int index = _items.IndexOf(value);
+                if (index >= 0) SelectedIndex = index;
             }
         }
 
@@ -250,17 +262,27 @@ namespace Podargus.UI.WinForms.ComboBox
             get => _selectedValue;
             set
             {
-                if (!string.IsNullOrEmpty(_valueMember) && value != null)
+                if (value == null)
                 {
-                    for (int i = 0; i < _items.Count; i++)
+                    SelectedIndex = -1;
+                    return;
+                }
+
+                if (string.IsNullOrEmpty(_valueMember))
+                {
+                    int directIndex = _items.IndexOf(value);
+                    if (directIndex >= 0) SelectedIndex = directIndex;
+                    return;
+                }
+
+                for (int i = 0; i < _items.Count; i++)
+                {
+                    var item = _items[i];
+                    var prop = item.GetType().GetProperty(_valueMember);
+                    if (prop != null && Equals(prop.GetValue(item), value))
                     {
-                        var item = _items[i];
-                        var prop = item.GetType().GetProperty(_valueMember);
-                        if (prop != null && Equals(prop.GetValue(item), value))
-                        {
-                            SelectedIndex = i;
-                            break;
-                        }
+                        SelectedIndex = i;
+                        break;
                     }
                 }
             }
@@ -433,10 +455,10 @@ namespace Podargus.UI.WinForms.ComboBox
                 }
             }
 
-            // Adjust selected index if it's no longer visible
-            if (_selectedIndex >= 0 && !_filteredIndices.Contains(_selectedIndex))
+            // Preserve the user's selection while filtering; only invalidate it if items were removed.
+            if (_selectedIndex >= _items.Count)
             {
-                _selectedIndex = _filteredIndices.FirstOrDefault();
+                _selectedIndex = -1;
                 UpdateSelectedItem();
             }
         }
@@ -455,16 +477,19 @@ namespace Podargus.UI.WinForms.ComboBox
         {
             if (_isDropdownOpen || _items.Count == 0) return;
 
+            RefreshFilteredIndices();
+            _selectionOnOpen = _selectedIndex;
             _isDropdownOpen = true;
             _firstVisibleIndex = Math.Max(0, _filteredIndices.IndexOf(_selectedIndex) - 2);
             _dropdownProgress = 0f;
             _dropdownAnimTimer.Start();
 
-            // Show the popup
+            // Show the popup at the computed screen coordinates.
             if (_dropdownPopup != null && !_dropdownPopup.Visible && _dropdownControl != null)
             {
+                PositionDropdownPopup();
                 _dropdownControl.Invalidate();
-                _dropdownPopup.Show(this, new Point(0, Height));
+                _dropdownPopup.Show(new Point(_dropdownPopup.Left, _dropdownPopup.Top));
             }
 
             OnDropDownOpened(EventArgs.Empty);
@@ -479,8 +504,15 @@ namespace Podargus.UI.WinForms.ComboBox
                 _dropdownPopup.Close();
             }
 
+            CompleteDropdownClose();
+        }
+
+        private void CompleteDropdownClose()
+        {
+            if (!_isDropdownOpen) return;
+
             _isDropdownOpen = false;
-            _dropdownProgress = 1f;
+            _dropdownProgress = 0f;
             _searchText = string.Empty;
             _lastKeyPress = DateTime.MinValue;
             RefreshFilteredIndices();
@@ -652,10 +684,10 @@ namespace Podargus.UI.WinForms.ComboBox
         protected override void OnMouseWheel(MouseEventArgs e)
         {
             base.OnMouseWheel(e);
-            if (!_isDropdownOpen || _filteredIndices.Count <= MaxVisibleItems) return;
+            if (!_isDropdownOpen || _filteredIndices.Count <= GetVisibleItemCount()) return;
 
             int delta = e.Delta > 0 ? -1 : 1;
-            _firstVisibleIndex = Compat.Clamp(_firstVisibleIndex + delta, 0, _filteredIndices.Count - MaxVisibleItems);
+            _firstVisibleIndex = Compat.Clamp(_firstVisibleIndex + delta, 0, _filteredIndices.Count - GetVisibleItemCount());
             _dropdownControl?.Invalidate();
         }
 
@@ -676,10 +708,10 @@ namespace Podargus.UI.WinForms.ComboBox
             switch (e.KeyCode)
             {
                 case Keys.Down:
-                    if (_selectedIndex < _items.Count - 1)
+                    if (_filteredIndices.Count > 0)
                     {
                         int currentFilteredPos = _filteredIndices.IndexOf(_selectedIndex);
-                        int nextFilteredPos = Math.Min(currentFilteredPos + 1, _filteredIndices.Count - 1);
+                        int nextFilteredPos = currentFilteredPos < 0 ? 0 : Math.Min(currentFilteredPos + 1, _filteredIndices.Count - 1);
                         SelectedIndex = _filteredIndices[nextFilteredPos];
                         EnsureVisible(nextFilteredPos);
                     }
@@ -687,10 +719,10 @@ namespace Podargus.UI.WinForms.ComboBox
                     break;
 
                 case Keys.Up:
-                    if (_selectedIndex > 0)
+                    if (_filteredIndices.Count > 0)
                     {
                         int currentFilteredPos = _filteredIndices.IndexOf(_selectedIndex);
-                        int prevFilteredPos = Math.Max(currentFilteredPos - 1, 0);
+                        int prevFilteredPos = currentFilteredPos < 0 ? 0 : Math.Max(currentFilteredPos - 1, 0);
                         SelectedIndex = _filteredIndices[prevFilteredPos];
                         EnsureVisible(prevFilteredPos);
                     }
@@ -698,7 +730,13 @@ namespace Podargus.UI.WinForms.ComboBox
                     break;
 
                 case Keys.Enter:
+                    CloseDropdown();
+                    e.Handled = true;
+                    break;
+
                 case Keys.Escape:
+                    if (_selectionOnOpen >= 0 && _selectionOnOpen < _items.Count && _selectionOnOpen != _selectedIndex)
+                        SelectedIndex = _selectionOnOpen;
                     CloseDropdown();
                     e.Handled = true;
                     break;
@@ -717,7 +755,7 @@ namespace Podargus.UI.WinForms.ComboBox
                     if (_filteredIndices.Count > 0)
                     {
                         SelectedIndex = _filteredIndices[_filteredIndices.Count - 1];
-                        _firstVisibleIndex = Math.Max(0, _filteredIndices.Count - MaxVisibleItems);
+                        _firstVisibleIndex = Math.Max(0, _filteredIndices.Count - Math.Max(1, GetVisibleItemCount()));
                         _dropdownControl?.Invalidate();
                     }
                     e.Handled = true;
@@ -726,8 +764,9 @@ namespace Podargus.UI.WinForms.ComboBox
                 case Keys.PageDown:
                     if (_filteredIndices.Count > 0)
                     {
+                        int visible = Math.Max(1, GetVisibleItemCount());
                         int currentFilteredPos = _filteredIndices.IndexOf(_selectedIndex);
-                        int nextFilteredPos = Math.Min(currentFilteredPos + MaxVisibleItems, _filteredIndices.Count - 1);
+                        int nextFilteredPos = currentFilteredPos < 0 ? 0 : Math.Min(currentFilteredPos + visible, _filteredIndices.Count - 1);
                         SelectedIndex = _filteredIndices[nextFilteredPos];
                         EnsureVisible(nextFilteredPos);
                     }
@@ -737,8 +776,9 @@ namespace Podargus.UI.WinForms.ComboBox
                 case Keys.PageUp:
                     if (_filteredIndices.Count > 0)
                     {
+                        int visible = Math.Max(1, GetVisibleItemCount());
                         int currentFilteredPos = _filteredIndices.IndexOf(_selectedIndex);
-                        int prevFilteredPos = Math.Max(currentFilteredPos - MaxVisibleItems, 0);
+                        int prevFilteredPos = currentFilteredPos < 0 ? 0 : Math.Max(currentFilteredPos - visible, 0);
                         SelectedIndex = _filteredIndices[prevFilteredPos];
                         EnsureVisible(prevFilteredPos);
                     }
@@ -781,10 +821,12 @@ namespace Podargus.UI.WinForms.ComboBox
 
         private void EnsureVisible(int filteredIndex)
         {
+            int visibleCount = Math.Max(1, GetVisibleItemCount());
             if (filteredIndex < _firstVisibleIndex)
                 _firstVisibleIndex = filteredIndex;
-            else if (filteredIndex >= _firstVisibleIndex + MaxVisibleItems)
-                _firstVisibleIndex = filteredIndex - MaxVisibleItems + 1;
+            else if (filteredIndex >= _firstVisibleIndex + visibleCount)
+                _firstVisibleIndex = filteredIndex - visibleCount + 1;
+            if (_firstVisibleIndex < 0) _firstVisibleIndex = 0;
             _dropdownControl?.Invalidate();
         }
 
@@ -843,6 +885,7 @@ namespace Podargus.UI.WinForms.ComboBox
                 _dropdownAnimTimer?.Dispose();
                 _dropdownPopup?.Dispose();
                 _dropdownControl?.Dispose();
+                Font?.Dispose();
             }
             base.Dispose(disposing);
         }
@@ -878,7 +921,7 @@ namespace Podargus.UI.WinForms.ComboBox
                 g.TextRenderingHint = System.Drawing.Text.TextRenderingHint.ClearTypeGridFit;
 
                 var clientRect = ClientRectangle;
-                int visibleCount = Math.Min(_parent._filteredIndices.Count, MaxVisibleItems);
+                int visibleCount = _parent.GetVisibleItemCount();
 
                 // Draw dropdown background
                 using (var path = _parent.GetRoundedPath(ClientRectangle, 6))
@@ -933,7 +976,7 @@ namespace Podargus.UI.WinForms.ComboBox
                 }
 
                 // Draw scrollbar if needed
-                if (_parent._filteredIndices.Count > MaxVisibleItems)
+                if (_parent._filteredIndices.Count > _parent.GetVisibleItemCount())
                 {
                     DrawScrollbar(g);
                 }
@@ -946,9 +989,10 @@ namespace Podargus.UI.WinForms.ComboBox
                 int trackY = 2;
                 int trackHeight = Height - 4;
 
-                float visibleRatio = (float)MaxVisibleItems / _parent._filteredIndices.Count;
+                int visibleCount = Math.Max(1, _parent.GetVisibleItemCount());
+                float visibleRatio = (float)visibleCount / _parent._filteredIndices.Count;
                 int thumbHeight = Math.Max(20, (int)(trackHeight * visibleRatio));
-                int thumbY = trackY + (int)((trackHeight - thumbHeight) * ((float)_parent._firstVisibleIndex / Math.Max(1, _parent._filteredIndices.Count - MaxVisibleItems)));
+                int thumbY = trackY + (int)((trackHeight - thumbHeight) * ((float)_parent._firstVisibleIndex / Math.Max(1, _parent._filteredIndices.Count - visibleCount)));
 
                 var trackRect = new Rectangle(trackX, trackY, trackWidth, trackHeight);
                 var thumbRect = new Rectangle(trackX, thumbY, trackWidth, thumbHeight);
@@ -969,8 +1013,8 @@ namespace Podargus.UI.WinForms.ComboBox
                 if (!_parent.Enabled) return;
 
                 int relativeY = e.Y - 2;
-                int itemIndex = _parent._firstVisibleIndex + e.Y / ItemHeight;
-                _parent._hoveredItemIndex = (itemIndex >= 0 && itemIndex < _parent._filteredIndices.Count) ? itemIndex : -1;
+                int itemIndex = _parent._firstVisibleIndex + Math.Max(0, relativeY) / ItemHeight;
+                _parent._hoveredItemIndex = (relativeY >= 0 && itemIndex >= 0 && itemIndex < _parent._filteredIndices.Count) ? itemIndex : -1;
                 Invalidate();
             }
 
@@ -989,8 +1033,8 @@ namespace Podargus.UI.WinForms.ComboBox
                 if (e.Button == MouseButtons.Left)
                 {
                     int relativeY = e.Y - 2;
-                    int itemIndex = _parent._firstVisibleIndex + e.Y / ItemHeight;
-                    if (itemIndex >= 0 && itemIndex < _parent._filteredIndices.Count)
+                    int itemIndex = _parent._firstVisibleIndex + Math.Max(0, relativeY) / ItemHeight;
+                    if (relativeY >= 0 && itemIndex >= 0 && itemIndex < _parent._filteredIndices.Count)
                     {
                         int dataIndex = _parent._filteredIndices[itemIndex];
                         _parent.SelectedIndex = dataIndex;
@@ -1002,10 +1046,11 @@ namespace Podargus.UI.WinForms.ComboBox
             protected override void OnMouseWheel(MouseEventArgs e)
             {
                 base.OnMouseWheel(e);
-                if (_parent._filteredIndices.Count <= MaxVisibleItems) return;
+                int visibleCount = Math.Max(1, _parent.GetVisibleItemCount());
+                if (_parent._filteredIndices.Count <= visibleCount) return;
 
                 int delta = e.Delta > 0 ? -1 : 1;
-                _parent._firstVisibleIndex = Compat.Clamp(_parent._firstVisibleIndex + delta, 0, _parent._filteredIndices.Count - MaxVisibleItems);
+                _parent._firstVisibleIndex = Compat.Clamp(_parent._firstVisibleIndex + delta, 0, _parent._filteredIndices.Count - visibleCount);
                 Invalidate();
             }
         }

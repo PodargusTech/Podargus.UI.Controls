@@ -9,6 +9,7 @@ using System.Windows.Forms;
 
 // Ensure namespaces point to your structured components
 using Podargus.UI.WinForms.DataGridView.Models;
+using Podargus.UI.WinForms.ModernDialogs;
 
 namespace WinForm.Client8._0
 {
@@ -339,6 +340,11 @@ namespace WinForm.Client8._0
             public string? Status { get; set; }
             public int CpuLoad { get; set; }
             public string? PingHistory { get; set; }
+        }
+
+        private void modernButton2_Click(object sender, EventArgs e)
+        {
+            ModernMessageBox.Show("gfchvb", "ghj", MessageBoxButtons.OK);
         }
     }
 }

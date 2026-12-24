@@ -21,6 +21,7 @@ namespace Podargus.UI.WinForms.ModernDialogs.Helpers
         protected LayeredForm()
         {
             FormBorderStyle = FormBorderStyle.None;
+            MaximizeBox = MinimizeBox = false;
             ShowInTaskbar = false;
             StartPosition = FormStartPosition.Manual;
             TopMost = true;

@@ -688,7 +688,15 @@ namespace Podargus.UI.WinForms.DataGridView
                     if (_groupedColumns.Count > 0) DrawGroupingPanel(g);
                     if (_bands.Count > 0) DrawBands(g);
                     DrawHeader(g);
-                    if (_isLoading) DrawSkeletonRows(g); else DrawRows(g);
+                    Rectangle rowArea = new Rectangle(_contentBounds.X, _contentBounds.Y + _headerHeight + _bandHeight,
+                        _contentBounds.Width, _contentBounds.Height - _headerHeight - _bandHeight);
+                    if (rowArea.Width > 0 && rowArea.Height > 0)
+                    {
+                        GraphicsState rowState = g.Save();
+                        g.SetClip(rowArea, CombineMode.Intersect);
+                        if (_isLoading) DrawSkeletonRows(g); else DrawRows(g);
+                        g.Restore(rowState);
+                    }
                     g.ResetClip();
                 }
             }
@@ -784,6 +792,8 @@ namespace Podargus.UI.WinForms.DataGridView
         private void DrawHeader(Graphics g)
         {
             Rectangle headerRect = new Rectangle(_contentBounds.X, _contentBounds.Y + _bandHeight, _contentBounds.Width, _headerHeight);
+            using (SolidBrush headerBackground = new SolidBrush(GetBackgroundColor()))
+                g.FillRectangle(headerBackground, headerRect);
             int colX = headerRect.X - _hScrollOffset;
             using (StringFormat sf = new StringFormat { LineAlignment = StringAlignment.Center, Alignment = StringAlignment.Near, Trimming = StringTrimming.EllipsisCharacter })
             using (SolidBrush textBrush = new SolidBrush(GetHeaderTextColor()))

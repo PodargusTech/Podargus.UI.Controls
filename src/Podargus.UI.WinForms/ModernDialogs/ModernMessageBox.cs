@@ -18,7 +18,12 @@ namespace Podargus.UI.WinForms.ModernDialogs
     {
         public static ModernDialogResult Show(string message, string title = "Message", MessageBoxButtons buttons = MessageBoxButtons.OK, ModernMessageIcon icon = ModernMessageIcon.None)
         {
-            using (var box = new MessageBoxForm(message ?? string.Empty, title ?? "Message", buttons, icon))
+            return Show(message, title, buttons, icon, null);
+        }
+
+        public static ModernDialogResult Show(string message, string title, MessageBoxButtons buttons, ModernMessageIcon icon, ModernMessageBoxOptions? options)
+        {
+            using (var box = new MessageBoxForm(message ?? string.Empty, title ?? "Message", buttons, icon, options))
             {
                 box.CalculateSize();
                 Form? owner = Form.ActiveForm;
@@ -39,6 +44,7 @@ namespace Podargus.UI.WinForms.ModernDialogs
         private Color _accentColor;
         private Color _textColor;
         private Color _subTextColor;
+        private Color _borderColor = Color.Empty;
         private int _cornerRadius = 10;
 
         private readonly string _title;
@@ -49,22 +55,48 @@ namespace Podargus.UI.WinForms.ModernDialogs
         private readonly List<Rectangle> _buttonRects = new List<Rectangle>();
         private int _hoveredButton = -1;
         private int _pressedButton = -1;
+        private readonly Font _titleFont;
+        private readonly ModernMessageBoxOptions _options;
+        private Rectangle _titleRect;
+        private Rectangle _messageRect;
         private Rectangle _closeRect;
         private bool _hoverClose = false;
 
         public ModernDialogResult Result { get; private set; } = ModernDialogResult.None;
 
-        public MessageBoxForm(string message, string title, MessageBoxButtons buttons, ModernMessageIcon icon)
+        public MessageBoxForm(string message, string title, MessageBoxButtons buttons, ModernMessageIcon icon, ModernMessageBoxOptions? options = null)
         {
             _title = title;
             _message = message;
             _buttons = buttons;
             _icon = icon;
+            _options = options ?? new ModernMessageBoxOptions();
 
             ApplyTheme();
-            StartPosition = FormStartPosition.CenterParent;
-            Font = new Font("Segoe UI Variable Display", 9f);
+            MaximizeBox = false;
+            MinimizeBox = false;
+            switch (_options.Placement)
+            {
+                case ModernMessageBoxPlacement.CenterScreen:
+                    StartPosition = FormStartPosition.CenterScreen;
+                    break;
+                case ModernMessageBoxPlacement.Manual:
+                    StartPosition = FormStartPosition.Manual;
+                    if (_options.Location.HasValue) Location = _options.Location.Value;
+                    break;
+                default:
+                    StartPosition = FormStartPosition.CenterParent;
+                    break;
+            }
+
+            Font = ModernDialogOptionHelper.CreateBodyFont(_options, "Segoe UI Variable Display", 9f);
+            _titleFont = ModernDialogOptionHelper.CreateTitleFont(Font, _options, FontStyle.Bold);
             KeyPreview = true;
+        }
+
+        protected override void OnMouseDoubleClick(MouseEventArgs e)
+        {
+            // Intentionally ignore double-clicks so the borderless dialog can never toggle maximize.
         }
 
         protected override void OnKeyDown(KeyEventArgs e)
@@ -86,7 +118,11 @@ namespace Podargus.UI.WinForms.ModernDialogs
 
         protected override void Dispose(bool disposing)
         {
-            if (disposing) Font?.Dispose();
+            if (disposing)
+            {
+                _titleFont?.Dispose();
+                Font?.Dispose();
+            }
             base.Dispose(disposing);
         }
 
@@ -131,52 +167,128 @@ namespace Podargus.UI.WinForms.ModernDialogs
                     _cornerRadius = 0;
                     break;
             }
+
+            if (_options.BackgroundColor is Color background) _backColor = background;
+            if (_options.ForegroundColor is Color foreground)
+            {
+                _textColor = foreground;
+                _subTextColor = foreground;
+            }
+            if (_options.SecondaryTextColor is Color secondary) _subTextColor = secondary;
+            if (_options.AccentColor is Color accent) _accentColor = accent;
+            _borderColor = _options.BorderColor ?? Color.Empty;
         }
 
         public void CalculateSize()
         {
+            PopulateButtonResults();
+
+            const int btnWidth = 100;
+            const int btnHeight = 36;
+            const int spacing = 12;
+            int totalBtnWidth = (_buttonResults.Count * btnWidth) + (Math.Max(0, _buttonResults.Count - 1) * spacing);
+            int minWidth = Math.Max(240, totalBtnWidth + 40);
+
+            int width;
+            int height;
             using (var g = Graphics.FromHwnd(IntPtr.Zero))
+            using (var sf = CreateTextFormat())
             {
                 g.TextRenderingHint = TextRenderingHint.ClearTypeGridFit;
-                int width;
-                int height;
-                using (var titleFont = new Font(Font, FontStyle.Bold))
+
+                int titleMeasureWidth = _options.WrapText ? 500 : int.MaxValue;
+                int msgMeasureWidth = _options.WrapText ? 400 : int.MaxValue;
+                SizeF titleSize = g.MeasureString(_title, _titleFont, titleMeasureWidth, sf);
+                SizeF msgSize = g.MeasureString(_message, Font, msgMeasureWidth, sf);
+
+                int autoWidth = Math.Max(400, (int)Math.Max(titleSize.Width, msgSize.Width) + 80);
+                if (_icon != ModernMessageIcon.None) autoWidth += 60;
+                int autoHeight = (int)msgSize.Height + 120;
+
+                if (_options.AutoSize)
                 {
-                    SizeF titleSize = g.MeasureString(_title, titleFont, 500);
-                    SizeF msgSize = g.MeasureString(_message, Font, 400);
-
-                    width = Math.Max(400, (int)Math.Max(titleSize.Width, msgSize.Width) + 80);
-                    height = (int)msgSize.Height + 120;
-
-                    if (_icon != ModernMessageIcon.None) width += 60;
-                    this.Size = new Size(width, height);
+                    width = _options.Width ?? autoWidth;
+                    height = _options.Height ?? autoHeight;
+                }
+                else
+                {
+                    width = _options.Width ?? 400;
+                    height = _options.Height ?? 200;
                 }
 
-                _buttonResults.Clear();
-                switch (_buttons)
+                width = Math.Max(minWidth, width);
+                height = Math.Max(140, height);
+
+                int iconX = 24;
+                if (_icon != ModernMessageIcon.None) iconX += 50;
+                int titleWidth = Math.Max(1, width - 80);
+                SizeF actualTitle = g.MeasureString(_title, _titleFont,
+                    _options.WrapText ? titleWidth : int.MaxValue, sf);
+                int titleHeight = Math.Max(30, (int)Math.Ceiling(actualTitle.Height));
+                int messageY = 16 + titleHeight + 4;
+                int messageWidth = Math.Max(1, width - iconX - 30);
+                SizeF actualMessage = g.MeasureString(_message, Font,
+                    _options.WrapText ? messageWidth : int.MaxValue, sf);
+
+                if (_options.AutoSize && !_options.Height.HasValue)
                 {
-                    case MessageBoxButtons.OK: _buttonResults.Add(ModernDialogResult.OK); break;
-                    case MessageBoxButtons.OKCancel: _buttonResults.Add(ModernDialogResult.Cancel); _buttonResults.Add(ModernDialogResult.OK); break;
-                    case MessageBoxButtons.YesNo: _buttonResults.Add(ModernDialogResult.No); _buttonResults.Add(ModernDialogResult.Yes); break;
-                    case MessageBoxButtons.YesNoCancel: _buttonResults.Add(ModernDialogResult.Cancel); _buttonResults.Add(ModernDialogResult.No); _buttonResults.Add(ModernDialogResult.Yes); break;
-                    case MessageBoxButtons.RetryCancel: _buttonResults.Add(ModernDialogResult.Cancel); _buttonResults.Add(ModernDialogResult.Retry); break;
-                    case MessageBoxButtons.AbortRetryIgnore: _buttonResults.Add(ModernDialogResult.Ignore); _buttonResults.Add(ModernDialogResult.Retry); _buttonResults.Add(ModernDialogResult.Abort); break;
+                    height = _options.Width.HasValue
+                        ? messageY + (int)actualMessage.Height + 70
+                        : autoHeight;
+                    height = Math.Max(140, height);
                 }
 
-                _buttonRects.Clear();
-                int btnWidth = 100, btnHeight = 36, spacing = 12;
-                int totalBtnWidth = (_buttonResults.Count * btnWidth) + ((_buttonResults.Count - 1) * spacing);
-                int startX = width - totalBtnWidth - 20;
-
-                for (int i = 0; i < _buttonResults.Count; i++)
-                    _buttonRects.Add(new Rectangle(startX + (i * (btnWidth + spacing)), height - btnHeight - 20, btnWidth, btnHeight));
-
+                _titleRect = new Rectangle(24, 16, titleWidth, titleHeight);
+                _messageRect = new Rectangle(iconX, messageY, messageWidth, Math.Max(0, height - messageY - 60));
                 _closeRect = new Rectangle(width - 40, 12, 28, 28);
+                Size = new Size(width, height);
             }
+
+            _buttonRects.Clear();
+            int startX = width - totalBtnWidth - 20;
+            for (int i = 0; i < _buttonResults.Count; i++)
+                _buttonRects.Add(new Rectangle(startX + (i * (btnWidth + spacing)), height - btnHeight - 20, btnWidth, btnHeight));
+        }
+
+        private void PopulateButtonResults()
+        {
+            _buttonResults.Clear();
+            switch (_buttons)
+            {
+                case MessageBoxButtons.OK: _buttonResults.Add(ModernDialogResult.OK); break;
+                case MessageBoxButtons.OKCancel: _buttonResults.Add(ModernDialogResult.Cancel); _buttonResults.Add(ModernDialogResult.OK); break;
+                case MessageBoxButtons.YesNo: _buttonResults.Add(ModernDialogResult.No); _buttonResults.Add(ModernDialogResult.Yes); break;
+                case MessageBoxButtons.YesNoCancel: _buttonResults.Add(ModernDialogResult.Cancel); _buttonResults.Add(ModernDialogResult.No); _buttonResults.Add(ModernDialogResult.Yes); break;
+                case MessageBoxButtons.RetryCancel: _buttonResults.Add(ModernDialogResult.Cancel); _buttonResults.Add(ModernDialogResult.Retry); break;
+                case MessageBoxButtons.AbortRetryIgnore: _buttonResults.Add(ModernDialogResult.Ignore); _buttonResults.Add(ModernDialogResult.Retry); _buttonResults.Add(ModernDialogResult.Abort); break;
+            }
+        }
+
+        private StringFormat CreateTextFormat()
+        {
+            var format = new StringFormat { Trimming = StringTrimming.EllipsisCharacter };
+            if (!_options.WrapText) format.FormatFlags |= StringFormatFlags.NoWrap;
+            return format;
         }
 
         protected override void WndProc(ref Message m)
         {
+            const int WmNcLButtonDblClk = 0x00A3;
+            const int WmLButtonDblClk = 0x0203;
+            const int WmSysCommand = 0x0112;
+            const long ScMaximize = 0xF030;
+
+            if (m.Msg == WmNcLButtonDblClk || m.Msg == WmLButtonDblClk)
+            {
+                m.Result = IntPtr.Zero;
+                return;
+            }
+            if (m.Msg == WmSysCommand && (m.WParam.ToInt64() & 0xFFF0) == ScMaximize)
+            {
+                m.Result = IntPtr.Zero;
+                return;
+            }
+
             base.WndProc(ref m);
             if (m.Msg == 0x84) // WM_NCHITTEST
             {
@@ -211,20 +323,18 @@ namespace Podargus.UI.WinForms.ModernDialogs
                 }
             }
 
-            int iconX = 24, iconY = 60;
+            int iconX = 24, iconY = _messageRect.Y + 10;
             if (_icon != ModernMessageIcon.None)
             {
                 DrawModernIcon(g, iconX, iconY, _icon);
-                iconX += 50;
             }
 
-            using (var titleFont = new Font(Font, FontStyle.Bold))
             using (var titleBrush = new SolidBrush(_textColor))
             using (var msgBrush = new SolidBrush(_subTextColor))
-            using (var sf = new StringFormat { Trimming = StringTrimming.EllipsisCharacter })
+            using (var sf = CreateTextFormat())
             {
-                g.DrawString(_title, titleFont, titleBrush, new Rectangle(24, 16, Width - 80, 30), sf);
-                g.DrawString(_message, Font, msgBrush, new Rectangle(iconX, 50, Width - iconX - 30, Height - 110), sf);
+                g.DrawString(_title, _titleFont, titleBrush, _titleRect, sf);
+                g.DrawString(_message, Font, msgBrush, _messageRect, sf);
             }
 
             if (_hoverClose)
@@ -272,6 +382,13 @@ namespace Podargus.UI.WinForms.ModernDialogs
                 using (var sf = new StringFormat { LineAlignment = StringAlignment.Center, Alignment = StringAlignment.Center })
                     g.DrawString(_buttonResults[i].ToString(), Font, textBrush, btnRect, sf);
             }
+
+            if (_borderColor != Color.Empty)
+            {
+                using (var borderPath = GetRoundedPath(bounds, _cornerRadius))
+                using (var borderPen = new Pen(_borderColor, 1.5f))
+                    g.DrawPath(borderPen, borderPath);
+            }
         }
 
         private void DrawModernIcon(Graphics g, int x, int y, ModernMessageIcon icon)
@@ -281,28 +398,32 @@ namespace Podargus.UI.WinForms.ModernDialogs
             {
                 if (icon == ModernMessageIcon.Info)
                 {
-                    pen.Color = Color.FromArgb(0, 180, 255); brush.Color = pen.Color;
+                    Color color = _options.AccentColor ?? Color.FromArgb(0, 180, 255);
+                    pen.Color = color; brush.Color = color;
                     g.DrawEllipse(pen, new Rectangle(x, y, 36, 36));
                     g.FillEllipse(brush, new Rectangle(x + 15, y + 8, 6, 6));
                     g.DrawLine(pen, x + 18, y + 16, x + 18, y + 26);
                 }
                 else if (icon == ModernMessageIcon.Warning)
                 {
-                    pen.Color = Color.FromArgb(255, 160, 0); brush.Color = pen.Color;
+                    Color color = _options.AccentColor ?? Color.FromArgb(255, 160, 0);
+                    pen.Color = color; brush.Color = color;
                     g.DrawEllipse(pen, new Rectangle(x, y, 36, 36));
                     g.DrawLine(pen, x + 18, y + 8, x + 18, y + 22);
                     g.FillEllipse(brush, new Rectangle(x + 15, y + 26, 6, 6));
                 }
                 else if (icon == ModernMessageIcon.Error)
                 {
-                    pen.Color = Color.FromArgb(255, 50, 50); brush.Color = pen.Color;
+                    Color color = _options.AccentColor ?? Color.FromArgb(255, 50, 50);
+                    pen.Color = color; brush.Color = color;
                     g.DrawEllipse(pen, new Rectangle(x, y, 36, 36));
                     g.DrawLine(pen, x + 10, y + 10, x + 26, y + 26);
                     g.DrawLine(pen, x + 26, y + 10, x + 10, y + 26);
                 }
                 else if (icon == ModernMessageIcon.Success)
                 {
-                    pen.Color = Color.FromArgb(0, 220, 100); brush.Color = pen.Color;
+                    Color color = _options.AccentColor ?? Color.FromArgb(0, 220, 100);
+                    pen.Color = color; brush.Color = color;
                     g.DrawEllipse(pen, new Rectangle(x, y, 36, 36));
                     g.DrawLine(pen, x + 10, y + 18, x + 16, y + 24);
                     g.DrawLine(pen, x + 16, y + 24, x + 28, y + 12);

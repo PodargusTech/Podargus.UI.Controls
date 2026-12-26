@@ -19,9 +19,14 @@ namespace Podargus.UI.WinForms.ModernDialogs.Helpers
     {
         private Color _backColor;
         private Color _borderColor;
+        private Color _outerBorderColor = Color.Empty;
         private Color _textColor;
         private Color _subTextColor;
         private int _cornerRadius = 10;
+        private readonly ModernToastOptions _options;
+        private readonly Font _titleFont;
+        private Rectangle _titleRect;
+        private Rectangle _messageRect;
 
         private readonly string _title;
         private readonly string _message;
@@ -36,8 +41,10 @@ namespace Podargus.UI.WinForms.ModernDialogs.Helpers
         private int _state = 0; // 0 = Fade In, 1 = Counting, 2 = Fade Out
 
         public Screen? ScreenTarget { get; set; }
+        public ModernToastPlacement Placement { get; }
+        public Point? ManualLocation { get; }
 
-        public ToasterForm(string title, string message, ToasterType type, int duration)
+        public ToasterForm(string title, string message, ToasterType type, int duration, ModernToastOptions? options = null)
         {
             _title = title;
             _message = message;
@@ -45,14 +52,71 @@ namespace Podargus.UI.WinForms.ModernDialogs.Helpers
             _duration = duration;
             _initialDuration = duration;
             _opacity = 0;
+            _options = options ?? new ModernToastOptions();
+            Placement = _options.Placement;
+            ManualLocation = _options.Location;
+            if (Placement == ModernToastPlacement.Manual && !ManualLocation.HasValue)
+                Placement = ModernToastPlacement.BottomRight;
 
             ApplyTheme();
-            Font = new Font("Segoe UI Variable Display", 9f);
-            Size = new Size(350, 90);
+            Font = ModernDialogOptionHelper.CreateBodyFont(_options, "Segoe UI Variable Display", 9f);
+            _titleFont = ModernDialogOptionHelper.CreateTitleFont(Font, _options, FontStyle.Bold);
+            CalculateLayout();
+            if (Placement == ModernToastPlacement.Manual && ManualLocation.HasValue)
+                Location = ManualLocation.Value;
 
             _timer = new Timer { Interval = 16 };
             _timer.Tick += Timer_Tick;
             _timer.Start();
+        }
+
+        private void CalculateLayout()
+        {
+            int width = _options.Width ?? 350;
+            using (var g = Graphics.FromHwnd(IntPtr.Zero))
+            using (var sf = CreateTextFormat())
+            {
+                g.TextRenderingHint = System.Drawing.Text.TextRenderingHint.ClearTypeGridFit;
+
+                if (_options.AutoSize && !_options.Width.HasValue && !_options.WrapText)
+                {
+                    SizeF titleS = g.MeasureString(_title, _titleFont, int.MaxValue, sf);
+                    SizeF msgS = g.MeasureString(_message, Font, int.MaxValue, sf);
+                    int textWidthNeeded = (int)Math.Ceiling(Math.Max(titleS.Width, msgS.Width));
+                    width = Math.Max(width, textWidthNeeded + 100 + 24);
+                }
+
+                width = Math.Max(180, width);
+                int textWidth = Math.Max(1, width - 100);
+                SizeF titleMeasure = g.MeasureString(_title, _titleFont,
+                    _options.WrapText ? textWidth : int.MaxValue, sf);
+                int titleHeight = Math.Max(25, (int)Math.Ceiling(titleMeasure.Height));
+                int messageY = 18 + titleHeight + 2;
+                int height;
+                if (_options.AutoSize && !_options.Height.HasValue)
+                {
+                    SizeF msgMeasure = g.MeasureString(_message, Font,
+                        _options.WrapText ? textWidth : int.MaxValue, sf);
+                    height = Math.Max(90, messageY + (int)Math.Ceiling(msgMeasure.Height) + 5);
+                }
+                else
+                {
+                    height = _options.Height ?? 90;
+                }
+
+                height = Math.Max(50, height);
+                _titleRect = new Rectangle(64, 18, textWidth, titleHeight);
+                _messageRect = new Rectangle(64, messageY, textWidth, Math.Max(0, height - messageY - 5));
+                _closeRect = new Rectangle(width - 32, 12, 20, 20);
+                Size = new Size(width, height);
+            }
+        }
+
+        private StringFormat CreateTextFormat()
+        {
+            var format = new StringFormat { Trimming = StringTrimming.EllipsisCharacter };
+            if (!_options.WrapText) format.FormatFlags |= StringFormatFlags.NoWrap;
+            return format;
         }
 
         protected override void Dispose(bool disposing)
@@ -61,6 +125,7 @@ namespace Podargus.UI.WinForms.ModernDialogs.Helpers
             {
                 _timer?.Stop();
                 _timer?.Dispose();
+                _titleFont?.Dispose();
                 Font?.Dispose();
             }
             base.Dispose(disposing);
@@ -110,6 +175,16 @@ namespace Podargus.UI.WinForms.ModernDialogs.Helpers
                 case ToasterType.Warning: _borderColor = Color.FromArgb(255, 160, 0); break;
                 case ToasterType.Error: _borderColor = Color.FromArgb(255, 50, 50); break;
             }
+
+            if (_options.BackgroundColor is Color background) _backColor = background;
+            if (_options.ForegroundColor is Color foreground)
+            {
+                _textColor = foreground;
+                _subTextColor = foreground;
+            }
+            if (_options.SecondaryTextColor is Color secondary) _subTextColor = secondary;
+            if (_options.AccentColor is Color accent) _borderColor = accent;
+            _outerBorderColor = _options.BorderColor ?? Color.Empty;
         }
 
         private void Timer_Tick(object? sender, EventArgs e)
@@ -227,17 +302,15 @@ namespace Podargus.UI.WinForms.ModernDialogs.Helpers
             }
 
             // Draw Text
-            using (var titleFont = new Font(Font, FontStyle.Bold))
             using (var titleBrush = new SolidBrush(_textColor))
             using (var msgBrush = new SolidBrush(_subTextColor))
-            using (var sf = new StringFormat { Trimming = StringTrimming.EllipsisCharacter })
+            using (var sf = CreateTextFormat())
             {
-                g.DrawString(_title, titleFont, titleBrush, new Rectangle(64, 18, Width - 100, 25), sf);
-                g.DrawString(_message, Font, msgBrush, new Rectangle(64, 45, Width - 100, 40), sf);
+                g.DrawString(_title, _titleFont, titleBrush, _titleRect, sf);
+                g.DrawString(_message, Font, msgBrush, _messageRect, sf);
             }
 
-            // Close button
-            _closeRect = new Rectangle(Width - 32, 12, 20, 20);
+            // Close button (bounds are calculated by CalculateLayout)
             if (_hoverClose)
             {
                 using (var b = new SolidBrush(Color.FromArgb(40, 255, 255, 255)))
@@ -248,6 +321,13 @@ namespace Podargus.UI.WinForms.ModernDialogs.Helpers
             {
                 g.DrawLine(crossPen, _closeRect.Left + 5, _closeRect.Top + 5, _closeRect.Right - 5, _closeRect.Bottom - 5);
                 g.DrawLine(crossPen, _closeRect.Right - 5, _closeRect.Top + 5, _closeRect.Left + 5, _closeRect.Bottom - 5);
+            }
+
+            if (_outerBorderColor != Color.Empty)
+            {
+                using (var borderPath = GetRoundedPath(bounds, _cornerRadius))
+                using (var borderPen = new Pen(_outerBorderColor, 1.5f))
+                    g.DrawPath(borderPen, borderPath);
             }
         }
 

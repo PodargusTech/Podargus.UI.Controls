@@ -38,7 +38,8 @@ namespace Podargus.UI.WinForms.ImageViewer
         FluentGlass = 2,
         MaterialFlat = 3,
         SoftNeumorphic = 4,
-        Cyberpunk = 5
+        Cyberpunk = 5,
+        Plain = 6
     }
 
     #endregion
@@ -118,7 +119,7 @@ namespace Podargus.UI.WinForms.ImageViewer
     /// </summary>
     [ToolboxItem(true)]
     [ToolboxBitmap(typeof(AdvancedImageViewer), "AdvancedImageViewer.bmp")]
-    [Description("Reference-quality pan/zoom image surface — pixel-perfect by default, five design styles.")]
+    [Description("Reference-quality pan/zoom image surface — pixel-perfect by default, six design styles including Plain.")]
     [DebuggerStepThrough]
     public partial class AdvancedImageViewer : UserControl
     {
@@ -766,6 +767,8 @@ namespace Podargus.UI.WinForms.ImageViewer
             RectangleF client = new RectangleF(0f, 0f, Width, Height);
             using (SolidBrush b = new SolidBrush(pal.Canvas)) g.FillRectangle(b, client);
 
+            if (_controlStyle == ViewerStyle.Plain) return;
+
             if (pal.BackdropGlow.A > 0)
             {
                 using (LinearGradientBrush lg = new LinearGradientBrush(
@@ -786,6 +789,7 @@ namespace Podargus.UI.WinForms.ImageViewer
         {
             switch (_controlStyle)
             {
+                case ViewerStyle.Plain: return;
                 case ViewerStyle.FluentGlass: DrawGlassCard(g, pal, lay); break;
                 case ViewerStyle.MaterialFlat: DrawMaterialCard(g, pal, lay); break;
                 case ViewerStyle.SoftNeumorphic: DrawNeumorphicCard(g, pal, lay); break;
@@ -977,7 +981,7 @@ namespace Podargus.UI.WinForms.ImageViewer
 
                 using (SolidBrush well = new SolidBrush(pal.ViewportWell)) g.FillPath(well, clip);
 
-                if (!TryDrawImage(g, pal, lay))
+                if (!TryDrawImage(g, pal, lay) && _controlStyle != ViewerStyle.Plain)
                     DrawEmptyState(g, pal, lay);
 
                 if (_controlStyle == ViewerStyle.DashboardPremium)
@@ -1029,11 +1033,14 @@ namespace Podargus.UI.WinForms.ImageViewer
 
                     g.DrawImage(_image, vis, src, GraphicsUnit.Pixel);
 
-                    using (Pen ip = new Pen(Color.FromArgb(70, pal.TextDim), 1f))
-                        g.DrawRectangle(ip, screen.X, screen.Y, screen.Width, screen.Height);
+                    if (_controlStyle != ViewerStyle.Plain)
+                    {
+                        using (Pen ip = new Pen(Color.FromArgb(70, pal.TextDim), 1f))
+                            g.DrawRectangle(ip, screen.X, screen.Y, screen.Width, screen.Height);
 
-                    if (_controlStyle == ViewerStyle.Cyberpunk)
-                        DrawCornerBrackets(g, screen, 10f, 2.2f, Color.FromArgb(200, pal.AccentAlt));
+                        if (_controlStyle == ViewerStyle.Cyberpunk)
+                            DrawCornerBrackets(g, screen, 10f, 2.2f, Color.FromArgb(200, pal.AccentAlt));
+                    }
 
                     drawn = true;
                 }
@@ -1143,7 +1150,7 @@ namespace Podargus.UI.WinForms.ImageViewer
 
         private void DrawHudLayer(Graphics g, ViewerPalette pal, ViewerLayout lay)
         {
-            if (!_showHud || !Enabled) return;
+            if (_controlStyle == ViewerStyle.Plain || !_showHud || !Enabled) return;
             RectangleF c = lay.Content;
             if (c.Width < 160f || c.Height < 96f) return;
 
@@ -1277,6 +1284,8 @@ namespace Podargus.UI.WinForms.ImageViewer
 
         private void DrawStateLayer(Graphics g, ViewerPalette pal, ViewerLayout lay)
         {
+            if (_controlStyle == ViewerStyle.Plain) return;
+
             if (_showCrosshair && _hover && !_panning && Enabled &&
                 (_controlStyle == ViewerStyle.Cyberpunk || _controlStyle == ViewerStyle.DashboardPremium))
             {
@@ -1411,6 +1420,19 @@ namespace Podargus.UI.WinForms.ImageViewer
         private ViewerLayout ComputeLayout()
         {
             float dpi = Math.Max(1f, _dpiScale);
+
+            if (_controlStyle == ViewerStyle.Plain)
+            {
+                RectangleF plain = new RectangleF(0f, 0f, Width, Height);
+                return new ViewerLayout
+                {
+                    View = plain,
+                    Content = plain,
+                    ViewRadius = 0f,
+                    ContentRadius = 0f,
+                    Dpi = dpi
+                };
+            }
 
             float padMul = _controlStyle == ViewerStyle.MaterialFlat ? 1.45f : 1f;
             float basePad = Math.Min(Width, Height) * 0.035f;
@@ -1579,6 +1601,16 @@ namespace Podargus.UI.WinForms.ImageViewer
             bool dark = theme == ThemeMode.Dark;
             switch (style)
             {
+                case ViewerStyle.Plain:
+                    {
+                        ViewerPalette p = DashboardPalette(dark);
+                        p.Canvas = dark ? C(0x121212) : C(0xFFFFFF);
+                        p.ViewportFace = p.Canvas;
+                        p.ViewportWell = p.Canvas;
+                        p.BackdropGlow = Color.FromArgb(0, Color.Black);
+                        p.Shadow = Color.FromArgb(0, Color.Black);
+                        return p;
+                    }
                 case ViewerStyle.FluentGlass: return GlassPalette(dark);
                 case ViewerStyle.MaterialFlat: return MaterialPalette(dark);
                 case ViewerStyle.SoftNeumorphic: return NeumorphicPalette(dark);

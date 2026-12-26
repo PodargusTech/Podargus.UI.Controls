@@ -61,6 +61,13 @@ internal static class StaTest
         return field.GetValue(instance is Type ? null : instance);
     }
 
+    public static void SetField(object instance, string name, object? value)
+    {
+        var field = instance.GetType().GetField(name, BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public)
+            ?? throw new InvalidOperationException($"Field {name} not found on {instance.GetType().Name}");
+        field.SetValue(instance, value);
+    }
+
     public static void Invoke(object instance, string method, params object[] args)
     {
         var mi = instance.GetType().GetMethod(method, BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public)

@@ -20,7 +20,7 @@ Building modern, dark-mode desktop applications in standard Windows Forms is not
 
 ---
 
-## 🚀 The 10-Component Ecosystem
+## 🚀 The 11-Component Ecosystem
 
 By installing this single flagship package, you get instant access to our complete UI library:
 
@@ -34,6 +34,7 @@ By installing this single flagship package, you get instant access to our comple
 8. **`ModernProgressRing`**: Dual-mode circular progress bar and infinite loading spinner.
 9. **`AdvancedImageViewer`**: 4K/8K hardware-accelerated image canvas with mouse pan & zoom.
 10. **`SpeedoMeter`**: Analog radial dial gauge with physics-damped needle interpolation.
+11. **`ModernExpander`**: 60 FPS animated collapsible panel with rotating chevron, child hosting, and six design styles.
 
 ---
 

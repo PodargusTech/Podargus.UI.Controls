@@ -96,6 +96,9 @@
 	  <Compile Update="DataGridView\ModernDataGridView.cs">
 	    <SubType>Component</SubType>
 	  </Compile>
+	  <Compile Update="Expander\ModernExpander.cs">
+	    <SubType>Component</SubType>
+	  </Compile>
 	  <Compile Update="ModernDialogs\Helpers\LayeredForm.cs">
 	    <SubType>Form</SubType>
 	  </Compile>

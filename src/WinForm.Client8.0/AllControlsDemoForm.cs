@@ -8,6 +8,7 @@ using System.Windows.Forms;
 
 using Podargus.UI.WinForms.DataGridView.Enums;
 using Podargus.UI.WinForms.DataGridView.Models;
+using Podargus.UI.WinForms.ModernDialogs;
 using Podargus.UI.WinForms.ModernDialogs.Enums;
 
 using AdvancedImageViewer = Podargus.UI.WinForms.ImageViewer.AdvancedImageViewer;
@@ -98,6 +99,8 @@ namespace WinForm.Client8._0
         private string _savedLayout = string.Empty;
 
         private readonly AdvancedImageViewer _viewer = new();
+        private readonly ModernComboBox _cmbViewerStyle = new();
+        private readonly ModernComboBox _cmbViewerTheme = new();
         private readonly Label _viewerStatus = new();
 
         private readonly Label _dialogStatus = new();
@@ -398,6 +401,25 @@ namespace WinForm.Client8._0
             {
                 combo.SelectedIndex = selectedIndex;
             }
+        }
+
+        private static ModernComboBox OptionCombo(IEnumerable<string> items, int selectedIndex, int width, string? name = null)
+        {
+            var combo = new ModernComboBox
+            {
+                Size = new Size(width, 40),
+                MaxDropDownHeight = 280,
+                EnableSearch = false
+            };
+            if (!string.IsNullOrEmpty(name)) combo.Name = name;
+            FillCombo(combo, items, selectedIndex);
+            return combo;
+        }
+
+        private static void SelectComboItem(ModernComboBox combo, string item)
+        {
+            int index = combo.Items.IndexOf(item);
+            if (index >= 0 && combo.SelectedIndex != index) combo.SelectedIndex = index;
         }
 
         private static T ParseEnum<T>(ModernComboBox combo, T fallback) where T : struct, Enum
@@ -1088,6 +1110,7 @@ namespace WinForm.Client8._0
             root.Controls.Add(Row(
                 btnPreviousPage, btnNextPage, btnExport, btnSaveLayout, btnLoadLayout, btnUndo, btnRedo, btnDetails));
             root.Controls.Add(Row(_gridStatus, _gridPageLabel));
+            root.Controls.Add(Caption("Scroll rows with the mouse wheel: headers paint opaque and scrolled rows/skeleton stay clipped beneath them."));
 
             var gridPanel = new Panel
             {
@@ -1173,6 +1196,36 @@ namespace WinForm.Client8._0
 
         #region TAB 5: TABS & IMAGE VIEWER
 
+        private ModernComboBox ConfigureViewerStyleCombo()
+        {
+            _cmbViewerStyle.Name = "cmbViewerStyle";
+            _cmbViewerStyle.Size = new Size(230, 40);
+            _cmbViewerStyle.EnableSearch = false;
+            _cmbViewerStyle.MaxDropDownHeight = 260;
+            FillCombo(_cmbViewerStyle, Enum.GetNames(typeof(ViewerStyle)), 0);
+            _cmbViewerStyle.SelectedIndexChanged += (_, _) =>
+            {
+                if (_cmbViewerStyle.SelectedIndex >= 0)
+                    _viewer.ControlStyle = ParseEnum(_cmbViewerStyle, ViewerStyle.DashboardPremium);
+            };
+            return _cmbViewerStyle;
+        }
+
+        private ModernComboBox ConfigureViewerThemeCombo()
+        {
+            _cmbViewerTheme.Name = "cmbViewerTheme";
+            _cmbViewerTheme.Size = new Size(140, 40);
+            _cmbViewerTheme.EnableSearch = false;
+            _cmbViewerTheme.MaxDropDownHeight = 160;
+            FillCombo(_cmbViewerTheme, Enum.GetNames(typeof(ViewerTheme)), 0);
+            _cmbViewerTheme.SelectedIndexChanged += (_, _) =>
+            {
+                if (_cmbViewerTheme.SelectedIndex >= 0)
+                    _viewer.ThemeMode = ParseEnum(_cmbViewerTheme, ViewerTheme.Dark);
+            };
+            return _cmbViewerTheme;
+        }
+
         private FlowLayoutPanel BuildTabsAndViewerTab()
         {
             var root = CreatePageRoot();
@@ -1239,6 +1292,8 @@ namespace WinForm.Client8._0
                 Tag = "surface"
             };
 
+            viewerOptions.Controls.Add(Field("ControlStyle (Plain = flat chrome-free canvas)", ConfigureViewerStyleCombo()));
+            viewerOptions.Controls.Add(Field("ThemeMode (viewer-only override)", ConfigureViewerThemeCombo()));
             viewerOptions.Controls.Add(Option("ShowHud", true, v => _viewer.ShowHud = v));
             viewerOptions.Controls.Add(Option("ShowScanlines", true, v => _viewer.ShowScanlines = v));
             viewerOptions.Controls.Add(Option("ShowCrosshair", true, v => _viewer.ShowCrosshair = v));
@@ -1420,6 +1475,45 @@ namespace WinForm.Client8._0
                 Field("NotificationThemeMode", cmbNotifyTheme),
                 Field("NotificationDesignStyle (5 styles)", cmbNotifyStyle)));
 
+            var messageEditor = new DialogOptionsEditor("msgOptions", defaultAutoSize: true);
+            var cmbMessagePlacement = OptionCombo(Enum.GetNames(typeof(ModernMessageBoxPlacement)), 0, 190, "msgOptionsPlacement");
+            var numMessageX = Number(-10000, 10000, 300, 10, 110);
+            numMessageX.Name = "msgOptionsLocationX";
+            var numMessageY = Number(-10000, 10000, 200, 10, 110);
+            numMessageY.Name = "msgOptionsLocationY";
+
+            root.Controls.Add(Section("ModernMessageBoxOptions — colors, dimensions, fonts, wrapping and placement"));
+            root.Controls.Add(Caption("Leave colors on '(theme default)' and sizes on 0 to keep the shared notification theme/style. AutoSize is on by default; WrapText off draws single-line with ellipsis."));
+            messageEditor.AddTo(this, root);
+            root.Controls.Add(Row(
+                Field("Placement", cmbMessagePlacement),
+                Field("Manual Location.X (screen px)", numMessageX),
+                Field("Manual Location.Y (screen px)", numMessageY)));
+            root.Controls.Add(Row(
+                ActionButton("Show MessageBox With Options", (_, _) =>
+                {
+                    var options = new ModernMessageBoxOptions();
+                    messageEditor.ApplyTo(options);
+                    options.Placement = ParseEnum(cmbMessagePlacement, ModernMessageBoxPlacement.CenterParent);
+                    if (options.Placement == ModernMessageBoxPlacement.Manual)
+                        options.Location = new Point((int)numMessageX.Value, (int)numMessageY.Value);
+                    ModernDialogResult result = ModernMessageBox.Show(
+                        "Custom ModernMessageBoxOptions applied: colors, fonts, dimensions, wrapping and placement. Double-click the dialog to verify it never maximizes or fills the screen.",
+                        "ModernMessageBoxOptions Preview",
+                        MessageBoxButtons.YesNoCancel,
+                        ModernMessageIcon.Info,
+                        options);
+                    _dialogStatus.Text = $"Options MessageBox returned {result} (Placement={options.Placement}, AutoSize={options.AutoSize}, WrapText={options.WrapText}).";
+                }),
+                ActionButton("Reset MessageBox Options", (_, _) =>
+                {
+                    messageEditor.Reset();
+                    SelectComboItem(cmbMessagePlacement, nameof(ModernMessageBoxPlacement.CenterParent));
+                    numMessageX.Value = 300;
+                    numMessageY.Value = 200;
+                    _dialogStatus.Text = "ModernMessageBoxOptions editor reset to defaults.";
+                })));
+
             root.Controls.Add(Section("ModernMessageBox.Show — every ModernMessageIcon value"));
             var iconRow = new List<Control>();
             foreach (ModernMessageIcon icon in Enum.GetValues(typeof(ModernMessageIcon)).Cast<ModernMessageIcon>())
@@ -1463,8 +1557,57 @@ namespace WinForm.Client8._0
             }
             root.Controls.Add(Row(buttonsRow.ToArray()));
 
-            root.Controls.Add(Section("ModernToast.Show — every ToasterType value"));
             var numToastDuration = Number(500, 10000, 3000, 500, 100);
+            var toastEditor = new DialogOptionsEditor("toastOptions", defaultAutoSize: false);
+            var cmbToastPlacement = OptionCombo(Enum.GetNames(typeof(ModernToastPlacement)), 0, 190, "toastOptionsPlacement");
+            var numToastX = Number(-10000, 10000, 300, 10, 110);
+            numToastX.Name = "toastOptionsLocationX";
+            var numToastY = Number(-10000, 10000, 200, 10, 110);
+            numToastY.Name = "toastOptionsLocationY";
+
+            Action<ToasterType> showToastWithOptions = type =>
+            {
+                var options = new ModernToastOptions();
+                toastEditor.ApplyTo(options);
+                options.Placement = ParseEnum(cmbToastPlacement, ModernToastPlacement.BottomRight);
+                if (options.Placement == ModernToastPlacement.Manual)
+                    options.Location = new Point((int)numToastX.Value, (int)numToastY.Value);
+                ModernToast.Show(
+                    $"Options {type} Toast",
+                    "Custom ModernToastOptions: colors, fonts, dimensions, wrapping and placement.",
+                    type,
+                    (int)numToastDuration.Value,
+                    options);
+                _dialogStatus.Text = $"Options toast shown (Type={type}, Placement={options.Placement}, AutoSize={options.AutoSize}, WrapText={options.WrapText}).";
+            };
+
+            root.Controls.Add(Section("ModernToastOptions — colors, dimensions, fonts, wrapping, placement and manual location"));
+            root.Controls.Add(Caption("Toast AutoSize defaults to false (fixed 350×90 canvas like the original). Enable AutoSize to grow to content; '(theme default)' and 0 keep shared theme/style values."));
+            toastEditor.AddTo(this, root);
+            root.Controls.Add(Row(
+                Field("Placement", cmbToastPlacement),
+                Field("Manual Location.X (screen px)", numToastX),
+                Field("Manual Location.Y (screen px)", numToastY),
+                Field("Toast duration (ms)", numToastDuration)));
+            root.Controls.Add(Row(
+                ActionButton("Show Toast With Options", (_, _) => showToastWithOptions(ToasterType.Success)),
+                ActionButton("Stack 4 Custom Toasts", (_, _) =>
+                {
+                    foreach (ToasterType type in Enum.GetValues(typeof(ToasterType)).Cast<ToasterType>())
+                        showToastWithOptions(type);
+                    _dialogStatus.Text = "4 custom option toasts shown (stacked by placement).";
+                }),
+                ActionButton("Reset Toast Options", (_, _) =>
+                {
+                    toastEditor.Reset();
+                    SelectComboItem(cmbToastPlacement, nameof(ModernToastPlacement.BottomRight));
+                    numToastX.Value = 300;
+                    numToastY.Value = 200;
+                    numToastDuration.Value = 3000;
+                    _dialogStatus.Text = "ModernToastOptions editor reset to defaults.";
+                })));
+
+            root.Controls.Add(Section("ModernToast.Show — every ToasterType value"));
             var toastRow = new List<Control>();
             foreach (ToasterType type in Enum.GetValues(typeof(ToasterType)).Cast<ToasterType>())
             {
@@ -1488,6 +1631,156 @@ namespace WinForm.Client8._0
             root.Controls.Add(Row(_dialogStatus));
 
             return root;
+        }
+
+        private static readonly string[] DialogColorNames =
+        {
+            "(theme default)", "Deep Navy", "Graphite", "Ocean Blue", "Cyan", "Emerald",
+            "Amber", "Coral", "Crimson", "Violet", "White", "Near Black"
+        };
+
+        private static readonly string[] DialogFontFamilies =
+        {
+            "(default)", "Segoe UI", "Segoe UI Variable Display", "Consolas", "Georgia", "Tahoma", "Trebuchet MS", "Verdana"
+        };
+
+        private static readonly string[] DialogFontStyles =
+        {
+            "(default)", "Regular", "Bold", "Italic", "Underline", "Bold Italic", "Bold Underline"
+        };
+
+        private static Color? ParseDialogColor(ModernComboBox combo)
+        {
+            switch (combo.SelectedItem?.ToString())
+            {
+                case "Deep Navy": return Color.FromArgb(18, 26, 46);
+                case "Graphite": return Color.FromArgb(52, 60, 76);
+                case "Ocean Blue": return Color.FromArgb(0, 120, 212);
+                case "Cyan": return Color.FromArgb(0, 240, 255);
+                case "Emerald": return Color.FromArgb(0, 200, 120);
+                case "Amber": return Color.FromArgb(255, 176, 32);
+                case "Coral": return Color.FromArgb(255, 96, 64);
+                case "Crimson": return Color.FromArgb(220, 55, 75);
+                case "Violet": return Color.FromArgb(150, 90, 255);
+                case "White": return Color.White;
+                case "Near Black": return Color.FromArgb(16, 16, 18);
+                default: return null;
+            }
+        }
+
+        private static string? ParseDialogFontFamily(ModernComboBox combo)
+        {
+            string? name = combo.SelectedItem?.ToString();
+            return string.IsNullOrEmpty(name) || name == "(default)" ? null : name;
+        }
+
+        private static FontStyle? ParseOptionalFontStyle(ModernComboBox combo)
+        {
+            switch (combo.SelectedItem?.ToString())
+            {
+                case "Regular": return FontStyle.Regular;
+                case "Bold": return FontStyle.Bold;
+                case "Italic": return FontStyle.Italic;
+                case "Underline": return FontStyle.Underline;
+                case "Bold Italic": return FontStyle.Bold | FontStyle.Italic;
+                case "Bold Underline": return FontStyle.Bold | FontStyle.Underline;
+                default: return null;
+            }
+        }
+
+        private sealed class DialogOptionsEditor
+        {
+            private readonly bool _defaultAutoSize;
+            private readonly ModernComboBox _background;
+            private readonly ModernComboBox _foreground;
+            private readonly ModernComboBox _secondary;
+            private readonly ModernComboBox _border;
+            private readonly ModernComboBox _accent;
+            private readonly ModernComboBox _fontFamily;
+            private readonly ModernComboBox _fontStyle;
+            private readonly ModernComboBox _titleFontStyle;
+            private readonly NumericUpDown _width;
+            private readonly NumericUpDown _height;
+            private readonly NumericUpDown _fontSize;
+            private readonly CheckBox _autoSize;
+            private readonly CheckBox _wrapText;
+
+            public DialogOptionsEditor(string namePrefix, bool defaultAutoSize)
+            {
+                _defaultAutoSize = defaultAutoSize;
+                _background = OptionCombo(DialogColorNames, 0, 160, namePrefix + "Background");
+                _foreground = OptionCombo(DialogColorNames, 0, 160, namePrefix + "Foreground");
+                _secondary = OptionCombo(DialogColorNames, 0, 160, namePrefix + "Secondary");
+                _border = OptionCombo(DialogColorNames, 0, 160, namePrefix + "Border");
+                _accent = OptionCombo(DialogColorNames, 0, 160, namePrefix + "Accent");
+                _fontFamily = OptionCombo(DialogFontFamilies, 0, 220, namePrefix + "FontFamily");
+                _fontStyle = OptionCombo(DialogFontStyles, 0, 160, namePrefix + "FontStyle");
+                _titleFontStyle = OptionCombo(DialogFontStyles, 0, 160, namePrefix + "TitleFontStyle");
+                _width = Number(0, 2000, 0, 10, 110);
+                _width.Name = namePrefix + "Width";
+                _height = Number(0, 2000, 0, 10, 110);
+                _height.Name = namePrefix + "Height";
+                _fontSize = Number(0, 72, 0, 1, 110);
+                _fontSize.Name = namePrefix + "FontSize";
+                _autoSize = Option("AutoSize", defaultAutoSize);
+                _autoSize.Name = namePrefix + "AutoSize";
+                _wrapText = Option("WrapText", true);
+                _wrapText.Name = namePrefix + "WrapText";
+            }
+
+            public void AddTo(AllControlsDemoForm owner, FlowLayoutPanel root)
+            {
+                root.Controls.Add(Row(
+                    owner.Field("BackgroundColor", _background),
+                    owner.Field("ForegroundColor", _foreground),
+                    owner.Field("SecondaryTextColor", _secondary),
+                    owner.Field("BorderColor", _border),
+                    owner.Field("AccentColor", _accent)));
+                root.Controls.Add(Row(
+                    owner.Field("FontFamily", _fontFamily),
+                    owner.Field("FontSize (0=default)", _fontSize),
+                    owner.Field("FontStyle (default=Regular)", _fontStyle),
+                    owner.Field("TitleFontStyle (default=Bold)", _titleFontStyle)));
+                root.Controls.Add(Row(
+                    owner.Field("Width (0=auto/default)", _width),
+                    owner.Field("Height (0=auto/default)", _height),
+                    _autoSize,
+                    _wrapText));
+            }
+
+            public void ApplyTo(ModernDialogOptions options)
+            {
+                options.BackgroundColor = ParseDialogColor(_background);
+                options.ForegroundColor = ParseDialogColor(_foreground);
+                options.SecondaryTextColor = ParseDialogColor(_secondary);
+                options.BorderColor = ParseDialogColor(_border);
+                options.AccentColor = ParseDialogColor(_accent);
+                options.FontFamily = ParseDialogFontFamily(_fontFamily);
+                options.FontSize = _fontSize.Value > 0 ? (float)_fontSize.Value : null;
+                options.FontStyle = ParseOptionalFontStyle(_fontStyle);
+                options.TitleFontStyle = ParseOptionalFontStyle(_titleFontStyle);
+                options.Width = _width.Value > 0 ? (int)_width.Value : null;
+                options.Height = _height.Value > 0 ? (int)_height.Value : null;
+                options.AutoSize = _autoSize.Checked;
+                options.WrapText = _wrapText.Checked;
+            }
+
+            public void Reset()
+            {
+                _background.SelectedIndex = 0;
+                _foreground.SelectedIndex = 0;
+                _secondary.SelectedIndex = 0;
+                _border.SelectedIndex = 0;
+                _accent.SelectedIndex = 0;
+                _fontFamily.SelectedIndex = 0;
+                _fontStyle.SelectedIndex = 0;
+                _titleFontStyle.SelectedIndex = 0;
+                _width.Value = 0;
+                _height.Value = 0;
+                _fontSize.Value = 0;
+                _autoSize.Checked = _defaultAutoSize;
+                _wrapText.Checked = true;
+            }
         }
 
         private void ApplyNotificationConfig(ModernComboBox? themeCombo, ModernComboBox? styleCombo)
@@ -1637,8 +1930,8 @@ namespace WinForm.Client8._0
                     break;
 
                 case AdvancedImageViewer viewer:
-                    viewer.ThemeMode = isDark ? ViewerTheme.Dark : ViewerTheme.Light;
-                    viewer.ControlStyle = (ViewerStyle)(styleIndex + 1);
+                    SelectComboItem(_cmbViewerTheme, isDark ? nameof(ViewerTheme.Dark) : nameof(ViewerTheme.Light));
+                    SelectComboItem(_cmbViewerStyle, ((ViewerStyle)(styleIndex + 1)).ToString());
                     break;
 
                 case TabPage page:

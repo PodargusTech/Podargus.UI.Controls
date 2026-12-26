@@ -80,7 +80,9 @@ namespace WinForm.Client8._0
             modernButton2 = new Podargus.UI.WinForms.Button.ModernButton();
             modernComboBox1 = new Podargus.UI.WinForms.ComboBox.ModernComboBox();
             modernComboBox2 = new Podargus.UI.WinForms.ComboBox.ModernComboBox();
+            modernExpander1 = new Podargus.UI.WinForms.Expander.ModernExpander();
             modernTabControl1.SuspendLayout();
+            modernExpander1.SuspendLayout();
             SuspendLayout();
             // 
             // modernDataGridView1
@@ -234,7 +236,7 @@ namespace WinForm.Client8._0
             modernButton2.Font = new Font("Segoe UI Semibold", 9.5F);
             modernButton2.Image = Properties.Resources.icons8_template_30;
             modernButton2.ImageAlign = ContentAlignment.MiddleLeft;
-            modernButton2.Location = new Point(899, 368);
+            modernButton2.Location = new Point(81, 75);
             modernButton2.Name = "modernButton2";
             modernButton2.Size = new Size(212, 60);
             modernButton2.Style = Podargus.UI.WinForms.Button.Enums.ButtonAppearanceStyle.Ghost;
@@ -274,14 +276,28 @@ namespace WinForm.Client8._0
             modernComboBox2.TabIndex = 10;
             modernComboBox2.Text = "modernComboBox2";
             // 
+            // modernExpander1
+            // 
+            modernExpander1.AccessibleRole = AccessibleRole.Grouping;
+            modernExpander1.BackColor = Color.Transparent;
+            modernExpander1.Controls.Add(modernButton2);
+            modernExpander1.CustomPrimaryTextColor = Color.FromArgb(240, 240, 240);
+            modernExpander1.ExpandedHeight = 250;
+            modernExpander1.Font = new Font("Segoe UI", 10F);
+            modernExpander1.Location = new Point(630, 52);
+            modernExpander1.Name = "modernExpander1";
+            modernExpander1.Size = new Size(500, 250);
+            modernExpander1.TabIndex = 11;
+            modernExpander1.TabStop = true;
+            // 
             // PodargusSuite
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1200, 1000);
+            Controls.Add(modernExpander1);
             Controls.Add(modernComboBox2);
             Controls.Add(modernComboBox1);
-            Controls.Add(modernButton2);
             Controls.Add(modernTrackBar1);
             Controls.Add(modernToggle1);
             Controls.Add(modernTextBox1);
@@ -294,6 +310,7 @@ namespace WinForm.Client8._0
             Name = "PodargusSuite";
             Text = "PodargusSuite";
             modernTabControl1.ResumeLayout(false);
+            modernExpander1.ResumeLayout(false);
             ResumeLayout(false);
         }
 
@@ -312,5 +329,6 @@ namespace WinForm.Client8._0
         private Podargus.UI.WinForms.Button.ModernButton modernButton2;
         private Podargus.UI.WinForms.ComboBox.ModernComboBox modernComboBox1;
         private Podargus.UI.WinForms.ComboBox.ModernComboBox modernComboBox2;
+        private Podargus.UI.WinForms.Expander.ModernExpander modernExpander1;
     }
 }

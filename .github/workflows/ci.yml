@@ -13,8 +13,8 @@ env:
   NUGET_PACKAGES: ${{ github.workspace }}/.nuget/packages
 
 jobs:
-  build-core-library:
-    name: Build Core Library (${{ matrix.target-framework }})
+  build-library:
+    name: Build Library (${{ matrix.target-framework }}, ${{ matrix.configuration }})
     runs-on: windows-latest
     timeout-minutes: 15
     strategy:
@@ -22,21 +22,12 @@ jobs:
       matrix:
         target-framework: [net472, net48, net6.0-windows, net8.0-windows]
         configuration: [Debug, Release]
-        include:
-          - target-framework: net472
-            framework-name: ".NET Framework 4.7.2"
-          - target-framework: net48
-            framework-name: ".NET Framework 4.8"
-          - target-framework: net6.0-windows
-            framework-name: ".NET 6.0"
-          - target-framework: net8.0-windows
-            framework-name: ".NET 8.0"
 
     steps:
       - name: Checkout
         uses: actions/checkout@v4
         with:
-          fetch-depth: 0  # Required for GitVersion/MinVer
+          fetch-depth: 0
 
       - name: Setup .NET
         uses: actions/setup-dotnet@v4
@@ -50,27 +41,49 @@ jobs:
       - name: Build
         run: dotnet build src/Podargus.UI.WinForms/Podargus.UI.WinForms.csproj --configuration ${{ matrix.configuration }} --framework ${{ matrix.target-framework }} --no-restore -warnaserror
 
+  test-and-format:
+    name: Test, Format, and Solution Build
+    runs-on: windows-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+          cache: true
+
+      - name: Restore solution
+        run: dotnet restore Podargus.UI.Controls.sln
+
+      - name: Build solution
+        run: dotnet build Podargus.UI.Controls.sln --configuration Release --no-restore -warnaserror
+
+      - name: Verify formatting
+        run: dotnet format Podargus.UI.Controls.sln --verify-no-changes --no-restore
+
       - name: Test
-        if: matrix.configuration == 'Release'
-        run: dotnet test src/Podargus.UI.WinForms/Podargus.UI.WinForms.csproj --configuration ${{ matrix.configuration }} --framework ${{ matrix.target-framework }} --no-build --collect:"XPlat Code Coverage" --results-directory TestResults/${{ matrix.target-framework }}
-        continue-on-error: true  # Tests may not exist yet
+        run: dotnet test tests/Podargus.UI.WinForms.Tests/Podargus.UI.WinForms.Tests.csproj --configuration Release --no-build --collect:"XPlat Code Coverage" --results-directory TestResults
 
       - name: Upload coverage
-        if: matrix.configuration == 'Release'
         uses: actions/upload-artifact@v4
         with:
-          name: coverage-${{ matrix.target-framework }}
-          path: TestResults/${{ matrix.target-framework }}/*.cobertura.xml
+          name: coverage-net8.0-windows
+          path: TestResults/**/coverage.cobertura.xml
           retention-days: 7
 
   build-demo-app:
-    name: Build Demo App (${{ matrix.target-framework }})
+    name: Build Demo App (${{ matrix.configuration }})
     runs-on: windows-latest
     timeout-minutes: 15
     strategy:
       fail-fast: false
       matrix:
-        target-framework: [net8.0-windows]
         configuration: [Debug, Release]
 
     steps:
@@ -89,12 +102,12 @@ jobs:
         run: dotnet restore src/WinForm.Client8.0/WinForm.Client8.0.csproj
 
       - name: Build
-        run: dotnet build src/WinForm.Client8.0/WinForm.Client8.0.csproj --configuration ${{ matrix.configuration }} --framework ${{ matrix.target-framework }} --no-restore -warnaserror
+        run: dotnet build src/WinForm.Client8.0/WinForm.Client8.0.csproj --configuration ${{ matrix.configuration }} --no-restore -warnaserror
 
   pack:
     name: Pack NuGet
     runs-on: windows-latest
-    needs: [build-core-library, build-demo-app]
+    needs: [build-library, build-demo-app, test-and-format]
     if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
     timeout-minutes: 10
     steps:
@@ -115,26 +128,6 @@ jobs:
       - name: Pack flagship library
         run: dotnet pack src/Podargus.UI.WinForms/Podargus.UI.WinForms.csproj --configuration Release --no-restore -o artifacts --include-symbols -p:SymbolPackageFormat=snupkg
 
-      - name: Pack individual control packages
-        run: |
-          $projects = @(
-            "src/ModernButtons.WinForms/ModernButtons.WinForms.csproj",
-            "src/ModernToggle.WinForms/ModernToggle.WinForms.csproj",
-            "src/ModernTextBox.WinForms/ModernTextBox.WinForms.csproj",
-            "src/ModernDialogs.WinForms/ModernDialogs.WinForms.csproj",
-            "src/ModernProgressRing.WinFoms/ModernProgressRing.WinFoms.csproj",
-            "src/ModernDataGridView.WinForms/ModernDataGridView.WinForms.csproj",
-            "src/ModernTabControl.WinForms/ModernTabControl.WinForms.csproj",
-            "src/ModernTrackBar.WinForms/ModernTrackBar.WinForms.csproj",
-            "src/AdvancedImageViewer.WinForms/AdvancedImageViewer.WinForms.csproj",
-            "src/ModernExpander.WinForms/ModernExpander.WinForms.csproj"
-          )
-          foreach ($proj in $projects) {
-            if (Test-Path $proj) {
-              dotnet pack $proj --configuration Release --no-restore -o artifacts --include-symbols -p:SymbolPackageFormat=snupkg
-            }
-          }
-
       - name: Upload packages
         uses: actions/upload-artifact@v4
         with:
@@ -143,7 +136,6 @@ jobs:
           retention-days: 30
 
       - name: Publish to NuGet
-        if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
         run: |
           $packages = Get-ChildItem artifacts/*.nupkg | Where-Object { $_.Name -notmatch '\.symbols\.' }
           foreach ($pkg in $packages) {
@@ -163,9 +155,8 @@ jobs:
 
       - name: Check version consistency
         run: |
-          # Verify all csproj files have consistent versioning approach
           echo "Checking Directory.Build.props..."
           grep -E "(Version|AssemblyVersion|FileVersion|PackageVersion)" Directory.Build.props
           echo ""
-          echo "Checking individual csproj files..."
-          grep -rE "<(Version|AssemblyVersion|FileVersion|PackageVersion)>" src/ --include="*.csproj" | head -30
+          echo "Checking active package projects..."
+          grep -rE "<(Version|AssemblyVersion|FileVersion|PackageVersion)>" src/Podargus.UI.WinForms/Podargus.UI.WinForms.csproj || true

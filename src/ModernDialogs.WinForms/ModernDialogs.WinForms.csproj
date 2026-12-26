@@ -79,7 +79,8 @@
 		</PackageReleaseNotes>
 
 		<!-- Package Generation on Build -->
-		<GeneratePackageOnBuild>true</GeneratePackageOnBuild>
+		<GeneratePackageOnBuild>false</GeneratePackageOnBuild>
+		<IsPackable>false</IsPackable>
 
 		<!-- Symbol Debugging Support -->
 		<IncludeSymbols>true</IncludeSymbols>

@@ -166,7 +166,7 @@ Each control supports 5 design styles + Custom:
 ### Applying Styles
 ```csharp
 // Per-control
-btn.Style = ButtonDesignStyle.FluentGlass;
+btn.ColorStyle = ButtonDesignStyle.FluentGlass;
 txt.Style = TextBoxStyle.MaterialFlat;
 
 // Or via ThemeManager (if control auto-registered)

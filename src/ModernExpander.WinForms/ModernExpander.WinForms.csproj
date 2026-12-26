@@ -46,7 +46,8 @@
 		<PackageProjectUrl>https://github.com/PodargusTech/Podargus.UI.Controls</PackageProjectUrl>
 		<PublishRepositoryUrl>true</PublishRepositoryUrl>
 
-		<GeneratePackageOnBuild>true</GeneratePackageOnBuild>
+		<GeneratePackageOnBuild>false</GeneratePackageOnBuild>
+		<IsPackable>false</IsPackable>
 		<IncludeSymbols>true</IncludeSymbols>
 		<SymbolPackageFormat>snupkg</SymbolPackageFormat>
 		<Deterministic>true</Deterministic>

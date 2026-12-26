@@ -22,10 +22,10 @@
 		<Copyright>Copyright © 2026 Podargus. All rights reserved.</Copyright>
 
 		<!-- Discoverability -->
-		<Description>The official, all-in-one Podargus UI component suite. Stop importing piecemeal libraries. This zero-dependency flagship package contains 10 hardware-accelerated, anti-aliased controls to completely modernize your Windows Forms applications. Includes: ModernDataGridView, ModernTabControl, ModernTextBox, ModernButton, ModernToggle, ModernTrackBar, ModernProgressRing, AdvancedImageViewer, SpeedoMeter, and ModernDialogs. Features global Dark/Light mode routing, 5 premium design styles, and full Visual Studio Designer support.</Description>
+		<Description>The official, all-in-one Podargus UI component suite. Stop importing piecemeal libraries. This zero-dependency flagship package contains 11 hardware-accelerated, anti-aliased controls to completely modernize your Windows Forms applications. Includes: ModernDataGridView, ModernTabControl, ModernTextBox, ModernComboBox, ModernButton, ModernToggle, ModernTrackBar, ModernProgressRing, ModernExpander, AdvancedImageViewer, and ModernDialogs. Features global Dark/Light mode routing, 5 premium design styles, and full Visual Studio Designer support.</Description>
 
 		<!-- SEO Tags -->
-		<PackageTags>WinForms;WindowsForms;UI-Suite;Component-Library;UI-Framework;DataGridView;DataGrid;TabControl;Sidebar;TextBox;Button;Toggle;Switch;TrackBar;Slider;ProgressRing;Spinner;MessageBox;Toast;Notification;ImageViewer;Gauge;Speedometer;Dark-Mode;GDI+;WinForms-UI;CSharp;DotNet;Custom-Control;Desktop;Modern-UI;Fluent-Design;Material-Design;Dashboard</PackageTags>
+		<PackageTags>WinForms;WindowsForms;UI-Suite;Component-Library;UI-Framework;DataGridView;DataGrid;TabControl;Sidebar;TextBox;ComboBox;DropDown;Button;Toggle;Switch;TrackBar;Slider;ProgressRing;Spinner;Expander;Accordion;MessageBox;Toast;Notification;ImageViewer;Dark-Mode;GDI+;WinForms-UI;CSharp;DotNet;Custom-Control;Desktop;Modern-UI;Fluent-Design;Material-Design;Dashboard</PackageTags>
 
 		<!-- Links & Assets -->
 		<PackageLicenseExpression>MIT</PackageLicenseExpression>
@@ -39,10 +39,10 @@
 		<!-- Release Notes for the Flagship Suite -->
 		<PackageReleaseNotes>
 			v1.0.0 Initial Flagship Release:
-			- Consolidated the entire Podargus ecosystem (10 controls) into a single, high-performance UI suite.
+			- Consolidated the entire Podargus ecosystem (11 controls) into a single, high-performance UI suite.
 			- Unified namespaces to Podargus.UI.WinForms for seamless developer onboarding.
 			- Integrated global 2-Theme (Dark/Light) and 5-Style design matrix across all components.
-			- Includes: ModernDataGridView, ModernTabControl, ModernTextBox, ModernButton, ModernToggle, ModernTrackBar, ModernProgressRing, AdvancedImageViewer, SpeedoMeter, and ModernDialogs.
+			- Includes: ModernDataGridView, ModernTabControl, ModernTextBox, ModernComboBox, ModernButton, ModernToggle, ModernTrackBar, ModernProgressRing, ModernExpander, AdvancedImageViewer, and ModernDialogs.
 			- Zero external dependencies with native multi-targeting for .NET Framework 4.7.2+ and .NET 6.0/8.0+.
 		</PackageReleaseNotes>
 

@@ -23,7 +23,7 @@ var btn = new ModernButton
 {
     Text = "Deploy",
     Theme = ThemeMode.Dark,
-    Style = ButtonDesignStyle.FluentGlass,
+    ColorStyle = ButtonDesignStyle.FluentGlass,
     IsPrimary = true,
     Size = new Size(160, 42)
 };
@@ -39,7 +39,8 @@ btn.Click += (s, e) => DeploySystem();
 |----------|------|---------|-------------|
 | `Text` | `string` | `""` | Button text (supports `TextImageRelation`) |
 | `Theme` | `ThemeMode` | `Light` | `Dark` or `Light` |
-| `Style` | `ButtonDesignStyle` | `DashboardPremium` | Visual preset (see below) |
+| `ColorStyle` | `ButtonDesignStyle` | `DashboardPremium` | Visual preset (see below) |
+| `Style` | `ButtonAppearanceStyle` | `Standard` | Shape (see below) |
 | `IsPrimary` | `bool` | `false` | Applies primary accent coloring |
 | `Image` | `Image` | `null` | Optional icon/image |
 | `TextImageRelation` | `TextImageRelation` | `Overlay` | Text/image layout |
@@ -54,17 +55,21 @@ btn.Click += (s, e) => DeploySystem();
 | `BorderWidth` | `float` | `0` | Border thickness |
 | `Shape` | `ButtonAppearanceStyle` | `Standard` | **10 shapes**: `Standard`, `Pill`, `Leaf`, `CutCorners`, `Hexagon`, `TearDrop`, `Trapezoid`, `Underline`, `Ghost`, `Elevated3D` |
 
-### Color Overrides (Style = Custom)
+### Color Overrides (`ColorStyle = ButtonDesignStyle.Custom`)
 
 | Property | Type | Description |
 |----------|------|-------------|
-| `CustomBorderColor` | `Color` | Border color |
-| `CustomBackColor` | `Color` | Background color |
+| `CustomPrimaryColor` | `Color` | Primary accent/background color |
 | `CustomHoverColor` | `Color` | Hover background |
-| `CustomSelectedColor` | `Color` | Pressed background |
-| `CustomTextColor` | `Color` | Text color |
-| `CustomDisabledColor` | `Color` | Disabled state colors |
-| `CustomArrowColor` | `Color` | Arrow color (if applicable) |
+| `CustomPressedColor` | `Color` | Pressed background |
+| `CustomDisabledColor` | `Color` | Disabled background/text tint |
+| `CustomTextColor` | `Color` | Normal text color |
+| `CustomHoverTextColor` | `Color` | Hover text color |
+| `CustomPressedTextColor` | `Color` | Pressed text color |
+| `CustomDisabledTextColor` | `Color` | Disabled text color |
+| `CustomBorderColor` | `Color` | Normal border color |
+| `CustomHoverBorderColor` | `Color` | Hover border color |
+| `CustomPressedBorderColor` | `Color` | Pressed border color |
 
 ### Events
 
@@ -135,7 +140,7 @@ var btnSave = new ModernButton
 {
     Text = "Save Changes",
     IsPrimary = true,
-    Style = ButtonDesignStyle.DashboardPremium,
+    ColorStyle = ButtonDesignStyle.DashboardPremium,
     Size = new Size(180, 44)
 };
 ```

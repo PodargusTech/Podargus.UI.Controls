@@ -29,7 +29,7 @@ This guide helps you replace standard WinForms controls with Podargus UI equival
 | `TextBox` | `ModernTextBox` | Placeholder, icons, password reveal, `Text` same |
 | `TabControl` | `ModernTabControl` | Animated tabs, sidebar mode, `TabPages` same |
 | `DataGridView` | `ModernDataGridView` | Virtualized, sparklines, export, `DataSource` same |
-| `MessageBox` | `ModernDialogs.ModernMessageBox` | Async, themed, non-blocking |
+| `MessageBox` | `ModernDialogs.ModernMessageBox` | Themed, owner-drawn dialog |
 | `ToolTip` / Custom Toast | `ModernDialogs.ModernToast` | Stacking, animated, themed |
 
 ---
@@ -76,7 +76,7 @@ var btn = new ModernButton
 {
     Text = "Save",
     IsPrimary = true,  // Applies primary theme colors
-    Style = ButtonDesignStyle.DashboardPremium
+    ColorStyle = ButtonDesignStyle.DashboardPremium
     // Theme inherited from ThemeManager
 };
 ```
@@ -194,16 +194,16 @@ var grid = new ModernDataGridView
 // Before (blocking)
 MessageBox.Show("Are you sure?", "Confirm", MessageBoxButtons.YesNo);
 
-// After (async, themed)
-var result = await ModernDialogs.ModernMessageBox.ShowAsync(
-    "Are you sure?", 
-    "Confirm", 
+// After (blocking, themed dialog)
+var result = ModernMessageBox.Show(
+    "Are you sure?",
+    "Confirm",
     MessageBoxButtons.YesNo,
-    MessageBoxIcon.Question
+    ModernMessageIcon.Question
 );
 
 // Or non-blocking toast
-ModernDialogs.ModernToast.Show("Operation completed!", "Success", ToasterType.Success);
+ModernToast.Show("Success", "Operation completed!", ToasterType.Success);
 ```
 
 ---
@@ -308,7 +308,7 @@ After installing `Podargus.UI.Analyzers`, build your project. The analyzers will
 | Warning | Fix |
 |---------|-----|
 | POD001: Missing Theme | Add `Theme = ThemeMode.Dark` |
-| POD002: Missing Style | Add `Style = ButtonDesignStyle.DashboardPremium` |
+| POD002: Missing Style | Add `ColorStyle = ButtonDesignStyle.DashboardPremium` |
 | POD003: Custom needs colors | Add all `CustomXxxColor` properties |
 | POD005: Too many individual themes | Use `ThemeManager.Instance.CurrentMode` |
 

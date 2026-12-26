@@ -64,7 +64,7 @@ var btn = new ModernButton
 { 
     Text = "Deploy", 
     Theme = ThemeMode.Dark,  // or ThemeMode.Light
-    Style = ButtonDesignStyle.DashboardPremium 
+    ColorStyle = ButtonDesignStyle.DashboardPremium 
 };
 ```
 
@@ -91,14 +91,14 @@ var btn = new ModernButton { Theme = ThemeMode.Dark };
 var btn = new ModernButton 
 { 
     Theme = ThemeMode.Dark, 
-    Style = ButtonDesignStyle.FluentGlass 
+    ColorStyle = ButtonDesignStyle.FluentGlass 
 };
 
 // ✅ Also passes with Custom (but then POD003 applies)
 var btn = new ModernButton 
 { 
     Theme = ThemeMode.Dark, 
-    Style = ButtonDesignStyle.Custom,
+    ColorStyle = ButtonDesignStyle.Custom,
     CustomBorderColor = Color.Blue,
     // ... other custom colors
 };
@@ -110,7 +110,7 @@ Always set `Style` explicitly:
 var btn = new ModernButton 
 { 
     Theme = ThemeMode.Dark, 
-    Style = ButtonDesignStyle.DashboardPremium  // or your preferred style
+    ColorStyle = ButtonDesignStyle.DashboardPremium  // or your preferred style
 };
 ```
 
@@ -146,14 +146,14 @@ When `Style = Custom` is set but none of the custom color override properties ar
 var btn = new ModernButton
 {
     Theme = ThemeMode.Dark,
-    Style = ButtonDesignStyle.Custom
+    ColorStyle = ButtonDesignStyle.Custom
 };
 
 // ✅ Passes - Custom colors provided
 var btn = new ModernButton
 {
     Theme = ThemeMode.Dark,
-    Style = ButtonDesignStyle.Custom,
+    ColorStyle = ButtonDesignStyle.Custom,
     CustomBorderColor = Color.FromArgb(100, 100, 120),
     CustomBackColor = Color.White,
     CustomHoverColor = Color.FromArgb(240, 240, 250),
@@ -170,7 +170,7 @@ Provide all required custom color properties when using `Style = Custom`:
 var btn = new ModernButton
 {
     Theme = ThemeMode.Dark,
-    Style = ButtonDesignStyle.Custom,
+    ColorStyle = ButtonDesignStyle.Custom,
     CustomBorderColor = Color.FromArgb(100, 100, 120),
     CustomBackColor = Color.White,
     CustomHoverColor = Color.FromArgb(240, 240, 250),
@@ -249,18 +249,18 @@ Setting Theme on each control individually:
 
 ```csharp
 // ❌ Triggers POD005 (4 controls with individual Theme)
-var btn1 = new ModernButton { Theme = ThemeMode.Dark, Style = ButtonDesignStyle.DashboardPremium };
-var btn2 = new ModernButton { Theme = ThemeMode.Dark, Style = ButtonDesignStyle.DashboardPremium };
-var btn3 = new ModernButton { Theme = ThemeMode.Dark, Style = ButtonDesignStyle.DashboardPremium };
-var btn4 = new ModernButton { Theme = ThemeMode.Dark, Style = ButtonDesignStyle.DashboardPremium };
+var btn1 = new ModernButton { Theme = ThemeMode.Dark, ColorStyle = ButtonDesignStyle.DashboardPremium };
+var btn2 = new ModernButton { Theme = ThemeMode.Dark, ColorStyle = ButtonDesignStyle.DashboardPremium };
+var btn3 = new ModernButton { Theme = ThemeMode.Dark, ColorStyle = ButtonDesignStyle.DashboardPremium };
+var btn4 = new ModernButton { Theme = ThemeMode.Dark, ColorStyle = ButtonDesignStyle.DashboardPremium };
 
 // ✅ Passes - Use ThemeManager
 ThemeManager.Instance.CurrentMode = ThemeMode.Dark;
 
-var btn1 = new ModernButton { Style = ButtonDesignStyle.DashboardPremium };
-var btn2 = new ModernButton { Style = ButtonDesignStyle.DashboardPremium };
-var btn3 = new ModernButton { Style = ButtonDesignStyle.DashboardPremium };
-var btn4 = new ModernButton { Style = ButtonDesignStyle.DashboardPremium };
+var btn1 = new ModernButton { ColorStyle = ButtonDesignStyle.DashboardPremium };
+var btn2 = new ModernButton { ColorStyle = ButtonDesignStyle.DashboardPremium };
+var btn3 = new ModernButton { ColorStyle = ButtonDesignStyle.DashboardPremium };
+var btn4 = new ModernButton { ColorStyle = ButtonDesignStyle.DashboardPremium };
 
 // Controls auto-register with ThemeManager and update on theme change
 ```
@@ -274,7 +274,7 @@ ThemeManager.Instance.CurrentMode = ThemeMode.Dark; // or Light
 // Remove individual Theme assignments from controls
 var btn = new ModernButton 
 { 
-    Style = ButtonDesignStyle.DashboardPremium 
+    ColorStyle = ButtonDesignStyle.DashboardPremium 
     // Theme inherited from ThemeManager
 };
 ```
@@ -311,7 +311,7 @@ var btn = new ModernButton { Text = "No style" }; // POD002 OK here
 ### Suppress with Attributes
 ```csharp
 [System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "POD003:Custom Style requires colors")]
-var btn = new ModernButton { Style = ButtonDesignStyle.Custom }; // Intentional for dynamic theming
+var btn = new ModernButton { ColorStyle = ButtonDesignStyle.Custom }; // Intentional for dynamic theming
 ```
 
 ---

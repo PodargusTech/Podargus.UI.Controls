@@ -27,13 +27,13 @@ By installing this single flagship package, you get instant access to our comple
 1. **`ModernDataGridView`**: 1M+ Row Virtualization, Pagination, Sparklines, DataBars, and PDF/CSV Export.
 2. **`ModernTabControl`**: Animated Sidebar routing and floating pill navigation.
 3. **`ModernTextBox`**: Glowing focus rings, integrated search icons, and password reveals.
-4. **`ModernButton`**: Hardware-accelerated rounded action buttons with tactile hover physics.
-5. **`ModernToggle`**: 60 FPS animated sliding switch replacing the legacy CheckBox.
-6. **`ModernTrackBar`**: Ultra-smooth gradient slider with floating value tooltips.
-7. **`ModernDialogs`**: Alpha-blended layered message boxes and non-blocking stacking toast notifications.
-8. **`ModernProgressRing`**: Dual-mode circular progress bar and infinite loading spinner.
-9. **`AdvancedImageViewer`**: 4K/8K hardware-accelerated image canvas with mouse pan & zoom.
-10. **`SpeedoMeter`**: Analog radial dial gauge with physics-damped needle interpolation.
+4. **`ModernComboBox`**: Owner-drawn dropdown with search filtering, keyboard navigation, and animations.
+5. **`ModernButton`**: Hardware-accelerated rounded action buttons with tactile hover physics.
+6. **`ModernToggle`**: 60 FPS animated sliding switch replacing the legacy CheckBox.
+7. **`ModernTrackBar`**: Ultra-smooth gradient slider with floating value tooltips.
+8. **`ModernDialogs`**: Alpha-blended layered message boxes and non-blocking stacking toast notifications.
+9. **`ModernProgressRing`**: Dual-mode circular progress bar and infinite loading spinner.
+10. **`AdvancedImageViewer`**: 4K/8K hardware-accelerated image canvas with mouse pan & zoom.
 11. **`ModernExpander`**: 60 FPS animated collapsible panel with rotating chevron, child hosting, and six design styles.
 
 ---
@@ -85,7 +85,7 @@ var btnDeploy = new ModernButton
 {
     Text = "Deploy System",
     Theme = ThemeMode.Dark,
-    Style = ButtonDesignStyle.DashboardPremium,
+    ColorStyle = ButtonDesignStyle.DashboardPremium,
     IsPrimary = true,
     Size = new Size(160, 42)
 };

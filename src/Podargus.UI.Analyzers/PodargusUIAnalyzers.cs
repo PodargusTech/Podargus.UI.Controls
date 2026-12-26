@@ -309,29 +309,29 @@ public class ThemeManagerSuggestionAnalyzer : DiagnosticAnalyzer
     {
         context.ConfigureGeneratedCodeAnalysis(GeneratedCodeAnalysisFlags.None);
         context.EnableConcurrentExecution();
-        context.RegisterCompilationAction(AnalyzeCompilation);
+        context.RegisterCompilationStartAction(startContext =>
+        {
+            var state = new ControlUsageState();
+            startContext.RegisterSyntaxNodeAction(
+                ctx => AnalyzeObjectCreation(ctx, state),
+                SyntaxKind.ObjectCreationExpression);
+            startContext.RegisterCompilationEndAction(endContext => AnalyzeCompilation(endContext, state));
+        });
     }
 
-    private void AnalyzeCompilation(CompilationAnalysisContext context)
+    private void AnalyzeObjectCreation(SyntaxNodeAnalysisContext context, ControlUsageState state)
     {
-        int controlCount = 0;
-
-        foreach (var tree in context.Compilation.SyntaxTrees)
+        var creation = (ObjectCreationExpressionSyntax)context.Node;
+        var typeSymbol = context.SemanticModel.GetSymbolInfo(creation.Type).Symbol as INamedTypeSymbol;
+        if (typeSymbol != null && PodargusUIHelpers.IsPodargusControlType(typeSymbol))
         {
-            var root = tree.GetRoot(context.CancellationToken);
-            var objectCreations = root.DescendantNodes().OfType<ObjectCreationExpressionSyntax>();
-
-            foreach (var creation in objectCreations)
-            {
-                var typeSymbol = context.Compilation.GetSemanticModel(tree).GetSymbolInfo(creation.Type).Symbol as INamedTypeSymbol;
-                if (typeSymbol != null && PodargusUIHelpers.IsPodargusControlType(typeSymbol))
-                {
-                    controlCount++;
-                }
-            }
+            System.Threading.Interlocked.Increment(ref state.ControlCount);
         }
+    }
 
-        if (controlCount > 3)
+    private void AnalyzeCompilation(CompilationAnalysisContext context, ControlUsageState state)
+    {
+        if (state.ControlCount > 3)
         {
             var firstTree = context.Compilation.SyntaxTrees.FirstOrDefault();
             if (firstTree != null)
@@ -340,5 +340,10 @@ public class ThemeManagerSuggestionAnalyzer : DiagnosticAnalyzer
                 context.ReportDiagnostic(diagnostic);
             }
         }
+    }
+
+    private sealed class ControlUsageState
+    {
+        public int ControlCount;
     }
 }

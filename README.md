@@ -1,1 +1,36 @@
-# GRIT.UI.Controls
+# Podargus.UI.Controls
+
+Enterprise-grade WinForms UI component suite built on pure GDI+ with zero runtime dependencies.
+
+## Packages
+
+- `Podargus.UI.WinForms` — flagship component suite for .NET Framework 4.7.2/4.8 and .NET 6/8 Windows.
+- `Podargus.UI.Analyzers` — optional Roslyn analyzers for common control usage rules.
+
+## Controls
+
+`ModernButton`, `ModernComboBox`, `ModernDataGridView`, `ModernDialogs`, `ModernExpander`, `ModernProgressRing`, `ModernTabControl`, `ModernTextBox`, `ModernToggle`, `ModernTrackBar`, and `AdvancedImageViewer`.
+
+## Build and Test
+
+```powershell
+dotnet restore Podargus.UI.Controls.sln
+dotnet build Podargus.UI.Controls.sln -c Release -warnaserror
+dotnet test tests/Podargus.UI.WinForms.Tests/Podargus.UI.WinForms.Tests.csproj -c Release
+dotnet format Podargus.UI.Controls.sln --verify-no-changes --no-restore
+```
+
+Run the showcase app with:
+
+```powershell
+dotnet run --project src/WinForm.Client8.0/WinForm.Client8.0.csproj
+```
+
+## Documentation
+
+- [Getting Started](docs/getting-started.md)
+- [Theming](docs/theming.md)
+- [Accessibility](docs/accessibility.md)
+- [Migration Guide](docs/migration.md)
+- [Architecture Decision Records](docs/adr/)
+- [Control Reference](src/Podargus.UI.WinForms/README.md)

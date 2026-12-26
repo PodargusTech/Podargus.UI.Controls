@@ -87,7 +87,8 @@
 		</PackageReleaseNotes>
 
 		<!-- Package Generation on Build -->
-		<GeneratePackageOnBuild>true</GeneratePackageOnBuild>
+		<GeneratePackageOnBuild>false</GeneratePackageOnBuild>
+		<IsPackable>false</IsPackable>
 
 		<!-- Professional Symbol Package for Debugging -->
 		<IncludeSymbols>true</IncludeSymbols>

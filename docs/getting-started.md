@@ -73,7 +73,7 @@ public partial class Form1 : Form
         {
             Text = "Deploy System",
             Theme = ThemeMode.Dark,
-            Style = ButtonDesignStyle.DashboardPremium,
+            ColorStyle = ButtonDesignStyle.DashboardPremium,
             IsPrimary = true,
             Location = new Point(50, 50),
             Size = new Size(180, 44)
@@ -175,7 +175,7 @@ public partial class DashboardForm : Form
         {
             Text = "Start Process",
             Theme = ThemeMode.Dark,
-            Style = ButtonDesignStyle.DashboardPremium,
+            ColorStyle = ButtonDesignStyle.DashboardPremium,
             IsPrimary = true,
             Location = new Point(20, 70),
             Size = new Size(180, 44)

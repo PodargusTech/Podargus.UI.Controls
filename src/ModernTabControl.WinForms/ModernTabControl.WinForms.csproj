@@ -42,7 +42,8 @@
 			- Fully compatible with the Visual Studio Windows Forms Designer for dragging and dropping TabPages.
 		</PackageReleaseNotes>
 
-		<GeneratePackageOnBuild>true</GeneratePackageOnBuild>
+		<GeneratePackageOnBuild>false</GeneratePackageOnBuild>
+		<IsPackable>false</IsPackable>
 		<IncludeSymbols>true</IncludeSymbols>
 		<SymbolPackageFormat>snupkg</SymbolPackageFormat>
 	</PropertyGroup>

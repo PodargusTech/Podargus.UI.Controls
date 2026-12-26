@@ -1,10 +1,20 @@
-﻿using Podargus.UI.WinForms.Toggle.Enums;
+﻿using Podargus.UI.WinForms.Core.Animation;
+using Podargus.UI.WinForms.Core.Design;
+using Podargus.UI.WinForms.Core.Interaction;
+using Podargus.UI.WinForms.Core.Rendering;
+using Podargus.UI.WinForms.Toggle.Enums;
 using System;
 using System.ComponentModel;
 using System.Diagnostics;
 using System.Drawing;
-using System.Drawing.Drawing2D;
 using System.Windows.Forms;
+
+using CoreDesignStyle = Podargus.UI.WinForms.Core.Theming.DesignStyle;
+using CoreThemeMode = Podargus.UI.WinForms.Core.Theming.ThemeMode;
+using DesignTokens = Podargus.UI.WinForms.Core.Theming.DesignTokens;
+using ThemeTokenResolver = Podargus.UI.WinForms.Core.Theming.ThemeTokenResolver;
+using GlobalThemeManager = Podargus.UI.WinForms.Theming.ThemeManager;
+using GlobalThemeMode = Podargus.UI.WinForms.Theming.ThemeMode;
 
 namespace Podargus.UI.WinForms.Toggle
 {
@@ -15,12 +25,14 @@ namespace Podargus.UI.WinForms.Toggle
     [Description("An animated, hardware-accelerated toggle switch replacement for CheckBox.")]
     public partial class ModernToggle : CheckBox
     {
-        private ThemeMode _themeMode = ThemeMode.Dark;
-        private ToggleStyle _controlStyle = ToggleStyle.DashboardPremium;
+        private static readonly object AnimationKey = new object();
 
-        private readonly Timer _animTimer;
-        private float _animValue = 0f; // 0.0 (Off) to 1.0 (On)
-        private bool _isHovered = false;
+        private ThemeMode _themeMode = ThemeMode.Dark;
+        private bool _themeModeExplicitlySet;
+        private ToggleStyle _controlStyle = ToggleStyle.DashboardPremium;
+        private float _animValue = 0f;
+        private readonly ControlStateTracker _state = new ControlStateTracker();
+        private bool _themeEventsSubscribed;
 
         // Custom Color Overrides
         private Color _customOnColor = Color.DodgerBlue;
@@ -41,22 +53,33 @@ namespace Podargus.UI.WinForms.Toggle
             Cursor = Cursors.Hand;
             Text = string.Empty;
 
-            _animTimer = new Timer { Interval = 16 }; // ~60 FPS
-            _animTimer.Tick += AnimTimer_Tick;
-
-            _animValue = this.Checked ? 1f : 0f;
+            _state.StateChanged += (s, e) => Invalidate();
+            _animValue = Checked ? 1f : 0f;
         }
 
         #region PROPERTIES
 
         [Category("Modern Appearance")]
         [DefaultValue(ThemeMode.Dark)]
-        public ThemeMode Theme { get => _themeMode; set { _themeMode = value; Invalidate(); } }
+        public ThemeMode Theme
+        {
+            get => _themeMode;
+            set
+            {
+                _themeMode = value;
+                _themeModeExplicitlySet = true;
+                Invalidate();
+            }
+        }
 
         [Category("Modern Appearance")]
         [DefaultValue(ToggleStyle.DashboardPremium)]
         [Description("Set to 'Custom' to unlock full manual color overrides.")]
-        public ToggleStyle Style { get => _controlStyle; set { _controlStyle = value; Invalidate(); } }
+        public ToggleStyle Style
+        {
+            get => _controlStyle;
+            set { _controlStyle = value; Invalidate(); }
+        }
 
         [Category("Modern Custom Colors")]
         [DefaultValue(typeof(Color), "DodgerBlue")]
@@ -80,31 +103,140 @@ namespace Podargus.UI.WinForms.Toggle
         protected override void OnCheckedChanged(EventArgs e)
         {
             base.OnCheckedChanged(e);
-            if (DesignMode)
+            float target = Checked ? 1f : 0f;
+            if (DesignTime.IsDesignMode(this) || !IsHandleCreated)
             {
-                _animValue = Checked ? 1f : 0f;
+                AnimationScheduler.Cancel(this, AnimationKey);
+                _animValue = target;
                 Invalidate();
+                return;
             }
-            else
+
+            var tokens = GetTokens();
+            AnimationScheduler.Cancel(this, AnimationKey);
+            AnimationScheduler.Animate(
+                this,
+                AnimationKey,
+                _animValue,
+                target,
+                TimeSpan.FromMilliseconds(tokens.AnimationDurationMs),
+                value =>
+                {
+                    _animValue = value;
+                    Invalidate();
+                });
+        }
+
+        protected override void OnMouseEnter(EventArgs eventargs)
+        {
+            base.OnMouseEnter(eventargs);
+            if (Enabled) _state.SetHovered(true);
+        }
+
+        protected override void OnMouseLeave(EventArgs eventargs)
+        {
+            base.OnMouseLeave(eventargs);
+            _state.ResetTransient();
+        }
+
+        protected override void OnMouseDown(MouseEventArgs e)
+        {
+            base.OnMouseDown(e);
+            if (Enabled) _state.SetPressed(e.Button == MouseButtons.Left);
+        }
+
+        protected override void OnMouseUp(MouseEventArgs e)
+        {
+            base.OnMouseUp(e);
+            _state.SetPressed(false);
+        }
+
+        protected override void OnMouseCaptureChanged(EventArgs e)
+        {
+            base.OnMouseCaptureChanged(e);
+            if (!Capture) _state.SetPressed(false);
+        }
+
+        protected override void OnEnabledChanged(EventArgs e)
+        {
+            base.OnEnabledChanged(e);
+            _state.SetEnabled(Enabled);
+            if (!Enabled) _state.ResetTransient();
+            Invalidate();
+        }
+
+        protected override void OnGotFocus(EventArgs e)
+        {
+            base.OnGotFocus(e);
+            _state.SetFocused(true);
+        }
+
+        protected override void OnLostFocus(EventArgs e)
+        {
+            base.OnLostFocus(e);
+            _state.SetFocused(false);
+            _state.SetPressed(false);
+        }
+
+        protected override void OnHandleCreated(EventArgs e)
+        {
+            base.OnHandleCreated(e);
+            SubscribeThemeEvents();
+        }
+
+        protected override void OnHandleDestroyed(EventArgs e)
+        {
+            base.OnHandleDestroyed(e);
+            UnsubscribeThemeEvents();
+        }
+
+        private void SubscribeThemeEvents()
+        {
+            if (_themeEventsSubscribed) return;
+            GlobalThemeManager.Instance.PropertyChanged += ThemeManager_PropertyChanged;
+            _themeEventsSubscribed = true;
+        }
+
+        private void UnsubscribeThemeEvents()
+        {
+            if (!_themeEventsSubscribed) return;
+            GlobalThemeManager.Instance.PropertyChanged -= ThemeManager_PropertyChanged;
+            _themeEventsSubscribed = false;
+        }
+
+        private void ThemeManager_PropertyChanged(object? sender, PropertyChangedEventArgs e)
+        {
+            if (_themeModeExplicitlySet) return;
+            if (e.PropertyName == nameof(GlobalThemeManager.CurrentMode) ||
+                e.PropertyName == nameof(GlobalThemeManager.CurrentPalette))
             {
-                _animTimer.Start();
+                Invalidate();
             }
         }
 
-        protected override void OnMouseEnter(EventArgs eventargs) { base.OnMouseEnter(eventargs); _isHovered = true; Invalidate(); }
-        protected override void OnMouseLeave(EventArgs eventargs) { base.OnMouseLeave(eventargs); _isHovered = false; Invalidate(); }
-
-        private void AnimTimer_Tick(object? sender, EventArgs e)
+        private CoreThemeMode GetEffectiveTheme()
         {
-            float target = Checked ? 1f : 0f;
-            _animValue += (target - _animValue) * 0.32f; // Smooth ease-out
+            if (_themeModeExplicitlySet)
+                return _themeMode == ThemeMode.Dark ? CoreThemeMode.Dark : CoreThemeMode.Light;
 
-            if (Math.Abs(target - _animValue) < 0.01f)
+            var globalMode = GlobalThemeManager.Instance.CurrentMode;
+            if (globalMode == GlobalThemeMode.Dark) return CoreThemeMode.Dark;
+            if (globalMode == GlobalThemeMode.Light) return CoreThemeMode.Light;
+            return _themeMode == ThemeMode.Dark ? CoreThemeMode.Dark : CoreThemeMode.Light;
+        }
+
+        private DesignTokens GetTokens()
+        {
+            CoreDesignStyle style = _controlStyle switch
             {
-                _animValue = target;
-                _animTimer.Stop();
-            }
-            Invalidate();
+                ToggleStyle.FluentGlass => CoreDesignStyle.FluentGlass,
+                ToggleStyle.MaterialFlat => CoreDesignStyle.MaterialFlat,
+                ToggleStyle.SoftNeumorphic => CoreDesignStyle.SoftNeumorphic,
+                ToggleStyle.Cyberpunk => CoreDesignStyle.Cyberpunk,
+                ToggleStyle.Custom => CoreDesignStyle.Custom,
+                _ => CoreDesignStyle.DashboardPremium
+            };
+            return ThemeTokenResolver.Resolve(GetEffectiveTheme(), style);
         }
 
         #endregion
@@ -114,50 +246,82 @@ namespace Podargus.UI.WinForms.Toggle
         protected override void OnPaint(PaintEventArgs pevent)
         {
             Graphics g = pevent.Graphics;
-            g.SmoothingMode = SmoothingMode.AntiAlias;
+            GraphicsQuality.Prepare(g);
             g.Clear(Parent?.BackColor ?? Color.Transparent);
 
             int trackHeight = Height - 3;
             int trackWidth = Width - 3;
             if (trackHeight <= 0 || trackWidth <= 0) return;
 
-            int thumbSize = trackHeight - 4;
-            int radius = _controlStyle == ToggleStyle.Cyberpunk ? 0 : trackHeight / 2;
+            var tokens = GetTokens();
+            bool custom = _controlStyle == ToggleStyle.Custom;
+            bool cyberpunk = _controlStyle == ToggleStyle.Cyberpunk;
 
-            Rectangle trackRect = new Rectangle(1, 1, trackWidth, trackHeight);
-            Color currentColor = InterpolateColor(GetTrackOffColor(), GetAccentColor(), _animValue);
+            Color accent = custom ? _customOnColor : tokens.Primary;
+            Color trackOff = custom ? _customOffColor : tokens.TrackOff;
+            Color thumbColor = custom
+                ? _customThumbColor
+                : cyberpunk && !Checked ? Color.FromArgb(80, 80, 90) : tokens.Thumb;
 
-            // 1. Draw Track
-            using (GraphicsPath trackPath = GetRoundedPath(trackRect, radius))
+            if (!Enabled)
             {
-                using (SolidBrush trackBrush = new SolidBrush(currentColor))
+                accent = ColorUtilities.Blend(accent, tokens.SurfaceDisabled, 0.55f);
+                trackOff = ColorUtilities.Blend(trackOff, tokens.SurfaceDisabled, 0.55f);
+                thumbColor = ColorUtilities.Blend(thumbColor, tokens.SurfaceDisabled, 0.55f);
+            }
+            else if (_state.Hovered)
+            {
+                trackOff = custom
+                    ? ColorUtilities.Blend(trackOff, accent, 0.18f)
+                    : tokens.TrackOffHover;
+            }
+
+            int thumbSize = trackHeight - 4;
+            int radius = cyberpunk ? 0 : trackHeight / 2;
+            Rectangle trackRect = new Rectangle(1, 1, trackWidth, trackHeight);
+            Color currentColor = ColorUtilities.Blend(trackOff, accent, _animValue);
+
+            using (var trackPath = GraphicsPathFactory.CreateRoundedRectangle(trackRect, radius))
+            {
+                using (var trackBrush = new SolidBrush(currentColor))
                     g.FillPath(trackBrush, trackPath);
 
-                if (_controlStyle == ToggleStyle.Cyberpunk)
+                if (cyberpunk)
                 {
-                    using (Pen glowPen = new Pen(Color.FromArgb((int)(120 * _animValue), GetAccentColor()), 2))
+                    using (var glowPen = new Pen(ColorUtilities.WithAlpha(tokens.Primary, (int)(120 * _animValue)), 2))
                         g.DrawPath(glowPen, trackPath);
                 }
-                else if (_isHovered)
+                else if (Enabled && _state.Hovered)
                 {
-                    using (Pen hoverPen = new Pen(Color.FromArgb(40, 255, 255, 255), 2))
+                    using (var hoverPen = new Pen(ColorUtilities.WithAlpha(tokens.Primary, 70), 2))
                         g.DrawPath(hoverPen, trackPath);
+                }
+
+                if (Enabled && _state.Focused)
+                {
+                    using (var focusPath = GraphicsPathFactory.CreateRoundedRectangle(
+                        new Rectangle(0, 0, Math.Max(1, Width - 1), Math.Max(1, Height - 1)),
+                        radius + 1))
+                    using (var focusPen = new Pen(ColorUtilities.WithAlpha(tokens.FocusRing, 190), 2f))
+                    {
+                        g.DrawPath(focusPen, focusPath);
+                    }
                 }
             }
 
-            // 2. Draw Sliding Thumb
             float thumbOffX = 3;
             float thumbOnX = trackWidth - thumbSize - 1;
             float currentThumbX = thumbOffX + ((thumbOnX - thumbOffX) * _animValue);
             RectangleF thumbRect = new RectangleF(currentThumbX, 3, thumbSize, thumbSize);
 
-            using (GraphicsPath thumbPath = GetRoundedPath(Rectangle.Round(thumbRect), radius == 0 ? 0 : thumbSize / 2))
-            using (SolidBrush thumbBrush = new SolidBrush(GetThumbColor()))
+            using (var thumbPath = GraphicsPathFactory.CreateRoundedRectangle(
+                Rectangle.Round(thumbRect),
+                radius == 0 ? 0 : thumbSize / 2))
+            using (var thumbBrush = new SolidBrush(thumbColor))
             {
-                if (_controlStyle != ToggleStyle.Cyberpunk)
+                if (!cyberpunk)
                 {
-                    // Subtle drop shadow
-                    using (SolidBrush shadowBrush = new SolidBrush(Color.FromArgb(35, 0, 0, 0)))
+                    using (var shadowBrush = new SolidBrush(Color.FromArgb(35, 0, 0, 0)))
                         g.FillEllipse(shadowBrush, thumbRect.X + 1, thumbRect.Y + 2, thumbSize, thumbSize);
                 }
                 g.FillPath(thumbBrush, thumbPath);
@@ -166,67 +330,14 @@ namespace Podargus.UI.WinForms.Toggle
 
         #endregion
 
-        #region COLORS & GEOMETRY
-
-        private Color GetAccentColor()
-        {
-            switch (_controlStyle)
-            {
-                case ToggleStyle.Custom: return _customOnColor;
-                case ToggleStyle.DashboardPremium: return Color.FromArgb(0, 120, 212);
-                case ToggleStyle.FluentGlass: return Color.FromArgb(0, 180, 255);
-                case ToggleStyle.MaterialFlat: return Color.FromArgb(98, 0, 238);
-                case ToggleStyle.SoftNeumorphic: return Color.FromArgb(255, 87, 51);
-                case ToggleStyle.Cyberpunk: return Color.FromArgb(0, 255, 204);
-                default: return Color.Blue;
-            }
-        }
-
-        private Color GetTrackOffColor()
-        {
-            if (_controlStyle == ToggleStyle.Custom) return _customOffColor;
-            return _themeMode == ThemeMode.Light ? Color.FromArgb(200, 205, 212) : Color.FromArgb(60, 65, 75);
-        }
-
-        private Color GetThumbColor()
-        {
-            if (_controlStyle == ToggleStyle.Custom) return _customThumbColor;
-            return _controlStyle == ToggleStyle.Cyberpunk && !Checked ? Color.FromArgb(80, 80, 90) : Color.White;
-        }
-
-        private Color InterpolateColor(Color c1, Color c2, float frac)
-        {
-            frac = Math.Max(0f, Math.Min(1f, frac));
-            return Color.FromArgb(
-                (byte)((c2.R - c1.R) * frac + c1.R),
-                (byte)((c2.G - c1.G) * frac + c1.G),
-                (byte)((c2.B - c1.B) * frac + c1.B));
-        }
-
-        private GraphicsPath GetRoundedPath(Rectangle rect, int radius)
-        {
-            GraphicsPath path = new GraphicsPath();
-            if (rect.Width <= 0 || rect.Height <= 0) return path;
-            int r = Math.Max(0, Math.Min(radius, Math.Min(rect.Width, rect.Height) / 2));
-            if (r <= 0) { path.AddRectangle(rect); return path; }
-            path.AddArc(rect.X, rect.Y, r * 2, r * 2, 180, 90);
-            path.AddArc(rect.Right - r * 2, rect.Y, r * 2, r * 2, 270, 90);
-            path.AddArc(rect.Right - r * 2, rect.Bottom - r * 2, r * 2, r * 2, 0, 90);
-            path.AddArc(rect.X, rect.Bottom - r * 2, r * 2, r * 2, 90, 90);
-            path.CloseFigure();
-            return path;
-        }
-
         protected override void Dispose(bool disposing)
         {
             if (disposing)
             {
-                _animTimer?.Stop();
-                _animTimer?.Dispose();
+                AnimationScheduler.CancelAll(this);
+                UnsubscribeThemeEvents();
             }
             base.Dispose(disposing);
         }
-
-        #endregion
     }
 }

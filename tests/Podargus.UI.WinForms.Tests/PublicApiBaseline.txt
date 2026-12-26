@@ -100,6 +100,116 @@ class Podargus.UI.WinForms.ComboBox.ModernComboBox : System.Windows.Forms.Contro
   property System.Object SelectedValue { get; set; }
   property System.String DisplayMember { get; set; }
   property System.String ValueMember { get; set; }
+class Podargus.UI.WinForms.Core.Accessibility.AccessibleStateHelper
+  method static System.Windows.Forms.AccessibleStates GetCommonStates(System.Boolean enabled, System.Boolean focused, System.Boolean pressed)
+class Podargus.UI.WinForms.Core.Animation.AnimationScheduler
+  method static System.Void Animate(System.Windows.Forms.Control owner, System.Object key, System.Single from, System.Single to, System.TimeSpan duration, System.Action<System.Single> onUpdate, System.Action onCompleted = null)
+  method static System.Void Cancel(System.Windows.Forms.Control owner, System.Object key)
+  method static System.Void CancelAll(System.Windows.Forms.Control owner)
+class Podargus.UI.WinForms.Core.Design.DesignTime
+  method static System.Boolean IsDesignMode(System.Windows.Forms.Control control)
+class Podargus.UI.WinForms.Core.Dpi.DpiHelper
+  field static System.Single BaseDpi = 96f
+  method static System.Int32 Scale(System.Windows.Forms.Control control, System.Int32 logicalPixels)
+  method static System.Single GetScale(System.Windows.Forms.Control control)
+  method static System.Single Scale(System.Windows.Forms.Control control, System.Single logicalPixels)
+class Podargus.UI.WinForms.Core.Interaction.ControlStateTracker
+  ctor()
+  event System.EventHandler StateChanged
+  method System.Void ResetTransient()
+  method System.Void SetEnabled(System.Boolean value)
+  method System.Void SetFocused(System.Boolean value)
+  method System.Void SetHovered(System.Boolean value)
+  method System.Void SetPressed(System.Boolean value)
+  property System.Boolean Focused { get; }
+  property System.Boolean Hovered { get; }
+  property System.Boolean IsEnabled { get; }
+  property System.Boolean Pressed { get; }
+class Podargus.UI.WinForms.Core.Rendering.ColorUtilities
+  method static System.Drawing.Color Blend(System.Drawing.Color from, System.Drawing.Color to, System.Single amount)
+  method static System.Drawing.Color GetContrastText(System.Drawing.Color background)
+  method static System.Drawing.Color WithAlpha(System.Drawing.Color color, System.Int32 alpha)
+  method static System.Single GetContrastRatio(System.Drawing.Color foreground, System.Drawing.Color background)
+  method static System.Single GetRelativeLuminance(System.Drawing.Color color)
+class Podargus.UI.WinForms.Core.Rendering.GraphicsPathFactory
+  method static System.Drawing.Drawing2D.GraphicsPath CreateRoundedRectangle(System.Drawing.Rectangle bounds, System.Int32 radius)
+  method static System.Drawing.Drawing2D.GraphicsPath CreateRoundedRectangle(System.Drawing.Rectangle bounds, System.Single radius)
+  method static System.Drawing.Drawing2D.GraphicsPath CreateRoundedRectangle(System.Drawing.RectangleF bounds, System.Single radius)
+class Podargus.UI.WinForms.Core.Rendering.GraphicsQuality
+  method static System.Void Prepare(System.Drawing.Graphics graphics)
+enum Podargus.UI.WinForms.Core.Theming.DesignStyle : System.Enum, System.IComparable, System.IConvertible, System.IFormattable, System.ISpanFormattable
+  value DashboardPremium = 0
+  value FluentGlass = 1
+  value MaterialFlat = 2
+  value SoftNeumorphic = 3
+  value Cyberpunk = 4
+  value CyberpunkIndustrial = 4
+  value Custom = 5
+class Podargus.UI.WinForms.Core.Theming.DesignTokens
+  property Podargus.UI.WinForms.Core.Theming.DesignStyle Style { get; }
+  property Podargus.UI.WinForms.Core.Theming.ThemeMode Theme { get; }
+  property Podargus.UI.WinForms.Theming.ThemePalette Palette { get; }
+  property System.Boolean UseGlow { get; }
+  property System.Drawing.Color Background { get; }
+  property System.Drawing.Color BackgroundSecondary { get; }
+  property System.Drawing.Color BackgroundTertiary { get; }
+  property System.Drawing.Color Border { get; }
+  property System.Drawing.Color BorderDisabled { get; }
+  property System.Drawing.Color BorderFocus { get; }
+  property System.Drawing.Color BorderHover { get; }
+  property System.Drawing.Color Error { get; }
+  property System.Drawing.Color FocusRing { get; }
+  property System.Drawing.Color Info { get; }
+  property System.Drawing.Color OnPrimary { get; }
+  property System.Drawing.Color Primary { get; }
+  property System.Drawing.Color PrimaryDisabled { get; }
+  property System.Drawing.Color PrimaryHover { get; }
+  property System.Drawing.Color PrimaryPressed { get; }
+  property System.Drawing.Color ScrollbarThumb { get; }
+  property System.Drawing.Color ScrollbarTrack { get; }
+  property System.Drawing.Color Secondary { get; }
+  property System.Drawing.Color SecondaryHover { get; }
+  property System.Drawing.Color Selection { get; }
+  property System.Drawing.Color SelectionText { get; }
+  property System.Drawing.Color Shadow { get; }
+  property System.Drawing.Color Success { get; }
+  property System.Drawing.Color Surface { get; }
+  property System.Drawing.Color SurfaceDisabled { get; }
+  property System.Drawing.Color SurfaceElevated { get; }
+  property System.Drawing.Color SurfaceHover { get; }
+  property System.Drawing.Color SurfacePressed { get; }
+  property System.Drawing.Color TextDisabled { get; }
+  property System.Drawing.Color TextOnPrimary { get; }
+  property System.Drawing.Color TextOnSurface { get; }
+  property System.Drawing.Color TextPrimary { get; }
+  property System.Drawing.Color TextSecondary { get; }
+  property System.Drawing.Color Thumb { get; }
+  property System.Drawing.Color ThumbDisabled { get; }
+  property System.Drawing.Color TrackOff { get; }
+  property System.Drawing.Color TrackOffHover { get; }
+  property System.Drawing.Color Warning { get; }
+  property System.Int32 AnimationDurationMs { get; }
+  property System.Int32 CornerRadius { get; }
+  property System.Int32 SmallCornerRadius { get; }
+enum Podargus.UI.WinForms.Core.Theming.ThemeMode : System.Enum, System.IComparable, System.IConvertible, System.IFormattable, System.ISpanFormattable
+  value Light = 0
+  value Dark = 1
+class Podargus.UI.WinForms.Core.Theming.ThemeTokenResolver
+  method static Podargus.UI.WinForms.Core.Theming.DesignTokens Resolve(Podargus.UI.WinForms.Core.Theming.ThemeMode theme, Podargus.UI.WinForms.Core.Theming.DesignStyle style)
+interface Podargus.UI.WinForms.Core.Validation.IValidatableControl
+  event System.EventHandler ValidationChanged
+  method abstract System.Boolean Validate()
+  property Podargus.UI.WinForms.Core.Validation.ValidationState ValidationState { get; }
+  property System.String ValidationMessage { get; }
+class Podargus.UI.WinForms.Core.Validation.ValidationMessage
+  ctor(System.String propertyName, System.String message, Podargus.UI.WinForms.Core.Validation.ValidationState state)
+  property Podargus.UI.WinForms.Core.Validation.ValidationState State { get; }
+  property System.String Message { get; }
+  property System.String PropertyName { get; }
+enum Podargus.UI.WinForms.Core.Validation.ValidationState : System.Enum, System.IComparable, System.IConvertible, System.IFormattable, System.ISpanFormattable
+  value Valid = 0
+  value Warning = 1
+  value Error = 2
 enum Podargus.UI.WinForms.DataGridView.Enums.ColumnType : System.Enum, System.IComparable, System.IConvertible, System.IFormattable, System.ISpanFormattable
   value Text = 0
   value DataBar = 1
@@ -639,8 +749,16 @@ class Podargus.UI.WinForms.Toggle.ModernToggle : System.Windows.Forms.CheckBox, 
   ctor()
   method virtual System.Void Dispose(System.Boolean disposing)
   method virtual System.Void OnCheckedChanged(System.EventArgs e)
+  method virtual System.Void OnEnabledChanged(System.EventArgs e)
+  method virtual System.Void OnGotFocus(System.EventArgs e)
+  method virtual System.Void OnHandleCreated(System.EventArgs e)
+  method virtual System.Void OnHandleDestroyed(System.EventArgs e)
+  method virtual System.Void OnLostFocus(System.EventArgs e)
+  method virtual System.Void OnMouseCaptureChanged(System.EventArgs e)
+  method virtual System.Void OnMouseDown(System.Windows.Forms.MouseEventArgs e)
   method virtual System.Void OnMouseEnter(System.EventArgs eventargs)
   method virtual System.Void OnMouseLeave(System.EventArgs eventargs)
+  method virtual System.Void OnMouseUp(System.Windows.Forms.MouseEventArgs e)
   method virtual System.Void OnPaint(System.Windows.Forms.PaintEventArgs pevent)
   property Podargus.UI.WinForms.Toggle.Enums.ThemeMode Theme { get; set; }
   property Podargus.UI.WinForms.Toggle.Enums.ToggleStyle Style { get; set; }

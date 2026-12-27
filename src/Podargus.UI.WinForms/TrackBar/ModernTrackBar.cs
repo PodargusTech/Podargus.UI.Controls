@@ -1,12 +1,18 @@
-﻿using Podargus.UI.WinForms.TrackBar.Enums;
+﻿using Podargus.UI.WinForms.Core.Animation;
+using Podargus.UI.WinForms.Core.Interaction;
+using Podargus.UI.WinForms.Core.Rendering;
+using Podargus.UI.WinForms.TrackBar.Enums;
 using System;
 using System.ComponentModel;
 using System.Diagnostics;
 using System.Diagnostics.CodeAnalysis;
 using System.Drawing;
 using System.Drawing.Drawing2D;
-using System.Drawing.Text;
 using System.Windows.Forms;
+
+using CoreSliderTheme = Podargus.UI.WinForms.Core.Theming.SliderTheme;
+using SliderTokens = Podargus.UI.WinForms.Core.Theming.SliderTokens;
+using ThemeTokenResolver = Podargus.UI.WinForms.Core.Theming.ThemeTokenResolver;
 
 namespace Podargus.UI.WinForms.TrackBar
 {
@@ -45,8 +51,7 @@ namespace Podargus.UI.WinForms.TrackBar
         private int _thumbSize = 20;
 
         // Interaction Variables
-        private bool _isDragging = false;
-        private bool _isHovered = false;
+        private readonly ControlStateTracker _state = new ControlStateTracker();
         private Rectangle _currentTrackRect;
         private Rectangle _currentThumbRect;
 
@@ -75,6 +80,7 @@ namespace Podargus.UI.WinForms.TrackBar
             BackColor = Color.Transparent;
             Size = new Size(280, 85);
             Cursor = Cursors.Hand;
+            _state.StateChanged += (_, _) => Invalidate();
         }
 
         #region PROPERTIES: DATA BINDING
@@ -257,10 +263,11 @@ namespace Podargus.UI.WinForms.TrackBar
         protected override void OnMouseDown(MouseEventArgs e)
         {
             base.OnMouseDown(e);
+            if (!Enabled) return;
             if (e.Button == MouseButtons.Left)
             {
                 this.Focus();
-                _isDragging = true;
+                _state.SetPressed(true);
                 Capture = true;
                 UpdateValueFromMouse(e.X);
             }
@@ -269,15 +276,51 @@ namespace Podargus.UI.WinForms.TrackBar
         protected override void OnMouseMove(MouseEventArgs e)
         {
             base.OnMouseMove(e);
-            bool wasHovered = _isHovered;
-            _isHovered = _currentThumbRect.Contains(e.Location);
-            if (_isHovered != wasHovered) Invalidate();
+            if (Enabled) _state.SetHovered(_currentThumbRect.Contains(e.Location));
 
-            if (_isDragging) UpdateValueFromMouse(e.X);
+            if (_state.Pressed) UpdateValueFromMouse(e.X);
         }
 
-        protected override void OnMouseUp(MouseEventArgs e) { base.OnMouseUp(e); _isDragging = false; Capture = false; Invalidate(); }
-        protected override void OnEnabledChanged(EventArgs e) { base.OnEnabledChanged(e); Invalidate(); }
+        protected override void OnMouseLeave(EventArgs e)
+        {
+            base.OnMouseLeave(e);
+            _state.SetHovered(false);
+        }
+
+        protected override void OnMouseCaptureChanged(EventArgs e)
+        {
+            base.OnMouseCaptureChanged(e);
+            if (!Capture) _state.SetPressed(false);
+        }
+
+        protected override void OnMouseUp(MouseEventArgs e)
+        {
+            base.OnMouseUp(e);
+            _state.SetPressed(false);
+            Capture = false;
+            Invalidate();
+        }
+
+        protected override void OnEnabledChanged(EventArgs e)
+        {
+            base.OnEnabledChanged(e);
+            _state.SetEnabled(Enabled);
+            if (!Enabled) _state.ResetTransient();
+            Invalidate();
+        }
+
+        protected override void OnGotFocus(EventArgs e)
+        {
+            base.OnGotFocus(e);
+            _state.SetFocused(true);
+        }
+
+        protected override void OnLostFocus(EventArgs e)
+        {
+            base.OnLostFocus(e);
+            _state.SetFocused(false);
+        }
+
         protected override void OnTextChanged(EventArgs e) { base.OnTextChanged(e); Invalidate(); }
 
         private void UpdateValueFromMouse(int mouseX)
@@ -300,19 +343,18 @@ namespace Podargus.UI.WinForms.TrackBar
         protected override void OnPaint(PaintEventArgs pevent)
         {
             Graphics g = pevent.Graphics;
-            g.SmoothingMode = SmoothingMode.AntiAlias;
-            g.TextRenderingHint = TextRenderingHint.ClearTypeGridFit;
+            GraphicsQuality.Prepare(g);
             g.Clear(Parent?.BackColor ?? Color.Transparent);
 
             // 1. Resolve State Colors
-            var colors = GetThemeColors();
-            Color startCol = colors.start;
-            Color endCol = colors.end;
-            Color emptyTrack = colors.empty;
-            Color thumbBg = colors.thumb;
-            Color thumbBorder = colors.border;
-            Color textCol = colors.text;
-            Color minMaxCol = colors.minMax;
+            SliderTokens colors = GetThemeColors();
+            Color startCol = colors.Start;
+            Color endCol = colors.End;
+            Color emptyTrack = colors.Empty;
+            Color thumbBg = colors.Thumb;
+            Color thumbBorder = colors.Border;
+            Color textCol = colors.Text;
+            Color minMaxCol = colors.MinMax;
 
             bool isGhost = (_shapeStyle == TrackBarAppearanceStyle.Ghost);
 
@@ -324,10 +366,10 @@ namespace Podargus.UI.WinForms.TrackBar
             }
             else
             {
-                if (_isDragging) thumbBg = ControlPaint.Dark(thumbBg, 0.1f);
-                else if (_isHovered) thumbBg = ControlPaint.Light(thumbBg, 0.15f);
+                if (_state.Pressed) thumbBg = ControlPaint.Dark(thumbBg, 0.1f);
+                else if (_state.Hovered) thumbBg = ControlPaint.Light(thumbBg, 0.15f);
 
-                if (isGhost && !_isDragging && !_isHovered) thumbBg = Color.Transparent;
+                if (isGhost && !_state.Pressed && !_state.Hovered) thumbBg = Color.Transparent;
             }
 
             // 2. DYNAMIC LAYOUT CALCULATIONS
@@ -387,7 +429,7 @@ namespace Podargus.UI.WinForms.TrackBar
             int thumbY = _currentTrackRect.Y + (_currentTrackRect.Height / 2) - thumbHalf;
 
             // Adjust visual pop for dragging
-            int activeThumbSize = (_isDragging || _isHovered) ? _thumbSize + 2 : _thumbSize;
+            int activeThumbSize = (_state.Pressed || _state.Hovered) ? _thumbSize + 2 : _thumbSize;
             if (activeThumbSize != _thumbSize)
             {
                 thumbX -= 1; thumbY -= 1;
@@ -434,7 +476,7 @@ namespace Podargus.UI.WinForms.TrackBar
             if (_currentTrackRect.Width <= 0) return;
 
             // 4. DRAW TRACK
-            using (GraphicsPath trackPath = GetRoundedPath(_currentTrackRect, _trackThickness / 2))
+            using (GraphicsPath trackPath = GraphicsPathFactory.CreateRoundedRectangle(_currentTrackRect, _trackThickness / 2))
             {
                 using (SolidBrush emptyBrush = new SolidBrush(emptyTrack)) g.FillPath(emptyBrush, trackPath);
 
@@ -479,8 +521,8 @@ namespace Podargus.UI.WinForms.TrackBar
                 if (thumbBg != Color.Transparent)
                     using (SolidBrush thumbBrush = new SolidBrush(thumbBg)) g.FillPath(thumbBrush, thumbPath);
 
-                float bWidth = _isDragging ? _borderWidth + 1f : _borderWidth;
-                if (isGhost && !_isDragging && !_isHovered && this.Enabled && bWidth <= 0) bWidth = 1.5f;
+                float bWidth = _state.Pressed ? _borderWidth + 1f : _borderWidth;
+                if (isGhost && !_state.Pressed && !_state.Hovered && this.Enabled && bWidth <= 0) bWidth = 1.5f;
 
                 if (bWidth > 0)
                     using (Pen borderPen = new Pen(thumbBorder, bWidth)) g.DrawPath(borderPen, thumbPath);
@@ -516,20 +558,6 @@ namespace Podargus.UI.WinForms.TrackBar
             return path;
         }
 
-        private GraphicsPath GetRoundedPath(Rectangle rect, int radius)
-        {
-            GraphicsPath path = new GraphicsPath();
-            if (rect.Width <= 0 || rect.Height <= 0) return path;
-            int r = Math.Max(0, Math.Min(radius, Math.Min(rect.Width, rect.Height) / 2));
-            if (r <= 0) { path.AddRectangle(rect); return path; }
-            path.AddArc(rect.X, rect.Y, r * 2, r * 2, 180, 90);
-            path.AddArc(rect.Right - r * 2, rect.Y, r * 2, r * 2, 270, 90);
-            path.AddArc(rect.Right - r * 2, rect.Bottom - r * 2, r * 2, r * 2, 0, 90);
-            path.AddArc(rect.X, rect.Bottom - r * 2, r * 2, r * 2, 90, 90);
-            path.CloseFigure();
-            return path;
-        }
-
         #endregion
 
         #region COLORS LOOKUP & FORMATTERS
@@ -543,20 +571,20 @@ namespace Podargus.UI.WinForms.TrackBar
             return Value.ToString("0.##");
         }
 
-        private (Color start, Color end, Color empty, Color thumb, Color border, Color text, Color minMax) GetThemeColors()
+        private SliderTokens GetThemeColors()
         {
             if (_themeMode == ThemeMode.Custom)
-                return (_customTrackerGradientStart, _customTrackerGradientEnd, _customTrackEmptyColor, _customThumbColor, _customThumbBorderColor, _customTextColor, _customMinMaxTextColor);
+                return new SliderTokens(_customTrackerGradientStart, _customTrackerGradientEnd, _customTrackEmptyColor, _customThumbColor, _customThumbBorderColor, _customTextColor, _customMinMaxTextColor);
 
-            switch (_themeMode)
+            CoreSliderTheme coreTheme = _themeMode switch
             {
-                case ThemeMode.PodargusSpecial: return (Color.FromArgb(218, 37, 29), Color.FromArgb(255, 87, 34), Color.FromArgb(220, 220, 225), Color.White, Color.FromArgb(218, 37, 29), Color.FromArgb(40, 40, 40), Color.Gray);
-                case ThemeMode.DarkMode: return (Color.FromArgb(64, 153, 255), Color.FromArgb(0, 212, 255), Color.FromArgb(50, 50, 50), Color.FromArgb(30, 30, 30), Color.FromArgb(0, 212, 255), Color.White, Color.Silver);
-                case ThemeMode.LightMode: return (Color.FromArgb(100, 100, 100), Color.FromArgb(150, 150, 150), Color.FromArgb(230, 230, 230), Color.White, Color.FromArgb(100, 100, 100), Color.Black, Color.DimGray);
-                case ThemeMode.NeonBlue: return (Color.FromArgb(0, 242, 254), Color.FromArgb(79, 172, 254), Color.FromArgb(30, 40, 50), Color.White, Color.FromArgb(0, 242, 254), Color.FromArgb(0, 242, 254), Color.LightSteelBlue);
-                case ThemeMode.EmeraldGreen: return (Color.FromArgb(17, 153, 142), Color.FromArgb(56, 239, 125), Color.FromArgb(220, 235, 225), Color.White, Color.FromArgb(17, 153, 142), Color.FromArgb(20, 100, 80), Color.Gray);
-                default: return (Color.DodgerBlue, Color.RoyalBlue, Color.LightGray, Color.White, Color.DodgerBlue, Color.Black, Color.Gray);
-            }
+                ThemeMode.DarkMode => CoreSliderTheme.DarkMode,
+                ThemeMode.LightMode => CoreSliderTheme.LightMode,
+                ThemeMode.NeonBlue => CoreSliderTheme.NeonBlue,
+                ThemeMode.EmeraldGreen => CoreSliderTheme.EmeraldGreen,
+                _ => CoreSliderTheme.PodargusSpecial
+            };
+            return ThemeTokenResolver.ResolveSlider(coreTheme);
         }
 
         protected override void Dispose(bool disposing)

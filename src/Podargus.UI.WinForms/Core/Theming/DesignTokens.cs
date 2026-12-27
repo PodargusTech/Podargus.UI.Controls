@@ -23,7 +23,13 @@ public sealed class DesignTokens
         int cornerRadius,
         int smallCornerRadius,
         bool useGlow,
-        int animationDurationMs)
+        int animationDurationMs,
+        Color panelBackground,
+        Color panelHeaderHover,
+        Color panelBorder,
+        Color panelPrimaryText,
+        Color panelSecondaryText,
+        ProgressTokens progress)
     {
         Theme = theme;
         Style = style;
@@ -36,6 +42,12 @@ public sealed class DesignTokens
         SmallCornerRadius = smallCornerRadius;
         UseGlow = useGlow;
         AnimationDurationMs = animationDurationMs;
+        PanelBackground = panelBackground;
+        PanelHeaderHover = panelHeaderHover;
+        PanelBorder = panelBorder;
+        PanelPrimaryText = panelPrimaryText;
+        PanelSecondaryText = panelSecondaryText;
+        Progress = progress;
     }
 
     public ThemeMode Theme { get; }
@@ -127,6 +139,18 @@ public sealed class DesignTokens
     public bool UseGlow { get; }
 
     public int AnimationDurationMs { get; }
+
+    public Color PanelBackground { get; }
+
+    public Color PanelHeaderHover { get; }
+
+    public Color PanelBorder { get; }
+
+    public Color PanelPrimaryText { get; }
+
+    public Color PanelSecondaryText { get; }
+
+    public ProgressTokens Progress { get; }
 
     private Color Get(string key)
     {

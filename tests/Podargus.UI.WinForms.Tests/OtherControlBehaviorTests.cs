@@ -3,6 +3,8 @@ using System.Drawing;
 using System.Linq;
 using System.Reflection;
 using System.Windows.Forms;
+using Podargus.UI.WinForms.Core.Animation;
+using Podargus.UI.WinForms.Core.Interaction;
 using Podargus.UI.WinForms.ImageViewer;
 using Podargus.UI.WinForms.ProgressRing;
 using Podargus.UI.WinForms.Toggle;
@@ -23,21 +25,20 @@ public class OtherControlBehaviorTests
         {
             using var host = new Form { Size = new Size(300, 300) };
             using var ring = new ModernProgressRing { Size = new Size(80, 80), IsIndeterminate = true };
-            var timer = (System.Windows.Forms.Timer)StaTest.GetField(ring, "_animationTimer")!;
-            Assert.False(timer.Enabled); // ring is not visible yet
+            Assert.False(AnimationScheduler.IsAnimating(ring)); // ring is not visible yet
             host.Controls.Add(ring);
             host.Show();
             Application.DoEvents();
-            Assert.True(timer.Enabled);
+            Assert.True(AnimationScheduler.IsAnimating(ring));
             ring.IsIndeterminate = false;
             ring.Animated = false;
             Application.DoEvents();
-            Assert.False(timer.Enabled);
+            Assert.False(AnimationScheduler.IsAnimating(ring));
             host.Hide();
             ring.IsIndeterminate = true;
             host.Show();
             Application.DoEvents();
-            Assert.True(timer.Enabled);
+            Assert.True(AnimationScheduler.IsAnimating(ring));
             ring.IsIndeterminate = false;
         });
     }
@@ -61,10 +62,11 @@ public class OtherControlBehaviorTests
             Application.DoEvents();
             StaTest.Invoke(track, "OnMouseDown", new MouseEventArgs(MouseButtons.Left, 1, 150, 20, 0));
             Assert.True(track.Capture);
-            Assert.True((bool)StaTest.GetField(track, "_isDragging")!);
+            var state = (ControlStateTracker)StaTest.GetField(track, "_state")!;
+            Assert.True(state.Pressed);
             StaTest.Invoke(track, "OnMouseUp", new MouseEventArgs(MouseButtons.Left, 1, 150, 20, 0));
             Assert.False(track.Capture);
-            Assert.False((bool)StaTest.GetField(track, "_isDragging")!);
+            Assert.False(state.Pressed);
         });
     }
 

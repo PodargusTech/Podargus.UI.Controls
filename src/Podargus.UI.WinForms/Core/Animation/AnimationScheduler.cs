@@ -14,6 +14,8 @@ public static class AnimationScheduler
     private const int TimerIntervalMs = 16;
     private static readonly object SyncRoot = new object();
     private static readonly List<AnimationEntry> Entries = new List<AnimationEntry>();
+    private static readonly List<TickerEntry> Tickers = new List<TickerEntry>();
+    private static readonly Stopwatch Clock = Stopwatch.StartNew();
     private static readonly Timer SharedTimer = CreateTimer();
 
     public static void Animate(
@@ -44,10 +46,7 @@ public static class AnimationScheduler
         lock (SyncRoot)
         {
             Entries.Add(entry);
-            if (!SharedTimer.Enabled)
-            {
-                SharedTimer.Start();
-            }
+            StartTimerIfNeeded();
         }
     }
 
@@ -59,7 +58,7 @@ public static class AnimationScheduler
         lock (SyncRoot)
         {
             Entries.RemoveAll(e => ReferenceEquals(e.Owner, owner) && Equals(e.Key, key));
-            if (Entries.Count == 0) SharedTimer.Stop();
+            StopTimerIfIdle();
         }
     }
 
@@ -70,7 +69,75 @@ public static class AnimationScheduler
         lock (SyncRoot)
         {
             Entries.RemoveAll(e => ReferenceEquals(e.Owner, owner));
-            if (Entries.Count == 0) SharedTimer.Stop();
+            Tickers.RemoveAll(e => ReferenceEquals(e.Owner, owner));
+            StopTimerIfIdle();
+        }
+    }
+
+    public static void StartTicker(Control owner, object key, Action<TimeSpan> onTick)
+    {
+        if (owner == null) throw new ArgumentNullException(nameof(owner));
+        if (key == null) throw new ArgumentNullException(nameof(key));
+        if (onTick == null) throw new ArgumentNullException(nameof(onTick));
+
+        if (owner.IsDisposed) return;
+
+        lock (SyncRoot)
+        {
+            Tickers.RemoveAll(e => ReferenceEquals(e.Owner, owner) && Equals(e.Key, key));
+            Tickers.Add(new TickerEntry(owner, key, onTick, Clock.Elapsed));
+            StartTimerIfNeeded();
+        }
+    }
+
+    public static void StopTicker(Control owner, object key)
+    {
+        if (owner == null) throw new ArgumentNullException(nameof(owner));
+        if (key == null) throw new ArgumentNullException(nameof(key));
+
+        lock (SyncRoot)
+        {
+            Tickers.RemoveAll(e => ReferenceEquals(e.Owner, owner) && Equals(e.Key, key));
+            StopTimerIfIdle();
+        }
+    }
+
+    public static bool IsAnimating(Control owner, object key)
+    {
+        if (owner == null) throw new ArgumentNullException(nameof(owner));
+        if (key == null) throw new ArgumentNullException(nameof(key));
+
+        lock (SyncRoot)
+        {
+            return Entries.Exists(e => ReferenceEquals(e.Owner, owner) && Equals(e.Key, key))
+                || Tickers.Exists(e => ReferenceEquals(e.Owner, owner) && Equals(e.Key, key));
+        }
+    }
+
+    public static bool IsAnimating(Control owner)
+    {
+        if (owner == null) throw new ArgumentNullException(nameof(owner));
+
+        lock (SyncRoot)
+        {
+            return Entries.Exists(e => ReferenceEquals(e.Owner, owner))
+                || Tickers.Exists(e => ReferenceEquals(e.Owner, owner));
+        }
+    }
+
+    private static void StartTimerIfNeeded()
+    {
+        if (!SharedTimer.Enabled)
+        {
+            SharedTimer.Start();
+        }
+    }
+
+    private static void StopTimerIfIdle()
+    {
+        if (Entries.Count == 0 && Tickers.Count == 0)
+        {
+            SharedTimer.Stop();
         }
     }
 
@@ -83,19 +150,21 @@ public static class AnimationScheduler
 
     private static void OnTick(object? sender, EventArgs e)
     {
-        AnimationEntry[] snapshot;
+        AnimationEntry[] animationSnapshot;
+        TickerEntry[] tickerSnapshot;
         lock (SyncRoot)
         {
-            if (Entries.Count == 0)
+            if (Entries.Count == 0 && Tickers.Count == 0)
             {
                 SharedTimer.Stop();
                 return;
             }
-            snapshot = Entries.ToArray();
+            animationSnapshot = Entries.ToArray();
+            tickerSnapshot = Tickers.ToArray();
         }
 
         var completed = new List<AnimationEntry>();
-        foreach (var entry in snapshot)
+        foreach (var entry in animationSnapshot)
         {
             if (entry.Owner.IsDisposed)
             {
@@ -116,7 +185,30 @@ public static class AnimationScheduler
             }
         }
 
-        if (completed.Count > 0)
+        var staleTickers = new List<TickerEntry>();
+        double nowMs = Clock.Elapsed.TotalMilliseconds;
+        foreach (var ticker in tickerSnapshot)
+        {
+            if (ticker.Owner.IsDisposed)
+            {
+                staleTickers.Add(ticker);
+                continue;
+            }
+
+            double deltaMs = nowMs - ticker.LastElapsedMs;
+            ticker.LastElapsedMs = nowMs;
+            if (deltaMs > 0)
+            {
+                ticker.OnTick(TimeSpan.FromMilliseconds(deltaMs));
+            }
+
+            if (ticker.Owner.IsDisposed)
+            {
+                staleTickers.Add(ticker);
+            }
+        }
+
+        if (completed.Count > 0 || staleTickers.Count > 0)
         {
             lock (SyncRoot)
             {
@@ -124,7 +216,11 @@ public static class AnimationScheduler
                 {
                     Entries.Remove(completed[i]);
                 }
-                if (Entries.Count == 0) SharedTimer.Stop();
+                for (int i = 0; i < staleTickers.Count; i++)
+                {
+                    Tickers.Remove(staleTickers[i]);
+                }
+                StopTimerIfIdle();
             }
 
             for (int i = 0; i < completed.Count; i++)
@@ -175,5 +271,24 @@ public static class AnimationScheduler
         {
             _onCompleted?.Invoke();
         }
+    }
+
+    private sealed class TickerEntry
+    {
+        public TickerEntry(Control owner, object key, Action<TimeSpan> onTick, TimeSpan startedAt)
+        {
+            Owner = owner;
+            Key = key;
+            OnTick = onTick;
+            LastElapsedMs = startedAt.TotalMilliseconds;
+        }
+
+        public Control Owner { get; }
+
+        public object Key { get; }
+
+        public Action<TimeSpan> OnTick { get; }
+
+        public double LastElapsedMs { get; set; }
     }
 }

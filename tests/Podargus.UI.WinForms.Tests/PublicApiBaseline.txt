@@ -103,9 +103,13 @@ class Podargus.UI.WinForms.ComboBox.ModernComboBox : System.Windows.Forms.Contro
 class Podargus.UI.WinForms.Core.Accessibility.AccessibleStateHelper
   method static System.Windows.Forms.AccessibleStates GetCommonStates(System.Boolean enabled, System.Boolean focused, System.Boolean pressed)
 class Podargus.UI.WinForms.Core.Animation.AnimationScheduler
+  method static System.Boolean IsAnimating(System.Windows.Forms.Control owner)
+  method static System.Boolean IsAnimating(System.Windows.Forms.Control owner, System.Object key)
   method static System.Void Animate(System.Windows.Forms.Control owner, System.Object key, System.Single from, System.Single to, System.TimeSpan duration, System.Action<System.Single> onUpdate, System.Action onCompleted = null)
   method static System.Void Cancel(System.Windows.Forms.Control owner, System.Object key)
   method static System.Void CancelAll(System.Windows.Forms.Control owner)
+  method static System.Void StartTicker(System.Windows.Forms.Control owner, System.Object key, System.Action<System.TimeSpan> onTick)
+  method static System.Void StopTicker(System.Windows.Forms.Control owner, System.Object key)
 class Podargus.UI.WinForms.Core.Design.DesignTime
   method static System.Boolean IsDesignMode(System.Windows.Forms.Control control)
 class Podargus.UI.WinForms.Core.Dpi.DpiHelper
@@ -135,6 +139,8 @@ class Podargus.UI.WinForms.Core.Rendering.GraphicsPathFactory
   method static System.Drawing.Drawing2D.GraphicsPath CreateRoundedRectangle(System.Drawing.Rectangle bounds, System.Int32 radius)
   method static System.Drawing.Drawing2D.GraphicsPath CreateRoundedRectangle(System.Drawing.Rectangle bounds, System.Single radius)
   method static System.Drawing.Drawing2D.GraphicsPath CreateRoundedRectangle(System.Drawing.RectangleF bounds, System.Single radius)
+  method static System.Drawing.Drawing2D.GraphicsPath CreateTopRoundedRectangle(System.Drawing.Rectangle bounds, System.Int32 radius)
+  method static System.Drawing.Drawing2D.GraphicsPath CreateTopRoundedRectangle(System.Drawing.RectangleF bounds, System.Single radius)
 class Podargus.UI.WinForms.Core.Rendering.GraphicsQuality
   method static System.Void Prepare(System.Drawing.Graphics graphics)
 enum Podargus.UI.WinForms.Core.Theming.DesignStyle : System.Enum, System.IComparable, System.IConvertible, System.IFormattable, System.ISpanFormattable
@@ -147,6 +153,7 @@ enum Podargus.UI.WinForms.Core.Theming.DesignStyle : System.Enum, System.ICompar
   value Custom = 5
 class Podargus.UI.WinForms.Core.Theming.DesignTokens
   property Podargus.UI.WinForms.Core.Theming.DesignStyle Style { get; }
+  property Podargus.UI.WinForms.Core.Theming.ProgressTokens Progress { get; }
   property Podargus.UI.WinForms.Core.Theming.ThemeMode Theme { get; }
   property Podargus.UI.WinForms.Theming.ThemePalette Palette { get; }
   property System.Boolean UseGlow { get; }
@@ -161,6 +168,11 @@ class Podargus.UI.WinForms.Core.Theming.DesignTokens
   property System.Drawing.Color FocusRing { get; }
   property System.Drawing.Color Info { get; }
   property System.Drawing.Color OnPrimary { get; }
+  property System.Drawing.Color PanelBackground { get; }
+  property System.Drawing.Color PanelBorder { get; }
+  property System.Drawing.Color PanelHeaderHover { get; }
+  property System.Drawing.Color PanelPrimaryText { get; }
+  property System.Drawing.Color PanelSecondaryText { get; }
   property System.Drawing.Color Primary { get; }
   property System.Drawing.Color PrimaryDisabled { get; }
   property System.Drawing.Color PrimaryHover { get; }
@@ -191,11 +203,34 @@ class Podargus.UI.WinForms.Core.Theming.DesignTokens
   property System.Int32 AnimationDurationMs { get; }
   property System.Int32 CornerRadius { get; }
   property System.Int32 SmallCornerRadius { get; }
+class Podargus.UI.WinForms.Core.Theming.ProgressTokens
+  ctor(System.Drawing.Color trackColor, System.Drawing.Color startColor, System.Drawing.Color endColor, System.Drawing.Color textColor, System.Drawing.Drawing2D.LineCap cap)
+  property System.Drawing.Color EndColor { get; }
+  property System.Drawing.Color StartColor { get; }
+  property System.Drawing.Color TextColor { get; }
+  property System.Drawing.Color TrackColor { get; }
+  property System.Drawing.Drawing2D.LineCap Cap { get; }
+enum Podargus.UI.WinForms.Core.Theming.SliderTheme : System.Enum, System.IComparable, System.IConvertible, System.IFormattable, System.ISpanFormattable
+  value PodargusSpecial = 0
+  value DarkMode = 1
+  value LightMode = 2
+  value NeonBlue = 3
+  value EmeraldGreen = 4
+class Podargus.UI.WinForms.Core.Theming.SliderTokens
+  ctor(System.Drawing.Color start, System.Drawing.Color end, System.Drawing.Color empty, System.Drawing.Color thumb, System.Drawing.Color border, System.Drawing.Color text, System.Drawing.Color minMax)
+  property System.Drawing.Color Border { get; }
+  property System.Drawing.Color Empty { get; }
+  property System.Drawing.Color End { get; }
+  property System.Drawing.Color MinMax { get; }
+  property System.Drawing.Color Start { get; }
+  property System.Drawing.Color Text { get; }
+  property System.Drawing.Color Thumb { get; }
 enum Podargus.UI.WinForms.Core.Theming.ThemeMode : System.Enum, System.IComparable, System.IConvertible, System.IFormattable, System.ISpanFormattable
   value Light = 0
   value Dark = 1
 class Podargus.UI.WinForms.Core.Theming.ThemeTokenResolver
   method static Podargus.UI.WinForms.Core.Theming.DesignTokens Resolve(Podargus.UI.WinForms.Core.Theming.ThemeMode theme, Podargus.UI.WinForms.Core.Theming.DesignStyle style)
+  method static Podargus.UI.WinForms.Core.Theming.SliderTokens ResolveSlider(Podargus.UI.WinForms.Core.Theming.SliderTheme theme)
 interface Podargus.UI.WinForms.Core.Validation.IValidatableControl
   event System.EventHandler ValidationChanged
   method abstract System.Boolean Validate()
@@ -325,6 +360,8 @@ class Podargus.UI.WinForms.Expander.ModernExpander : System.Windows.Forms.Panel,
   event System.EventHandler ExpandedChanged
   method virtual System.Void Dispose(System.Boolean disposing)
   method virtual System.Void OnFontChanged(System.EventArgs e)
+  method virtual System.Void OnHandleCreated(System.EventArgs e)
+  method virtual System.Void OnHandleDestroyed(System.EventArgs e)
   method virtual System.Void OnKeyDown(System.Windows.Forms.KeyEventArgs e)
   method virtual System.Void OnMouseDown(System.Windows.Forms.MouseEventArgs e)
   method virtual System.Void OnMouseLeave(System.EventArgs e)
@@ -533,6 +570,7 @@ class Podargus.UI.WinForms.ProgressRing.ModernProgressRing : System.Windows.Form
   event System.EventHandler ValueChanged
   method virtual System.Void Dispose(System.Boolean disposing)
   method virtual System.Void OnHandleCreated(System.EventArgs e)
+  method virtual System.Void OnHandleDestroyed(System.EventArgs e)
   method virtual System.Void OnPaint(System.Windows.Forms.PaintEventArgs e)
   method virtual System.Void OnVisibleChanged(System.EventArgs e)
   property Podargus.UI.WinForms.ProgressRing.Enums.ProgressStyle ControlStyle { get; set; }
@@ -793,8 +831,12 @@ class Podargus.UI.WinForms.TrackBar.ModernTrackBar : System.Windows.Forms.UserCo
   method virtual System.Boolean IsInputKey(System.Windows.Forms.Keys keyData)
   method virtual System.Void Dispose(System.Boolean disposing)
   method virtual System.Void OnEnabledChanged(System.EventArgs e)
+  method virtual System.Void OnGotFocus(System.EventArgs e)
   method virtual System.Void OnKeyDown(System.Windows.Forms.KeyEventArgs e)
+  method virtual System.Void OnLostFocus(System.EventArgs e)
+  method virtual System.Void OnMouseCaptureChanged(System.EventArgs e)
   method virtual System.Void OnMouseDown(System.Windows.Forms.MouseEventArgs e)
+  method virtual System.Void OnMouseLeave(System.EventArgs e)
   method virtual System.Void OnMouseMove(System.Windows.Forms.MouseEventArgs e)
   method virtual System.Void OnMouseUp(System.Windows.Forms.MouseEventArgs e)
   method virtual System.Void OnPaint(System.Windows.Forms.PaintEventArgs pevent)

@@ -1,11 +1,21 @@
-﻿using Podargus.UI.WinForms.Expander.Enums;
+﻿using Podargus.UI.WinForms.Core.Animation;
+using Podargus.UI.WinForms.Core.Design;
+using Podargus.UI.WinForms.Core.Interaction;
+using Podargus.UI.WinForms.Core.Rendering;
+using Podargus.UI.WinForms.Expander.Enums;
 using System;
 using System.ComponentModel;
 using System.Diagnostics;
 using System.Drawing;
 using System.Drawing.Drawing2D;
-using System.Drawing.Text;
 using System.Windows.Forms;
+
+using CoreDesignStyle = Podargus.UI.WinForms.Core.Theming.DesignStyle;
+using CoreThemeMode = Podargus.UI.WinForms.Core.Theming.ThemeMode;
+using DesignTokens = Podargus.UI.WinForms.Core.Theming.DesignTokens;
+using GlobalThemeManager = Podargus.UI.WinForms.Theming.ThemeManager;
+using GlobalThemeMode = Podargus.UI.WinForms.Theming.ThemeMode;
+using ThemeTokenResolver = Podargus.UI.WinForms.Core.Theming.ThemeTokenResolver;
 
 namespace Podargus.UI.WinForms.Expander
 {
@@ -17,8 +27,11 @@ namespace Podargus.UI.WinForms.Expander
     [Designer("System.Windows.Forms.Design.ParentControlDesigner, System.Design")] // Drag-and-drop child hosting in the VS Designer
     public partial class ModernExpander : Panel
     {
+        private static readonly object AnimationKey = new object();
+
         // ---------- State ----------
         private ThemeMode _themeMode = ThemeMode.Dark;
+        private bool _themeModeExplicitlySet;
         private ExpanderStyle _controlStyle = ExpanderStyle.DashboardPremium;
 
         private string _primaryText = "Heading";
@@ -29,7 +42,9 @@ namespace Podargus.UI.WinForms.Expander
         private int _animationDuration = 250;
 
         private bool _isExpanded = true;
-        private bool _isHovered;
+
+        private readonly ControlStateTracker _state = new ControlStateTracker();
+        private bool _themeEventsSubscribed;
 
         // ---------- Brand & Custom palette ----------
         private Color _accentColor = Color.FromArgb(0, 240, 255); // #00F0FF
@@ -41,7 +56,6 @@ namespace Podargus.UI.WinForms.Expander
         private Color _customSecondaryTextColor = Color.FromArgb(140, 145, 160);
 
         // ---------- Animation ----------
-        private Timer _animTimer;
         private float _animProgress = 1f; // 1 = expanded, 0 = collapsed
 
         // ---------- Cached GDI resources (zero per-frame allocations) ----------
@@ -68,9 +82,7 @@ namespace Podargus.UI.WinForms.Expander
 
             UpdateLayoutAndPadding();
 
-            _animTimer = new Timer { Interval = 16 }; // ~60 FPS
-            _animTimer.Tick += AnimTimer_Tick;
-
+            _state.StateChanged += (_, _) => Invalidate();
             ApplyStyleOverrides();
         }
 
@@ -80,8 +92,8 @@ namespace Podargus.UI.WinForms.Expander
             get
             {
                 CreateParams cp = base.CreateParams;
-                cp.ExStyle |= 0x02000000; // WS_EX_COMPOSITED — double-buffers the entire child tree
-                cp.Style |= 0x02000000;   // WS_CLIPCHILDREN  — parent never paints over children
+                cp.ExStyle |= 0x02000000; // WS_EX_COMPOSITED - double-buffers the entire child tree
+                cp.Style |= 0x02000000;   // WS_CLIPCHILDREN  - parent never paints over children
                 return cp;
             }
         }
@@ -91,7 +103,16 @@ namespace Podargus.UI.WinForms.Expander
 
         [Category("Modern Appearance")]
         [DefaultValue(ThemeMode.Dark)]
-        public ThemeMode Theme { get => _themeMode; set { _themeMode = value; Invalidate(); } }
+        public ThemeMode Theme
+        {
+            get => _themeMode;
+            set
+            {
+                _themeMode = value;
+                _themeModeExplicitlySet = true;
+                Invalidate();
+            }
+        }
 
         [Category("Modern Appearance")]
         [DefaultValue(ExpanderStyle.DashboardPremium)]
@@ -132,7 +153,7 @@ namespace Podargus.UI.WinForms.Expander
             set
             {
                 _expandedHeight = Math.Max(_headerHeight + 10, value);
-                if (_isExpanded && !DesignMode) Height = _expandedHeight;
+                if (_isExpanded && !DesignTime.IsDesignMode(this)) Height = _expandedHeight;
                 Invalidate();
             }
         }
@@ -151,15 +172,36 @@ namespace Podargus.UI.WinForms.Expander
                 if (_isExpanded == value) return;
                 _isExpanded = value;
 
-                if (DesignMode || !IsHandleCreated)
+                if (DesignTime.IsDesignMode(this) || !IsHandleCreated)
                 {
                     // Designer surface or InitializeComponent: snap instantly, never animate.
+                    AnimationScheduler.Cancel(this, AnimationKey);
                     _animProgress = _isExpanded ? 1f : 0f;
                     Height = _isExpanded ? _expandedHeight : _headerHeight;
+                    Invalidate();
                 }
                 else
                 {
-                    _animTimer.Start();
+                    float target = _isExpanded ? 1f : 0f;
+                    AnimationScheduler.Cancel(this, AnimationKey);
+                    AnimationScheduler.Animate(
+                        this,
+                        AnimationKey,
+                        _animProgress,
+                        target,
+                        TimeSpan.FromMilliseconds(_animationDuration),
+                        value =>
+                        {
+                            _animProgress = value;
+                            Height = _headerHeight + (int)Math.Round((_expandedHeight - _headerHeight) * _animProgress);
+                            Invalidate();
+                        },
+                        () =>
+                        {
+                            _animProgress = target;
+                            Height = _isExpanded ? _expandedHeight : _headerHeight;
+                            Invalidate();
+                        });
                 }
 
                 ExpandedChanged?.Invoke(this, EventArgs.Empty);
@@ -235,23 +277,15 @@ namespace Podargus.UI.WinForms.Expander
         {
             base.OnMouseMove(e);
             bool hoverHeader = e.Y >= 0 && e.Y <= _headerHeight;
-            if (hoverHeader != _isHovered)
-            {
-                _isHovered = hoverHeader;
-                Cursor = hoverHeader ? Cursors.Hand : Cursors.Default;
-                Invalidate();
-            }
+            Cursor = hoverHeader ? Cursors.Hand : Cursors.Default;
+            _state.SetHovered(hoverHeader);
         }
 
         protected override void OnMouseLeave(EventArgs e)
         {
             base.OnMouseLeave(e);
-            if (_isHovered)
-            {
-                _isHovered = false;
-                Cursor = Cursors.Default;
-                Invalidate();
-            }
+            Cursor = Cursors.Default;
+            _state.ResetTransient();
         }
 
         protected override void OnMouseDown(MouseEventArgs e)
@@ -259,7 +293,7 @@ namespace Podargus.UI.WinForms.Expander
             base.OnMouseDown(e);
             if (e.Button == MouseButtons.Left && e.Y <= _headerHeight)
             {
-                if (DesignMode && _isExpanded) _expandedHeight = Height;
+                if (DesignTime.IsDesignMode(this) && _isExpanded) _expandedHeight = Height;
                 IsExpanded = !IsExpanded;
             }
         }
@@ -282,32 +316,46 @@ namespace Podargus.UI.WinForms.Expander
 
             // Capture the true expanded height when the host layout sizes the control
             // (e.g. InitializeComponent). Never capture mid-animation.
-            if (_isExpanded && (_animTimer == null || !_animTimer.Enabled) && Height > _headerHeight)
+            if (_isExpanded && !AnimationScheduler.IsAnimating(this, AnimationKey) && Height > _headerHeight)
             {
                 _expandedHeight = Height;
             }
         }
 
-        private void AnimTimer_Tick(object? sender, EventArgs e)
+        protected override void OnHandleCreated(EventArgs e)
         {
-            float target = _isExpanded ? 1f : 0f;
+            base.OnHandleCreated(e);
+            SubscribeThemeEvents();
+        }
 
-            // Exponential ease-out. Step size derived from AnimationDuration:
-            // reaches 99% of the transition in exactly that many milliseconds.
-            float step = 1f - (float)Math.Pow(0.01, 16.0 / _animationDuration);
-            _animProgress += (target - _animProgress) * step;
+        protected override void OnHandleDestroyed(EventArgs e)
+        {
+            base.OnHandleDestroyed(e);
+            UnsubscribeThemeEvents();
+        }
 
-            int currentHeight = _headerHeight + (int)Math.Round((_expandedHeight - _headerHeight) * _animProgress);
-            Height = currentHeight;
+        private void SubscribeThemeEvents()
+        {
+            if (_themeEventsSubscribed) return;
+            GlobalThemeManager.Instance.PropertyChanged += ThemeManager_PropertyChanged;
+            _themeEventsSubscribed = true;
+        }
 
-            if (Math.Abs(target - _animProgress) < 0.01f)
+        private void UnsubscribeThemeEvents()
+        {
+            if (!_themeEventsSubscribed) return;
+            GlobalThemeManager.Instance.PropertyChanged -= ThemeManager_PropertyChanged;
+            _themeEventsSubscribed = false;
+        }
+
+        private void ThemeManager_PropertyChanged(object? sender, PropertyChangedEventArgs e)
+        {
+            if (_themeModeExplicitlySet) return;
+            if (e.PropertyName == nameof(GlobalThemeManager.CurrentMode) ||
+                e.PropertyName == nameof(GlobalThemeManager.CurrentPalette))
             {
-                _animProgress = target;
-                Height = _isExpanded ? _expandedHeight : _headerHeight;
-                _animTimer.Stop();
+                Invalidate();
             }
-
-            Invalidate();
         }
 
         #endregion
@@ -324,25 +372,31 @@ namespace Podargus.UI.WinForms.Expander
         protected override void OnPaint(PaintEventArgs e)
         {
             Graphics g = e.Graphics;
-            g.SmoothingMode = SmoothingMode.AntiAlias;
-            g.TextRenderingHint = TextRenderingHint.ClearTypeGridFit;
+            GraphicsQuality.Prepare(g);
+
+            var tokens = GetTokens();
+            bool custom = _controlStyle == ExpanderStyle.Custom;
+
+            Color bgColor = custom ? _customBackColor : tokens.PanelBackground;
+            Color headerColor = _state.Hovered
+                ? (custom ? _customHeaderHoverColor : tokens.PanelHeaderHover)
+                : bgColor;
+            Color borderColor = custom ? _customBorderColor : tokens.PanelBorder;
+            Color primaryTextColor = custom ? _customPrimaryTextColor : tokens.PanelPrimaryText;
+            Color secondaryTextColor = custom ? _customSecondaryTextColor : tokens.PanelSecondaryText;
 
             // Paint the surround color so rounded corners never show artifacts.
-            Color parentBg = Parent != null && Parent.BackColor != Color.Transparent ? Parent.BackColor : GetBackgroundColor();
+            Color parentBg = Parent != null && Parent.BackColor != Color.Transparent ? Parent.BackColor : bgColor;
             g.Clear(parentBg);
 
             Rectangle rect = new Rectangle(0, 0, Width - 1, Height - 1);
             Rectangle headerRect = new Rectangle(0, 0, Width - 1, _headerHeight);
 
-            Color bgColor = GetBackgroundColor();
-            Color borderColor = GetBorderColor();
-            Color headerColor = _isHovered ? GetHeaderHoverColor() : bgColor;
-
-            using (GraphicsPath path = GetRoundedPath(rect, _borderRadius))
+            using (GraphicsPath path = GraphicsPathFactory.CreateRoundedRectangle(rect, _borderRadius))
             {
                 using (SolidBrush bgBrush = new SolidBrush(bgColor)) g.FillPath(bgBrush, path);
 
-                using (GraphicsPath headerPath = GetTopRoundedPath(headerRect, _borderRadius))
+                using (GraphicsPath headerPath = GraphicsPathFactory.CreateTopRoundedRectangle(headerRect, _borderRadius))
                 using (SolidBrush headerBrush = new SolidBrush(headerColor))
                 {
                     g.FillPath(headerBrush, headerPath);
@@ -350,7 +404,7 @@ namespace Podargus.UI.WinForms.Expander
 
                 if (_animProgress > 0)
                 {
-                    using (Pen sepPen = new Pen(_isHovered ? _accentColor : borderColor, 1))
+                    using (Pen sepPen = new Pen(_state.Hovered ? _accentColor : borderColor, 1))
                         g.DrawLine(sepPen, 0, _headerHeight, Width, _headerHeight);
                 }
 
@@ -368,7 +422,7 @@ namespace Podargus.UI.WinForms.Expander
                 FormatFlags = StringFormatFlags.NoWrap
             })
             {
-                using (SolidBrush textBrush = new SolidBrush(GetPrimaryTextColor()))
+                using (SolidBrush textBrush = new SolidBrush(primaryTextColor))
                 {
                     g.DrawString(_primaryText, BoldFont, textBrush,
                         new RectangleF(textX, 0, Math.Max(10, textRight - textX), _headerHeight), sf);
@@ -379,7 +433,7 @@ namespace Podargus.UI.WinForms.Expander
 
                 if (!string.IsNullOrEmpty(_secondaryText) && Width - textX - 45 > 10)
                 {
-                    using (SolidBrush subBrush = new SolidBrush(GetSecondaryTextColor()))
+                    using (SolidBrush subBrush = new SolidBrush(secondaryTextColor))
                     {
                         g.DrawString(_secondaryText, RegFont, subBrush,
                             new RectangleF(textX, 0, Width - textX - 45, _headerHeight), sf);
@@ -388,9 +442,9 @@ namespace Podargus.UI.WinForms.Expander
             }
 
             // ----- Chevron: electric cyan glow on hover (always on for Cyberpunk) -----
-            Color chevronColor = (_isHovered || _controlStyle == ExpanderStyle.Cyberpunk)
+            Color chevronColor = (_state.Hovered || _controlStyle == ExpanderStyle.Cyberpunk)
                 ? _accentColor
-                : GetPrimaryTextColor();
+                : primaryTextColor;
 
             DrawChevron(g, new Point(Width - 25, _headerHeight / 2), _animProgress, chevronColor);
         }
@@ -416,94 +470,32 @@ namespace Podargus.UI.WinForms.Expander
             }
         }
 
-        #endregion
-
-        #region COLORS & GEOMETRY
-
-        private Color GetBackgroundColor()
+        private DesignTokens GetTokens()
         {
-            switch (_controlStyle)
+            CoreDesignStyle style = _controlStyle switch
             {
-                case ExpanderStyle.DashboardPremium: return _themeMode == ThemeMode.Light ? Color.FromArgb(248, 250, 252) : Color.FromArgb(24, 24, 30);
-                case ExpanderStyle.FluentGlass: return _themeMode == ThemeMode.Light ? Color.FromArgb(243, 244, 246) : Color.FromArgb(32, 32, 40);
-                case ExpanderStyle.MaterialFlat: return _themeMode == ThemeMode.Light ? Color.FromArgb(255, 255, 255) : Color.FromArgb(18, 18, 18);
-                case ExpanderStyle.SoftNeumorphic: return _themeMode == ThemeMode.Light ? Color.FromArgb(224, 229, 236) : Color.FromArgb(32, 38, 48);
-                case ExpanderStyle.Cyberpunk: return Color.FromArgb(12, 12, 14);
-                case ExpanderStyle.Custom: return _customBackColor;
-                default: return _themeMode == ThemeMode.Light ? Color.White : Color.FromArgb(24, 24, 30);
-            }
-        }
+                ExpanderStyle.FluentGlass => CoreDesignStyle.FluentGlass,
+                ExpanderStyle.MaterialFlat => CoreDesignStyle.MaterialFlat,
+                ExpanderStyle.SoftNeumorphic => CoreDesignStyle.SoftNeumorphic,
+                ExpanderStyle.Cyberpunk => CoreDesignStyle.Cyberpunk,
+                ExpanderStyle.Custom => CoreDesignStyle.DashboardPremium,
+                _ => CoreDesignStyle.DashboardPremium
+            };
 
-        private Color GetHeaderHoverColor()
-        {
-            switch (_controlStyle)
+            CoreThemeMode theme;
+            if (_themeModeExplicitlySet)
             {
-                case ExpanderStyle.DashboardPremium: return _themeMode == ThemeMode.Light ? Color.FromArgb(235, 240, 245) : Color.FromArgb(32, 32, 40);
-                case ExpanderStyle.FluentGlass: return _themeMode == ThemeMode.Light ? Color.FromArgb(230, 235, 240) : Color.FromArgb(40, 40, 48);
-                case ExpanderStyle.MaterialFlat: return _themeMode == ThemeMode.Light ? Color.FromArgb(245, 245, 245) : Color.FromArgb(24, 24, 24);
-                case ExpanderStyle.SoftNeumorphic: return _themeMode == ThemeMode.Light ? Color.FromArgb(215, 220, 230) : Color.FromArgb(40, 45, 55);
-                case ExpanderStyle.Cyberpunk: return Color.FromArgb(20, 20, 22);
-                case ExpanderStyle.Custom: return _customHeaderHoverColor;
-                default: return Color.LightGray;
+                theme = _themeMode == ThemeMode.Light ? CoreThemeMode.Light : CoreThemeMode.Dark;
             }
-        }
-
-        private Color GetBorderColor()
-        {
-            switch (_controlStyle)
+            else
             {
-                case ExpanderStyle.Custom: return _customBorderColor;
-                default: return _themeMode == ThemeMode.Light ? Color.FromArgb(210, 215, 220) : Color.FromArgb(50, 55, 65);
+                var globalMode = GlobalThemeManager.Instance.CurrentMode;
+                if (globalMode == GlobalThemeMode.Dark) theme = CoreThemeMode.Dark;
+                else if (globalMode == GlobalThemeMode.Light) theme = CoreThemeMode.Light;
+                else theme = _themeMode == ThemeMode.Light ? CoreThemeMode.Light : CoreThemeMode.Dark;
             }
-        }
 
-        private Color GetPrimaryTextColor()
-        {
-            switch (_controlStyle)
-            {
-                case ExpanderStyle.Custom: return _customPrimaryTextColor;
-                default: return _themeMode == ThemeMode.Light ? Color.FromArgb(40, 40, 40) : Color.FromArgb(240, 240, 240);
-            }
-        }
-
-        private Color GetSecondaryTextColor()
-        {
-            switch (_controlStyle)
-            {
-                case ExpanderStyle.Custom: return _customSecondaryTextColor;
-                default: return _themeMode == ThemeMode.Light ? Color.FromArgb(120, 130, 140) : Color.FromArgb(140, 145, 160);
-            }
-        }
-
-        private GraphicsPath GetRoundedPath(Rectangle rect, int radius)
-        {
-            GraphicsPath path = new GraphicsPath();
-            if (rect.Width <= 0 || rect.Height <= 0) return path;
-
-            int r = Math.Max(0, Math.Min(radius, Math.Min(rect.Width, rect.Height) / 2));
-            if (r <= 0) { path.AddRectangle(rect); return path; }
-
-            path.AddArc(rect.X, rect.Y, r * 2, r * 2, 180, 90);
-            path.AddArc(rect.Right - r * 2, rect.Y, r * 2, r * 2, 270, 90);
-            path.AddArc(rect.Right - r * 2, rect.Bottom - r * 2, r * 2, r * 2, 0, 90);
-            path.AddArc(rect.X, rect.Bottom - r * 2, r * 2, r * 2, 90, 90);
-            path.CloseFigure();
-            return path;
-        }
-
-        private GraphicsPath GetTopRoundedPath(Rectangle rect, int radius)
-        {
-            GraphicsPath path = new GraphicsPath();
-            if (rect.Width <= 0 || rect.Height <= 0) return path;
-
-            int r = Math.Max(0, Math.Min(radius, Math.Min(rect.Width, rect.Height) / 2));
-            if (r <= 0) { path.AddRectangle(rect); return path; }
-
-            path.AddArc(rect.X, rect.Y, r * 2, r * 2, 180, 90);
-            path.AddArc(rect.Right - r * 2, rect.Y, r * 2, r * 2, 270, 90);
-            path.AddLine(rect.Right, rect.Bottom, rect.X, rect.Bottom);
-            path.CloseFigure();
-            return path;
+            return ThemeTokenResolver.Resolve(theme, style);
         }
 
         #endregion
@@ -530,8 +522,8 @@ namespace Podargus.UI.WinForms.Expander
         {
             if (disposing)
             {
-                _animTimer?.Stop();
-                _animTimer?.Dispose();
+                AnimationScheduler.CancelAll(this);
+                UnsubscribeThemeEvents();
                 DisposeCachedFonts();
                 Font?.Dispose();
             }

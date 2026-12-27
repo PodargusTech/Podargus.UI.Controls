@@ -1,11 +1,20 @@
-﻿using Podargus.UI.WinForms.ProgressRing.Enums;
+﻿using Podargus.UI.WinForms.Core.Animation;
+using Podargus.UI.WinForms.Core.Design;
+using Podargus.UI.WinForms.Core.Rendering;
+using Podargus.UI.WinForms.ProgressRing.Enums;
 using System;
 using System.ComponentModel;
 using System.Diagnostics;
 using System.Drawing;
 using System.Drawing.Drawing2D;
-using System.Drawing.Text;
 using System.Windows.Forms;
+
+using CoreDesignStyle = Podargus.UI.WinForms.Core.Theming.DesignStyle;
+using CoreThemeMode = Podargus.UI.WinForms.Core.Theming.ThemeMode;
+using DesignTokens = Podargus.UI.WinForms.Core.Theming.DesignTokens;
+using GlobalThemeManager = Podargus.UI.WinForms.Theming.ThemeManager;
+using GlobalThemeMode = Podargus.UI.WinForms.Theming.ThemeMode;
+using ThemeTokenResolver = Podargus.UI.WinForms.Core.Theming.ThemeTokenResolver;
 
 namespace Podargus.UI.WinForms.ProgressRing
 {
@@ -16,6 +25,11 @@ namespace Podargus.UI.WinForms.ProgressRing
     [Description("An ultra-smooth, anti-aliased circular progress bar and loading spinner.")]
     public partial class ModernProgressRing : Control
     {
+        private const float ValueAnimationDurationMs = 240f;
+
+        private static readonly object ValueAnimationKey = new object();
+        private static readonly object IndeterminateTickerKey = new object();
+
         #region PRIVATE FIELDS
 
         private double _minimum = 0.0;
@@ -31,17 +45,11 @@ namespace Podargus.UI.WinForms.ProgressRing
         private string _customText = string.Empty;
 
         private ThemeMode _themeMode = ThemeMode.Dark;
+        private bool _themeModeExplicitlySet;
+        private bool _themeEventsSubscribed;
         private ProgressStyle _controlStyle = ProgressStyle.DashboardPremium;
 
-        // Color Tokens
-        private Color _trackColor;
-        private Color _progressColor;
-        private Color _progressEndColor;
-        private Color _textColor;
-        private LineCap _ringCap = LineCap.Round;
-
-        // Animation Timers
-        private readonly Timer _animationTimer;
+        // Indeterminate spinner state
         private float _indeterminateAngle = 0f;
         private float _indeterminateSweep = 45f;
         private bool _indeterminateGrowing = true;
@@ -68,10 +76,6 @@ namespace Podargus.UI.WinForms.ProgressRing
             this.Size = new Size(130, 130);
             this.Font = new Font("Segoe UI Variable Display", 14f, FontStyle.Bold);
 
-            _animationTimer = new Timer { Interval = 16 }; // ~60 FPS
-            _animationTimer.Tick += AnimationTimer_Tick;
-
-            ApplyThemeAndStyle();
             this.Invalidate();
         }
 
@@ -117,12 +121,13 @@ namespace Podargus.UI.WinForms.ProgressRing
                 {
                     _targetValue = clamped;
 
-                    if (_animated && !IsIndeterminate && !DesignMode && IsHandleCreated && Visible)
+                    if (_animated && !IsIndeterminate && !DesignTime.IsDesignMode(this) && IsHandleCreated && Visible)
                     {
-                        _animationTimer.Start();
+                        StartValueAnimation();
                     }
                     else
                     {
+                        AnimationScheduler.Cancel(this, ValueAnimationKey);
                         _value = clamped;
                         Invalidate();
                     }
@@ -142,14 +147,24 @@ namespace Podargus.UI.WinForms.ProgressRing
             get => _isIndeterminate;
             set
             {
+                if (_isIndeterminate == value) return;
                 _isIndeterminate = value;
                 if (_isIndeterminate)
                 {
-                    if (!DesignMode && IsHandleCreated && Visible) _animationTimer.Start();
+                    StartIndeterminateIfReady();
                 }
-                else if (!_animated || Math.Abs(_value - _targetValue) < 0.1 || !Visible)
+                else
                 {
-                    _animationTimer.Stop();
+                    StopIndeterminate();
+                    if (!_animated)
+                    {
+                        AnimationScheduler.Cancel(this, ValueAnimationKey);
+                        _value = _targetValue;
+                    }
+                    else
+                    {
+                        StartValueAnimationIfReady();
+                    }
                 }
                 Invalidate();
             }
@@ -164,13 +179,13 @@ namespace Podargus.UI.WinForms.ProgressRing
                 _animated = value;
                 if (!_animated && !_isIndeterminate)
                 {
-                    _animationTimer.Stop();
+                    AnimationScheduler.Cancel(this, ValueAnimationKey);
                     _value = _targetValue;
                     Invalidate();
                 }
-                else if (_animated && !_isIndeterminate && IsHandleCreated && Visible && !DesignMode && Math.Abs(_value - _targetValue) > 0.01)
+                else if (_animated && !_isIndeterminate)
                 {
-                    _animationTimer.Start();
+                    StartValueAnimationIfReady();
                 }
             }
         }
@@ -178,8 +193,20 @@ namespace Podargus.UI.WinForms.ProgressRing
         protected override void OnHandleCreated(EventArgs e)
         {
             base.OnHandleCreated(e);
-            if (!DesignMode && Visible && (_isIndeterminate || (_animated && Math.Abs(_value - _targetValue) > 0.01)))
-                _animationTimer.Start();
+            SubscribeThemeEvents();
+            if (!DesignTime.IsDesignMode(this) && Visible &&
+                (_isIndeterminate || (_animated && Math.Abs(_value - _targetValue) > 0.01)))
+            {
+                StartAnimationsIfReady();
+            }
+        }
+
+        protected override void OnHandleDestroyed(EventArgs e)
+        {
+            base.OnHandleDestroyed(e);
+            UnsubscribeThemeEvents();
+            StopIndeterminate();
+            AnimationScheduler.Cancel(this, ValueAnimationKey);
         }
 
         protected override void OnVisibleChanged(EventArgs e)
@@ -187,11 +214,15 @@ namespace Podargus.UI.WinForms.ProgressRing
             base.OnVisibleChanged(e);
             if (!Visible || !IsHandleCreated)
             {
-                _animationTimer.Stop();
+                StopIndeterminate();
+                AnimationScheduler.Cancel(this, ValueAnimationKey);
                 return;
             }
-            if (!DesignMode && (_isIndeterminate || (_animated && Math.Abs(_value - _targetValue) > 0.01)))
-                _animationTimer.Start();
+            if (!DesignTime.IsDesignMode(this) &&
+                (_isIndeterminate || (_animated && Math.Abs(_value - _targetValue) > 0.01)))
+            {
+                StartAnimationsIfReady();
+            }
         }
 
         [Category("Modern Progress - Styling"), DefaultValue(ThemeMode.Dark), Description("Select Dark or Light theme mode.")]
@@ -201,7 +232,7 @@ namespace Podargus.UI.WinForms.ProgressRing
             set
             {
                 _themeMode = value;
-                ApplyThemeAndStyle();
+                _themeModeExplicitlySet = true;
                 Invalidate();
             }
         }
@@ -213,7 +244,6 @@ namespace Podargus.UI.WinForms.ProgressRing
             set
             {
                 _controlStyle = value;
-                ApplyThemeAndStyle();
                 Invalidate();
             }
         }
@@ -264,104 +294,148 @@ namespace Podargus.UI.WinForms.ProgressRing
 
         #endregion
 
-        #region THEME & STYLE MATRIX APPLICATION
+        #region THEME & STYLE RESOLUTION
 
-        private void ApplyThemeAndStyle()
+        private void SubscribeThemeEvents()
         {
-            bool isDark = _themeMode == ThemeMode.Dark;
+            if (_themeEventsSubscribed) return;
+            GlobalThemeManager.Instance.PropertyChanged += ThemeManager_PropertyChanged;
+            _themeEventsSubscribed = true;
+        }
 
-            switch (_controlStyle)
+        private void UnsubscribeThemeEvents()
+        {
+            if (!_themeEventsSubscribed) return;
+            GlobalThemeManager.Instance.PropertyChanged -= ThemeManager_PropertyChanged;
+            _themeEventsSubscribed = false;
+        }
+
+        private void ThemeManager_PropertyChanged(object? sender, PropertyChangedEventArgs e)
+        {
+            if (_themeModeExplicitlySet) return;
+            if (e.PropertyName == nameof(GlobalThemeManager.CurrentMode) ||
+                e.PropertyName == nameof(GlobalThemeManager.CurrentPalette))
             {
-                case ProgressStyle.DashboardPremium:
-                    _trackColor = isDark ? Color.FromArgb(32, 36, 48) : Color.FromArgb(226, 232, 240);
-                    _progressColor = Color.FromArgb(0, 120, 212);
-                    _progressEndColor = Color.FromArgb(0, 220, 255);
-                    _textColor = isDark ? Color.FromArgb(240, 244, 250) : Color.FromArgb(30, 35, 45);
-                    _ringCap = LineCap.Round;
-                    break;
-
-                case ProgressStyle.FluentGlass:
-                    _trackColor = isDark ? Color.FromArgb(40, 45, 60) : Color.FromArgb(235, 240, 248);
-                    _progressColor = Color.FromArgb(0, 240, 255);
-                    _progressEndColor = Color.FromArgb(120, 100, 255);
-                    _textColor = isDark ? Color.White : Color.FromArgb(20, 25, 35);
-                    _ringCap = LineCap.Round;
-                    break;
-
-                case ProgressStyle.MaterialFlat:
-                    _trackColor = isDark ? Color.FromArgb(25, 25, 25) : Color.FromArgb(230, 230, 230);
-                    _progressColor = Color.FromArgb(98, 0, 238);
-                    _progressEndColor = Color.FromArgb(98, 0, 238); // Monochromatic flat
-                    _textColor = isDark ? Color.White : Color.FromArgb(30, 30, 30);
-                    _ringCap = LineCap.Flat;
-                    break;
-
-                case ProgressStyle.SoftNeumorphic:
-                    _trackColor = isDark ? Color.FromArgb(35, 40, 52) : Color.FromArgb(220, 226, 235);
-                    _progressColor = Color.FromArgb(255, 87, 34);
-                    _progressEndColor = Color.FromArgb(255, 171, 64);
-                    _textColor = isDark ? Color.FromArgb(230, 235, 245) : Color.FromArgb(45, 55, 65);
-                    _ringCap = LineCap.Round;
-                    break;
-
-                case ProgressStyle.Cyberpunk:
-                    _trackColor = Color.FromArgb(16, 18, 22);
-                    _progressColor = Color.FromArgb(0, 255, 204);
-                    _progressEndColor = Color.FromArgb(0, 255, 204);
-                    _textColor = Color.FromArgb(0, 255, 204);
-                    _ringCap = LineCap.Flat; // Sharp industrial ends
-                    break;
+                Invalidate();
             }
+        }
+
+        private DesignTokens GetTokens()
+        {
+            CoreDesignStyle style = _controlStyle switch
+            {
+                ProgressStyle.FluentGlass => CoreDesignStyle.FluentGlass,
+                ProgressStyle.MaterialFlat => CoreDesignStyle.MaterialFlat,
+                ProgressStyle.SoftNeumorphic => CoreDesignStyle.SoftNeumorphic,
+                ProgressStyle.Cyberpunk => CoreDesignStyle.Cyberpunk,
+                _ => CoreDesignStyle.DashboardPremium
+            };
+
+            CoreThemeMode theme;
+            if (_themeModeExplicitlySet)
+            {
+                theme = _themeMode == ThemeMode.Light ? CoreThemeMode.Light : CoreThemeMode.Dark;
+            }
+            else
+            {
+                var globalMode = GlobalThemeManager.Instance.CurrentMode;
+                if (globalMode == GlobalThemeMode.Dark) theme = CoreThemeMode.Dark;
+                else if (globalMode == GlobalThemeMode.Light) theme = CoreThemeMode.Light;
+                else theme = _themeMode == ThemeMode.Light ? CoreThemeMode.Light : CoreThemeMode.Dark;
+            }
+
+            return ThemeTokenResolver.Resolve(theme, style);
         }
 
         #endregion
 
-        #region ANIMATION TICK
+        #region ANIMATION
 
-        private void AnimationTimer_Tick(object? sender, EventArgs e)
+        private void StartAnimationsIfReady()
         {
-            bool needsRedraw = false;
-
-            // 1. Handle Indeterminate Spinner Rotation
+            if (!IsHandleCreated || !Visible || DesignTime.IsDesignMode(this)) return;
             if (_isIndeterminate)
             {
-                _indeterminateAngle = (_indeterminateAngle + 8f) % 360f;
-
-                if (_indeterminateGrowing)
-                {
-                    _indeterminateSweep += 4f;
-                    if (_indeterminateSweep >= 260f) _indeterminateGrowing = false;
-                }
-                else
-                {
-                    _indeterminateSweep -= 4f;
-                    if (_indeterminateSweep <= 40f) _indeterminateGrowing = true;
-                }
-
-                needsRedraw = true;
+                StartIndeterminateIfReady();
             }
-            // 2. Handle Determinate Smooth Value Interpolation
-            else if (Math.Abs(_value - _targetValue) > 0.01)
+            else if (_animated && Math.Abs(_value - _targetValue) > 0.01)
             {
-                double step = (_targetValue - _value) * 0.15; // Smooth ease-out
-                if (Math.Abs(step) < 0.05) step = Math.Sign(_targetValue - _value) * 0.05;
+                StartValueAnimationIfReady();
+            }
+        }
 
-                _value += step;
+        private void StartValueAnimationIfReady()
+        {
+            if (!_animated || _isIndeterminate || !IsHandleCreated || !Visible || DesignTime.IsDesignMode(this)) return;
+            if (Math.Abs(_value - _targetValue) <= 0.01) return;
+            if (AnimationScheduler.IsAnimating(this, ValueAnimationKey)) return;
+            StartValueAnimation();
+        }
 
-                if (Math.Abs(_value - _targetValue) < 0.05)
+        private void StartValueAnimation()
+        {
+            AnimationScheduler.Cancel(this, ValueAnimationKey);
+            double from = _value;
+            double to = _targetValue;
+            double delta = to - from;
+            AnimationScheduler.Animate(
+                this,
+                ValueAnimationKey,
+                0f,
+                1f,
+                TimeSpan.FromMilliseconds(ValueAnimationDurationMs),
+                progress =>
                 {
-                    _value = _targetValue;
-                    _animationTimer.Stop();
-                }
+                    _value = from + delta * progress;
+                    Invalidate();
+                },
+                () =>
+                {
+                    _value = to;
+                    Invalidate();
+                });
+        }
 
-                needsRedraw = true;
+        private void StartIndeterminateIfReady()
+        {
+            if (!IsHandleCreated || !Visible || DesignTime.IsDesignMode(this)) return;
+            if (AnimationScheduler.IsAnimating(this, IndeterminateTickerKey)) return;
+            AnimationScheduler.StartTicker(this, IndeterminateTickerKey, OnIndeterminateTick);
+        }
+
+        private void StopIndeterminate()
+        {
+            AnimationScheduler.StopTicker(this, IndeterminateTickerKey);
+        }
+
+        private void OnIndeterminateTick(TimeSpan elapsed)
+        {
+            double frames = Math.Min(elapsed.TotalMilliseconds, 100.0) / 16.0;
+            if (frames <= 0) return;
+
+            _indeterminateAngle = (float)((_indeterminateAngle + 8.0 * frames) % 360.0);
+
+            float sweepDelta = (float)(4.0 * frames);
+            if (_indeterminateGrowing)
+            {
+                _indeterminateSweep += sweepDelta;
+                if (_indeterminateSweep >= 260f)
+                {
+                    _indeterminateSweep = 260f;
+                    _indeterminateGrowing = false;
+                }
             }
             else
             {
-                _animationTimer.Stop();
+                _indeterminateSweep -= sweepDelta;
+                if (_indeterminateSweep <= 40f)
+                {
+                    _indeterminateSweep = 40f;
+                    _indeterminateGrowing = true;
+                }
             }
 
-            if (needsRedraw) Invalidate();
+            Invalidate();
         }
 
         #endregion
@@ -373,9 +447,7 @@ namespace Podargus.UI.WinForms.ProgressRing
             base.OnPaint(e);
 
             Graphics g = e.Graphics;
-            g.SmoothingMode = SmoothingMode.AntiAlias;
-            g.PixelOffsetMode = PixelOffsetMode.HighQuality;
-            g.TextRenderingHint = TextRenderingHint.ClearTypeGridFit;
+            GraphicsQuality.Prepare(g);
 
             // Compute bounds defensively
             float offset = _ringThickness / 2f + 1f;
@@ -383,12 +455,14 @@ namespace Podargus.UI.WinForms.ProgressRing
 
             if (diameter <= 0) return;
 
+            var progress = GetTokens().Progress;
+
             float x = (Width - diameter) / 2f;
             float y = (Height - diameter) / 2f;
             RectangleF arcRect = new RectangleF(x, y, diameter, diameter);
 
             // 1. Draw Inactive Background Track
-            using (Pen trackPen = new Pen(_trackColor, _ringThickness))
+            using (Pen trackPen = new Pen(progress.TrackColor, _ringThickness))
             {
                 g.DrawArc(trackPen, arcRect, 0, 360);
             }
@@ -397,10 +471,10 @@ namespace Podargus.UI.WinForms.ProgressRing
             if (_isIndeterminate)
             {
                 // Rotating Loading Spinner
-                using (Pen spinnerPen = new Pen(_progressColor, _ringThickness))
+                using (Pen spinnerPen = new Pen(progress.StartColor, _ringThickness))
                 {
-                    spinnerPen.StartCap = _ringCap;
-                    spinnerPen.EndCap = _ringCap;
+                    spinnerPen.StartCap = progress.Cap;
+                    spinnerPen.EndCap = progress.Cap;
                     g.DrawArc(spinnerPen, arcRect, _indeterminateAngle, _indeterminateSweep);
                 }
             }
@@ -413,16 +487,16 @@ namespace Podargus.UI.WinForms.ProgressRing
 
                 if (sweepAngle > 0.5f)
                 {
-                    using (Pen progressPen = new Pen(_progressColor, _ringThickness))
+                    using (Pen progressPen = new Pen(progress.StartColor, _ringThickness))
                     {
-                        progressPen.StartCap = _ringCap;
-                        progressPen.EndCap = _ringCap;
+                        progressPen.StartCap = progress.Cap;
+                        progressPen.EndCap = progress.Cap;
 
                         // Create dual-tone gradient brush if styling requires it
-                        if (_progressColor != _progressEndColor)
+                        if (progress.StartColor != progress.EndColor)
                         {
                             using (LinearGradientBrush gradientBrush = new LinearGradientBrush(
-                                arcRect, _progressColor, _progressEndColor, LinearGradientMode.ForwardDiagonal))
+                                arcRect, progress.StartColor, progress.EndColor, LinearGradientMode.ForwardDiagonal))
                             {
                                 progressPen.Brush = gradientBrush;
                                 g.DrawArc(progressPen, arcRect, _startAngle, sweepAngle);
@@ -443,7 +517,7 @@ namespace Podargus.UI.WinForms.ProgressRing
                     ? _customText
                     : $"{Math.Round(_value)}%";
 
-                using (SolidBrush textBrush = new SolidBrush(_textColor))
+                using (SolidBrush textBrush = new SolidBrush(progress.TextColor))
                 using (StringFormat sf = new StringFormat
                 {
                     Alignment = StringAlignment.Center,
@@ -465,8 +539,8 @@ namespace Podargus.UI.WinForms.ProgressRing
         {
             if (disposing)
             {
-                _animationTimer?.Stop();
-                _animationTimer?.Dispose();
+                AnimationScheduler.CancelAll(this);
+                UnsubscribeThemeEvents();
                 Font?.Dispose();
             }
             base.Dispose(disposing);

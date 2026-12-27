@@ -35,11 +35,39 @@ public class CoreFoundationTests
                 Assert.NotEqual(Color.Magenta, tokens.Primary);
                 Assert.NotEqual(Color.Magenta, tokens.TextPrimary);
                 Assert.NotEqual(Color.Magenta, tokens.ScrollbarThumb);
+                Assert.NotEqual(Color.Empty, tokens.PanelBackground);
+                Assert.NotEqual(Color.Empty, tokens.PanelHeaderHover);
+                Assert.NotEqual(Color.Empty, tokens.PanelBorder);
+                Assert.NotNull(tokens.Progress);
+                Assert.NotEqual(Color.Empty, tokens.Progress.TrackColor);
+                Assert.NotEqual(Color.Empty, tokens.Progress.StartColor);
+                Assert.NotEqual(Color.Empty, tokens.Progress.EndColor);
+                Assert.NotEqual(Color.Empty, tokens.Progress.TextColor);
                 Assert.True(tokens.CornerRadius >= 0);
                 Assert.True(tokens.AnimationDurationMs > 0);
                 Assert.Equal(tokens.UseGlow, style == DesignStyle.Cyberpunk || style == DesignStyle.CyberpunkIndustrial);
             }
         }
+    }
+
+    [Fact]
+    public void ThemeTokenResolver_ResolvesAllSliderPalettes()
+    {
+        var special = ThemeTokenResolver.ResolveSlider(SliderTheme.PodargusSpecial);
+        var dark = ThemeTokenResolver.ResolveSlider(SliderTheme.DarkMode);
+        var light = ThemeTokenResolver.ResolveSlider(SliderTheme.LightMode);
+        var neon = ThemeTokenResolver.ResolveSlider(SliderTheme.NeonBlue);
+        var emerald = ThemeTokenResolver.ResolveSlider(SliderTheme.EmeraldGreen);
+
+        Assert.Equal(Color.FromArgb(218, 37, 29), special.Start);
+        Assert.Equal(Color.FromArgb(255, 87, 34), special.End);
+        Assert.Equal(Color.White, dark.Text);
+        Assert.Equal(Color.Black, light.Text);
+        Assert.Equal(Color.FromArgb(0, 242, 254), neon.Border);
+        Assert.Equal(Color.FromArgb(17, 153, 142), emerald.Border);
+        Assert.Equal(5, new[] { special.Start, dark.Start, light.Start, neon.Start, emerald.Start }.Distinct().Count());
+        Assert.Equal(System.Drawing.Drawing2D.LineCap.Flat, ThemeTokenResolver.Resolve(ThemeMode.Dark, DesignStyle.Cyberpunk).Progress.Cap);
+        Assert.Equal(System.Drawing.Drawing2D.LineCap.Round, ThemeTokenResolver.Resolve(ThemeMode.Dark, DesignStyle.DashboardPremium).Progress.Cap);
     }
 
     [Fact]
@@ -161,6 +189,17 @@ public class CoreFoundationTests
 
             Assert.Throws<ArgumentNullException>(() => AnimationScheduler.Animate(null!, new object(), 0, 1, TimeSpan.Zero, _ => { }));
             Assert.Throws<ArgumentNullException>(() => AnimationScheduler.Cancel(owner, null!));
+
+            int ticks = 0;
+            var tickerKey = new object();
+            AnimationScheduler.StartTicker(owner, tickerKey, _ => ticks++);
+            Assert.True(AnimationScheduler.IsAnimating(owner, tickerKey));
+            StaTest.WaitUntil(() => ticks > 0);
+            AnimationScheduler.StopTicker(owner, tickerKey);
+            Assert.False(AnimationScheduler.IsAnimating(owner, tickerKey));
+            int afterStop = ticks;
+            StaTest.Pump(60);
+            Assert.Equal(afterStop, ticks);
         });
     }
 

@@ -35,6 +35,58 @@ public static class ThemeTokenResolver
         }
     }
 
+    public static SliderTokens ResolveSlider(SliderTheme theme)
+    {
+        switch (theme)
+        {
+            case SliderTheme.DarkMode:
+                return new SliderTokens(
+                    Color.FromArgb(64, 153, 255),
+                    Color.FromArgb(0, 212, 255),
+                    Color.FromArgb(50, 50, 50),
+                    Color.FromArgb(30, 30, 30),
+                    Color.FromArgb(0, 212, 255),
+                    Color.White,
+                    Color.Silver);
+            case SliderTheme.LightMode:
+                return new SliderTokens(
+                    Color.FromArgb(100, 100, 100),
+                    Color.FromArgb(150, 150, 150),
+                    Color.FromArgb(230, 230, 230),
+                    Color.White,
+                    Color.FromArgb(100, 100, 100),
+                    Color.Black,
+                    Color.DimGray);
+            case SliderTheme.NeonBlue:
+                return new SliderTokens(
+                    Color.FromArgb(0, 242, 254),
+                    Color.FromArgb(79, 172, 254),
+                    Color.FromArgb(30, 40, 50),
+                    Color.White,
+                    Color.FromArgb(0, 242, 254),
+                    Color.FromArgb(0, 242, 254),
+                    Color.LightSteelBlue);
+            case SliderTheme.EmeraldGreen:
+                return new SliderTokens(
+                    Color.FromArgb(17, 153, 142),
+                    Color.FromArgb(56, 239, 125),
+                    Color.FromArgb(220, 235, 225),
+                    Color.White,
+                    Color.FromArgb(17, 153, 142),
+                    Color.FromArgb(20, 100, 80),
+                    Color.Gray);
+            default:
+                return new SliderTokens(
+                    Color.FromArgb(218, 37, 29),
+                    Color.FromArgb(255, 87, 34),
+                    Color.FromArgb(220, 220, 225),
+                    Color.White,
+                    Color.FromArgb(218, 37, 29),
+                    Color.FromArgb(40, 40, 40),
+                    Color.Gray);
+        }
+    }
+
     private static DesignTokens BuildTokens(ThemeMode theme, DesignStyle style)
     {
         bool dark = theme == ThemeMode.Dark;
@@ -172,6 +224,85 @@ public static class ThemeTokenResolver
         Color trackOffHover = ColorUtilities.Blend(trackOff, accent, 0.18f);
         Color thumb = style == DesignStyle.Cyberpunk && dark ? Color.FromArgb(220, 245, 240) : Color.White;
 
+        Color panelBackground;
+        Color panelHeaderHover;
+        switch (style)
+        {
+            case DesignStyle.DashboardPremium:
+                panelBackground = dark ? Color.FromArgb(24, 24, 30) : Color.FromArgb(248, 250, 252);
+                panelHeaderHover = dark ? Color.FromArgb(32, 32, 40) : Color.FromArgb(235, 240, 245);
+                break;
+            case DesignStyle.FluentGlass:
+                panelBackground = dark ? Color.FromArgb(32, 32, 40) : Color.FromArgb(243, 244, 246);
+                panelHeaderHover = dark ? Color.FromArgb(40, 40, 48) : Color.FromArgb(230, 235, 240);
+                break;
+            case DesignStyle.MaterialFlat:
+                panelBackground = dark ? Color.FromArgb(18, 18, 18) : Color.FromArgb(255, 255, 255);
+                panelHeaderHover = dark ? Color.FromArgb(24, 24, 24) : Color.FromArgb(245, 245, 245);
+                break;
+            case DesignStyle.SoftNeumorphic:
+                panelBackground = dark ? Color.FromArgb(32, 38, 48) : Color.FromArgb(224, 229, 236);
+                panelHeaderHover = dark ? Color.FromArgb(40, 45, 55) : Color.FromArgb(215, 220, 230);
+                break;
+            case DesignStyle.Cyberpunk:
+                panelBackground = Color.FromArgb(12, 12, 14);
+                panelHeaderHover = Color.FromArgb(20, 20, 22);
+                break;
+            default:
+                panelBackground = dark ? Color.FromArgb(24, 24, 30) : Color.FromArgb(248, 250, 252);
+                panelHeaderHover = dark ? Color.FromArgb(32, 32, 40) : Color.FromArgb(235, 240, 245);
+                break;
+        }
+
+        Color panelBorder = dark ? Color.FromArgb(50, 55, 65) : Color.FromArgb(210, 215, 220);
+        Color panelPrimaryText = dark ? Color.FromArgb(240, 240, 240) : Color.FromArgb(40, 40, 40);
+        Color panelSecondaryText = dark ? Color.FromArgb(140, 145, 160) : Color.FromArgb(120, 130, 140);
+
+        ProgressTokens progress;
+        switch (style)
+        {
+            case DesignStyle.FluentGlass:
+                progress = new ProgressTokens(
+                    dark ? Color.FromArgb(40, 45, 60) : Color.FromArgb(235, 240, 248),
+                    Color.FromArgb(0, 240, 255),
+                    Color.FromArgb(120, 100, 255),
+                    dark ? Color.White : Color.FromArgb(20, 25, 35),
+                    System.Drawing.Drawing2D.LineCap.Round);
+                break;
+            case DesignStyle.MaterialFlat:
+                progress = new ProgressTokens(
+                    dark ? Color.FromArgb(25, 25, 25) : Color.FromArgb(230, 230, 230),
+                    Color.FromArgb(98, 0, 238),
+                    Color.FromArgb(98, 0, 238),
+                    dark ? Color.White : Color.FromArgb(30, 30, 30),
+                    System.Drawing.Drawing2D.LineCap.Flat);
+                break;
+            case DesignStyle.SoftNeumorphic:
+                progress = new ProgressTokens(
+                    dark ? Color.FromArgb(35, 40, 52) : Color.FromArgb(220, 226, 235),
+                    Color.FromArgb(255, 87, 34),
+                    Color.FromArgb(255, 171, 64),
+                    dark ? Color.FromArgb(230, 235, 245) : Color.FromArgb(45, 55, 65),
+                    System.Drawing.Drawing2D.LineCap.Round);
+                break;
+            case DesignStyle.Cyberpunk:
+                progress = new ProgressTokens(
+                    Color.FromArgb(16, 18, 22),
+                    Color.FromArgb(0, 255, 204),
+                    Color.FromArgb(0, 255, 204),
+                    Color.FromArgb(0, 255, 204),
+                    System.Drawing.Drawing2D.LineCap.Flat);
+                break;
+            default:
+                progress = new ProgressTokens(
+                    dark ? Color.FromArgb(32, 36, 48) : Color.FromArgb(226, 232, 240),
+                    Color.FromArgb(0, 120, 212),
+                    Color.FromArgb(0, 220, 255),
+                    dark ? Color.FromArgb(240, 244, 250) : Color.FromArgb(30, 35, 45),
+                    System.Drawing.Drawing2D.LineCap.Round);
+                break;
+        }
+
         return new DesignTokens(
             theme,
             style,
@@ -183,6 +314,12 @@ public static class ThemeTokenResolver
             cornerRadius,
             Math.Max(2, cornerRadius - 2),
             useGlow,
-            AnimationDurationMs);
+            AnimationDurationMs,
+            panelBackground,
+            panelHeaderHover,
+            panelBorder,
+            panelPrimaryText,
+            panelSecondaryText,
+            progress);
     }
 }

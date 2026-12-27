@@ -2,6 +2,8 @@ using System;
 using System.Drawing;
 using System.Linq;
 using System.Windows.Forms;
+using Podargus.UI.WinForms.Core.Animation;
+using Podargus.UI.WinForms.Core.Interaction;
 using Podargus.UI.WinForms.Expander;
 using Podargus.UI.WinForms.Expander.Enums;
 using Xunit;
@@ -101,20 +103,19 @@ public class ExpanderBehaviorTests
         {
             using var expander = new ModernExpander { AnimationDuration = 80 };
             using var form = Host(expander);
-            var timer = (System.Windows.Forms.Timer)StaTest.GetField(expander, "_animTimer")!;
             int changes = 0;
             expander.ExpandedChanged += (_, _) => changes++;
 
             expander.IsExpanded = false;
-            Assert.True(timer.Enabled);
-            StaTest.WaitUntil(() => expander.Height == expander.HeaderHeight && !timer.Enabled, 3000);
+            Assert.True(AnimationScheduler.IsAnimating(expander));
+            StaTest.WaitUntil(() => expander.Height == expander.HeaderHeight && !AnimationScheduler.IsAnimating(expander), 3000);
             Assert.False(expander.IsExpanded);
             Assert.Equal(1, changes);
             Assert.Equal(45, expander.Height);
 
             expander.IsExpanded = true;
-            Assert.True(timer.Enabled);
-            StaTest.WaitUntil(() => expander.Height == expander.ExpandedHeight && !timer.Enabled, 3000);
+            Assert.True(AnimationScheduler.IsAnimating(expander));
+            StaTest.WaitUntil(() => expander.Height == expander.ExpandedHeight && !AnimationScheduler.IsAnimating(expander), 3000);
             Assert.True(expander.IsExpanded);
             Assert.Equal(2, changes);
             Assert.Equal(200, expander.Height);
@@ -132,9 +133,10 @@ public class ExpanderBehaviorTests
             expander.ExpandedChanged += (_, _) => changes++;
 
             StaTest.Invoke(expander, "OnMouseMove", new MouseEventArgs(MouseButtons.None, 0, 50, 15, 0));
-            Assert.True((bool)StaTest.GetField(expander, "_isHovered")!);
+            var state = (ControlStateTracker)StaTest.GetField(expander, "_state")!;
+            Assert.True(state.Hovered);
             StaTest.Invoke(expander, "OnMouseMove", new MouseEventArgs(MouseButtons.None, 0, 50, 150, 0));
-            Assert.False((bool)StaTest.GetField(expander, "_isHovered")!);
+            Assert.False(state.Hovered);
 
             // Body click must not toggle; header click must.
             StaTest.Invoke(expander, "OnMouseDown", new MouseEventArgs(MouseButtons.Left, 1, 50, 150, 0));
@@ -166,7 +168,7 @@ public class ExpanderBehaviorTests
     {
         StaTest.Run(() =>
         {
-            using var expander = new ModernExpander { Size = new Size(400, 200) };
+            using var expander = new ModernExpander { Size = new Size(400, 200), Theme = ThemeMode.Dark };
             using var bitmap = new Bitmap(400, 200);
 
             Paint(expander, bitmap);
@@ -205,7 +207,6 @@ public class ExpanderBehaviorTests
         {
             using var expander = new ModernExpander { AnimationDuration = 100 };
             using var form = Host(expander);
-            var timer = (System.Windows.Forms.Timer)StaTest.GetField(expander, "_animTimer")!;
 
             expander.Style = ExpanderStyle.SoftNeumorphic;
             Assert.Equal(10, expander.BorderRadius);
@@ -222,9 +223,9 @@ public class ExpanderBehaviorTests
             Assert.NotNull(regular);
 
             expander.IsExpanded = false;
-            Assert.True(timer.Enabled);
+            Assert.True(AnimationScheduler.IsAnimating(expander));
             expander.Dispose();
-            Assert.False(timer.Enabled);
+            Assert.False(AnimationScheduler.IsAnimating(expander));
             Assert.Null(StaTest.GetField(expander, "_boldFont"));
             Assert.Null(StaTest.GetField(expander, "_regFont"));
             form.Close();

@@ -29,7 +29,9 @@ public sealed class DesignTokens
         Color panelBorder,
         Color panelPrimaryText,
         Color panelSecondaryText,
-        ProgressTokens progress)
+        Color overlaySurface,
+        ProgressTokens progress,
+        NavigationTokens navigation)
     {
         Theme = theme;
         Style = style;
@@ -47,7 +49,9 @@ public sealed class DesignTokens
         PanelBorder = panelBorder;
         PanelPrimaryText = panelPrimaryText;
         PanelSecondaryText = panelSecondaryText;
+        OverlaySurface = overlaySurface;
         Progress = progress;
+        Navigation = navigation;
     }
 
     public ThemeMode Theme { get; }
@@ -150,7 +154,11 @@ public sealed class DesignTokens
 
     public Color PanelSecondaryText { get; }
 
+    public Color OverlaySurface { get; }
+
     public ProgressTokens Progress { get; }
+
+    public NavigationTokens Navigation { get; }
 
     private Color Get(string key)
     {

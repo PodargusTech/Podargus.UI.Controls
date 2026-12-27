@@ -38,6 +38,9 @@ public class CoreFoundationTests
                 Assert.NotEqual(Color.Empty, tokens.PanelBackground);
                 Assert.NotEqual(Color.Empty, tokens.PanelHeaderHover);
                 Assert.NotEqual(Color.Empty, tokens.PanelBorder);
+                Assert.NotEqual(Color.Empty, tokens.OverlaySurface);
+                Assert.NotNull(tokens.Navigation);
+                Assert.NotEqual(Color.Empty, tokens.Navigation.HeaderBackground);
                 Assert.NotNull(tokens.Progress);
                 Assert.NotEqual(Color.Empty, tokens.Progress.TrackColor);
                 Assert.NotEqual(Color.Empty, tokens.Progress.StartColor);

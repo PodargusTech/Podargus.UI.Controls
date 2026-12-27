@@ -1,16 +1,20 @@
-﻿using Podargus.UI.WinForms.TabControl.Enums;
+﻿using Podargus.UI.WinForms.Core.Animation;
+using Podargus.UI.WinForms.Core.Design;
+using Podargus.UI.WinForms.Core.Rendering;
+using Podargus.UI.WinForms.TabControl.Enums;
 using System;
-using System.Collections.Generic;
 using System.ComponentModel;
-using System.Data;
 using System.Diagnostics;
 using System.Drawing;
 using System.Drawing.Drawing2D;
-using System.Drawing.Text;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Forms;
+
+using CoreDesignStyle = Podargus.UI.WinForms.Core.Theming.DesignStyle;
+using CoreThemeMode = Podargus.UI.WinForms.Core.Theming.ThemeMode;
+using DesignTokens = Podargus.UI.WinForms.Core.Theming.DesignTokens;
+using GlobalThemeManager = Podargus.UI.WinForms.Theming.ThemeManager;
+using GlobalThemeMode = Podargus.UI.WinForms.Theming.ThemeMode;
+using ThemeTokenResolver = Podargus.UI.WinForms.Core.Theming.ThemeTokenResolver;
 
 namespace Podargus.UI.WinForms.TabControl
 {
@@ -19,12 +23,15 @@ namespace Podargus.UI.WinForms.TabControl
     [Description("An advanced, hardware-accelerated TabControl with animated indicators and Sidebar modes.")]
     public partial class ModernTabControl : System.Windows.Forms.TabControl
     {
+        private static readonly object IndicatorAnimationKey = new object();
+
         private ThemeMode _themeMode = ThemeMode.Dark;
+        private bool _themeModeExplicitlySet;
+        private bool _themeEventsSubscribed;
         private TabDesignStyle _controlStyle = TabDesignStyle.DashboardPremium;
         private TabLayoutStyle _layoutStyle = TabLayoutStyle.TopUnderline;
 
         // Animation Engine
-        private Timer _animTimer;
         private RectangleF _currentIndicatorRect;
         private RectangleF _targetIndicatorRect;
 
@@ -44,9 +51,12 @@ namespace Podargus.UI.WinForms.TabControl
             SizeMode = TabSizeMode.Fixed;
             Font = new Font("Segoe UI", 9.5f, FontStyle.Regular);
 
-            _animTimer = new Timer { Interval = 16 }; // ~60 FPS
-            _animTimer.Tick += AnimTimer_Tick;
-            Disposed += (_, _) => { _animTimer.Stop(); _animTimer.Dispose(); Font?.Dispose(); };
+            Disposed += (_, _) =>
+            {
+                AnimationScheduler.CancelAll(this);
+                UnsubscribeThemeEvents();
+                Font?.Dispose();
+            };
 
             ApplyLayoutConfiguration();
         }
@@ -55,7 +65,16 @@ namespace Podargus.UI.WinForms.TabControl
 
         [Category("Modern Appearance")]
         [DefaultValue(ThemeMode.Dark)]
-        public ThemeMode Theme { get => _themeMode; set { _themeMode = value; Invalidate(); } }
+        public ThemeMode Theme
+        {
+            get => _themeMode;
+            set
+            {
+                _themeMode = value;
+                _themeModeExplicitlySet = true;
+                Invalidate();
+            }
+        }
 
         [Category("Modern Appearance")]
         [DefaultValue(TabDesignStyle.DashboardPremium)]
@@ -71,6 +90,73 @@ namespace Podargus.UI.WinForms.TabControl
                 _layoutStyle = value;
                 ApplyLayoutConfiguration();
             }
+        }
+
+        #endregion
+
+        #region THEME RESOLUTION
+
+        protected override void OnHandleCreated(EventArgs e)
+        {
+            base.OnHandleCreated(e);
+            SubscribeThemeEvents();
+        }
+
+        protected override void OnHandleDestroyed(EventArgs e)
+        {
+            base.OnHandleDestroyed(e);
+            UnsubscribeThemeEvents();
+        }
+
+        private void SubscribeThemeEvents()
+        {
+            if (_themeEventsSubscribed) return;
+            GlobalThemeManager.Instance.PropertyChanged += ThemeManager_PropertyChanged;
+            _themeEventsSubscribed = true;
+        }
+
+        private void UnsubscribeThemeEvents()
+        {
+            if (!_themeEventsSubscribed) return;
+            GlobalThemeManager.Instance.PropertyChanged -= ThemeManager_PropertyChanged;
+            _themeEventsSubscribed = false;
+        }
+
+        private void ThemeManager_PropertyChanged(object? sender, PropertyChangedEventArgs e)
+        {
+            if (_themeModeExplicitlySet) return;
+            if (e.PropertyName == nameof(GlobalThemeManager.CurrentMode) ||
+                e.PropertyName == nameof(GlobalThemeManager.CurrentPalette))
+            {
+                Invalidate();
+            }
+        }
+
+        private DesignTokens GetTokens()
+        {
+            CoreDesignStyle style = _controlStyle switch
+            {
+                TabDesignStyle.FluentGlass => CoreDesignStyle.FluentGlass,
+                TabDesignStyle.MaterialFlat => CoreDesignStyle.MaterialFlat,
+                TabDesignStyle.SoftNeumorphic => CoreDesignStyle.SoftNeumorphic,
+                TabDesignStyle.Cyberpunk => CoreDesignStyle.Cyberpunk,
+                _ => CoreDesignStyle.DashboardPremium
+            };
+
+            CoreThemeMode theme;
+            if (_themeModeExplicitlySet)
+            {
+                theme = _themeMode == ThemeMode.Light ? CoreThemeMode.Light : CoreThemeMode.Dark;
+            }
+            else
+            {
+                var globalMode = GlobalThemeManager.Instance.CurrentMode;
+                if (globalMode == GlobalThemeMode.Dark) theme = CoreThemeMode.Dark;
+                else if (globalMode == GlobalThemeMode.Light) theme = CoreThemeMode.Light;
+                else theme = _themeMode == ThemeMode.Light ? CoreThemeMode.Light : CoreThemeMode.Dark;
+            }
+
+            return ThemeTokenResolver.Resolve(theme, style);
         }
 
         #endregion
@@ -107,14 +193,38 @@ namespace Podargus.UI.WinForms.TabControl
             Rectangle tabRect = GetTabRect(SelectedIndex);
             _targetIndicatorRect = CalculateIndicatorRect(tabRect);
 
-            if (snap || _currentIndicatorRect == RectangleF.Empty)
+            AnimationScheduler.Cancel(this, IndicatorAnimationKey);
+
+            if (snap || !IsHandleCreated || DesignTime.IsDesignMode(this) || _currentIndicatorRect == RectangleF.Empty)
             {
                 _currentIndicatorRect = _targetIndicatorRect;
                 Invalidate();
             }
             else
             {
-                _animTimer.Start();
+                RectangleF from = _currentIndicatorRect;
+                RectangleF to = _targetIndicatorRect;
+                TimeSpan duration = TimeSpan.FromMilliseconds(GetTokens().AnimationDurationMs);
+                AnimationScheduler.Animate(
+                    this,
+                    IndicatorAnimationKey,
+                    0f,
+                    1f,
+                    duration,
+                    progress =>
+                    {
+                        _currentIndicatorRect = new RectangleF(
+                            from.X + (to.X - from.X) * progress,
+                            from.Y + (to.Y - from.Y) * progress,
+                            from.Width + (to.Width - from.Width) * progress,
+                            from.Height + (to.Height - from.Height) * progress);
+                        Invalidate();
+                    },
+                    () =>
+                    {
+                        _currentIndicatorRect = to;
+                        Invalidate();
+                    });
             }
         }
 
@@ -133,27 +243,6 @@ namespace Podargus.UI.WinForms.TabControl
             {
                 return new RectangleF(tabRect.X + 5, tabRect.Y + 6, tabRect.Width - 10, tabRect.Height - 12);
             }
-        }
-
-        private void AnimTimer_Tick(object? sender, EventArgs e)
-        {
-            float ease = 0.25f; // Speed of the slide
-
-            _currentIndicatorRect.X += (_targetIndicatorRect.X - _currentIndicatorRect.X) * ease;
-            _currentIndicatorRect.Y += (_targetIndicatorRect.Y - _currentIndicatorRect.Y) * ease;
-            _currentIndicatorRect.Width += (_targetIndicatorRect.Width - _currentIndicatorRect.Width) * ease;
-            _currentIndicatorRect.Height += (_targetIndicatorRect.Height - _currentIndicatorRect.Height) * ease;
-
-            // Stop condition
-            if (Math.Abs(_targetIndicatorRect.X - _currentIndicatorRect.X) < 1f &&
-                Math.Abs(_targetIndicatorRect.Y - _currentIndicatorRect.Y) < 1f &&
-                Math.Abs(_targetIndicatorRect.Width - _currentIndicatorRect.Width) < 1f &&
-                Math.Abs(_targetIndicatorRect.Height - _currentIndicatorRect.Height) < 1f)
-            {
-                _currentIndicatorRect = _targetIndicatorRect;
-                _animTimer.Stop();
-            }
-            Invalidate();
         }
 
         #endregion
@@ -197,13 +286,16 @@ namespace Podargus.UI.WinForms.TabControl
         protected override void OnPaint(PaintEventArgs e)
         {
             Graphics g = e.Graphics;
-            g.SmoothingMode = SmoothingMode.AntiAlias;
-            g.TextRenderingHint = TextRenderingHint.ClearTypeGridFit;
-            g.Clear(GetBackgroundColor()); // Fill entire control background
+            GraphicsQuality.Prepare(g);
 
-            Color accentColor = GetAccentColor();
-            Color textColor = GetTextColor();
-            Color hoverBgColor = GetHoverColor();
+            var tokens = GetTokens();
+            var navigation = tokens.Navigation;
+
+            g.Clear(navigation.Background); // Fill entire control background
+
+            Color accentColor = tokens.Primary;
+            Color textColor = navigation.Text;
+            Color hoverBgColor = navigation.Hover;
 
             // 1. Draw Tab Header Background (The Strip)
             if (TabCount > 0)
@@ -214,13 +306,13 @@ namespace Podargus.UI.WinForms.TabControl
                 else
                     headerArea = new Rectangle(0, 0, Width, ItemSize.Height);
 
-                using (SolidBrush headerBrush = new SolidBrush(GetHeaderBackgroundColor()))
+                using (SolidBrush headerBrush = new SolidBrush(navigation.HeaderBackground))
                 {
                     g.FillRectangle(headerBrush, headerArea);
                 }
 
                 // Draw separator line
-                using (Pen sepPen = new Pen(GetSeparatorColor(), 1))
+                using (Pen sepPen = new Pen(navigation.Separator, 1))
                 {
                     if (_layoutStyle == TabLayoutStyle.Sidebar)
                         g.DrawLine(sepPen, headerArea.Right - 1, 0, headerArea.Right - 1, Height);
@@ -245,7 +337,7 @@ namespace Podargus.UI.WinForms.TabControl
                             ? new Rectangle(tabRect.X + 8, tabRect.Y + 4, tabRect.Width - 16, tabRect.Height - 8)
                             : new Rectangle(tabRect.X + 5, tabRect.Y + 6, tabRect.Width - 10, tabRect.Height - 12);
 
-                        using (GraphicsPath hoverPath = GetRoundedPath(hoverRect, 6))
+                        using (GraphicsPath hoverPath = GraphicsPathFactory.CreateRoundedRectangle(hoverRect, 6))
                         using (SolidBrush hoverBrush = new SolidBrush(hoverBgColor))
                         {
                             g.FillPath(hoverBrush, hoverPath);
@@ -272,21 +364,25 @@ namespace Podargus.UI.WinForms.TabControl
                 int radius = _controlStyle == TabDesignStyle.Cyberpunk ? 0 : 3;
                 if (_layoutStyle == TabLayoutStyle.TopPill) radius = _controlStyle == TabDesignStyle.Cyberpunk ? 0 : 6;
 
-                using (GraphicsPath indPath = GetRoundedPath(Rectangle.Round(_currentIndicatorRect), radius))
+                using (GraphicsPath indPath = GraphicsPathFactory.CreateRoundedRectangle(Rectangle.Round(_currentIndicatorRect), radius))
                 using (SolidBrush indBrush = new SolidBrush(accentColor))
                 {
                     if (_layoutStyle == TabLayoutStyle.TopPill && _controlStyle != TabDesignStyle.Cyberpunk)
                     {
                         // Add shadow to Pill
                         using (SolidBrush shadowBrush = new SolidBrush(Color.FromArgb(40, 0, 0, 0)))
-                            g.FillPath(shadowBrush, GetRoundedPath(new Rectangle((int)_currentIndicatorRect.X, (int)_currentIndicatorRect.Y + 2, (int)_currentIndicatorRect.Width, (int)_currentIndicatorRect.Height), radius));
+                        using (GraphicsPath shadowPath = GraphicsPathFactory.CreateRoundedRectangle(
+                            new Rectangle((int)_currentIndicatorRect.X, (int)_currentIndicatorRect.Y + 2, (int)_currentIndicatorRect.Width, (int)_currentIndicatorRect.Height), radius))
+                        {
+                            g.FillPath(shadowBrush, shadowPath);
+                        }
                     }
 
                     g.FillPath(indBrush, indPath);
 
                     if (_controlStyle == TabDesignStyle.Cyberpunk)
                     {
-                        using (Pen glowPen = new Pen(Color.FromArgb(100, accentColor), 3))
+                        using (Pen glowPen = new Pen(ColorUtilities.WithAlpha(accentColor, 100), 3))
                             g.DrawPath(glowPen, indPath);
                     }
                 }
@@ -295,23 +391,10 @@ namespace Podargus.UI.WinForms.TabControl
             // 4. Paint Selected Tab Page Background (Fixes WinForms gray background glitch)
             if (SelectedIndex >= 0 && SelectedIndex < TabCount)
             {
-                TabPages[SelectedIndex].BackColor = GetBackgroundColor();
+                TabPages[SelectedIndex].BackColor = navigation.Background;
             }
         }
 
         #endregion
-
-        #region COLORS & GEOMETRY
-
-        private Color GetBackgroundColor() { return _themeMode == ThemeMode.Light ? Color.FromArgb(248, 250, 252) : Color.FromArgb(24, 24, 30); }
-        private Color GetHeaderBackgroundColor() { switch (_controlStyle) { case TabDesignStyle.DashboardPremium: return _themeMode == ThemeMode.Light ? Color.FromArgb(240, 243, 246) : Color.FromArgb(18, 18, 22); case TabDesignStyle.FluentGlass: return _themeMode == ThemeMode.Light ? Color.FromArgb(245, 245, 248) : Color.FromArgb(32, 32, 40); case TabDesignStyle.MaterialFlat: return _themeMode == ThemeMode.Light ? Color.White : Color.FromArgb(18, 18, 18); case TabDesignStyle.SoftNeumorphic: return _themeMode == ThemeMode.Light ? Color.FromArgb(224, 229, 236) : Color.FromArgb(32, 38, 48); case TabDesignStyle.Cyberpunk: return Color.FromArgb(12, 12, 14); default: return Color.White; } }
-        private Color GetAccentColor() { switch (_controlStyle) { case TabDesignStyle.DashboardPremium: return Color.FromArgb(0, 120, 212); case TabDesignStyle.FluentGlass: return Color.FromArgb(0, 180, 255); case TabDesignStyle.MaterialFlat: return Color.FromArgb(98, 0, 238); case TabDesignStyle.SoftNeumorphic: return Color.FromArgb(255, 87, 51); case TabDesignStyle.Cyberpunk: return Color.FromArgb(0, 255, 204); default: return Color.Blue; } }
-        private Color GetTextColor() { return _themeMode == ThemeMode.Light ? Color.FromArgb(40, 45, 55) : Color.FromArgb(220, 220, 220); }
-        private Color GetHoverColor() { return _themeMode == ThemeMode.Light ? Color.FromArgb(20, 0, 0, 0) : Color.FromArgb(20, 255, 255, 255); }
-        private Color GetSeparatorColor() { return _themeMode == ThemeMode.Light ? Color.FromArgb(220, 220, 225) : Color.FromArgb(40, 40, 45); }
-
-        private GraphicsPath GetRoundedPath(Rectangle rect, int radius) { GraphicsPath path = new GraphicsPath(); if (rect.Width <= 0 || rect.Height <= 0) return path; int r = Math.Max(0, Math.Min(radius, Math.Min(rect.Width, rect.Height) / 2)); if (r <= 0) { path.AddRectangle(rect); return path; } path.AddArc(rect.X, rect.Y, r * 2, r * 2, 180, 90); path.AddArc(rect.Right - r * 2, rect.Y, r * 2, r * 2, 270, 90); path.AddArc(rect.Right - r * 2, rect.Bottom - r * 2, r * 2, r * 2, 0, 90); path.AddArc(rect.X, rect.Bottom - r * 2, r * 2, r * 2, 90, 90); path.CloseFigure(); return path; }
-        #endregion
     }
-
 }

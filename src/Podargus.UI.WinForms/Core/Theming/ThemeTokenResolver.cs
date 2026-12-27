@@ -258,6 +258,26 @@ public static class ThemeTokenResolver
         Color panelPrimaryText = dark ? Color.FromArgb(240, 240, 240) : Color.FromArgb(40, 40, 40);
         Color panelSecondaryText = dark ? Color.FromArgb(140, 145, 160) : Color.FromArgb(120, 130, 140);
 
+        Color overlaySurface;
+        switch (style)
+        {
+            case DesignStyle.FluentGlass:
+                overlaySurface = dark ? Color.FromArgb(44, 44, 52) : Color.White;
+                break;
+            case DesignStyle.MaterialFlat:
+                overlaySurface = dark ? Color.FromArgb(20, 20, 20) : Color.White;
+                break;
+            case DesignStyle.SoftNeumorphic:
+                overlaySurface = dark ? Color.FromArgb(36, 42, 52) : Color.FromArgb(236, 240, 246);
+                break;
+            case DesignStyle.Cyberpunk:
+                overlaySurface = Color.FromArgb(10, 12, 16);
+                break;
+            default:
+                overlaySurface = dark ? Color.FromArgb(28, 28, 34) : Color.White;
+                break;
+        }
+
         ProgressTokens progress;
         switch (style)
         {
@@ -303,6 +323,36 @@ public static class ThemeTokenResolver
                 break;
         }
 
+        NavigationTokens navigation;
+        Color navigationHeader;
+        switch (style)
+        {
+            case DesignStyle.DashboardPremium:
+                navigationHeader = dark ? Color.FromArgb(18, 18, 22) : Color.FromArgb(240, 243, 246);
+                break;
+            case DesignStyle.FluentGlass:
+                navigationHeader = dark ? Color.FromArgb(32, 32, 40) : Color.FromArgb(245, 245, 248);
+                break;
+            case DesignStyle.MaterialFlat:
+                navigationHeader = dark ? Color.FromArgb(18, 18, 18) : Color.White;
+                break;
+            case DesignStyle.SoftNeumorphic:
+                navigationHeader = dark ? Color.FromArgb(32, 38, 48) : Color.FromArgb(224, 229, 236);
+                break;
+            case DesignStyle.Cyberpunk:
+                navigationHeader = Color.FromArgb(12, 12, 14);
+                break;
+            default:
+                navigationHeader = dark ? Color.FromArgb(18, 18, 22) : Color.FromArgb(240, 243, 246);
+                break;
+        }
+        navigation = new NavigationTokens(
+            dark ? Color.FromArgb(24, 24, 30) : Color.FromArgb(248, 250, 252),
+            navigationHeader,
+            dark ? Color.FromArgb(220, 220, 220) : Color.FromArgb(40, 45, 55),
+            dark ? Color.FromArgb(20, 255, 255, 255) : Color.FromArgb(20, 0, 0, 0),
+            dark ? Color.FromArgb(40, 40, 45) : Color.FromArgb(220, 220, 225));
+
         return new DesignTokens(
             theme,
             style,
@@ -320,6 +370,8 @@ public static class ThemeTokenResolver
             panelBorder,
             panelPrimaryText,
             panelSecondaryText,
-            progress);
+            overlaySurface,
+            progress,
+            navigation);
     }
 }

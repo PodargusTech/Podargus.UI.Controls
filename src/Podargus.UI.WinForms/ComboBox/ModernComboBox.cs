@@ -6,10 +6,19 @@ using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Linq;
 using System.Windows.Forms;
+using Podargus.UI.WinForms.Core.Animation;
+using Podargus.UI.WinForms.Core.Interaction;
+using Podargus.UI.WinForms.Core.Rendering;
 
 using ComboBoxStyleEnum = Podargus.UI.WinForms.ComboBox.Enums.ComboBoxStyle;
 using ThemeModeEnum = Podargus.UI.WinForms.ComboBox.Enums.ThemeMode;
 using Compat = Podargus.UI.WinForms.Theming.Compat;
+using CoreDesignStyle = Podargus.UI.WinForms.Core.Theming.DesignStyle;
+using CoreThemeMode = Podargus.UI.WinForms.Core.Theming.ThemeMode;
+using DesignTokens = Podargus.UI.WinForms.Core.Theming.DesignTokens;
+using GlobalThemeManager = Podargus.UI.WinForms.Theming.ThemeManager;
+using GlobalThemeMode = Podargus.UI.WinForms.Theming.ThemeMode;
+using ThemeTokenResolver = Podargus.UI.WinForms.Core.Theming.ThemeTokenResolver;
 
 namespace Podargus.UI.WinForms.ComboBox
 {
@@ -26,11 +35,14 @@ namespace Podargus.UI.WinForms.ComboBox
     {
         #region FIELDS
 
+        private static readonly object DropdownAnimationKey = new object();
+
         private ThemeModeEnum _themeMode = ThemeModeEnum.Light;
+        private bool _themeModeExplicitlySet;
+        private bool _themeEventsSubscribed;
         private ComboBoxStyleEnum _controlStyle = ComboBoxStyleEnum.DashboardPremium;
 
         // Animation
-        private readonly Timer _dropdownAnimTimer;
         private float _dropdownProgress = 0f; // 0.0 (closed) to 1.0 (open)
         private bool _isDropdownOpen = false;
         private int _targetDropdownHeight = 200;
@@ -45,9 +57,7 @@ namespace Podargus.UI.WinForms.ComboBox
         private Color _customArrowColor = Color.FromArgb(80, 80, 100);
 
         // State
-        private bool _isHovered = false;
-        private bool _isPressed = false;
-        private bool _isFocused = false;
+        private readonly ControlStateTracker _state = new ControlStateTracker();
         private int _hoveredItemIndex = -1;
 
         // Data
@@ -106,8 +116,7 @@ namespace Podargus.UI.WinForms.ComboBox
             TabStop = true;
             Cursor = Cursors.Hand;
 
-            _dropdownAnimTimer = new Timer { Interval = 16 }; // ~60 FPS
-            _dropdownAnimTimer.Tick += DropdownAnimTimer_Tick;
+            _state.StateChanged += (_, _) => InvalidateAppearance();
 
             // Initialize filtered indices to all items
             _filteredIndices = Enumerable.Range(0, _items.Count).ToList();
@@ -173,7 +182,7 @@ namespace Podargus.UI.WinForms.ComboBox
             Region? oldRegion = _dropdownPopup.Region;
             if (palette.CornerRadius > 0)
             {
-                using (var path = GetRoundedPath(new RectangleF(0, 0, width, height), palette.CornerRadius))
+                using (var path = GraphicsPathFactory.CreateRoundedRectangle(new RectangleF(0, 0, width, height), palette.CornerRadius))
                 {
                     _dropdownPopup.Region = new Region(path);
                 }
@@ -213,6 +222,69 @@ namespace Podargus.UI.WinForms.ComboBox
             Invalidate();
         }
 
+        protected override void OnHandleCreated(EventArgs e)
+        {
+            base.OnHandleCreated(e);
+            SubscribeThemeEvents();
+        }
+
+        protected override void OnHandleDestroyed(EventArgs e)
+        {
+            base.OnHandleDestroyed(e);
+            UnsubscribeThemeEvents();
+        }
+
+        private void SubscribeThemeEvents()
+        {
+            if (_themeEventsSubscribed) return;
+            GlobalThemeManager.Instance.PropertyChanged += ThemeManager_PropertyChanged;
+            _themeEventsSubscribed = true;
+        }
+
+        private void UnsubscribeThemeEvents()
+        {
+            if (!_themeEventsSubscribed) return;
+            GlobalThemeManager.Instance.PropertyChanged -= ThemeManager_PropertyChanged;
+            _themeEventsSubscribed = false;
+        }
+
+        private void ThemeManager_PropertyChanged(object? sender, PropertyChangedEventArgs e)
+        {
+            if (_themeModeExplicitlySet) return;
+            if (e.PropertyName == nameof(GlobalThemeManager.CurrentMode) ||
+                e.PropertyName == nameof(GlobalThemeManager.CurrentPalette))
+            {
+                InvalidateAppearance();
+            }
+        }
+
+        private DesignTokens ResolveTokens()
+        {
+            CoreDesignStyle style = _controlStyle switch
+            {
+                ComboBoxStyleEnum.FluentGlass => CoreDesignStyle.FluentGlass,
+                ComboBoxStyleEnum.MaterialFlat => CoreDesignStyle.MaterialFlat,
+                ComboBoxStyleEnum.SoftNeumorphic => CoreDesignStyle.SoftNeumorphic,
+                ComboBoxStyleEnum.Cyberpunk => CoreDesignStyle.Cyberpunk,
+                _ => CoreDesignStyle.DashboardPremium
+            };
+
+            CoreThemeMode theme;
+            if (_themeModeExplicitlySet)
+            {
+                theme = _themeMode == ThemeModeEnum.Light ? CoreThemeMode.Light : CoreThemeMode.Dark;
+            }
+            else
+            {
+                var globalMode = GlobalThemeManager.Instance.CurrentMode;
+                if (globalMode == GlobalThemeMode.Dark) theme = CoreThemeMode.Dark;
+                else if (globalMode == GlobalThemeMode.Light) theme = CoreThemeMode.Light;
+                else theme = _themeMode == ThemeModeEnum.Light ? CoreThemeMode.Light : CoreThemeMode.Dark;
+            }
+
+            return ThemeTokenResolver.Resolve(theme, style);
+        }
+
         #endregion
 
         #region PROPERTIES
@@ -224,8 +296,8 @@ namespace Podargus.UI.WinForms.ComboBox
             get => _themeMode;
             set
             {
-                if (_themeMode == value) return;
                 _themeMode = value;
+                _themeModeExplicitlySet = true;
                 InvalidateAppearance();
             }
         }
@@ -442,93 +514,44 @@ namespace Podargus.UI.WinForms.ComboBox
         {
             if (_controlStyle == ComboBoxStyleEnum.Custom) return CreateCustomPalette();
 
-            bool dark = _themeMode == ThemeModeEnum.Dark;
-            Color accent;
-            Color surface;
-            Color text;
-            Color textMuted;
-            Color dropdownSurface;
-            int radius;
-
-            switch (_controlStyle)
-            {
-                case ComboBoxStyleEnum.FluentGlass:
-                    accent = Color.FromArgb(0, 180, 255);
-                    surface = dark ? Color.FromArgb(40, 40, 48) : Color.FromArgb(243, 244, 246);
-                    text = dark ? Color.White : Color.Black;
-                    textMuted = dark ? Color.LightGray : Color.FromArgb(100, 110, 120);
-                    dropdownSurface = dark ? Color.FromArgb(44, 44, 52) : Color.White;
-                    radius = 8;
-                    break;
-                case ComboBoxStyleEnum.MaterialFlat:
-                    accent = Color.FromArgb(98, 0, 238);
-                    surface = dark ? Color.FromArgb(24, 24, 24) : Color.White;
-                    text = dark ? Color.White : Color.Black;
-                    textMuted = dark ? Color.FromArgb(180, 180, 180) : Color.FromArgb(100, 105, 118);
-                    dropdownSurface = dark ? Color.FromArgb(20, 20, 20) : Color.White;
-                    radius = 4;
-                    break;
-                case ComboBoxStyleEnum.SoftNeumorphic:
-                    accent = Color.FromArgb(255, 87, 51);
-                    surface = dark ? Color.FromArgb(32, 38, 48) : Color.FromArgb(224, 229, 236);
-                    text = dark ? Color.FromArgb(220, 230, 240) : Color.FromArgb(50, 60, 70);
-                    textMuted = dark ? Color.FromArgb(160, 170, 180) : Color.FromArgb(100, 110, 120);
-                    dropdownSurface = dark ? Color.FromArgb(36, 42, 52) : Color.FromArgb(236, 240, 246);
-                    radius = 10;
-                    break;
-                case ComboBoxStyleEnum.Cyberpunk:
-                    accent = Color.FromArgb(0, 255, 204);
-                    surface = Color.FromArgb(12, 12, 14);
-                    text = Color.FromArgb(230, 240, 255);
-                    textMuted = Color.FromArgb(100, 120, 140);
-                    dropdownSurface = Color.FromArgb(10, 12, 16);
-                    radius = 0;
-                    break;
-                default:
-                    accent = Color.FromArgb(0, 120, 212);
-                    surface = dark ? Color.FromArgb(32, 32, 38) : Color.FromArgb(248, 250, 252);
-                    text = dark ? Color.FromArgb(240, 244, 250) : Color.FromArgb(30, 35, 45);
-                    textMuted = dark ? Color.FromArgb(160, 165, 180) : Color.FromArgb(95, 105, 120);
-                    dropdownSurface = dark ? Color.FromArgb(28, 28, 34) : Color.White;
-                    radius = 6;
-                    break;
-            }
-
+            DesignTokens tokens = ResolveTokens();
+            bool dark = tokens.Theme == CoreThemeMode.Dark;
             bool cyber = _controlStyle == ComboBoxStyleEnum.Cyberpunk;
-            Color border = cyber ? WithAlpha(accent, 130) : Blend(surface, dark ? Color.White : Color.FromArgb(30, 35, 45), 0.16f);
-            Color surfaceDisabled = Blend(surface, dark ? Color.FromArgb(18, 18, 22) : Color.FromArgb(232, 236, 242), 0.55f);
-            Color textDisabled = cyber ? Color.FromArgb(70, 90, 100) : dark ? Color.FromArgb(95, 100, 115) : Color.FromArgb(160, 166, 178);
+            Color accent = tokens.Primary;
+            Color surface = tokens.Surface;
+            Color dropdownSurface = tokens.OverlaySurface;
+            Color border = cyber ? ColorUtilities.WithAlpha(accent, 130) : tokens.Border;
 
             return new ComboBoxPalette
             {
                 Surface = surface,
-                SurfaceHover = Blend(surface, accent, dark ? 0.12f : 0.07f),
-                SurfacePressed = Blend(surface, accent, dark ? 0.22f : 0.14f),
-                SurfaceDisabled = surfaceDisabled,
+                SurfaceHover = tokens.SurfaceHover,
+                SurfacePressed = tokens.SurfacePressed,
+                SurfaceDisabled = tokens.SurfaceDisabled,
                 Border = border,
-                BorderHover = Blend(border, accent, 0.55f),
-                BorderFocus = accent,
-                BorderDisabled = Blend(border, surfaceDisabled, 0.55f),
-                Text = text,
-                TextMuted = textMuted,
-                TextDisabled = textDisabled,
+                BorderHover = tokens.BorderHover,
+                BorderFocus = tokens.BorderFocus,
+                BorderDisabled = tokens.BorderDisabled,
+                Text = tokens.TextPrimary,
+                TextMuted = tokens.TextSecondary,
+                TextDisabled = tokens.TextDisabled,
                 Accent = accent,
-                Arrow = textMuted,
-                ArrowDisabled = textDisabled,
-                Selection = accent,
-                SelectionText = GetContrastText(accent),
+                Arrow = tokens.TextSecondary,
+                ArrowDisabled = tokens.TextDisabled,
+                Selection = tokens.Selection,
+                SelectionText = tokens.SelectionText,
                 DropdownSurface = dropdownSurface,
-                DropdownBorder = cyber ? WithAlpha(accent, 170) : Blend(dropdownSurface, dark ? Color.White : Color.FromArgb(30, 35, 45), 0.16f),
-                ItemHover = Blend(dropdownSurface, accent, dark ? 0.18f : 0.10f),
+                DropdownBorder = cyber ? ColorUtilities.WithAlpha(accent, 170) : tokens.Border,
+                ItemHover = ColorUtilities.Blend(dropdownSurface, accent, dark ? 0.18f : 0.10f),
                 ItemSelected = accent,
-                ItemText = text,
-                ItemTextSelected = GetContrastText(accent),
-                ScrollbarTrack = Blend(dropdownSurface, text, 0.10f),
-                ScrollbarThumb = Blend(dropdownSurface, accent, 0.55f),
-                Shadow = Color.FromArgb(dark ? 90 : 45, 0, 0, 0),
-                CornerRadius = radius,
-                ItemCornerRadius = Math.Max(2, radius - 2),
-                UseGlow = cyber
+                ItemText = tokens.TextPrimary,
+                ItemTextSelected = tokens.TextOnPrimary,
+                ScrollbarTrack = tokens.ScrollbarTrack,
+                ScrollbarThumb = tokens.ScrollbarThumb,
+                Shadow = tokens.Shadow,
+                CornerRadius = tokens.CornerRadius,
+                ItemCornerRadius = tokens.SmallCornerRadius,
+                UseGlow = tokens.UseGlow
             };
         }
 
@@ -545,53 +568,33 @@ namespace Podargus.UI.WinForms.ComboBox
             {
                 Surface = surface,
                 SurfaceHover = hover,
-                SurfacePressed = Blend(hover, selected, 0.25f),
-                SurfaceDisabled = Blend(surface, disabled, 0.65f),
+                SurfacePressed = ColorUtilities.Blend(hover, selected, 0.25f),
+                SurfaceDisabled = ColorUtilities.Blend(surface, disabled, 0.65f),
                 Border = border,
-                BorderHover = Blend(border, selected, 0.5f),
+                BorderHover = ColorUtilities.Blend(border, selected, 0.5f),
                 BorderFocus = selected,
-                BorderDisabled = Blend(border, disabled, 0.55f),
+                BorderDisabled = ColorUtilities.Blend(border, disabled, 0.55f),
                 Text = text,
-                TextMuted = Blend(text, surface, 0.45f),
+                TextMuted = ColorUtilities.Blend(text, surface, 0.45f),
                 TextDisabled = disabled,
                 Accent = selected,
                 Arrow = _customArrowColor,
                 ArrowDisabled = disabled,
                 Selection = selected,
-                SelectionText = GetContrastText(selected),
+                SelectionText = ColorUtilities.GetContrastText(selected),
                 DropdownSurface = surface,
                 DropdownBorder = border,
                 ItemHover = hover,
                 ItemSelected = selected,
                 ItemText = text,
-                ItemTextSelected = GetContrastText(selected),
-                ScrollbarTrack = Blend(surface, text, 0.12f),
-                ScrollbarThumb = Blend(surface, selected, 0.55f),
+                ItemTextSelected = ColorUtilities.GetContrastText(selected),
+                ScrollbarTrack = ColorUtilities.Blend(surface, text, 0.12f),
+                ScrollbarThumb = ColorUtilities.Blend(surface, selected, 0.55f),
                 Shadow = Color.FromArgb(35, 0, 0, 0),
                 CornerRadius = 6,
                 ItemCornerRadius = 4,
                 UseGlow = false
             };
-        }
-
-        private static Color Blend(Color from, Color to, float amount)
-        {
-            amount = Compat.Clamp(amount, 0f, 1f);
-            int r = (int)Math.Round(from.R + (to.R - from.R) * amount);
-            int g = (int)Math.Round(from.G + (to.G - from.G) * amount);
-            int b = (int)Math.Round(from.B + (to.B - from.B) * amount);
-            return Color.FromArgb(255, r, g, b);
-        }
-
-        private static Color WithAlpha(Color color, int alpha)
-        {
-            return Color.FromArgb(Compat.Clamp(alpha, 0, 255), color.R, color.G, color.B);
-        }
-
-        private static Color GetContrastText(Color background)
-        {
-            double luminance = (0.299 * background.R + 0.587 * background.G + 0.114 * background.B) / 255.0;
-            return luminance > 0.58 ? Color.FromArgb(16, 20, 28) : Color.White;
         }
 
         #endregion
@@ -661,7 +664,7 @@ namespace Podargus.UI.WinForms.ComboBox
 
             _selectionOnOpen = _selectedIndex;
             _isDropdownOpen = true;
-            _isPressed = false;
+            _state.SetPressed(false);
             _hoveredItemIndex = -1;
 
             int selectedFilteredPos = _filteredIndices.IndexOf(_selectedIndex);
@@ -672,7 +675,7 @@ namespace Podargus.UI.WinForms.ComboBox
                 : Compat.Clamp(selectedFilteredPos - 2, 0, maxFirst);
 
             _dropdownProgress = 0f;
-            _dropdownAnimTimer.Start();
+            AnimateDropdownProgress(0f, 1f);
 
             _dropdownMessageFilter ??= new DropdownMessageFilter(this);
             RegisterDropdownMessageFilter();
@@ -713,7 +716,7 @@ namespace Podargus.UI.WinForms.ComboBox
             if (!_isDropdownOpen) return;
 
             _isDropdownOpen = false;
-            _isPressed = false;
+            _state.SetPressed(false);
             _hoveredItemIndex = -1;
             _selectionOnOpen = -1;
             _searchText = string.Empty;
@@ -724,7 +727,7 @@ namespace Podargus.UI.WinForms.ComboBox
             _firstVisibleIndex = 0;
 
             if (_dropdownProgress > 0.001f)
-                _dropdownAnimTimer.Start();
+                AnimateDropdownProgress(_dropdownProgress, 0f);
             else
                 _dropdownProgress = 0f;
 
@@ -803,26 +806,21 @@ namespace Podargus.UI.WinForms.ComboBox
             return _dropdownControl != null && _dropdownControl.ContainsFocus;
         }
 
-        private void DropdownAnimTimer_Tick(object? sender, EventArgs e)
+        private void AnimateDropdownProgress(float from, float to)
         {
-            if (IsDisposed)
-            {
-                _dropdownAnimTimer.Stop();
-                return;
-            }
-
-            float target = _isDropdownOpen ? 1f : 0f;
-            float diff = target - _dropdownProgress;
-            if (Math.Abs(diff) < 0.01f)
-            {
-                _dropdownProgress = target;
-                _dropdownAnimTimer.Stop();
-            }
-            else
-            {
-                _dropdownProgress += diff * 0.3f;
-            }
-            Invalidate();
+            TimeSpan duration = TimeSpan.FromMilliseconds(ResolveTokens().AnimationDurationMs);
+            AnimationScheduler.Animate(
+                this,
+                DropdownAnimationKey,
+                from,
+                to,
+                duration,
+                progress =>
+                {
+                    _dropdownProgress = progress;
+                    Invalidate();
+                    _dropdownControl?.Invalidate();
+                });
         }
 
         #endregion
@@ -833,15 +831,14 @@ namespace Podargus.UI.WinForms.ComboBox
         {
             base.OnPaint(e);
             var g = e.Graphics;
-            g.SmoothingMode = SmoothingMode.AntiAlias;
-            g.TextRenderingHint = System.Drawing.Text.TextRenderingHint.ClearTypeGridFit;
+            GraphicsQuality.Prepare(g);
 
             var client = ClientRectangle;
             if (client.Width <= 0 || client.Height <= 0) return;
 
             var palette = ResolvePalette();
             bool enabled = Enabled;
-            bool active = enabled && (_isFocused || _isDropdownOpen);
+            bool active = enabled && (_state.Focused || _isDropdownOpen);
 
             int arrowArea = ArrowAreaSize;
             _arrowBounds = new Rectangle(
@@ -852,16 +849,16 @@ namespace Podargus.UI.WinForms.ComboBox
 
             Color surface = !enabled
                 ? palette.SurfaceDisabled
-                : _isPressed
+                : _state.Pressed
                     ? palette.SurfacePressed
-                    : (_isHovered || _isDropdownOpen)
+                    : (_state.Hovered || _isDropdownOpen)
                         ? palette.SurfaceHover
                         : palette.Surface;
             Color border = !enabled
                 ? palette.BorderDisabled
                 : active
                     ? palette.BorderFocus
-                    : _isHovered
+                    : _state.Hovered
                         ? palette.BorderHover
                         : palette.Border;
             Color textColor = !enabled ? palette.TextDisabled : palette.Text;
@@ -869,30 +866,30 @@ namespace Podargus.UI.WinForms.ComboBox
                 ? palette.ArrowDisabled
                 : active
                     ? palette.Accent
-                    : _isHovered
-                        ? Blend(palette.Arrow, palette.Accent, 0.5f)
+                    : _state.Hovered
+                        ? ColorUtilities.Blend(palette.Arrow, palette.Accent, 0.5f)
                         : palette.Arrow;
 
             var controlRect = new RectangleF(1f, 1f, Math.Max(0f, client.Width - 2f), Math.Max(0f, client.Height - 2f));
             if (controlRect.Width > 0f && controlRect.Height > 0f)
             {
-                if (palette.UseGlow && enabled && (active || _isPressed))
+                if (palette.UseGlow && enabled && (active || _state.Pressed))
                 {
                     var glowRect = RectangleF.Inflate(controlRect, -0.5f, -0.5f);
-                    using (var glowPath = GetRoundedPath(glowRect, palette.CornerRadius))
-                    using (var glowPen = new Pen(WithAlpha(palette.Accent, 75), 3f))
+                    using (var glowPath = GraphicsPathFactory.CreateRoundedRectangle(glowRect, palette.CornerRadius))
+                    using (var glowPen = new Pen(ColorUtilities.WithAlpha(palette.Accent, 75), 3f))
                     {
                         g.DrawPath(glowPen, glowPath);
                     }
                 }
 
-                using (var backgroundPath = GetRoundedPath(controlRect, palette.CornerRadius))
+                using (var backgroundPath = GraphicsPathFactory.CreateRoundedRectangle(controlRect, palette.CornerRadius))
                 using (var backgroundBrush = new SolidBrush(surface))
                 {
                     g.FillPath(backgroundBrush, backgroundPath);
                 }
 
-                using (var borderPath = GetRoundedPath(controlRect, palette.CornerRadius))
+                using (var borderPath = GraphicsPathFactory.CreateRoundedRectangle(controlRect, palette.CornerRadius))
                 using (var borderPen = new Pen(border, active ? 2f : 1f))
                 {
                     g.DrawPath(borderPen, borderPath);
@@ -941,7 +938,7 @@ namespace Podargus.UI.WinForms.ComboBox
 
             if (glow)
             {
-                using (var glowPen = new Pen(WithAlpha(color, 70), 4f)
+                using (var glowPen = new Pen(ColorUtilities.WithAlpha(color, 70), 4f)
                 {
                     StartCap = LineCap.Round,
                     EndCap = LineCap.Round,
@@ -963,27 +960,6 @@ namespace Podargus.UI.WinForms.ComboBox
             }
         }
 
-        private GraphicsPath GetRoundedPath(RectangleF rect, int radius)
-        {
-            var path = new GraphicsPath();
-            if (rect.Width <= 0f || rect.Height <= 0f) return path;
-
-            float r = Math.Max(0f, Math.Min(radius, Math.Min(rect.Width, rect.Height) / 2f));
-            if (r <= 0f)
-            {
-                path.AddRectangle(rect);
-                return path;
-            }
-
-            float d = r * 2f;
-            path.AddArc(rect.X, rect.Y, d, d, 180, 90);
-            path.AddArc(rect.Right - d, rect.Y, d, d, 270, 90);
-            path.AddArc(rect.Right - d, rect.Bottom - d, d, d, 0, 90);
-            path.AddArc(rect.X, rect.Bottom - d, d, d, 90, 90);
-            path.CloseFigure();
-            return path;
-        }
-
         #endregion
 
         #region INPUT HANDLING
@@ -998,7 +974,7 @@ namespace Podargus.UI.WinForms.ComboBox
                 // Decide before Focus(): moving focus can close the popup, and reading state afterwards
                 // would immediately reopen it when the user clicked the owner to close it.
                 bool shouldOpen = !_isDropdownOpen;
-                _isPressed = true;
+                _state.SetPressed(true);
                 Focus();
                 if (shouldOpen) OpenDropdown(); else CloseDropdown();
                 Invalidate();
@@ -1008,16 +984,16 @@ namespace Podargus.UI.WinForms.ComboBox
         protected override void OnMouseUp(MouseEventArgs e)
         {
             base.OnMouseUp(e);
-            _isPressed = false;
+            _state.SetPressed(false);
             Invalidate();
         }
 
         protected override void OnMouseCaptureChanged(EventArgs e)
         {
             base.OnMouseCaptureChanged(e);
-            if (!Capture && _isPressed)
+            if (!Capture && _state.Pressed)
             {
-                _isPressed = false;
+                _state.SetPressed(false);
                 Invalidate();
             }
         }
@@ -1026,36 +1002,30 @@ namespace Podargus.UI.WinForms.ComboBox
         {
             base.OnMouseEnter(e);
             if (!Enabled) return;
-            if (!_isHovered)
-            {
-                _isHovered = true;
-                Invalidate();
-            }
+            _state.SetHovered(true);
         }
 
         protected override void OnMouseMove(MouseEventArgs e)
         {
             base.OnMouseMove(e);
-            bool wasHovered = _isHovered;
-            _isHovered = Enabled && ClientRectangle.Contains(e.Location);
-            if (wasHovered != _isHovered) Invalidate();
+            _state.SetHovered(Enabled && ClientRectangle.Contains(e.Location));
         }
 
         protected override void OnMouseLeave(EventArgs e)
         {
             base.OnMouseLeave(e);
-            _isHovered = false;
-            if (!Capture) _isPressed = false;
+            _state.SetHovered(false);
+            if (!Capture) _state.SetPressed(false);
             Invalidate();
         }
 
         protected override void OnEnabledChanged(EventArgs e)
         {
             base.OnEnabledChanged(e);
+            _state.SetEnabled(Enabled);
             if (!Enabled)
             {
-                _isHovered = false;
-                _isPressed = false;
+                _state.ResetTransient();
                 _hoveredItemIndex = -1;
                 if (_isDropdownOpen) CloseDropdown();
             }
@@ -1291,15 +1261,15 @@ namespace Podargus.UI.WinForms.ComboBox
         protected override void OnEnter(EventArgs e)
         {
             base.OnEnter(e);
-            _isFocused = true;
+            _state.SetFocused(true);
             Invalidate();
         }
 
         protected override void OnLeave(EventArgs e)
         {
             base.OnLeave(e);
-            _isFocused = false;
-            _isPressed = false;
+            _state.SetFocused(false);
+            _state.SetPressed(false);
             if (_isDropdownOpen && !IsFocusInDropdown())
                 CloseDropdown();
             Invalidate();
@@ -1341,8 +1311,8 @@ namespace Podargus.UI.WinForms.ComboBox
                 if (_isDropdownOpen) CloseDropdown();
                 RemoveDropdownMessageFilter();
                 UnobserveHostForm();
-                _dropdownAnimTimer?.Stop();
-                _dropdownAnimTimer?.Dispose();
+                UnsubscribeThemeEvents();
+                AnimationScheduler.CancelAll(this);
                 _dropdownPopup?.Dispose();
                 _dropdownControl?.Dispose();
                 Font?.Dispose();
@@ -1377,20 +1347,19 @@ namespace Podargus.UI.WinForms.ComboBox
             {
                 base.OnPaint(e);
                 var g = e.Graphics;
-                g.SmoothingMode = SmoothingMode.AntiAlias;
-                g.TextRenderingHint = System.Drawing.Text.TextRenderingHint.ClearTypeGridFit;
+                GraphicsQuality.Prepare(g);
 
                 var palette = _parent.ResolvePalette();
                 var surfaceRect = new RectangleF(0.5f, 0.5f, Math.Max(0f, Width - 1f), Math.Max(0f, Height - 1f));
                 if (surfaceRect.Width > 0f && surfaceRect.Height > 0f)
                 {
-                    using (var backgroundPath = _parent.GetRoundedPath(surfaceRect, palette.CornerRadius))
+                    using (var backgroundPath = GraphicsPathFactory.CreateRoundedRectangle(surfaceRect, palette.CornerRadius))
                     using (var backgroundBrush = new SolidBrush(palette.DropdownSurface))
                     {
                         g.FillPath(backgroundBrush, backgroundPath);
                     }
 
-                    using (var borderPath = _parent.GetRoundedPath(surfaceRect, palette.CornerRadius))
+                    using (var borderPath = GraphicsPathFactory.CreateRoundedRectangle(surfaceRect, palette.CornerRadius))
                     using (var borderPen = new Pen(palette.DropdownBorder, 1f))
                     {
                         g.DrawPath(borderPen, borderPath);
@@ -1432,7 +1401,7 @@ namespace Podargus.UI.WinForms.ComboBox
 
                         if (isSelected || isHovered)
                         {
-                            using (var itemPath = _parent.GetRoundedPath(itemRect, palette.ItemCornerRadius))
+                            using (var itemPath = GraphicsPathFactory.CreateRoundedRectangle(itemRect, palette.ItemCornerRadius))
                             using (var brush = new SolidBrush(isSelected ? palette.ItemSelected : palette.ItemHover))
                             {
                                 g.FillPath(brush, itemPath);
@@ -1479,8 +1448,8 @@ namespace Podargus.UI.WinForms.ComboBox
 
                 using (var trackBrush = new SolidBrush(palette.ScrollbarTrack))
                 using (var thumbBrush = new SolidBrush(palette.ScrollbarThumb))
-                using (var trackPath = _parent.GetRoundedPath(trackRect, trackWidth / 2))
-                using (var thumbPath = _parent.GetRoundedPath(thumbRect, trackWidth / 2))
+                using (var trackPath = GraphicsPathFactory.CreateRoundedRectangle(trackRect, trackWidth / 2))
+                using (var thumbPath = GraphicsPathFactory.CreateRoundedRectangle(thumbRect, trackWidth / 2))
                 {
                     g.FillPath(trackBrush, trackPath);
                     g.FillPath(thumbBrush, thumbPath);

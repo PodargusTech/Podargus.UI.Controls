@@ -69,6 +69,8 @@ class Podargus.UI.WinForms.ComboBox.ModernComboBox : System.Windows.Forms.Contro
   method virtual System.Void OnEnabledChanged(System.EventArgs e)
   method virtual System.Void OnEnter(System.EventArgs e)
   method virtual System.Void OnFontChanged(System.EventArgs e)
+  method virtual System.Void OnHandleCreated(System.EventArgs e)
+  method virtual System.Void OnHandleDestroyed(System.EventArgs e)
   method virtual System.Void OnKeyDown(System.Windows.Forms.KeyEventArgs e)
   method virtual System.Void OnKeyPress(System.Windows.Forms.KeyPressEventArgs e)
   method virtual System.Void OnLeave(System.EventArgs e)
@@ -153,6 +155,7 @@ enum Podargus.UI.WinForms.Core.Theming.DesignStyle : System.Enum, System.ICompar
   value Custom = 5
 class Podargus.UI.WinForms.Core.Theming.DesignTokens
   property Podargus.UI.WinForms.Core.Theming.DesignStyle Style { get; }
+  property Podargus.UI.WinForms.Core.Theming.NavigationTokens Navigation { get; }
   property Podargus.UI.WinForms.Core.Theming.ProgressTokens Progress { get; }
   property Podargus.UI.WinForms.Core.Theming.ThemeMode Theme { get; }
   property Podargus.UI.WinForms.Theming.ThemePalette Palette { get; }
@@ -168,6 +171,7 @@ class Podargus.UI.WinForms.Core.Theming.DesignTokens
   property System.Drawing.Color FocusRing { get; }
   property System.Drawing.Color Info { get; }
   property System.Drawing.Color OnPrimary { get; }
+  property System.Drawing.Color OverlaySurface { get; }
   property System.Drawing.Color PanelBackground { get; }
   property System.Drawing.Color PanelBorder { get; }
   property System.Drawing.Color PanelHeaderHover { get; }
@@ -203,6 +207,13 @@ class Podargus.UI.WinForms.Core.Theming.DesignTokens
   property System.Int32 AnimationDurationMs { get; }
   property System.Int32 CornerRadius { get; }
   property System.Int32 SmallCornerRadius { get; }
+class Podargus.UI.WinForms.Core.Theming.NavigationTokens
+  ctor(System.Drawing.Color background, System.Drawing.Color headerBackground, System.Drawing.Color text, System.Drawing.Color hover, System.Drawing.Color separator)
+  property System.Drawing.Color Background { get; }
+  property System.Drawing.Color HeaderBackground { get; }
+  property System.Drawing.Color Hover { get; }
+  property System.Drawing.Color Separator { get; }
+  property System.Drawing.Color Text { get; }
 class Podargus.UI.WinForms.Core.Theming.ProgressTokens
   ctor(System.Drawing.Color trackColor, System.Drawing.Color startColor, System.Drawing.Color endColor, System.Drawing.Color textColor, System.Drawing.Drawing2D.LineCap cap)
   property System.Drawing.Color EndColor { get; }
@@ -600,6 +611,8 @@ enum Podargus.UI.WinForms.TabControl.Enums.ThemeMode : System.Enum, System.IComp
 class Podargus.UI.WinForms.TabControl.ModernTabControl : System.Windows.Forms.TabControl, IHandle<Windows.Win32.Foundation.HWND>, System.ComponentModel.IComponent, System.ComponentModel.ISynchronizeInvoke, System.IDisposable, System.Windows.Forms.IBindableComponent, System.Windows.Forms.IDropTarget, System.Windows.Forms.IKeyboardToolTip, System.Windows.Forms.ISupportOleDropSource, System.Windows.Forms.IWin32Window, System.Windows.Forms.Layout.IArrangedElement, Windows.Win32.System.Com.IPersist+Interface, Windows.Win32.System.Com.IPersistStreamInit+Interface, Windows.Win32.System.Com.StructuredStorage.IPersistStorage+Interface, Windows.Win32.System.Ole.IOleControl+Interface, Windows.Win32.System.Ole.IOleInPlaceActiveObject+Interface, Windows.Win32.System.Ole.IOleInPlaceObject+Interface, Windows.Win32.System.Ole.IOleObject+Interface, Windows.Win32.System.Ole.IOleWindow+Interface, Windows.Win32.System.Ole.IPersistPropertyBag+Interface, Windows.Win32.System.Ole.IQuickActivate+Interface, Windows.Win32.System.Ole.IViewObject+Interface, Windows.Win32.System.Ole.IViewObject2+Interface
   ctor()
   method virtual System.Void Dispose(System.Boolean disposing)
+  method virtual System.Void OnHandleCreated(System.EventArgs e)
+  method virtual System.Void OnHandleDestroyed(System.EventArgs e)
   method virtual System.Void OnMouseLeave(System.EventArgs e)
   method virtual System.Void OnMouseMove(System.Windows.Forms.MouseEventArgs e)
   method virtual System.Void OnPaint(System.Windows.Forms.PaintEventArgs e)
@@ -624,7 +637,12 @@ class Podargus.UI.WinForms.TextBox.ModernTextBox : System.Windows.Forms.UserCont
   ctor()
   event System.EventHandler TextChanged
   method virtual System.Void Dispose(System.Boolean disposing)
+  method virtual System.Void OnEnabledChanged(System.EventArgs e)
+  method virtual System.Void OnHandleCreated(System.EventArgs e)
+  method virtual System.Void OnHandleDestroyed(System.EventArgs e)
   method virtual System.Void OnMouseDown(System.Windows.Forms.MouseEventArgs e)
+  method virtual System.Void OnMouseEnter(System.EventArgs e)
+  method virtual System.Void OnMouseLeave(System.EventArgs e)
   method virtual System.Void OnMouseMove(System.Windows.Forms.MouseEventArgs e)
   method virtual System.Void OnPaint(System.Windows.Forms.PaintEventArgs e)
   method virtual System.Void OnResize(System.EventArgs e)

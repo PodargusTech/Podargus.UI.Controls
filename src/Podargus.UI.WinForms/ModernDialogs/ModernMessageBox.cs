@@ -1,4 +1,5 @@
-﻿using Podargus.UI.WinForms.ModernDialogs.Enums;
+﻿using Podargus.UI.WinForms.Core.Rendering;
+using Podargus.UI.WinForms.ModernDialogs.Enums;
 using Podargus.UI.WinForms.ModernDialogs.Helpers;
 using System;
 using System.Collections.Generic;
@@ -45,7 +46,12 @@ namespace Podargus.UI.WinForms.ModernDialogs
         private Color _textColor;
         private Color _subTextColor;
         private Color _borderColor = Color.Empty;
+        private Color _infoColor = Color.Empty;
+        private Color _warningColor = Color.Empty;
+        private Color _errorColor = Color.Empty;
+        private Color _successColor = Color.Empty;
         private int _cornerRadius = 10;
+        private bool _useGlow;
 
         private readonly string _title;
         private readonly string _message;
@@ -128,45 +134,17 @@ namespace Podargus.UI.WinForms.ModernDialogs
 
         private void ApplyTheme()
         {
-            bool isDark = ModernNotificationConfig.Theme == NotificationThemeMode.Dark;
-            switch (ModernNotificationConfig.Style)
-            {
-                case NotificationDesignStyle.DashboardPremium:
-                    _backColor = isDark ? Color.FromArgb(32, 32, 38) : Color.FromArgb(248, 250, 252);
-                    _accentColor = isDark ? Color.FromArgb(0, 120, 212) : Color.FromArgb(0, 100, 180);
-                    _textColor = isDark ? Color.FromArgb(240, 240, 240) : Color.FromArgb(30, 30, 30);
-                    _subTextColor = isDark ? Color.FromArgb(160, 160, 160) : Color.FromArgb(100, 110, 120);
-                    _cornerRadius = 10;
-                    break;
-                case NotificationDesignStyle.FluentGlass:
-                    _backColor = isDark ? Color.FromArgb(40, 40, 48) : Color.FromArgb(243, 244, 246);
-                    _accentColor = Color.FromArgb(0, 180, 255);
-                    _textColor = isDark ? Color.White : Color.Black;
-                    _subTextColor = isDark ? Color.LightGray : Color.DarkGray;
-                    _cornerRadius = 12;
-                    break;
-                case NotificationDesignStyle.MaterialFlat:
-                    _backColor = isDark ? Color.FromArgb(18, 18, 18) : Color.White;
-                    _accentColor = Color.FromArgb(98, 0, 238);
-                    _textColor = isDark ? Color.White : Color.Black;
-                    _subTextColor = isDark ? Color.FromArgb(180, 180, 180) : Color.FromArgb(70, 70, 70);
-                    _cornerRadius = 4;
-                    break;
-                case NotificationDesignStyle.SoftNeumorphic:
-                    _backColor = isDark ? Color.FromArgb(32, 38, 48) : Color.FromArgb(224, 229, 236);
-                    _accentColor = Color.FromArgb(255, 87, 51);
-                    _textColor = isDark ? Color.FromArgb(220, 230, 240) : Color.FromArgb(50, 60, 70);
-                    _subTextColor = isDark ? Color.FromArgb(160, 170, 180) : Color.FromArgb(100, 110, 120);
-                    _cornerRadius = 14;
-                    break;
-                case NotificationDesignStyle.CyberpunkIndustrial:
-                    _backColor = Color.FromArgb(12, 12, 14);
-                    _accentColor = Color.FromArgb(0, 255, 204);
-                    _textColor = Color.FromArgb(230, 240, 255);
-                    _subTextColor = Color.FromArgb(100, 120, 140);
-                    _cornerRadius = 0;
-                    break;
-            }
+            var tokens = ModernDialogThemeResolver.ResolveTokens();
+            _backColor = tokens.Surface;
+            _accentColor = tokens.Primary;
+            _textColor = tokens.TextPrimary;
+            _subTextColor = tokens.TextSecondary;
+            _cornerRadius = tokens.CornerRadius;
+            _useGlow = tokens.UseGlow;
+            _infoColor = tokens.Info;
+            _warningColor = tokens.Warning;
+            _errorColor = tokens.Error;
+            _successColor = tokens.Success;
 
             if (_options.BackgroundColor is Color background) _backColor = background;
             if (_options.ForegroundColor is Color foreground)
@@ -307,14 +285,14 @@ namespace Podargus.UI.WinForms.ModernDialogs
         {
             // FIX 3: Inset by 1px so anti-aliasing doesn't clip on the boundary
             Rectangle bounds = new Rectangle(0, 0, Width - 1, Height - 1);
-            using (var bgPath = GetRoundedPath(bounds, _cornerRadius))
+            using (var bgPath = GraphicsPathFactory.CreateRoundedRectangle(bounds, _cornerRadius))
             {
                 using (var bgBrush = new SolidBrush(_backColor))
                     g.FillPath(bgBrush, bgPath);
 
-                if (ModernNotificationConfig.Style == NotificationDesignStyle.CyberpunkIndustrial)
+                if (_useGlow)
                 {
-                    using (var glowPen = new Pen(Color.FromArgb(100, _accentColor), 4))
+                    using (var glowPen = new Pen(ColorUtilities.WithAlpha(_accentColor, 100), 4))
                     using (var corePen = new Pen(_accentColor, 1))
                     {
                         g.DrawPath(glowPen, bgPath);
@@ -340,7 +318,7 @@ namespace Podargus.UI.WinForms.ModernDialogs
             if (_hoverClose)
             {
                 using (var closeBrush = new SolidBrush(Color.FromArgb(40, 255, 255, 255)))
-                using (var closePath = GetRoundedPath(_closeRect, 4))
+                using (var closePath = GraphicsPathFactory.CreateRoundedRectangle(_closeRect, 4))
                     g.FillPath(closeBrush, closePath);
             }
             using (var crossPen = new Pen(_subTextColor, 2) { StartCap = LineCap.Round, EndCap = LineCap.Round })
@@ -374,7 +352,7 @@ namespace Podargus.UI.WinForms.ModernDialogs
                     btnText = _textColor;
                 }
 
-                using (var btnPath = GetRoundedPath(btnRect, _cornerRadius == 0 ? 0 : 6))
+                using (var btnPath = GraphicsPathFactory.CreateRoundedRectangle(btnRect, _cornerRadius == 0 ? 0 : 6))
                 using (var btnBrush = new SolidBrush(btnBg))
                     g.FillPath(btnBrush, btnPath);
 
@@ -385,7 +363,7 @@ namespace Podargus.UI.WinForms.ModernDialogs
 
             if (_borderColor != Color.Empty)
             {
-                using (var borderPath = GetRoundedPath(bounds, _cornerRadius))
+                using (var borderPath = GraphicsPathFactory.CreateRoundedRectangle(bounds, _cornerRadius))
                 using (var borderPen = new Pen(_borderColor, 1.5f))
                     g.DrawPath(borderPen, borderPath);
             }
@@ -398,7 +376,7 @@ namespace Podargus.UI.WinForms.ModernDialogs
             {
                 if (icon == ModernMessageIcon.Info)
                 {
-                    Color color = _options.AccentColor ?? Color.FromArgb(0, 180, 255);
+                    Color color = _options.AccentColor ?? _infoColor;
                     pen.Color = color; brush.Color = color;
                     g.DrawEllipse(pen, new Rectangle(x, y, 36, 36));
                     g.FillEllipse(brush, new Rectangle(x + 15, y + 8, 6, 6));
@@ -406,7 +384,7 @@ namespace Podargus.UI.WinForms.ModernDialogs
                 }
                 else if (icon == ModernMessageIcon.Warning)
                 {
-                    Color color = _options.AccentColor ?? Color.FromArgb(255, 160, 0);
+                    Color color = _options.AccentColor ?? _warningColor;
                     pen.Color = color; brush.Color = color;
                     g.DrawEllipse(pen, new Rectangle(x, y, 36, 36));
                     g.DrawLine(pen, x + 18, y + 8, x + 18, y + 22);
@@ -414,7 +392,7 @@ namespace Podargus.UI.WinForms.ModernDialogs
                 }
                 else if (icon == ModernMessageIcon.Error)
                 {
-                    Color color = _options.AccentColor ?? Color.FromArgb(255, 50, 50);
+                    Color color = _options.AccentColor ?? _errorColor;
                     pen.Color = color; brush.Color = color;
                     g.DrawEllipse(pen, new Rectangle(x, y, 36, 36));
                     g.DrawLine(pen, x + 10, y + 10, x + 26, y + 26);
@@ -422,7 +400,7 @@ namespace Podargus.UI.WinForms.ModernDialogs
                 }
                 else if (icon == ModernMessageIcon.Success)
                 {
-                    Color color = _options.AccentColor ?? Color.FromArgb(0, 220, 100);
+                    Color color = _options.AccentColor ?? _successColor;
                     pen.Color = color; brush.Color = color;
                     g.DrawEllipse(pen, new Rectangle(x, y, 36, 36));
                     g.DrawLine(pen, x + 10, y + 18, x + 16, y + 24);
@@ -470,20 +448,6 @@ namespace Podargus.UI.WinForms.ModernDialogs
             }
             _pressedButton = -1;
             Invalidate();
-        }
-
-        private GraphicsPath GetRoundedPath(Rectangle rect, int radius)
-        {
-            var path = new GraphicsPath();
-            if (rect.Width <= 0 || rect.Height <= 0) return path;
-            int r = Math.Max(0, Math.Min(radius, Math.Min(rect.Width, rect.Height) / 2));
-            if (r <= 0) { path.AddRectangle(rect); return path; }
-            path.AddArc(rect.X, rect.Y, r * 2, r * 2, 180, 90);
-            path.AddArc(rect.Right - r * 2, rect.Y, r * 2, r * 2, 270, 90);
-            path.AddArc(rect.Right - r * 2, rect.Bottom - r * 2, r * 2, r * 2, 0, 90);
-            path.AddArc(rect.X, rect.Bottom - r * 2, r * 2, r * 2, 90, 90);
-            path.CloseFigure();
-            return path;
         }
     }
 }

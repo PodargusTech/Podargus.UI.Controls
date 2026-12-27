@@ -1,9 +1,9 @@
-﻿using System;
+﻿using Podargus.UI.WinForms.Core.Rendering;
+using System;
 using System.Diagnostics;
 using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Drawing.Imaging;
-using System.Drawing.Text;
 using System.Runtime.InteropServices;
 using System.Windows.Forms;
 
@@ -47,10 +47,8 @@ namespace Podargus.UI.WinForms.ModernDialogs.Helpers
             {
                 using (Graphics g = Graphics.FromImage(bmp))
                 {
-                    g.SmoothingMode = SmoothingMode.AntiAlias;
+                    GraphicsQuality.Prepare(g);
                     g.InterpolationMode = InterpolationMode.HighQualityBicubic;
-                    g.TextRenderingHint = TextRenderingHint.ClearTypeGridFit;
-                    g.PixelOffsetMode = PixelOffsetMode.HighQuality;
 
                     // FIX 1: Clear with (0,0,0,0) - NOT Color.Transparent
                     g.Clear(Color.FromArgb(0, 0, 0, 0));

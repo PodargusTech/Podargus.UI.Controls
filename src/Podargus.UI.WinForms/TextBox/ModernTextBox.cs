@@ -1,11 +1,20 @@
-﻿using Podargus.UI.WinForms.TextBox.Enums;
+﻿using Podargus.UI.WinForms.Core.Design;
+using Podargus.UI.WinForms.Core.Interaction;
+using Podargus.UI.WinForms.Core.Rendering;
+using Podargus.UI.WinForms.TextBox.Enums;
 using System;
 using System.ComponentModel;
 using System.Diagnostics;
-using System.Diagnostics.CodeAnalysis;
 using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Windows.Forms;
+
+using CoreDesignStyle = Podargus.UI.WinForms.Core.Theming.DesignStyle;
+using CoreThemeMode = Podargus.UI.WinForms.Core.Theming.ThemeMode;
+using DesignTokens = Podargus.UI.WinForms.Core.Theming.DesignTokens;
+using GlobalThemeManager = Podargus.UI.WinForms.Theming.ThemeManager;
+using GlobalThemeMode = Podargus.UI.WinForms.Theming.ThemeMode;
+using ThemeTokenResolver = Podargus.UI.WinForms.Core.Theming.ThemeTokenResolver;
 
 namespace Podargus.UI.WinForms.TextBox
 {
@@ -20,12 +29,13 @@ namespace Podargus.UI.WinForms.TextBox
         private Label _lblPlaceholder; // Label overlay to fix Z-index hiding
 
         private ThemeMode _themeMode = ThemeMode.Dark;
+        private bool _themeModeExplicitlySet;
+        private bool _themeEventsSubscribed;
         private TextBoxStyle _controlStyle = TextBoxStyle.DashboardPremium;
         private TextBoxType _textBoxType = TextBoxType.Standard;
 
         private string _placeholderText = "Enter text...";
-        private bool _isFocused = false;
-        private bool _isHovered = false;
+        private readonly ControlStateTracker _state = new ControlStateTracker();
         private int _borderRadius = 6;
 
         // Icon Bounds for click detection
@@ -43,6 +53,8 @@ namespace Podargus.UI.WinForms.TextBox
             Size = new Size(250, 42);
             Font = new Font("Segoe UI", 10f);
             Disposed += (_, _) => Font?.Dispose();
+
+            _state.StateChanged += (_, _) => Invalidate();
 
             _textBox = new System.Windows.Forms.TextBox
             {
@@ -64,10 +76,10 @@ namespace Podargus.UI.WinForms.TextBox
             // Event routing
             _lblPlaceholder.Click += (s, e) => _textBox.Focus();
 
-            _textBox.GotFocus += (s, e) => { _isFocused = true; UpdatePlaceholderState(); Invalidate(); };
-            _textBox.LostFocus += (s, e) => { _isFocused = false; UpdatePlaceholderState(); Invalidate(); };
-            _textBox.MouseEnter += (s, e) => { _isHovered = true; Invalidate(); };
-            _textBox.MouseLeave += (s, e) => { _isHovered = false; Invalidate(); };
+            _textBox.GotFocus += (s, e) => { _state.SetFocused(true); UpdatePlaceholderState(); };
+            _textBox.LostFocus += (s, e) => { _state.SetFocused(false); UpdatePlaceholderState(); };
+            _textBox.MouseEnter += (s, e) => _state.SetHovered(true);
+            _textBox.MouseLeave += (s, e) => _state.SetHovered(false);
             _textBox.TextChanged += (s, e) => { TextChanged?.Invoke(this, e); UpdatePlaceholderState(); Invalidate(); };
 
             this.Controls.Add(_lblPlaceholder);
@@ -129,7 +141,16 @@ namespace Podargus.UI.WinForms.TextBox
 
         [Category("Modern Appearance")]
         [DefaultValue(ThemeMode.Dark)]
-        public ThemeMode Theme { get => _themeMode; set { _themeMode = value; ApplyTheme(); } }
+        public ThemeMode Theme
+        {
+            get => _themeMode;
+            set
+            {
+                _themeMode = value;
+                _themeModeExplicitlySet = true;
+                ApplyTheme();
+            }
+        }
 
         [Category("Modern Appearance")]
         [DefaultValue(TextBoxStyle.DashboardPremium)]
@@ -137,20 +158,80 @@ namespace Podargus.UI.WinForms.TextBox
 
         #endregion
 
+        protected override void OnHandleCreated(EventArgs e)
+        {
+            base.OnHandleCreated(e);
+            SubscribeThemeEvents();
+        }
+
+        protected override void OnHandleDestroyed(EventArgs e)
+        {
+            base.OnHandleDestroyed(e);
+            UnsubscribeThemeEvents();
+        }
+
+        private void SubscribeThemeEvents()
+        {
+            if (_themeEventsSubscribed) return;
+            GlobalThemeManager.Instance.PropertyChanged += ThemeManager_PropertyChanged;
+            _themeEventsSubscribed = true;
+        }
+
+        private void UnsubscribeThemeEvents()
+        {
+            if (!_themeEventsSubscribed) return;
+            GlobalThemeManager.Instance.PropertyChanged -= ThemeManager_PropertyChanged;
+            _themeEventsSubscribed = false;
+        }
+
+        private void ThemeManager_PropertyChanged(object? sender, PropertyChangedEventArgs e)
+        {
+            if (_themeModeExplicitlySet) return;
+            if (e.PropertyName == nameof(GlobalThemeManager.CurrentMode) ||
+                e.PropertyName == nameof(GlobalThemeManager.CurrentPalette))
+            {
+                ApplyTheme();
+            }
+        }
+
+        private DesignTokens GetTokens()
+        {
+            CoreDesignStyle style = _controlStyle switch
+            {
+                TextBoxStyle.FluentGlass => CoreDesignStyle.FluentGlass,
+                TextBoxStyle.MaterialFlat => CoreDesignStyle.MaterialFlat,
+                TextBoxStyle.SoftNeumorphic => CoreDesignStyle.SoftNeumorphic,
+                TextBoxStyle.Cyberpunk => CoreDesignStyle.Cyberpunk,
+                _ => CoreDesignStyle.DashboardPremium
+            };
+
+            CoreThemeMode theme;
+            if (_themeModeExplicitlySet)
+            {
+                theme = _themeMode == ThemeMode.Light ? CoreThemeMode.Light : CoreThemeMode.Dark;
+            }
+            else
+            {
+                var globalMode = GlobalThemeManager.Instance.CurrentMode;
+                if (globalMode == GlobalThemeMode.Dark) theme = CoreThemeMode.Dark;
+                else if (globalMode == GlobalThemeMode.Light) theme = CoreThemeMode.Light;
+                else theme = _themeMode == ThemeMode.Light ? CoreThemeMode.Light : CoreThemeMode.Dark;
+            }
+
+            return ThemeTokenResolver.Resolve(theme, style);
+        }
+
         private void ApplyTheme()
         {
             if (_textBox == null || _lblPlaceholder == null) return;
 
-            bool isDark = _themeMode == ThemeMode.Dark;
+            var tokens = GetTokens();
 
-            _textBox.BackColor = GetBackgroundColor();
-            _textBox.ForeColor = isDark ? Color.White : Color.FromArgb(20, 20, 20);
+            _textBox.BackColor = tokens.Surface;
+            _textBox.ForeColor = tokens.TextPrimary;
+            _lblPlaceholder.ForeColor = tokens.TextSecondary;
 
-            // High contrast placeholder color depending on theme
-            _lblPlaceholder.ForeColor = isDark ? Color.FromArgb(120, 130, 140) : Color.FromArgb(130, 140, 150);
-
-            _borderRadius = _controlStyle == TextBoxStyle.Cyberpunk ? 0 : 6;
-            if (_controlStyle == TextBoxStyle.SoftNeumorphic) _borderRadius = 10;
+            _borderRadius = tokens.CornerRadius;
 
             Invalidate();
         }
@@ -186,32 +267,66 @@ namespace Podargus.UI.WinForms.TextBox
             AdjustTextBoxLayout();
         }
 
+        protected override void OnEnabledChanged(EventArgs e)
+        {
+            base.OnEnabledChanged(e);
+            _state.SetEnabled(Enabled);
+            if (_textBox != null) _textBox.Enabled = Enabled;
+            if (_lblPlaceholder != null) _lblPlaceholder.Enabled = Enabled;
+            Invalidate();
+        }
+
+        protected override void OnMouseEnter(EventArgs e)
+        {
+            base.OnMouseEnter(e);
+            if (Enabled) _state.SetHovered(true);
+        }
+
+        protected override void OnMouseLeave(EventArgs e)
+        {
+            base.OnMouseLeave(e);
+            _state.SetHovered(false);
+            if (_iconRightHovered)
+            {
+                _iconRightHovered = false;
+                Cursor = Cursors.IBeam;
+                Invalidate();
+            }
+        }
+
         protected override void OnPaint(PaintEventArgs e)
         {
             base.OnPaint(e);
             Graphics g = e.Graphics;
-            g.SmoothingMode = SmoothingMode.AntiAlias;
+            GraphicsQuality.Prepare(g);
+
+            var tokens = GetTokens();
+            bool focused = _state.Focused;
+            bool hovered = _state.Hovered;
+            bool enabled = Enabled;
 
             Rectangle rect = new Rectangle(0, 0, Width - 1, Height - 1);
-            Color bgColor = GetBackgroundColor();
-            Color borderColor = GetBorderColor();
+            Color bgColor = tokens.Surface;
+            Color borderColor = !enabled
+                ? tokens.BorderDisabled
+                : focused ? tokens.Primary : hovered ? tokens.BorderHover : tokens.Border;
 
             // Background & Border
-            using (GraphicsPath path = GetRoundedPath(rect, _borderRadius))
+            using (GraphicsPath path = GraphicsPathFactory.CreateRoundedRectangle(rect, _borderRadius))
             {
                 using (SolidBrush brush = new SolidBrush(bgColor)) g.FillPath(brush, path);
 
                 if (_controlStyle == TextBoxStyle.MaterialFlat)
                 {
-                    using (Pen pen = new Pen(borderColor, _isFocused ? 2 : 1))
+                    using (Pen pen = new Pen(borderColor, focused ? 2 : 1))
                         g.DrawLine(pen, rect.Left, rect.Bottom, rect.Right, rect.Bottom);
                 }
                 else
                 {
-                    using (Pen pen = new Pen(borderColor, _isFocused ? 2 : 1)) g.DrawPath(pen, path);
-                    if (_isFocused && _controlStyle == TextBoxStyle.Cyberpunk)
+                    using (Pen pen = new Pen(borderColor, focused ? 2 : 1)) g.DrawPath(pen, path);
+                    if (focused && _controlStyle == TextBoxStyle.Cyberpunk)
                     {
-                        using (Pen glowPen = new Pen(Color.FromArgb(80, borderColor), 4)) g.DrawPath(glowPen, path);
+                        using (Pen glowPen = new Pen(ColorUtilities.WithAlpha(tokens.Primary, 80), 4)) g.DrawPath(glowPen, path);
                     }
                 }
             }
@@ -219,7 +334,7 @@ namespace Podargus.UI.WinForms.TextBox
             // Draw Left Icon (Search Magnifying Glass)
             if (_textBoxType == TextBoxType.Search)
             {
-                using (Pen iconPen = new Pen(GetSearchIconColor(), 2.5f)) // Thicker, higher contrast pen
+                using (Pen iconPen = new Pen(GetSearchIconColor(tokens), 2.5f)) // Thicker, higher contrast pen
                 {
                     g.DrawEllipse(iconPen, 15, (Height / 2) - 8, 12, 12);
                     g.DrawLine(iconPen, 25, (Height / 2) + 2, 31, (Height / 2) + 8);
@@ -228,7 +343,7 @@ namespace Podargus.UI.WinForms.TextBox
 
             // Draw Right Icon (Clear 'X' or Password 'Eye')
             _iconRightBounds = new Rectangle(Width - 36, (Height / 2) - 12, 24, 24);
-            Color rightIconColor = GetRightIconColor();
+            Color rightIconColor = GetRightIconColor(tokens);
 
             if (_textBoxType == TextBoxType.Search && _textBox != null && !string.IsNullOrEmpty(_textBox.Text))
             {
@@ -248,9 +363,14 @@ namespace Podargus.UI.WinForms.TextBox
                     g.DrawArc(iconPen, Width - 32, (Height / 2) - 6, 20, 12, 0, 180);
 
                     if (_passwordRevealed)
-                        g.FillEllipse(new SolidBrush(rightIconColor), Width - 25, (Height / 2) - 3, 6, 6);
+                    {
+                        using (SolidBrush dotBrush = new SolidBrush(rightIconColor))
+                            g.FillEllipse(dotBrush, Width - 25, (Height / 2) - 3, 6, 6);
+                    }
                     else
+                    {
                         g.DrawLine(iconPen, Width - 33, (Height / 2) - 5, Width - 11, (Height / 2) + 5); // Slash through eye
+                    }
                 }
             }
         }
@@ -287,16 +407,17 @@ namespace Podargus.UI.WinForms.TextBox
         #endregion
 
         #region COLORS & GEOMETRY
-        private Color GetBackgroundColor() { switch (_controlStyle) { case TextBoxStyle.DashboardPremium: return _themeMode == ThemeMode.Light ? Color.FromArgb(248, 250, 252) : Color.FromArgb(32, 32, 38); case TextBoxStyle.FluentGlass: return _themeMode == ThemeMode.Light ? Color.FromArgb(243, 244, 246) : Color.FromArgb(40, 40, 48); case TextBoxStyle.MaterialFlat: return _themeMode == ThemeMode.Light ? Color.FromArgb(245, 245, 245) : Color.FromArgb(24, 24, 24); case TextBoxStyle.SoftNeumorphic: return _themeMode == ThemeMode.Light ? Color.FromArgb(224, 229, 236) : Color.FromArgb(32, 38, 48); case TextBoxStyle.Cyberpunk: return Color.FromArgb(12, 12, 14); default: return Color.White; } }
-        private Color GetAccentColor() { switch (_controlStyle) { case TextBoxStyle.DashboardPremium: return Color.FromArgb(0, 120, 212); case TextBoxStyle.FluentGlass: return Color.FromArgb(0, 180, 255); case TextBoxStyle.MaterialFlat: return Color.FromArgb(98, 0, 238); case TextBoxStyle.SoftNeumorphic: return Color.FromArgb(255, 87, 51); case TextBoxStyle.Cyberpunk: return Color.FromArgb(0, 255, 204); default: return Color.Blue; } }
-        private Color GetBorderColor() { if (_isFocused) return GetAccentColor(); if (_isHovered) return _themeMode == ThemeMode.Light ? Color.FromArgb(180, 180, 180) : Color.FromArgb(100, 100, 100); return _themeMode == ThemeMode.Light ? Color.FromArgb(220, 220, 220) : Color.FromArgb(50, 50, 50); }
+        private Color GetSearchIconColor(DesignTokens tokens)
+        {
+            if (!Enabled) return tokens.TextDisabled;
+            return _state.Focused ? tokens.Primary : tokens.TextSecondary;
+        }
 
-        // Fix for high-contrast icons
-        private Color GetSearchIconColor() { if (_isFocused) return GetAccentColor(); return _themeMode == ThemeMode.Light ? Color.FromArgb(140, 150, 160) : Color.FromArgb(120, 130, 140); }
-        private Color GetRightIconColor() { if (_iconRightHovered) return GetAccentColor(); return _themeMode == ThemeMode.Light ? Color.FromArgb(140, 150, 160) : Color.FromArgb(120, 130, 140); }
-
-        private GraphicsPath GetRoundedPath(Rectangle rect, int radius) { GraphicsPath path = new GraphicsPath(); if (rect.Width <= 0 || rect.Height <= 0) return path; int r = Math.Max(0, Math.Min(radius, Math.Min(rect.Width, rect.Height) / 2)); if (r <= 0) { path.AddRectangle(rect); return path; } path.AddArc(rect.X, rect.Y, r * 2, r * 2, 180, 90); path.AddArc(rect.Right - r * 2, rect.Y, r * 2, r * 2, 270, 90); path.AddArc(rect.Right - r * 2, rect.Bottom - r * 2, r * 2, r * 2, 0, 90); path.AddArc(rect.X, rect.Bottom - r * 2, r * 2, r * 2, 90, 90); path.CloseFigure(); return path; }
-
+        private Color GetRightIconColor(DesignTokens tokens)
+        {
+            if (!Enabled) return tokens.TextDisabled;
+            return _iconRightHovered ? tokens.Primary : tokens.TextSecondary;
+        }
         #endregion
     }
 }

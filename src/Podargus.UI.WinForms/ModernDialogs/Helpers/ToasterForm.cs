@@ -1,4 +1,6 @@
-﻿using Podargus.UI.WinForms.ModernDialogs.Enums;
+﻿using Podargus.UI.WinForms.Core.Animation;
+using Podargus.UI.WinForms.Core.Rendering;
+using Podargus.UI.WinForms.ModernDialogs.Enums;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
@@ -17,12 +19,15 @@ namespace Podargus.UI.WinForms.ModernDialogs.Helpers
     [DebuggerStepThrough]
     internal class ToasterForm : LayeredForm
     {
+        private static readonly object AnimationKey = new object();
+
         private Color _backColor;
         private Color _borderColor;
         private Color _outerBorderColor = Color.Empty;
         private Color _textColor;
         private Color _subTextColor;
         private int _cornerRadius = 10;
+        private bool _useGlow;
         private readonly ModernToastOptions _options;
         private readonly Font _titleFont;
         private Rectangle _titleRect;
@@ -33,7 +38,6 @@ namespace Podargus.UI.WinForms.ModernDialogs.Helpers
         private readonly ToasterType _type;
         private int _duration;
         private readonly int _initialDuration;
-        private readonly Timer _timer;
         private float _progress = 1f;
         private Rectangle _closeRect;
         private bool _hoverClose = false;
@@ -65,9 +69,7 @@ namespace Podargus.UI.WinForms.ModernDialogs.Helpers
             if (Placement == ModernToastPlacement.Manual && ManualLocation.HasValue)
                 Location = ManualLocation.Value;
 
-            _timer = new Timer { Interval = 16 };
-            _timer.Tick += Timer_Tick;
-            _timer.Start();
+            AnimationScheduler.StartTicker(this, AnimationKey, OnAnimationTick);
         }
 
         private void CalculateLayout()
@@ -123,8 +125,7 @@ namespace Podargus.UI.WinForms.ModernDialogs.Helpers
         {
             if (disposing)
             {
-                _timer?.Stop();
-                _timer?.Dispose();
+                AnimationScheduler.CancelAll(this);
                 _titleFont?.Dispose();
                 Font?.Dispose();
             }
@@ -133,47 +134,19 @@ namespace Podargus.UI.WinForms.ModernDialogs.Helpers
 
         private void ApplyTheme()
         {
-            bool isDark = ModernNotificationConfig.Theme == NotificationThemeMode.Dark;
-            switch (ModernNotificationConfig.Style)
-            {
-                case NotificationDesignStyle.DashboardPremium:
-                    _backColor = isDark ? Color.FromArgb(32, 32, 38) : Color.FromArgb(248, 250, 252);
-                    _textColor = isDark ? Color.FromArgb(240, 240, 240) : Color.FromArgb(30, 30, 30);
-                    _subTextColor = isDark ? Color.FromArgb(160, 160, 160) : Color.FromArgb(100, 110, 120);
-                    _cornerRadius = 10;
-                    break;
-                case NotificationDesignStyle.FluentGlass:
-                    _backColor = isDark ? Color.FromArgb(40, 40, 48) : Color.FromArgb(243, 244, 246);
-                    _textColor = isDark ? Color.White : Color.Black;
-                    _subTextColor = isDark ? Color.LightGray : Color.DarkGray;
-                    _cornerRadius = 12;
-                    break;
-                case NotificationDesignStyle.MaterialFlat:
-                    _backColor = isDark ? Color.FromArgb(18, 18, 18) : Color.White;
-                    _textColor = isDark ? Color.White : Color.Black;
-                    _subTextColor = isDark ? Color.FromArgb(180, 180, 180) : Color.FromArgb(70, 70, 70);
-                    _cornerRadius = 4;
-                    break;
-                case NotificationDesignStyle.SoftNeumorphic:
-                    _backColor = isDark ? Color.FromArgb(32, 38, 48) : Color.FromArgb(224, 229, 236);
-                    _textColor = isDark ? Color.FromArgb(220, 230, 240) : Color.FromArgb(50, 60, 70);
-                    _subTextColor = isDark ? Color.FromArgb(160, 170, 180) : Color.FromArgb(100, 110, 120);
-                    _cornerRadius = 14;
-                    break;
-                case NotificationDesignStyle.CyberpunkIndustrial:
-                    _backColor = Color.FromArgb(12, 12, 14);
-                    _textColor = Color.FromArgb(230, 240, 255);
-                    _subTextColor = Color.FromArgb(100, 120, 140);
-                    _cornerRadius = 0;
-                    break;
-            }
+            var tokens = ModernDialogThemeResolver.ResolveTokens();
+            _backColor = tokens.Surface;
+            _textColor = tokens.TextPrimary;
+            _subTextColor = tokens.TextSecondary;
+            _cornerRadius = tokens.CornerRadius;
+            _useGlow = tokens.UseGlow;
 
             switch (_type)
             {
-                case ToasterType.Info: _borderColor = Color.FromArgb(0, 180, 255); break;
-                case ToasterType.Success: _borderColor = Color.FromArgb(0, 220, 100); break;
-                case ToasterType.Warning: _borderColor = Color.FromArgb(255, 160, 0); break;
-                case ToasterType.Error: _borderColor = Color.FromArgb(255, 50, 50); break;
+                case ToasterType.Info: _borderColor = tokens.Info; break;
+                case ToasterType.Success: _borderColor = tokens.Success; break;
+                case ToasterType.Warning: _borderColor = tokens.Warning; break;
+                case ToasterType.Error: _borderColor = tokens.Error; break;
             }
 
             if (_options.BackgroundColor is Color background) _backColor = background;
@@ -187,14 +160,16 @@ namespace Podargus.UI.WinForms.ModernDialogs.Helpers
             _outerBorderColor = _options.BorderColor ?? Color.Empty;
         }
 
-        private void Timer_Tick(object? sender, EventArgs e)
+        private void OnAnimationTick(TimeSpan elapsed)
         {
             if (IsDisposed) return;
+            float deltaMs = (float)elapsed.TotalMilliseconds;
+            if (deltaMs <= 0f) return;
             bool needsRedraw = false;
 
             if (_state == 0)
             {
-                _opacity += 0.1f;
+                _opacity += deltaMs / 160f;
                 if (_opacity >= 1f) { _opacity = 1f; _state = 1; }
                 needsRedraw = true;
             }
@@ -202,7 +177,7 @@ namespace Podargus.UI.WinForms.ModernDialogs.Helpers
             {
                 if (_initialDuration > 0)
                 {
-                    _duration -= 16;
+                    _duration -= (int)Math.Round(deltaMs);
                     _progress = (float)_duration / _initialDuration;
                     if (_progress < 0) _progress = 0;
 
@@ -211,15 +186,15 @@ namespace Podargus.UI.WinForms.ModernDialogs.Helpers
                 }
                 else
                 {
-                    _timer.Stop();
+                    AnimationScheduler.StopTicker(this, AnimationKey);
                 }
             }
             else if (_state == 2)
             {
-                _opacity -= 0.1f;
+                _opacity -= deltaMs / 160f;
                 if (_opacity <= 0f)
                 {
-                    _timer.Stop();
+                    AnimationScheduler.StopTicker(this, AnimationKey);
                     Close();
                     return;
                 }
@@ -232,7 +207,7 @@ namespace Podargus.UI.WinForms.ModernDialogs.Helpers
         protected override void OnDraw(Graphics g)
         {
             Rectangle bounds = new Rectangle(0, 0, Width - 1, Height - 1);
-            using (var bgPath = GetRoundedPath(bounds, _cornerRadius))
+            using (var bgPath = GraphicsPathFactory.CreateRoundedRectangle(bounds, _cornerRadius))
             {
                 // 1. Draw rounded background
                 using (var bgBrush = new SolidBrush(_backColor))
@@ -241,9 +216,9 @@ namespace Podargus.UI.WinForms.ModernDialogs.Helpers
                 // FIX 4: Clip strictly inside the rounded shape
                 g.SetClip(bgPath);
 
-                if (ModernNotificationConfig.Style == NotificationDesignStyle.CyberpunkIndustrial)
+                if (_useGlow)
                 {
-                    using (var glowPen = new Pen(Color.FromArgb(100, _borderColor), 4))
+                    using (var glowPen = new Pen(ColorUtilities.WithAlpha(_borderColor, 100), 4))
                     using (var corePen = new Pen(_borderColor, 1))
                     {
                         g.DrawPath(glowPen, bgPath);
@@ -314,7 +289,7 @@ namespace Podargus.UI.WinForms.ModernDialogs.Helpers
             if (_hoverClose)
             {
                 using (var b = new SolidBrush(Color.FromArgb(40, 255, 255, 255)))
-                using (var p = GetRoundedPath(_closeRect, 4))
+                using (var p = GraphicsPathFactory.CreateRoundedRectangle(_closeRect, 4))
                     g.FillPath(b, p);
             }
             using (var crossPen = new Pen(_subTextColor, 2) { StartCap = LineCap.Round, EndCap = LineCap.Round })
@@ -325,7 +300,7 @@ namespace Podargus.UI.WinForms.ModernDialogs.Helpers
 
             if (_outerBorderColor != Color.Empty)
             {
-                using (var borderPath = GetRoundedPath(bounds, _cornerRadius))
+                using (var borderPath = GraphicsPathFactory.CreateRoundedRectangle(bounds, _cornerRadius))
                 using (var borderPen = new Pen(_outerBorderColor, 1.5f))
                     g.DrawPath(borderPen, borderPath);
             }
@@ -349,22 +324,8 @@ namespace Podargus.UI.WinForms.ModernDialogs.Helpers
             if (_closeRect.Contains(e.Location))
             {
                 _state = 2;
-                _timer.Start();
+                AnimationScheduler.StartTicker(this, AnimationKey, OnAnimationTick);
             }
-        }
-
-        private GraphicsPath GetRoundedPath(Rectangle rect, int radius)
-        {
-            var path = new GraphicsPath();
-            if (rect.Width <= 0 || rect.Height <= 0) return path;
-            int r = Math.Max(0, Math.Min(radius, Math.Min(rect.Width, rect.Height) / 2));
-            if (r <= 0) { path.AddRectangle(rect); return path; }
-            path.AddArc(rect.X, rect.Y, r * 2, r * 2, 180, 90);
-            path.AddArc(rect.Right - r * 2, rect.Y, r * 2, r * 2, 270, 90);
-            path.AddArc(rect.Right - r * 2, rect.Bottom - r * 2, r * 2, r * 2, 0, 90);
-            path.AddArc(rect.X, rect.Bottom - r * 2, r * 2, r * 2, 90, 90);
-            path.CloseFigure();
-            return path;
         }
     }
 }

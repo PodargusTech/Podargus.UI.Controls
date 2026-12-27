@@ -3,6 +3,7 @@ using System.Drawing;
 using System.Linq;
 using System.Windows.Forms;
 using Podargus.UI.WinForms.ComboBox;
+using Podargus.UI.WinForms.Core.Interaction;
 using Podargus.UI.WinForms.ComboBox.Enums;
 using Xunit;
 using ComboBoxStyleEnum = Podargus.UI.WinForms.ComboBox.Enums.ComboBoxStyle;
@@ -594,29 +595,30 @@ public class ModernComboBoxInteractionTests
 
             combo.Style = ComboBoxStyleEnum.DashboardPremium;
             combo.Theme = ThemeMode.Light;
-            StaTest.SetField(combo, "_isHovered", true);
+            var state = (ControlStateTracker)StaTest.GetField(combo, "_state")!;
+            state.SetHovered(true);
             using (var bmp = new Bitmap(combo.Width, combo.Height))
             {
                 combo.DrawToBitmap(bmp, new Rectangle(0, 0, bmp.Width, bmp.Height));
                 Assert.NotEqual(Color.FromArgb(248, 250, 252), bmp.GetPixel(combo.Width / 2, 4));
             }
-            StaTest.SetField(combo, "_isHovered", false);
+            state.SetHovered(false);
 
-            StaTest.SetField(combo, "_isPressed", true);
+            state.SetPressed(true);
             using (var bmp = new Bitmap(combo.Width, combo.Height))
             {
                 combo.DrawToBitmap(bmp, new Rectangle(0, 0, bmp.Width, bmp.Height));
                 Assert.NotEqual(Color.FromArgb(248, 250, 252), bmp.GetPixel(combo.Width / 2, 4));
             }
-            StaTest.SetField(combo, "_isPressed", false);
+            state.SetPressed(false);
 
-            StaTest.SetField(combo, "_isFocused", true);
+            state.SetFocused(true);
             using (var bmp = new Bitmap(combo.Width, combo.Height))
             {
                 combo.DrawToBitmap(bmp, new Rectangle(0, 0, bmp.Width, bmp.Height));
                 Assert.Equal(Color.FromArgb(0, 120, 212), bmp.GetPixel(combo.Width / 2, 1));
             }
-            StaTest.SetField(combo, "_isFocused", false);
+            state.SetFocused(false);
 
             combo.Enabled = false;
             using (var bmp = new Bitmap(combo.Width, combo.Height))

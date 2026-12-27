@@ -38,7 +38,7 @@ public static class GraphicsPathFactory
 
     public static GraphicsPath CreateRoundedRectangle(Rectangle bounds, float radius)
     {
-        return CreateRoundedRectangle(bounds, (float)radius);
+        return CreateRoundedRectangle(new RectangleF(bounds.X, bounds.Y, bounds.Width, bounds.Height), radius);
     }
 
     public static GraphicsPath CreateTopRoundedRectangle(RectangleF bounds, float radius)

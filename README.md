@@ -13,7 +13,7 @@ Enterprise-grade WinForms UI component suite built on pure GDI+ with zero runtim
 
 ## Controls
 
-`ModernButton`, `ModernComboBox`, `ModernDataGridView`, `ModernDialogs`, `ModernExpander`, `ModernProgressRing`, `ModernTabControl`, `ModernTextBox`, `ModernToggle`, `ModernTrackBar`, and `AdvancedImageViewer`.
+`ModernButton`, `ModernCheckBox`, `ModernComboBox`, `ModernDataGridView`, `ModernDialogs`, `ModernExpander`, `ModernNumericBox`, `ModernProgressRing`, `ModernRadioButton`, `ModernTabControl`, `ModernTextBox`, `ModernToggle`, `ModernTrackBar`, `ModernBadge`, `ModernCard`, `ModernSurfacePanel`, and `AdvancedImageViewer`.
 
 ## Build and Test
 

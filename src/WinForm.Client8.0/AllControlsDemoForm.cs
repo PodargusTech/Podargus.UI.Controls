@@ -49,6 +49,14 @@ using ToggleStyle = Podargus.UI.WinForms.Toggle.Enums.ToggleStyle;
 using ToggleTheme = Podargus.UI.WinForms.Toggle.Enums.ThemeMode;
 using ViewerStyle = Podargus.UI.WinForms.ImageViewer.ViewerStyle;
 using ViewerTheme = Podargus.UI.WinForms.ImageViewer.ThemeMode;
+using BadgeKind = Podargus.UI.WinForms.Surfaces.BadgeVariant;
+using SurfaceKind = Podargus.UI.WinForms.Surfaces.SurfaceElevation;
+using ModernBadge = Podargus.UI.WinForms.Surfaces.ModernBadge;
+using ModernCard = Podargus.UI.WinForms.Surfaces.ModernCard;
+using ModernCheckBox = Podargus.UI.WinForms.Selection.ModernCheckBox;
+using ModernNumericBox = Podargus.UI.WinForms.Numeric.ModernNumericBox;
+using ModernRadioButton = Podargus.UI.WinForms.Selection.ModernRadioButton;
+using ModernSurfacePanel = Podargus.UI.WinForms.Surfaces.ModernSurfacePanel;
 
 namespace WinForm.Client8._0
 {
@@ -241,6 +249,7 @@ namespace WinForm.Client8._0
             AddTab("Data Grid", BuildDataGridTab());
             AddTab("Tabs & Image", BuildTabsAndViewerTab());
             AddTab("Dialogs & Toasts", BuildDialogsTab());
+            AddTab("Foundation Controls", BuildExpansionTab());
         }
 
         private FlowLayoutPanel CreatePageRoot()
@@ -1455,6 +1464,67 @@ namespace WinForm.Client8._0
                 g.DrawString("Mouse wheel to zoom  •  drag to pan  •  HUD / scanlines / crosshair options", subFont, Brushes.Silver, 84, 410);
             }
             return bitmap;
+        }
+
+        #endregion
+
+        #region TAB 7: FOUNDATION CONTROLS
+
+        private FlowLayoutPanel BuildExpansionTab()
+        {
+            var root = CreatePageRoot();
+
+            root.Controls.Add(Section("ModernCheckBox, ModernRadioButton and ModernNumericBox"));
+            var checkEnabled = new ModernCheckBox { Text = "Enable telemetry", Checked = true, Size = new Size(190, 28) };
+            var checkIndeterminate = new ModernCheckBox { Text = "Indeterminate", ThreeState = true, CheckState = CheckState.Indeterminate, Size = new Size(190, 28) };
+            var radioStandard = new ModernRadioButton { Text = "Standard", Checked = true, Size = new Size(130, 28) };
+            var radioExpress = new ModernRadioButton { Text = "Express", Size = new Size(130, 28) };
+            var numeric = new ModernNumericBox { Minimum = 0, Maximum = 100, Value = 25, Increment = 5, Size = new Size(150, 34) };
+            root.Controls.Add(Row(checkEnabled, checkIndeterminate));
+            root.Controls.Add(Row(radioStandard, radioExpress, numeric));
+
+            root.Controls.Add(Section("ModernCard, ModernSurfacePanel and ModernBadge"));
+            var card = new ModernCard
+            {
+                Title = "Monthly Revenue",
+                Subtitle = "Raised card with header and status badge",
+                Size = new Size(330, 132)
+            };
+            card.Controls.Add(new ModernBadge
+            {
+                Text = "Live",
+                Variant = BadgeKind.Success,
+                Location = new Point(18, 82),
+                Size = new Size(70, 24)
+            });
+            var surface = new ModernSurfacePanel
+            {
+                Elevation = SurfaceKind.Sunken,
+                Size = new Size(220, 118)
+            };
+            surface.Controls.Add(new ModernBadge
+            {
+                Text = "Primary",
+                Variant = BadgeKind.Primary,
+                Location = new Point(16, 18),
+                Size = new Size(86, 24)
+            });
+            surface.Controls.Add(new ModernBadge
+            {
+                Text = "Warning",
+                Variant = BadgeKind.Warning,
+                Location = new Point(16, 50),
+                Size = new Size(86, 24)
+            });
+            surface.Controls.Add(new ModernBadge
+            {
+                Text = "Error",
+                Variant = BadgeKind.Error,
+                Location = new Point(16, 82),
+                Size = new Size(86, 24)
+            });
+            root.Controls.Add(Row(card, surface));
+            return root;
         }
 
         #endregion

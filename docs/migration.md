@@ -329,7 +329,9 @@ toggle.CheckedChanged += (s, e) => UpdateSettings(toggle.Checked);
 ### Deprecated Members (v1.x)
 
 The following members remain available as `[Obsolete]` shims and will be removed in v2.
-Migrate to the replacement names before upgrading to v2.
+Migrate to the replacement names before upgrading to v2. See
+[ADR 0006 — v2 deprecation and cleanup plan](adr/0006-v2-deprecation-and-cleanup.md)
+for the full removal list, migration path, and release gates.
 
 | Deprecated | Replacement |
 |------------|-------------|

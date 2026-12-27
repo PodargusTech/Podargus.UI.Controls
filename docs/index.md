@@ -26,9 +26,11 @@ Building modern, dark-mode desktop applications in standard Windows Forms is not
 
 ---
 
-## The 11-Component Ecosystem
+## The Component Ecosystem
 
-By installing this single flagship package, you get instant access to our complete UI library:
+By installing this single flagship package, you get instant access to our complete UI library.
+The suite is split into modular packages (`Core`, `Controls`, `Data`, `Media`, `Charts`) that the
+flagship `Podargus.UI.WinForms` meta-package references and type-forwards for full binary compatibility.
 
 | Component | Description |
 |-----------|-------------|
@@ -38,11 +40,24 @@ By installing this single flagship package, you get instant access to our comple
 | **ModernButton** | Hardware-accelerated rounded action buttons with tactile hover physics |
 | **ModernToggle** | 60 FPS animated sliding switch replacing the legacy CheckBox |
 | **ModernTrackBar** | Ultra-smooth gradient slider with floating value tooltips |
+| **ModernRangeSlider** | Dual-thumb range slider with cross-clamped bounds and keyboard control |
 | **ModernDialogs** | Alpha-blended layered message boxes and non-blocking stacking toast notifications |
 | **ModernProgressRing** | Dual-mode circular progress bar and infinite loading spinner |
 | **AdvancedImageViewer** | 4K/8K hardware-accelerated image canvas with mouse pan & zoom |
+| **ModernImageCarousel** | Image carousel with prev/next buttons, dot indicators, and wrapping navigation |
 | **ModernComboBox** | Owner-drawn dropdown with search filtering, keyboard navigation, animations |
 | **ModernExpander** | 60 FPS animated collapsible panel with rotating chevron and child hosting |
+| **ModernCheckBox / ModernRadioButton** | Vector-rendered selection controls with hover, press, focus, disabled states |
+| **ModernNumericBox** | Clamped decimal input with spinner buttons, keyboard stepping, and wheel support |
+| **ModernSurfacePanel / ModernCard / ModernBadge** | Tokenized containers, header cards, and semantic status badges |
+| **ModernCalendar / ModernDatePicker / ModernTimePicker** | Month-grid selection, dropdown date picker, and interval-based time picker |
+| **ModernListBox / ModernListView / ModernTreeView** | Selection lists, column views with checkboxes, and hierarchical trees |
+| **ModernPagination / ModernSidebar / ModernMenu / ModernBreadcrumb** | Page navigation, vertical sidebar, horizontal menu bar, and breadcrumb trail |
+| **ModernDropDownButton** | Button with a selectable dropdown list and primary style support |
+| **ModernBanner / ModernSkeleton / ModernBusyOverlay** | Inline notifications, shimmer loading placeholders, and busy overlays |
+| **ModernToolTip / ModernPopover / ModernContextMenu** | Themed tooltip, anchored popover, and context menu |
+| **ModernColorPicker** | Color picker with swatch palette dropdown and hex display |
+| **ModernGauge / ModernSpeedometer / ModernSparkline / ModernChart** | Token-themed gauges, animated speedometer, inline sparklines, and line/bar charts |
 
 ---
 
@@ -141,7 +156,7 @@ ThemeManager.Instance.HighContrastMode = HighContrastMode.WhiteOnBlack;
 | Section | Description |
 |---------|-------------|
 | [Getting Started](getting-started.md) | Installation, first control, basic theming |
-| [Controls Reference](controls/) | Detailed API for all 10+ controls |
+| [Controls Reference](controls/) | Detailed API for the full control suite |
 | [Theming Guide](theming.md) | ThemeManager, custom palettes, high contrast |
 | [Analyzers Reference](analyzers.md) | POD001-POD005 rule documentation |
 | [Migration Guide](migration.md) | Migrating from standard WinForms controls |

@@ -66,6 +66,29 @@ using ModernRadioButton = Podargus.UI.WinForms.Selection.ModernRadioButton;
 using ModernSurfacePanel = Podargus.UI.WinForms.Surfaces.ModernSurfacePanel;
 using ModernTreeNode = Podargus.UI.WinForms.Lists.ModernTreeNode;
 using ModernTreeView = Podargus.UI.WinForms.Lists.ModernTreeView;
+using ModernDropDownButton = Podargus.UI.WinForms.Actions.ModernDropDownButton;
+using ModernSidebar = Podargus.UI.WinForms.Navigation.ModernSidebar;
+using ModernSidebarItem = Podargus.UI.WinForms.Navigation.ModernSidebarItem;
+using ModernMenu = Podargus.UI.WinForms.Navigation.ModernMenu;
+using ModernMenuItem = Podargus.UI.WinForms.Navigation.ModernMenuItem;
+using ModernBreadcrumb = Podargus.UI.WinForms.Navigation.ModernBreadcrumb;
+using ModernBanner = Podargus.UI.WinForms.Feedback.ModernBanner;
+using BannerKind = Podargus.UI.WinForms.Feedback.BannerVariant;
+using ModernSkeleton = Podargus.UI.WinForms.Feedback.ModernSkeleton;
+using SkeletonKind = Podargus.UI.WinForms.Feedback.SkeletonShape;
+using ModernBusyOverlay = Podargus.UI.WinForms.Feedback.ModernBusyOverlay;
+using ModernToolTip = Podargus.UI.WinForms.Overlays.ModernToolTip;
+using ModernPopover = Podargus.UI.WinForms.Overlays.ModernPopover;
+using ModernContextMenu = Podargus.UI.WinForms.Overlays.ModernContextMenu;
+using ModernColorPicker = Podargus.UI.WinForms.Pickers.ModernColorPicker;
+using ModernTimePicker = Podargus.UI.WinForms.Calendar.ModernTimePicker;
+using ModernRangeSlider = Podargus.UI.WinForms.TrackBar.ModernRangeSlider;
+using ModernGauge = Podargus.UI.WinForms.Charts.ModernGauge;
+using ModernSpeedometer = Podargus.UI.WinForms.Charts.ModernSpeedometer;
+using ModernSparkline = Podargus.UI.WinForms.Charts.ModernSparkline;
+using ModernChart = Podargus.UI.WinForms.Charts.ModernChart;
+using ChartSeries = Podargus.UI.WinForms.Charts.ChartSeries;
+using ModernImageCarousel = Podargus.UI.WinForms.ImageCarousel.ModernImageCarousel;
 
 namespace WinForm.Client8._0
 {
@@ -260,6 +283,7 @@ namespace WinForm.Client8._0
             AddTab("Dialogs & Toasts", BuildDialogsTab());
             AddTab("Foundation Controls", BuildExpansionTab());
             AddTab("Calendar, Lists & Navigation", BuildCollectionsTab());
+            AddTab("Pickers, Charts & Overlays", BuildPickersChartsTab());
         }
 
         private FlowLayoutPanel CreatePageRoot()
@@ -1627,6 +1651,134 @@ namespace WinForm.Client8._0
             root.Controls.Add(Row(tree, Field("ModernPagination", pagination)));
             root.Controls.Add(pageStatus);
             return root;
+        }
+
+        private FlowLayoutPanel BuildPickersChartsTab()
+        {
+            var root = CreatePageRoot();
+
+            root.Controls.Add(Section("Navigation — ModernSidebar, ModernMenu, ModernBreadcrumb, ModernDropDownButton"));
+            var sidebar = new ModernSidebar { Size = new Size(200, 200), HeaderText = "Workspace" };
+            sidebar.Items.Add(new ModernSidebarItem("Dashboard"));
+            sidebar.Items.Add(new ModernSidebarItem("Inbox", "5"));
+            sidebar.Items.Add(new ModernSidebarItem("Reports"));
+            sidebar.Items.Add(new ModernSidebarItem("Settings"));
+            sidebar.SelectedIndex = 0;
+
+            var menu = new ModernMenu { Size = new Size(360, 38) };
+            menu.Items.Add(new ModernMenuItem("File"));
+            menu.Items.Add(new ModernMenuItem("Edit"));
+            menu.Items.Add(new ModernMenuItem { IsSeparator = true });
+            menu.Items.Add(new ModernMenuItem("View"));
+            menu.Items.Add(new ModernMenuItem("Help"));
+
+            var breadcrumb = new ModernBreadcrumb { Size = new Size(360, 32), Separator = "›" };
+            breadcrumb.Items.Add("Home");
+            breadcrumb.Items.Add("Products");
+            breadcrumb.Items.Add("Electronics");
+
+            var dropDown = new ModernDropDownButton { Size = new Size(180, 36), Text = "Choose size" };
+            dropDown.Items.Add("Small");
+            dropDown.Items.Add("Medium");
+            dropDown.Items.Add("Large");
+            dropDown.SelectedIndex = 1;
+
+            root.Controls.Add(Row(sidebar));
+            root.Controls.Add(Row(menu));
+            root.Controls.Add(Row(breadcrumb, Field("ModernDropDownButton", dropDown)));
+
+            root.Controls.Add(Section("Feedback — ModernBanner, ModernSkeleton, ModernBusyOverlay"));
+            var banner = new ModernBanner
+            {
+                Size = new Size(440, 64),
+                Title = "Deployment finished",
+                Message = "All 12 services reported healthy.",
+                Variant = BannerKind.Success
+            };
+            var skeleton = new ModernSkeleton { Size = new Size(220, 18), Shape = SkeletonKind.Rounded };
+            var busyHost = new Panel { Size = new Size(240, 120), BackColor = Color.FromArgb(24, 24, 30) };
+            var busy = new ModernBusyOverlay { Dock = DockStyle.Fill, IsBusy = true, Message = "Loading dashboard…" };
+            busyHost.Controls.Add(busy);
+            root.Controls.Add(Row(banner));
+            root.Controls.Add(Row(Field("ModernSkeleton", skeleton), busyHost));
+
+            root.Controls.Add(Section("Overlays — ModernToolTip, ModernPopover, ModernContextMenu"));
+            var toolTip = new ModernToolTip();
+            var tipButton = new ModernButton { Size = new Size(150, 36), Text = "Show tooltip" };
+            tipButton.Click += (_, _) => toolTip.Show(tipButton, "Hardware-accelerated GDI+ rendering");
+
+            var popover = new ModernPopover { Title = "Profile", Body = "John Doe\nSoftware Engineer", Size = new Size(260, 140) };
+            var popoverButton = new ModernButton { Size = new Size(150, 36), Text = "Show popover" };
+            popoverButton.Click += (_, _) => popover.ShowAt(popoverButton, new Point(0, popoverButton.Height));
+
+            var contextMenu = new ModernContextMenu();
+            contextMenu.Items.Add(new ModernMenuItem("Cut", "Ctrl+X"));
+            contextMenu.Items.Add(new ModernMenuItem("Copy", "Ctrl+C"));
+            contextMenu.Items.Add(new ModernMenuItem { IsSeparator = true });
+            contextMenu.Items.Add(new ModernMenuItem("Paste", "Ctrl+V"));
+            var contextButton = new ModernButton { Size = new Size(150, 36), Text = "Show context menu" };
+            contextButton.Click += (_, _) => contextMenu.Show(contextButton, new Point(0, contextButton.Height));
+
+            root.Controls.Add(Row(tipButton, popoverButton, contextButton));
+
+            root.Controls.Add(Section("Pickers & Sliders — ModernColorPicker, ModernTimePicker, ModernRangeSlider"));
+            var colorPicker = new ModernColorPicker { Size = new Size(170, 36), SelectedColor = Color.FromArgb(16, 185, 129) };
+            var timePicker = new ModernTimePicker
+            {
+                Size = new Size(160, 36),
+                Minimum = new TimeSpan(8, 0, 0),
+                Maximum = new TimeSpan(18, 0, 0),
+                Interval = TimeSpan.FromHours(1),
+                Value = new TimeSpan(14, 30, 0)
+            };
+            var rangeSlider = new ModernRangeSlider { Size = new Size(320, 44), Minimum = 0, Maximum = 100, LowerValue = 25, UpperValue = 75 };
+            root.Controls.Add(Row(Field("ModernColorPicker", colorPicker), Field("ModernTimePicker", timePicker)));
+            root.Controls.Add(Row(Field("ModernRangeSlider (25–75)", rangeSlider)));
+
+            root.Controls.Add(Section("Charts — ModernGauge, ModernSpeedometer, ModernSparkline, ModernChart"));
+            var gauge = new ModernGauge { Size = new Size(150, 150), Minimum = 0, Maximum = 100, Value = 72, Unit = "%" };
+            var speedometer = new ModernSpeedometer { Size = new Size(200, 140), Minimum = 0, Maximum = 180, Value = 96, Unit = "km/h", TickCount = 9 };
+            var sparkline = new ModernSparkline { Size = new Size(160, 44), Style = Podargus.UI.WinForms.Charts.SparklineStyle.Line };
+            foreach (double point in new[] { 4, 9, 6, 12, 8, 15, 11, 18, 14, 21 })
+            {
+                sparkline.AddPoint(point);
+            }
+            var chart = new ModernChart { Size = new Size(420, 220), Title = "Weekly revenue", ChartType = Podargus.UI.WinForms.Charts.ChartType.Line };
+            var revenue = chart.AddSeries("Revenue");
+            foreach (double point in new[] { 12, 19, 15, 27, 22, 30, 26 })
+            {
+                revenue.AddPoint(point);
+            }
+            var costs = chart.AddSeries("Costs");
+            foreach (double point in new[] { 8, 11, 9, 14, 12, 16, 13 })
+            {
+                costs.AddPoint(point);
+            }
+            root.Controls.Add(Row(gauge, Field("ModernSpeedometer", speedometer)));
+            root.Controls.Add(Row(Field("ModernSparkline", sparkline)));
+            root.Controls.Add(chart);
+
+            root.Controls.Add(Section("Media — ModernImageCarousel"));
+            var carousel = new ModernImageCarousel { Size = new Size(420, 240) };
+            carousel.AddImage(CreateCarouselImage(Color.FromArgb(0, 120, 212), "Slide 1"));
+            carousel.AddImage(CreateCarouselImage(Color.FromArgb(16, 185, 129), "Slide 2"));
+            carousel.AddImage(CreateCarouselImage(Color.FromArgb(245, 158, 11), "Slide 3"));
+            root.Controls.Add(carousel);
+
+            return root;
+        }
+
+        private static Bitmap CreateCarouselImage(Color background, string label)
+        {
+            var bitmap = new Bitmap(320, 180);
+            using (var graphics = Graphics.FromImage(bitmap))
+            {
+                graphics.Clear(background);
+                using var brush = new SolidBrush(Color.White);
+                using var font = new Font("Segoe UI", 18, FontStyle.Bold);
+                graphics.DrawString(label, font, brush, new PointF(20, 70));
+            }
+            return bitmap;
         }
 
         #endregion

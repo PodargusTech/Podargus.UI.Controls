@@ -29,7 +29,7 @@ public class AllControlsDemoFormE2ETests
             var viewer = (AdvancedImageViewer)StaTest.GetField(form, "_viewer")!;
             var themeCombo = (ModernComboBox)StaTest.GetField(form, "_cmbTheme")!;
 
-            Assert.Equal(8, tabs.TabCount);
+            Assert.Equal(9, tabs.TabCount);
             StaTest.WaitUntil(() => !grid.IsLoading && grid.GetTotalRowCount() > 0, 8000);
             Assert.NotNull(viewer.Image);
 

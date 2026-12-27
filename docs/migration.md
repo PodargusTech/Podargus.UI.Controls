@@ -67,6 +67,9 @@ foundation while keeping all existing v1 APIs intact:
 - `ModernCheckBox` and `ModernRadioButton` (namespace `Podargus.UI.WinForms.Selection`) provide custom vector rendering with hover, press, focus, and disabled states.
 - `ModernNumericBox` (namespace `Podargus.UI.WinForms.Numeric`) provides clamped decimal values, spinner buttons, keyboard stepping, mouse wheel support, and `ReadOnly` mode.
 - `ModernSurfacePanel`, `ModernCard`, and `ModernBadge` (namespace `Podargus.UI.WinForms.Surfaces`) provide tokenized containers, header cards, and semantic status badges.
+- `ModernCalendar` and `ModernDatePicker` (namespace `Podargus.UI.WinForms.Calendar`) provide month-grid selection with date bounds, keyboard/month navigation, and a dropdown calendar picker.
+- `ModernListBox`, `ModernListView` (with `ModernListViewColumn` and `ModernListViewItem`), and `ModernTreeView` (with `ModernTreeNode` and `ModernTreeNodeCollection`) (namespace `Podargus.UI.WinForms.Lists`) provide token-themed selection lists, column views with checkboxes, and hierarchical trees.
+- `ModernPagination` and `PageChangedEventArgs` (namespace `Podargus.UI.WinForms.Navigation`) provide page navigation with numbered buttons, keyboard support, and change events.
 - All new controls support local `ThemeMode`/`DesignStyle` overrides that inherit through ambient parents, then fall back to `ThemeManager.Instance` and the light `DashboardPremium` defaults.
 
 ### 2. Enable Nullable Context (Required for Analyzers)

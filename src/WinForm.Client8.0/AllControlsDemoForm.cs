@@ -52,11 +52,20 @@ using ViewerTheme = Podargus.UI.WinForms.ImageViewer.ThemeMode;
 using BadgeKind = Podargus.UI.WinForms.Surfaces.BadgeVariant;
 using SurfaceKind = Podargus.UI.WinForms.Surfaces.SurfaceElevation;
 using ModernBadge = Podargus.UI.WinForms.Surfaces.ModernBadge;
+using ModernCalendar = Podargus.UI.WinForms.Calendar.ModernCalendar;
 using ModernCard = Podargus.UI.WinForms.Surfaces.ModernCard;
 using ModernCheckBox = Podargus.UI.WinForms.Selection.ModernCheckBox;
+using ModernDatePicker = Podargus.UI.WinForms.Calendar.ModernDatePicker;
+using ModernListBox = Podargus.UI.WinForms.Lists.ModernListBox;
+using ModernListView = Podargus.UI.WinForms.Lists.ModernListView;
+using ModernListViewColumn = Podargus.UI.WinForms.Lists.ModernListViewColumn;
+using ModernListViewItem = Podargus.UI.WinForms.Lists.ModernListViewItem;
 using ModernNumericBox = Podargus.UI.WinForms.Numeric.ModernNumericBox;
+using ModernPagination = Podargus.UI.WinForms.Navigation.ModernPagination;
 using ModernRadioButton = Podargus.UI.WinForms.Selection.ModernRadioButton;
 using ModernSurfacePanel = Podargus.UI.WinForms.Surfaces.ModernSurfacePanel;
+using ModernTreeNode = Podargus.UI.WinForms.Lists.ModernTreeNode;
+using ModernTreeView = Podargus.UI.WinForms.Lists.ModernTreeView;
 
 namespace WinForm.Client8._0
 {
@@ -250,6 +259,7 @@ namespace WinForm.Client8._0
             AddTab("Tabs & Image", BuildTabsAndViewerTab());
             AddTab("Dialogs & Toasts", BuildDialogsTab());
             AddTab("Foundation Controls", BuildExpansionTab());
+            AddTab("Calendar, Lists & Navigation", BuildCollectionsTab());
         }
 
         private FlowLayoutPanel CreatePageRoot()
@@ -1524,6 +1534,98 @@ namespace WinForm.Client8._0
                 Size = new Size(86, 24)
             });
             root.Controls.Add(Row(card, surface));
+            return root;
+        }
+
+        private FlowLayoutPanel BuildCollectionsTab()
+        {
+            var root = CreatePageRoot();
+
+            root.Controls.Add(Section("ModernCalendar and ModernDatePicker"));
+            var calendar = new ModernCalendar
+            {
+                Size = new Size(308, 280),
+                DisplayMonth = new DateTime(2026, 12, 1),
+                SelectedDate = new DateTime(2026, 12, 15)
+            };
+            var datePicker = new ModernDatePicker
+            {
+                Size = new Size(210, 34),
+                Value = new DateTime(2026, 12, 15)
+            };
+            var selectedDateLabel = new Label
+            {
+                AutoSize = true,
+                Text = "Selected: 2026-12-15",
+                ForeColor = Color.FromArgb(220, 225, 235),
+                Tag = "status"
+            };
+            datePicker.ValueChanged += (_, _) =>
+            {
+                selectedDateLabel.Text = datePicker.Value.HasValue
+                    ? "Selected: " + datePicker.Value.Value.ToString("yyyy-MM-dd")
+                    : "Selected: none";
+            };
+            calendar.SelectedDateChanged += (_, _) =>
+            {
+                if (calendar.SelectedDate.HasValue)
+                {
+                    datePicker.Value = calendar.SelectedDate.Value;
+                }
+            };
+            root.Controls.Add(Row(calendar, Field("ModernDatePicker", datePicker), selectedDateLabel));
+
+            root.Controls.Add(Section("ModernListBox and ModernListView"));
+            var listBox = new ModernListBox { Size = new Size(210, 180) };
+            foreach (string item in new[] { "Dashboard", "Reports", "Invoices", "Customers", "Settings" })
+            {
+                listBox.Items.Add(item);
+            }
+            listBox.SelectedIndex = 1;
+
+            var listView = new ModernListView { Size = new Size(420, 180), ShowCheckBoxes = true };
+            listView.Columns.Add(new ModernListViewColumn("Customer", 180));
+            listView.Columns.Add(new ModernListViewColumn("Status", 110, HorizontalAlignment.Center));
+            listView.Columns.Add(new ModernListViewColumn("Amount", 90, HorizontalAlignment.Right));
+            listView.Items.Add(new ModernListViewItem("Acme Corp", "Active", "$12,400"));
+            listView.Items.Add(new ModernListViewItem("Northwind", "Pending", "$8,150"));
+            listView.Items.Add(new ModernListViewItem("Contoso", "Active", "$21,900"));
+            listView.Items.Add(new ModernListViewItem("Fabrikam", "Paused", "$4,300"));
+            listView.SelectedIndex = 0;
+            root.Controls.Add(Row(listBox, listView));
+
+            root.Controls.Add(Section("ModernTreeView and ModernPagination"));
+            var tree = new ModernTreeView { Size = new Size(260, 200) };
+            var workspace = new ModernTreeNode("Workspace") { IsExpanded = true };
+            var documents = new ModernTreeNode("Documents") { IsExpanded = true };
+            documents.Nodes.Add(new ModernTreeNode("Invoices"));
+            documents.Nodes.Add(new ModernTreeNode("Contracts"));
+            workspace.Nodes.Add(documents);
+            workspace.Nodes.Add(new ModernTreeNode("Reports"));
+            workspace.Nodes.Add(new ModernTreeNode("Archive"));
+            tree.Nodes.Add(workspace);
+            tree.SelectedNode = documents.Nodes[0];
+
+            var pagination = new ModernPagination
+            {
+                Size = new Size(520, 38),
+                TotalItems = 95,
+                PageSize = 10,
+                CurrentPage = 3
+            };
+            var pageStatus = new Label
+            {
+                AutoSize = true,
+                Text = "Page 3 of 10",
+                ForeColor = Color.FromArgb(220, 225, 235),
+                Tag = "status"
+            };
+            pagination.PageChanged += (_, e) =>
+            {
+                pageStatus.Text = "Page " + e.CurrentPage + " of " + pagination.PageCount;
+            };
+            root.Controls.Add(Row(tree, Field("ModernPagination", pagination)));
+            root.Controls.Add(pageStatus);
             return root;
         }
 

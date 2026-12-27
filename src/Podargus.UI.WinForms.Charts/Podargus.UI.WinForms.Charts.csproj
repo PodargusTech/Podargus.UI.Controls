@@ -8,11 +8,17 @@
     <LangVersion>latest</LangVersion>
     <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
     <PackageId>Podargus.UI.WinForms.Charts</PackageId>
-    <Description>Token-themed chart and gauge controls for Podargus UI WinForms suite.</Description>
-    <PackageTags>winforms;controls;charts;gauges;sparklines;ui</PackageTags>
+    <Title>Podargus UI - Charts</Title>
+    <Description>Token-themed chart and gauge controls for the Podargus UI WinForms suite, including ModernGauge, ModernSpeedometer, ModernSparkline, and ModernChart.</Description>
+    <PackageTags>WinForms;WindowsForms;UI-Suite;Charts;Gauge;Speedometer;Sparkline;Chart;DataVisualization;Podargus;Dark-Mode</PackageTags>
     <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageIcon>icon.png</PackageIcon>
+    <PackageReleaseNotes>
+      v2.0.0: First release of the Charts module - token-themed ModernGauge, ModernSpeedometer (animated needle), ModernSparkline (line/bar), and ModernChart (line/bar series with grid and legend). Zero runtime dependencies beyond Core; targets .NET Framework 4.7.2+, .NET 6.0, and .NET 8.0.
+    </PackageReleaseNotes>
     <DebugType>none</DebugType>
     <IncludeSymbols>true</IncludeSymbols>
+    <SymbolPackageFormat>snupkg</SymbolPackageFormat>
   </PropertyGroup>
 
   <ItemGroup>
@@ -21,6 +27,8 @@
 
   <ItemGroup>
     <None Include="README.md" Pack="true" PackagePath="\" />
+    <None Include="icon.png" Pack="true" PackagePath="\" />
+    <None Include="..\..\LICENSE.txt" Link="LICENSE.txt" Pack="true" PackagePath="\" />
   </ItemGroup>
 
   <ItemGroup>

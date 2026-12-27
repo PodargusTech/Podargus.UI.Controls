@@ -9,6 +9,8 @@
     <RootNamespace>WinForm.Client48</RootNamespace>
     <AssemblyName>WinForm.Client48</AssemblyName>
     <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <!-- Demo application - never publish to NuGet. -->
+    <IsPackable>false</IsPackable>
     <FileAlignment>512</FileAlignment>
     <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
     <Deterministic>true</Deterministic>

@@ -11,13 +11,25 @@
 
 		<PackageId>Podargus.UI.WinForms.Media</PackageId>
 		<Title>Podargus UI - Media</Title>
-		<Description>Media-focused controls for Podargus UI WinForms applications, including the pan-and-zoom AdvancedImageViewer.</Description>
-		<PackageTags>WinForms;WindowsForms;UI-Suite;ImageViewer;Media;Zoom;Pan;Podargus</PackageTags>
+		<Description>Media-focused controls for Podargus UI WinForms applications, including the pan-and-zoom AdvancedImageViewer and the ModernImageCarousel.</Description>
+		<PackageTags>WinForms;WindowsForms;UI-Suite;ImageViewer;Media;Zoom;Pan;Podargus;ImageCarousel;Carousel;Viewer</PackageTags>
+		<PackageReadmeFile>README.md</PackageReadmeFile>
+		<PackageIcon>icon.png</PackageIcon>
+		<PackageReleaseNotes>
+			v2.0.0: Media module of the Podargus WinForms suite - the 4K/8K-capable pan-and-zoom AdvancedImageViewer and the new ModernImageCarousel with prev/next navigation, dot indicators, and keyboard support. Zero runtime dependencies beyond Core; targets .NET Framework 4.7.2+, .NET 6.0, and .NET 8.0.
+			v1.0.0: Initial release.
+		</PackageReleaseNotes>
 
 		<GeneratePackageOnBuild>true</GeneratePackageOnBuild>
 		<IncludeSymbols>true</IncludeSymbols>
 		<SymbolPackageFormat>snupkg</SymbolPackageFormat>
 	</PropertyGroup>
+
+	<ItemGroup>
+		<None Include="README.md" Pack="true" PackagePath="\" />
+		<None Include="icon.png" Pack="true" PackagePath="\" />
+		<None Include="..\..\LICENSE.txt" Link="LICENSE.txt" Pack="true" PackagePath="\" />
+	</ItemGroup>
 
 	<ItemGroup Condition="$(TargetFramework.StartsWith('net4'))">
 		<Reference Include="System.ComponentModel.DataAnnotations" />

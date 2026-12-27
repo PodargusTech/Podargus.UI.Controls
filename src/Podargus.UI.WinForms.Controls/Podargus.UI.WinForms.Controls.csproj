@@ -11,13 +11,25 @@
 
 		<PackageId>Podargus.UI.WinForms.Controls</PackageId>
 		<Title>Podargus UI - Controls</Title>
-		<Description>Input, navigation, feedback, dialog, and overlay controls for Podargus UI WinForms applications.</Description>
-		<PackageTags>WinForms;WindowsForms;UI-Suite;Controls;Button;Toggle;TextBox;ComboBox;TabControl;TrackBar;Expander;ProgressRing;Dialogs;Toast</PackageTags>
+		<Description>Input, navigation, feedback, dialog, overlay, and picker controls for Podargus UI WinForms applications, including buttons, toggles, text boxes, combo boxes, tabs, track bars, range sliders, progress rings, expanders, dialogs and toasts, calendars, date/time pickers, lists, trees, pagination, sidebar/menu/breadcrumb navigation, banners, skeletons, busy overlays, tooltips, popovers, context menus, and color pickers.</Description>
+		<PackageTags>WinForms;WindowsForms;UI-Suite;Controls;Button;Toggle;TextBox;ComboBox;TabControl;TrackBar;Expander;ProgressRing;Dialogs;Toast;Calendar;DatePicker;TimePicker;ListBox;ListView;TreeView;Pagination;Sidebar;Menu;Breadcrumb;Banner;Skeleton;BusyOverlay;ToolTip;Popover;ContextMenu;ColorPicker;RangeSlider;DropDownButton;CheckBox;RadioButton;NumericBox;Card;Badge;Keyboard-Navigation;Accessibility</PackageTags>
+		<PackageReadmeFile>README.md</PackageReadmeFile>
+		<PackageIcon>icon.png</PackageIcon>
+		<PackageReleaseNotes>
+			v2.0.0: 30+ token-driven input, navigation, feedback, dialog, overlay, and picker controls with suite-wide keyboard accessibility (navigation keys, visible focus indicators, and scroll-into-view). Includes ModernCalendar, ModernDatePicker, ModernTimePicker, ModernListBox, ModernListView, ModernTreeView, ModernPagination, ModernSidebar, ModernMenu, ModernBreadcrumb, ModernDropDownButton, ModernBanner, ModernSkeleton, ModernBusyOverlay, ModernToolTip, ModernPopover, ModernContextMenu, ModernColorPicker, and ModernRangeSlider alongside the v1 control set. Zero runtime dependencies beyond Core; targets .NET Framework 4.7.2+, .NET 6.0, and .NET 8.0.
+			v1.0.0: Initial release.
+		</PackageReleaseNotes>
 
 		<GeneratePackageOnBuild>true</GeneratePackageOnBuild>
 		<IncludeSymbols>true</IncludeSymbols>
 		<SymbolPackageFormat>snupkg</SymbolPackageFormat>
 	</PropertyGroup>
+
+	<ItemGroup>
+		<None Include="README.md" Pack="true" PackagePath="\" />
+		<None Include="icon.png" Pack="true" PackagePath="\" />
+		<None Include="..\..\LICENSE.txt" Link="LICENSE.txt" Pack="true" PackagePath="\" />
+	</ItemGroup>
 
 	<ItemGroup Condition="$(TargetFramework.StartsWith('net4'))">
 		<Reference Include="System.ComponentModel.DataAnnotations" />

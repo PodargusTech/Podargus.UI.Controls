@@ -3,7 +3,8 @@ using System.Diagnostics;
 namespace Podargus.UI.WinForms.Navigation;
 
 /// <summary>
-/// Represents an entry in a <see cref="ModernMenu"/> or <see cref="ModernContextMenu"/>.
+/// Represents an entry in a <see cref="ModernMenu"/> or
+/// <see cref="Podargus.UI.WinForms.Overlays.ModernContextMenu"/>.
 /// </summary>
 [DebuggerStepThrough]
 public sealed class ModernMenuItem

@@ -17,9 +17,16 @@
     <Description>Roslyn analyzers for Podargus UI WinForms controls. Catches common misuses like missing Theme assignment, incorrect Style combinations, and missing accessibility attributes.</Description>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <PackageTags>Roslyn;Analyzer;WinForms;Podargus;UI;StaticAnalysis;CodeAnalysis</PackageTags>
-    <RepositoryUrl>https://github.com/COxRIPMIZO/Podargus.UI.Controls</RepositoryUrl>
-    <PackageProjectUrl>https://github.com/COxRIPMIZO/Podargus.UI.Controls</PackageProjectUrl>
     <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageIcon>icon.png</PackageIcon>
+    <PackageReleaseNotes>
+      v2.0.0: Aligned with the Podargus UI 2.0.0 modular release. Rules POD001-POD005 catch common Podargus UI misuses (missing theme assignment, incorrect style combinations, missing accessibility attributes).
+      v1.0.0: Initial release.
+    </PackageReleaseNotes>
+    <!-- Analyzer packages ship only analyzers/dotnet/cs (no lib/ref assemblies);
+         suppress the empty dependency group so packing does not warn (NU5128).
+         Symbol packages are not applicable without a lib assembly. -->
+    <SuppressDependenciesWhenPacking>true</SuppressDependenciesWhenPacking>
   </PropertyGroup>
 
   <ItemGroup>
@@ -34,6 +41,8 @@
 
   <ItemGroup>
     <None Include="README.md" Pack="true" PackagePath="\" />
+    <None Include="icon.png" Pack="true" PackagePath="\" />
+    <None Include="..\..\LICENSE.txt" Link="LICENSE.txt" Pack="true" PackagePath="\" />
     <None Include="$(OutputPath)\Podargus.UI.Analyzers.dll" Pack="true" PackagePath="analyzers/dotnet/cs" Visible="false" />
   </ItemGroup>
 

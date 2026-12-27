@@ -2,10 +2,10 @@
 
 	<PropertyGroup>
 		<!-- Package & Assembly Versioning (SemVer) -->
-		<Version>1.0.0</Version>
-		<AssemblyVersion>1.0.0.0</AssemblyVersion>
-		<FileVersion>1.0.0.0</FileVersion>
-		<PackageVersion>1.0.0</PackageVersion>
+		<Version>2.0.0</Version>
+		<AssemblyVersion>2.0.0.0</AssemblyVersion>
+		<FileVersion>2.0.0.0</FileVersion>
+		<PackageVersion>2.0.0</PackageVersion>
 
 		<!-- Author & Branding -->
 		<Authors>Podargus</Authors>
@@ -17,6 +17,7 @@
 		<RepositoryType>git</RepositoryType>
 		<RepositoryUrl>https://github.com/COxRIPMIZO/Podargus.UI.Controls</RepositoryUrl>
 		<PackageProjectUrl>https://github.com/COxRIPMIZO/Podargus.UI.Controls</PackageProjectUrl>
+		<PublishRepositoryUrl>true</PublishRepositoryUrl>
 
 		<!-- Compiler Standards -->
 		<LangVersion>latest</LangVersion>
@@ -26,6 +27,16 @@
 		<TreatWarningsAsErrors>true</TreatWarningsAsErrors>
 		<EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
 		<ContinuousIntegrationBuild Condition="'$(CI)' == 'true'">true</ContinuousIntegrationBuild>
+
+		<!-- NuGet package quality: ship XML documentation with every package.
+		     CS1591 (missing XML comment) is suppressed while documentation is
+		     completed incrementally on legacy v1 controls; all new/changed
+		     members are documented per the migration ADRs.
+		     CS1587 is suppressed because generated *.Designer.cs files carry
+		     XML comments on elements the compiler does not document, and
+		     designer files must never be hand-edited. -->
+		<GenerateDocumentationFile>true</GenerateDocumentationFile>
+		<NoWarn>$(NoWarn);CS1591;CS1587</NoWarn>
 	</PropertyGroup>
 
 </Project>

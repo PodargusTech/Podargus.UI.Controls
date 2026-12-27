@@ -2,18 +2,28 @@
 
 Enterprise-grade WinForms UI component suite built on pure GDI+ with zero runtime dependencies.
 
+**Current release: v2.0.0** — modular architecture, 40+ controls, suite-wide keyboard accessibility. See [CHANGELOG.md](CHANGELOG.md).
+
 ## Packages
 
 - `Podargus.UI.WinForms` — flagship compatibility facade and meta-package for .NET Framework 4.7.2/4.8 and .NET 6/8 Windows.
 - `Podargus.UI.WinForms.Core` — shared design tokens, theming, rendering, animation, DPI, validation, and accessibility foundation.
-- `Podargus.UI.WinForms.Controls` — input, navigation, feedback, dialog, and overlay controls.
+- `Podargus.UI.WinForms.Controls` — input, navigation, feedback, dialog, overlay, and picker controls.
 - `Podargus.UI.WinForms.Data` — data controls, including `ModernDataGridView`.
-- `Podargus.UI.WinForms.Media` — media controls, including `AdvancedImageViewer`.
+- `Podargus.UI.WinForms.Media` — media controls, including `AdvancedImageViewer` and `ModernImageCarousel`.
+- `Podargus.UI.WinForms.Charts` — chart controls: `ModernGauge`, `ModernSpeedometer`, `ModernSparkline`, `ModernChart`.
 - `Podargus.UI.Analyzers` — optional Roslyn analyzers for common control usage rules.
+
+The flagship package type-forwards every module type, so v1 source and compiled
+applications keep working unchanged (see the [Migration Guide](docs/migration.md)).
 
 ## Controls
 
 `ModernButton`, `ModernCheckBox`, `ModernComboBox`, `ModernDataGridView`, `ModernDialogs`, `ModernExpander`, `ModernNumericBox`, `ModernProgressRing`, `ModernRadioButton`, `ModernTabControl`, `ModernTextBox`, `ModernToggle`, `ModernTrackBar`, `ModernBadge`, `ModernCard`, `ModernSurfacePanel`, `ModernCalendar`, `ModernDatePicker`, `ModernTimePicker`, `ModernListBox`, `ModernListView`, `ModernTreeView`, `ModernPagination`, `ModernSidebar`, `ModernMenu`, `ModernBreadcrumb`, `ModernDropDownButton`, `ModernBanner`, `ModernSkeleton`, `ModernBusyOverlay`, `ModernToolTip`, `ModernPopover`, `ModernContextMenu`, `ModernColorPicker`, `ModernRangeSlider`, `ModernImageCarousel`, `ModernGauge`, `ModernSpeedometer`, `ModernSparkline`, `ModernChart`, and `AdvancedImageViewer`.
+
+All interactive controls are keyboard-operable (navigation keys, visible focus,
+scroll-into-view) and theme-aware via local `ThemeMode`/`DesignStyle` overrides
+with ambient inheritance.
 
 ## Build and Test
 
@@ -30,6 +40,12 @@ Run the showcase app with:
 dotnet run --project src/WinForm.Client8.0/WinForm.Client8.0.csproj
 ```
 
+Pack all publishable projects with:
+
+```powershell
+dotnet pack Podargus.UI.Controls.sln -c Release -o artifacts
+```
+
 ## Documentation
 
 - [Getting Started](docs/getting-started.md)
@@ -38,3 +54,8 @@ dotnet run --project src/WinForm.Client8.0/WinForm.Client8.0.csproj
 - [Migration Guide](docs/migration.md)
 - [Architecture Decision Records](docs/adr/)
 - [Control Reference](src/Podargus.UI.WinForms/README.md)
+- [Changelog](CHANGELOG.md)
+
+## License
+
+MIT — see [LICENSE.txt](LICENSE.txt).

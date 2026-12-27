@@ -1,13 +1,19 @@
 # Podargus.UI.WinForms.Charts
 
-Token-themed chart and gauge controls for the Podargus UI WinForms suite.
+Token-themed chart and gauge controls for
+[Podargus UI WinForms](https://www.nuget.org/packages/Podargus.UI.WinForms/)
+applications. Dark/Light theming with 5 design styles, hardware-accelerated GDI+
+rendering, zero runtime dependencies beyond `Podargus.UI.WinForms.Core`.
 
 ## Controls
 
-- **ModernGauge**: Circular gauge with configurable min/max, value, and semantic zones.
-- **ModernSpeedometer**: Speedometer-style gauge with needle animation and tick marks.
-- **ModernSparkline**: Inline line chart for displaying trends in compact spaces.
-- **ModernChart**: Basic charting control with line and bar series support.
+- **`ModernGauge`** — circular gauge with configurable minimum/maximum, start/sweep
+  angles, thickness, and unit label.
+- **`ModernSpeedometer`** — speedometer-style gauge with an animated needle,
+  major/minor tick marks, and value readout.
+- **`ModernSparkline`** — compact inline line or bar chart for showing trends.
+- **`ModernChart`** — line and bar chart with multiple series, grid, title, and
+  automatic series coloring plus legend.
 
 ## Installation
 
@@ -15,22 +21,37 @@ Token-themed chart and gauge controls for the Podargus UI WinForms suite.
 dotnet add package Podargus.UI.WinForms.Charts
 ```
 
-## Dependencies
-
-- `Podargus.UI.WinForms.Core` (design tokens, theming, rendering helpers)
+Most applications should install the flagship `Podargus.UI.WinForms` meta-package
+instead, which references this library behind a compatibility facade.
 
 ## Usage
 
-All controls support the Podargus theming system with `ThemeMode` and `DesignStyle` properties, and inherit ambient theme from parent controls.
+All controls consume the Podargus theming system and inherit ambient themes from
+parent controls:
 
 ```csharp
 using Podargus.UI.WinForms.Charts;
+using Podargus.UI.WinForms.Core.Theming;
 
 var gauge = new ModernGauge
 {
     Minimum = 0,
     Maximum = 100,
-    Value = 75,
+    Value = 72,
+    Unit = "%",
     ThemeMode = ThemeMode.Dark
 };
 ```
+
+## Targets
+
+`net472`, `net48`, `net6.0-windows`, `net8.0-windows`.
+
+## Links
+
+- [Suite README & quick start](https://github.com/COxRIPMIZO/Podargus.UI.Controls/blob/main/src/Podargus.UI.WinForms/README.md)
+- [CHANGELOG](https://github.com/COxRIPMIZO/Podargus.UI.Controls/blob/main/CHANGELOG.md)
+
+## License
+
+MIT

@@ -12,11 +12,23 @@
 		<PackageId>Podargus.UI.WinForms.Core</PackageId>
 		<Title>Podargus UI - Core Foundation</Title>
 		<Description>Shared semantic design tokens, theming infrastructure, rendering helpers, animation scheduler, DPI helpers, validation contracts, and accessibility helpers for Podargus UI WinForms controls.</Description>
-		<PackageTags>WinForms;WindowsForms;UI-Suite;Design-Tokens;Theming;GDI+;Podargus</PackageTags>
+		<PackageTags>WinForms;WindowsForms;UI-Suite;Design-Tokens;Theming;GDI+;Podargus;Dark-Mode;Accessibility</PackageTags>
+		<PackageReadmeFile>README.md</PackageReadmeFile>
+		<PackageIcon>icon.png</PackageIcon>
+		<PackageReleaseNotes>
+			v2.0.0: Core foundation of the Podargus modular WinForms suite - semantic design tokens, Dark/Light theming with 5 design styles, ambient theme inheritance, GDI+ rendering and DPI helpers, animation scheduler, validation and accessibility contracts. Zero runtime dependencies; targets .NET Framework 4.7.2+, .NET 6.0, and .NET 8.0.
+			v1.0.0: Initial release.
+		</PackageReleaseNotes>
 
 		<GeneratePackageOnBuild>true</GeneratePackageOnBuild>
 		<IncludeSymbols>true</IncludeSymbols>
 		<SymbolPackageFormat>snupkg</SymbolPackageFormat>
 	</PropertyGroup>
+
+	<ItemGroup>
+		<None Include="README.md" Pack="true" PackagePath="\" />
+		<None Include="icon.png" Pack="true" PackagePath="\" />
+		<None Include="..\..\LICENSE.txt" Link="LICENSE.txt" Pack="true" PackagePath="\" />
+	</ItemGroup>
 
 </Project>

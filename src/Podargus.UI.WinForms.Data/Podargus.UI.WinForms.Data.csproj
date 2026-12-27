@@ -12,12 +12,24 @@
 		<PackageId>Podargus.UI.WinForms.Data</PackageId>
 		<Title>Podargus UI - Data</Title>
 		<Description>Data-focused controls for Podargus UI WinForms applications, including the virtualized ModernDataGridView.</Description>
-		<PackageTags>WinForms;WindowsForms;UI-Suite;DataGridView;DataGrid;Virtualization;Podargus</PackageTags>
+		<PackageTags>WinForms;WindowsForms;UI-Suite;DataGridView;DataGrid;Virtualization;Podargus;Export;Pagination;Sparklines</PackageTags>
+		<PackageReadmeFile>README.md</PackageReadmeFile>
+		<PackageIcon>icon.png</PackageIcon>
+		<PackageReleaseNotes>
+			v2.0.0: Data module of the Podargus WinForms suite, headlined by the virtualized ModernDataGridView (1M+ rows, pagination, sparklines, data bars, PDF/CSV export) with suite-wide keyboard accessibility. Zero runtime dependencies beyond Core; targets .NET Framework 4.7.2+, .NET 6.0, and .NET 8.0.
+			v1.0.0: Initial release.
+		</PackageReleaseNotes>
 
 		<GeneratePackageOnBuild>true</GeneratePackageOnBuild>
 		<IncludeSymbols>true</IncludeSymbols>
 		<SymbolPackageFormat>snupkg</SymbolPackageFormat>
 	</PropertyGroup>
+
+	<ItemGroup>
+		<None Include="README.md" Pack="true" PackagePath="\" />
+		<None Include="icon.png" Pack="true" PackagePath="\" />
+		<None Include="..\..\LICENSE.txt" Link="LICENSE.txt" Pack="true" PackagePath="\" />
+	</ItemGroup>
 
 	<ItemGroup Condition="$(TargetFramework.StartsWith('net4'))">
 		<Reference Include="System.ComponentModel.DataAnnotations" />

@@ -74,6 +74,51 @@ public class CoreFoundationTests
     }
 
     [Fact]
+    public void ThemeTokenResolver_ResolvesAllDataGridAndViewerTokenPalettes()
+    {
+        foreach (ThemeMode theme in Enum.GetValues(typeof(ThemeMode)))
+        {
+            foreach (DesignStyle style in new[]
+            {
+                DesignStyle.DashboardPremium,
+                DesignStyle.FluentGlass,
+                DesignStyle.MaterialFlat,
+                DesignStyle.SoftNeumorphic,
+                DesignStyle.Cyberpunk,
+                DesignStyle.Custom,
+                DesignStyle.CyberpunkIndustrial
+            })
+            {
+                DataGridTokens grid = ThemeTokenResolver.ResolveDataGrid(theme, style);
+                Assert.NotEqual(Color.Empty, grid.Background);
+                Assert.NotEqual(Color.Empty, grid.Foreground);
+                Assert.NotEqual(Color.Empty, grid.HeaderText);
+                Assert.NotEqual(Color.Empty, grid.HeaderSeparator);
+                Assert.NotEqual(Color.Empty, grid.Accent);
+            }
+
+            foreach (ViewerTokenStyle style in Enum.GetValues(typeof(ViewerTokenStyle)))
+            {
+                ViewerTokens viewer = ThemeTokenResolver.ResolveViewer(theme, style);
+                Assert.NotEqual(Color.Empty, viewer.Canvas);
+                Assert.NotEqual(Color.Empty, viewer.ViewportFace);
+                Assert.NotEqual(Color.Empty, viewer.ViewportWell);
+                Assert.NotEqual(Color.Empty, viewer.TextPrimary);
+                Assert.NotEqual(Color.Empty, viewer.Accent);
+                Assert.NotEqual(Color.Empty, viewer.HudBack);
+                Assert.NotEqual(Color.Empty, viewer.FocusRing);
+            }
+        }
+
+        Assert.Equal(Color.FromArgb(0, 120, 212), ThemeTokenResolver.ResolveDataGrid(ThemeMode.Light, DesignStyle.DashboardPremium).Accent);
+        Assert.Equal(Color.FromArgb(0, 255, 204), ThemeTokenResolver.ResolveDataGrid(ThemeMode.Dark, DesignStyle.Cyberpunk).Accent);
+        Assert.Equal(Color.FromArgb(0x0F, 0x12, 0x18), ThemeTokenResolver.ResolveViewer(ThemeMode.Dark, ViewerTokenStyle.DashboardPremium).Canvas);
+        Assert.Equal(Color.FromArgb(0x12, 0x12, 0x12), ThemeTokenResolver.ResolveViewer(ThemeMode.Dark, ViewerTokenStyle.Plain).Canvas);
+        Assert.Equal(Color.White.ToArgb(), ThemeTokenResolver.ResolveViewer(ThemeMode.Light, ViewerTokenStyle.Plain).Canvas.ToArgb());
+        Assert.Same(ThemeTokenResolver.ResolveViewer(ThemeMode.Dark, ViewerTokenStyle.Cyberpunk), ThemeTokenResolver.ResolveViewer(ThemeMode.Dark, ViewerTokenStyle.Cyberpunk));
+    }
+
+    [Fact]
     public void ThemeTokenResolver_CachesTokensAndUsesDistinctStyleAccents()
     {
         var first = ThemeTokenResolver.Resolve(ThemeMode.Dark, DesignStyle.DashboardPremium);

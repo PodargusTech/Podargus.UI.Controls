@@ -1,4 +1,7 @@
-﻿using Podargus.UI.WinForms.DataGridView.Enums;
+﻿using Podargus.UI.WinForms.Core.Animation;
+using Podargus.UI.WinForms.Core.Design;
+using Podargus.UI.WinForms.Core.Rendering;
+using Podargus.UI.WinForms.DataGridView.Enums;
 using Podargus.UI.WinForms.DataGridView.Models;
 using System;
 using System.Collections;
@@ -20,7 +23,13 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 using System.Xml.Linq;
 
+using CoreDesignStyle = Podargus.UI.WinForms.Core.Theming.DesignStyle;
+using CoreThemeMode = Podargus.UI.WinForms.Core.Theming.ThemeMode;
+using DataGridTokens = Podargus.UI.WinForms.Core.Theming.DataGridTokens;
+using GlobalThemeManager = Podargus.UI.WinForms.Theming.ThemeManager;
+using GlobalThemeMode = Podargus.UI.WinForms.Theming.ThemeMode;
 using MethodInvoker = System.Windows.Forms.MethodInvoker;
+using ThemeTokenResolver = Podargus.UI.WinForms.Core.Theming.ThemeTokenResolver;
 
 namespace Podargus.UI.WinForms.DataGridView
 {
@@ -35,7 +44,11 @@ namespace Podargus.UI.WinForms.DataGridView
         #endregion
 
         #region FIELDS
+        private static readonly object KineticScrollKey = new object();
+
         private ThemeMode _themeMode = ThemeMode.Light;
+        private bool _themeModeExplicitlySet;
+        private bool _themeEventsSubscribed;
         private DataGridStyle _controlStyle = DataGridStyle.DashboardPremium;
         private ControlState _currentState = ControlState.Normal;
 
@@ -85,7 +98,6 @@ namespace Podargus.UI.WinForms.DataGridView
         private Font? _cellFont;
         private ContextMenuStrip? _headerMenu;
         private ContextMenuStrip? _cellMenu;
-        private Timer? _kineticTimer;
         private float _kineticVelocity = 0;
 
         private bool _virtualMode = false;
@@ -155,7 +167,7 @@ namespace Podargus.UI.WinForms.DataGridView
 
         [Category("Modern Appearance")]
         [DefaultValue(ThemeMode.Light)]
-        public ThemeMode Theme { get => _themeMode; set { _themeMode = value; Invalidate(); } }
+        public ThemeMode Theme { get => _themeMode; set { _themeMode = value; _themeModeExplicitlySet = true; Invalidate(); } }
 
         [Category("Modern Appearance")]
         [DefaultValue(DataGridStyle.DashboardPremium)]
@@ -245,7 +257,6 @@ namespace Podargus.UI.WinForms.DataGridView
             SetStyle(ControlStyles.UserPaint | ControlStyles.AllPaintingInWmPaint | ControlStyles.OptimizedDoubleBuffer | ControlStyles.ResizeRedraw | ControlStyles.Selectable | ControlStyles.SupportsTransparentBackColor, true);
             UpdateFonts();
             InitializeContextMenus();
-            InitializeKineticScrolling();
             BackColor = Color.Transparent;
             Size = new Size(800, 500);
             AllowDrop = true;
@@ -286,13 +297,68 @@ namespace Podargus.UI.WinForms.DataGridView
             _cellMenu.Items.Add(exportMenu);
         }
 
-        private void InitializeKineticScrolling()
+        private bool IsDesignerHosted => DesignTime.IsDesignMode(this) || HasDesignerHostedParent();
+
+        private bool HasDesignerHostedParent()
         {
-            _kineticTimer = new Timer { Interval = 16 };
-            _kineticTimer.Tick += (s, e) => { if (Math.Abs(_kineticVelocity) < 0.1f) { _kineticTimer.Stop(); return; } _scrollOffset -= (int)_kineticVelocity; _kineticVelocity *= 0.92f; ClampScroll(); Invalidate(); };
+            Control? ctrl = Parent;
+            while (ctrl != null)
+            {
+                if (ctrl.Site?.DesignMode == true) return true;
+                ctrl = ctrl.Parent;
+            }
+            return false;
         }
 
-        private bool IsDesignerHosted { get { Control? ctrl = this; while (ctrl != null) { if (ctrl.Site?.DesignMode == true) return true; ctrl = ctrl.Parent; } return false; } }
+        protected override void OnHandleCreated(EventArgs e)
+        {
+            base.OnHandleCreated(e);
+            SubscribeThemeEvents();
+        }
+
+        protected override void OnHandleDestroyed(EventArgs e)
+        {
+            base.OnHandleDestroyed(e);
+            UnsubscribeThemeEvents();
+        }
+
+        private void SubscribeThemeEvents()
+        {
+            if (_themeEventsSubscribed) return;
+            GlobalThemeManager.Instance.PropertyChanged += ThemeManager_PropertyChanged;
+            _themeEventsSubscribed = true;
+        }
+
+        private void UnsubscribeThemeEvents()
+        {
+            if (!_themeEventsSubscribed) return;
+            GlobalThemeManager.Instance.PropertyChanged -= ThemeManager_PropertyChanged;
+            _themeEventsSubscribed = false;
+        }
+
+        private void ThemeManager_PropertyChanged(object? sender, PropertyChangedEventArgs e)
+        {
+            if (_themeModeExplicitlySet) return;
+            if (e.PropertyName == nameof(GlobalThemeManager.CurrentMode) ||
+                e.PropertyName == nameof(GlobalThemeManager.CurrentPalette))
+            {
+                Invalidate();
+            }
+        }
+
+        private void OnKineticScrollTick(TimeSpan elapsed)
+        {
+            if (Math.Abs(_kineticVelocity) < 0.1f)
+            {
+                AnimationScheduler.StopTicker(this, KineticScrollKey);
+                return;
+            }
+            double frames = Math.Max(1.0, elapsed.TotalMilliseconds / 16.0);
+            _scrollOffset -= (int)_kineticVelocity;
+            _kineticVelocity *= (float)Math.Pow(0.92, frames);
+            ClampScroll();
+            Invalidate();
+        }
         #endregion
 
         #region ASYNC DATA BINDING & FILTERING
@@ -672,17 +738,16 @@ namespace Podargus.UI.WinForms.DataGridView
             }
 
             Graphics g = e.Graphics;
-            g.SmoothingMode = SmoothingMode.AntiAlias;
-            g.TextRenderingHint = TextRenderingHint.ClearTypeGridFit;
+            GraphicsQuality.Prepare(g);
 
             CalculateLayout();
 
             using (SolidBrush bgBrush = GetBackgroundBrush())
-            using (GraphicsPath bgPath = GetRoundedPath(ClientRectangle, 8)) g.FillPath(bgBrush, bgPath);
+            using (GraphicsPath bgPath = GraphicsPathFactory.CreateRoundedRectangle(ClientRectangle, 8)) g.FillPath(bgBrush, bgPath);
 
             if (_contentBounds.Width > 0 && _contentBounds.Height > 0)
             {
-                using (GraphicsPath contentClipPath = GetRoundedPath(_contentBounds, 6))
+                using (GraphicsPath contentClipPath = GraphicsPathFactory.CreateRoundedRectangle(_contentBounds, 6))
                 {
                     g.SetClip(contentClipPath);
                     if (_groupedColumns.Count > 0) DrawGroupingPanel(g);
@@ -722,7 +787,7 @@ namespace Podargus.UI.WinForms.DataGridView
                 {
                     var size = g.MeasureString(col, _cellFont!);
                     Rectangle tagRect = new Rectangle(x, panelRect.Y + 8, (int)size.Width + 20, 24);
-                    using (var tagPath = GetRoundedPath(tagRect, 4))
+                    using (var tagPath = GraphicsPathFactory.CreateRoundedRectangle(tagRect, 4))
                     using (var tagBrush = new SolidBrush(GetAccentColor()))
                     using (var textBrush = new SolidBrush(Color.White))
                     {
@@ -781,7 +846,9 @@ namespace Podargus.UI.WinForms.DataGridView
                     Rectangle skelRect = new Rectangle(colX + 12, y + (_rowHeight / 2) - 8, (int)col.Width - 24, 16);
                     if (skelRect.Right > _contentBounds.X && skelRect.Left < _contentBounds.Right)
                     {
-                        using (var skelBrush = new SolidBrush(Color.FromArgb(pulse, GetForegroundColor()))) g.FillPath(skelBrush, GetRoundedPath(skelRect, 4));
+                        using (var skelBrush = new SolidBrush(Color.FromArgb(pulse, GetForegroundColor())))
+                        using (var skelPath = GraphicsPathFactory.CreateRoundedRectangle(skelRect, 4))
+                            g.FillPath(skelBrush, skelPath);
                     }
                     colX += (int)col.Width;
                 }
@@ -1090,7 +1157,7 @@ namespace Podargus.UI.WinForms.DataGridView
             using (var textBrush = new SolidBrush(GetForegroundColor()))
             using (var sf = new StringFormat { LineAlignment = StringAlignment.Center, Alignment = StringAlignment.Center })
             {
-                g.FillPath(bgBrush, GetRoundedPath(footerRect, 4));
+                g.FillPath(bgBrush, GraphicsPathFactory.CreateRoundedRectangle(footerRect, 4));
 
                 int totalCount = _virtualMode ? _virtualRowCount : _filteredRows.Count;
                 string pageText = $"Page {_currentPage} of {TotalPages}   ({totalCount} total rows)";
@@ -1102,8 +1169,8 @@ namespace Podargus.UI.WinForms.DataGridView
                 using (var btnBrush = new SolidBrush(GetAccentColor()))
                 using (var btnTextBrush = new SolidBrush(Color.White))
                 {
-                    if (_currentPage > 1) { g.FillPath(btnBrush, GetRoundedPath(_btnPrevPage, 4)); g.DrawString("<", _headerFont!, btnTextBrush, _btnPrevPage, sf); }
-                    if (_currentPage < TotalPages) { g.FillPath(btnBrush, GetRoundedPath(_btnNextPage, 4)); g.DrawString(">", _headerFont!, btnTextBrush, _btnNextPage, sf); }
+                    if (_currentPage > 1) { g.FillPath(btnBrush, GraphicsPathFactory.CreateRoundedRectangle(_btnPrevPage, 4)); g.DrawString("<", _headerFont!, btnTextBrush, _btnPrevPage, sf); }
+                    if (_currentPage < TotalPages) { g.FillPath(btnBrush, GraphicsPathFactory.CreateRoundedRectangle(_btnNextPage, 4)); g.DrawString(">", _headerFont!, btnTextBrush, _btnNextPage, sf); }
                 }
             }
         }
@@ -1118,7 +1185,7 @@ namespace Podargus.UI.WinForms.DataGridView
             using (var boldFont = new Font(_cellFont!, FontStyle.Bold))
             using (var sf = new StringFormat { LineAlignment = StringAlignment.Center, Alignment = StringAlignment.Near })
             {
-                g.FillPath(bgBrush, GetRoundedPath(footerRect, 4));
+                g.FillPath(bgBrush, GraphicsPathFactory.CreateRoundedRectangle(footerRect, 4));
                 g.DrawLine(pen, footerRect.Left, footerRect.Top, footerRect.Right, footerRect.Top);
                 for (int i = 0; i < _columns.Count; i++)
                 {
@@ -1151,7 +1218,7 @@ namespace Podargus.UI.WinForms.DataGridView
 
         private void DrawOuterBorder(Graphics g)
         {
-            using (GraphicsPath path = GetRoundedPath(ClientRectangle, 8))
+            using (GraphicsPath path = GraphicsPathFactory.CreateRoundedRectangle(ClientRectangle, 8))
             {
                 switch (_controlStyle)
                 {
@@ -1166,32 +1233,57 @@ namespace Podargus.UI.WinForms.DataGridView
         private void DrawScrollbar(Graphics g)
         {
             if (_scrollThumbBounds == Rectangle.Empty) return;
-            using (GraphicsPath thumbPath = GetRoundedPath(_scrollThumbBounds, 3))
+            using (GraphicsPath thumbPath = GraphicsPathFactory.CreateRoundedRectangle(_scrollThumbBounds, 3))
             using (var thumbBrush = new SolidBrush(Color.FromArgb(180, GetAccentColor()))) g.FillPath(thumbBrush, thumbPath);
         }
 
         private void DrawHScrollbar(Graphics g)
         {
             if (_hScrollThumbBounds == Rectangle.Empty) return;
-            using (GraphicsPath thumbPath = GetRoundedPath(_hScrollThumbBounds, 3))
+            using (GraphicsPath thumbPath = GraphicsPathFactory.CreateRoundedRectangle(_hScrollThumbBounds, 3))
             using (var thumbBrush = new SolidBrush(Color.FromArgb(180, GetAccentColor()))) g.FillPath(thumbBrush, thumbPath);
         }
         #endregion
 
         #region COLORS
-        private Color GetBackgroundColor() { switch (_controlStyle) { case DataGridStyle.DashboardPremium: return _themeMode == ThemeMode.Light ? Color.FromArgb(248, 250, 252) : Color.FromArgb(22, 22, 26); case DataGridStyle.FluentGlass: return _themeMode == ThemeMode.Light ? Color.FromArgb(243, 244, 246) : Color.FromArgb(28, 28, 32); case DataGridStyle.MaterialFlat: return _themeMode == ThemeMode.Light ? Color.FromArgb(255, 255, 255) : Color.FromArgb(18, 18, 18); case DataGridStyle.SoftNeumorphic: return _themeMode == ThemeMode.Light ? Color.FromArgb(224, 229, 236) : Color.FromArgb(32, 38, 48); case DataGridStyle.CyberpunkIndustrial: return Color.FromArgb(12, 12, 14); default: return Color.White; } }
+        private DataGridTokens ResolveGridTokens()
+        {
+            CoreDesignStyle style = _controlStyle switch
+            {
+                DataGridStyle.FluentGlass => CoreDesignStyle.FluentGlass,
+                DataGridStyle.MaterialFlat => CoreDesignStyle.MaterialFlat,
+                DataGridStyle.SoftNeumorphic => CoreDesignStyle.SoftNeumorphic,
+                DataGridStyle.CyberpunkIndustrial => CoreDesignStyle.Cyberpunk,
+                _ => CoreDesignStyle.DashboardPremium
+            };
+
+            CoreThemeMode theme;
+            if (_themeModeExplicitlySet)
+            {
+                theme = _themeMode == ThemeMode.Dark ? CoreThemeMode.Dark : CoreThemeMode.Light;
+            }
+            else
+            {
+                var globalMode = GlobalThemeManager.Instance.CurrentMode;
+                if (globalMode == GlobalThemeMode.Dark) theme = CoreThemeMode.Dark;
+                else if (globalMode == GlobalThemeMode.Light) theme = CoreThemeMode.Light;
+                else theme = _themeMode == ThemeMode.Dark ? CoreThemeMode.Dark : CoreThemeMode.Light;
+            }
+
+            return ThemeTokenResolver.ResolveDataGrid(theme, style);
+        }
+
+        private Color GetBackgroundColor() => ResolveGridTokens().Background;
         private SolidBrush GetBackgroundBrush() => new SolidBrush(GetBackgroundColor());
-        private Color GetForegroundColor() { switch (_controlStyle) { case DataGridStyle.CyberpunkIndustrial: return Color.FromArgb(230, 240, 255); case DataGridStyle.SoftNeumorphic: return _themeMode == ThemeMode.Light ? Color.FromArgb(50, 60, 70) : Color.FromArgb(220, 230, 240); default: return _themeMode == ThemeMode.Light ? Color.FromArgb(30, 30, 30) : Color.FromArgb(240, 240, 240); } }
-        private Color GetHeaderTextColor() { switch (_controlStyle) { case DataGridStyle.CyberpunkIndustrial: return GetAccentColor(); default: return _themeMode == ThemeMode.Light ? Color.FromArgb(100, 110, 120) : Color.FromArgb(160, 160, 160); } }
-        private Color GetHeaderSeparatorColor() => _themeMode == ThemeMode.Light ? Color.FromArgb(220, 220, 220) : Color.FromArgb(40, 40, 40);
-        private Color GetAccentColor() { switch (_controlStyle) { case DataGridStyle.DashboardPremium: return Color.FromArgb(0, 120, 212); case DataGridStyle.FluentGlass: return Color.FromArgb(0, 180, 255); case DataGridStyle.MaterialFlat: return Color.FromArgb(98, 0, 238); case DataGridStyle.SoftNeumorphic: return Color.FromArgb(255, 87, 51); case DataGridStyle.CyberpunkIndustrial: return Color.FromArgb(0, 255, 204); default: return Color.Blue; } }
-        private Color GetNeumorphicLightColor() => _themeMode == ThemeMode.Light ? Color.FromArgb(255, 255, 255) : Color.FromArgb(48, 54, 64);
-        private Color GetNeumorphicDarkColor() => _themeMode == ThemeMode.Light ? Color.FromArgb(163, 177, 198) : Color.FromArgb(12, 18, 24);
+        private Color GetForegroundColor() => ResolveGridTokens().Foreground;
+        private Color GetHeaderTextColor() => ResolveGridTokens().HeaderText;
+        private Color GetHeaderSeparatorColor() => ResolveGridTokens().HeaderSeparator;
+        private Color GetAccentColor() => ResolveGridTokens().Accent;
+        private Color GetNeumorphicLightColor() => ResolveGridTokens().NeumorphicLight;
+        private Color GetNeumorphicDarkColor() => ResolveGridTokens().NeumorphicDark;
         #endregion
 
         #region HELPERS
-        private GraphicsPath GetRoundedPath(Rectangle rect, int radius) { GraphicsPath path = new GraphicsPath(); if (rect.Width <= 0 || rect.Height <= 0) return path; int r = Math.Max(0, Math.Min(radius, Math.Min(rect.Width, rect.Height) / 2)); if (r <= 0) { path.AddRectangle(rect); return path; } path.AddArc(rect.X, rect.Y, r * 2, r * 2, 180, 90); path.AddArc(rect.Right - r * 2, rect.Y, r * 2, r * 2, 270, 90); path.AddArc(rect.Right - r * 2, rect.Bottom - r * 2, r * 2, r * 2, 0, 90); path.AddArc(rect.X, rect.Bottom - r * 2, r * 2, r * 2, 90, 90); path.CloseFigure(); return path; }
-
         private bool EvaluateRule(string op, string cellVal, string targetVal)
         {
             if (string.IsNullOrEmpty(cellVal) || string.IsNullOrEmpty(targetVal)) return false;
@@ -1595,7 +1687,10 @@ namespace Podargus.UI.WinForms.DataGridView
             else
             {
                 _kineticVelocity += e.Delta / 4f;
-                if (_kineticTimer != null && !_kineticTimer.Enabled) _kineticTimer.Start();
+                if (!AnimationScheduler.IsAnimating(this, KineticScrollKey))
+                {
+                    AnimationScheduler.StartTicker(this, KineticScrollKey, OnKineticScrollTick);
+                }
             }
         }
 
@@ -1621,7 +1716,19 @@ namespace Podargus.UI.WinForms.DataGridView
         private void UpdateScrollPosition(int mouseY) { int visibleHeight = _contentBounds.Height - _headerHeight - _bandHeight; int totalContentHeight = GetTotalRowCount() * _rowHeight; int maxScroll = totalContentHeight - visibleHeight; if (maxScroll <= 0) return; int thumbHeight = _scrollThumbBounds.Height; int trackHeight = _scrollTrackBounds.Height - thumbHeight; int relativeMouseY = mouseY - _scrollTrackBounds.Y - (thumbHeight / 2); relativeMouseY = Math.Max(0, Math.Min(relativeMouseY, trackHeight)); float scrollRatio = (float)relativeMouseY / Math.Max(1, trackHeight); _scrollOffset = (int)(scrollRatio * maxScroll); Invalidate(); }
         private void UpdateHScrollPosition(int mouseX) { float totalColWidth = _columns.Where(c => c.Visible).Sum(c => c.Width); int maxScroll = (int)(totalColWidth - _contentBounds.Width); if (maxScroll <= 0) return; int thumbWidth = _hScrollThumbBounds.Width; int trackWidth = _hScrollTrackBounds.Width - thumbWidth; int relativeMouseX = mouseX - _hScrollTrackBounds.X - (thumbWidth / 2); relativeMouseX = Math.Max(0, Math.Min(relativeMouseX, trackWidth)); float scrollRatio = (float)relativeMouseX / Math.Max(1, trackWidth); _hScrollOffset = (int)(scrollRatio * maxScroll); Invalidate(); }
 
-        protected override void Dispose(bool disposing) { if (disposing) { _headerFont?.Dispose(); _cellFont?.Dispose(); _headerMenu?.Dispose(); _cellMenu?.Dispose(); _kineticTimer?.Dispose(); } base.Dispose(disposing); }
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing)
+            {
+                AnimationScheduler.CancelAll(this);
+                UnsubscribeThemeEvents();
+                _headerFont?.Dispose();
+                _cellFont?.Dispose();
+                _headerMenu?.Dispose();
+                _cellMenu?.Dispose();
+            }
+            base.Dispose(disposing);
+        }
         #endregion
     }
 }

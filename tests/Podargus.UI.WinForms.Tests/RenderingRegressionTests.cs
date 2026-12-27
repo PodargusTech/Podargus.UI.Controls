@@ -143,6 +143,49 @@ public class RenderingRegressionTests
     }
 
     [Fact]
+    public void ImageViewer_FollowsGlobalThemeManagerUnlessLocalThemeIsExplicit()
+    {
+        StaTest.Run(() =>
+        {
+            var previous = Podargus.UI.WinForms.Theming.ThemeManager.Instance.CurrentMode;
+            try
+            {
+                Podargus.UI.WinForms.Theming.ThemeManager.Instance.CurrentMode = Podargus.UI.WinForms.Theming.ThemeMode.Dark;
+                using var viewer = new AdvancedImageViewer { Size = new Size(160, 120), ControlStyle = ViewerStyle.Plain };
+                using var host = new Form { StartPosition = FormStartPosition.Manual, Location = new Point(30, 30), Size = new Size(240, 200) };
+                host.Controls.Add(viewer);
+                host.Show();
+                Application.DoEvents();
+
+                Assert.Equal(Color.FromArgb(0x12, 0x12, 0x12).ToArgb(), viewer.GetPalette().Canvas.ToArgb());
+
+                Podargus.UI.WinForms.Theming.ThemeManager.Instance.CurrentMode = Podargus.UI.WinForms.Theming.ThemeMode.Light;
+                StaTest.Pump(30);
+                Assert.Equal(Color.White.ToArgb(), viewer.GetPalette().Canvas.ToArgb());
+
+                using var explicitViewer = new AdvancedImageViewer
+                {
+                    Size = new Size(160, 120),
+                    ControlStyle = ViewerStyle.Plain,
+                    ThemeMode = ViewerThemeMode.Dark
+                };
+                host.Controls.Add(explicitViewer);
+                Podargus.UI.WinForms.Theming.ThemeManager.Instance.CurrentMode = Podargus.UI.WinForms.Theming.ThemeMode.Dark;
+                StaTest.Pump(30);
+                Assert.Equal(Color.FromArgb(0x12, 0x12, 0x12).ToArgb(), explicitViewer.GetPalette().Canvas.ToArgb());
+
+                Podargus.UI.WinForms.Theming.ThemeManager.Instance.CurrentMode = Podargus.UI.WinForms.Theming.ThemeMode.Light;
+                StaTest.Pump(30);
+                Assert.Equal(Color.FromArgb(0x12, 0x12, 0x12).ToArgb(), explicitViewer.GetPalette().Canvas.ToArgb());
+            }
+            finally
+            {
+                Podargus.UI.WinForms.Theming.ThemeManager.Instance.CurrentMode = previous;
+            }
+        });
+    }
+
+    [Fact]
     public void ImageViewer_PlainStyle_LightThemeUsesOpaqueBlankBackground()
     {
         StaTest.Run(() =>

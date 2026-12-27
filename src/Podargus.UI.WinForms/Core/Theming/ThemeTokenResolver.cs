@@ -8,11 +8,12 @@ namespace Podargus.UI.WinForms.Core.Theming;
 /// <summary>
 /// Resolves and caches semantic design tokens for every theme/style combination.
 /// </summary>
-public static class ThemeTokenResolver
+public static partial class ThemeTokenResolver
 {
     private const int AnimationDurationMs = 180;
     private static readonly object SyncRoot = new object();
     private static readonly DesignTokens?[,] Cache = new DesignTokens?[2, 6];
+    private static readonly DataGridTokens?[,] DataGridCache = new DataGridTokens?[2, 6];
 
     public static DesignTokens Resolve(ThemeMode theme, DesignStyle style)
     {
@@ -33,6 +34,77 @@ public static class ThemeTokenResolver
             Cache[themeIndex, styleIndex] = tokens;
             return tokens;
         }
+    }
+
+    public static DataGridTokens ResolveDataGrid(ThemeMode theme, DesignStyle style)
+    {
+        if (style == DesignStyle.Custom)
+            style = DesignStyle.DashboardPremium;
+        else if (style == DesignStyle.CyberpunkIndustrial)
+            style = DesignStyle.Cyberpunk;
+
+        int themeIndex = theme == ThemeMode.Dark ? 1 : 0;
+        int styleIndex = (int)style;
+        lock (SyncRoot)
+        {
+            var cached = DataGridCache[themeIndex, styleIndex];
+            if (cached != null) return cached;
+
+            var tokens = BuildDataGridTokens(theme, style);
+            DataGridCache[themeIndex, styleIndex] = tokens;
+            return tokens;
+        }
+    }
+
+    private static DataGridTokens BuildDataGridTokens(ThemeMode theme, DesignStyle style)
+    {
+        bool dark = theme == ThemeMode.Dark;
+        Color background;
+        Color foreground;
+        Color headerText;
+        Color accent;
+        switch (style)
+        {
+            case DesignStyle.FluentGlass:
+                background = dark ? Color.FromArgb(28, 28, 32) : Color.FromArgb(243, 244, 246);
+                foreground = dark ? Color.FromArgb(240, 240, 240) : Color.FromArgb(30, 30, 30);
+                headerText = dark ? Color.FromArgb(160, 160, 160) : Color.FromArgb(100, 110, 120);
+                accent = Color.FromArgb(0, 180, 255);
+                break;
+            case DesignStyle.MaterialFlat:
+                background = dark ? Color.FromArgb(18, 18, 18) : Color.White;
+                foreground = dark ? Color.FromArgb(240, 240, 240) : Color.FromArgb(30, 30, 30);
+                headerText = dark ? Color.FromArgb(160, 160, 160) : Color.FromArgb(100, 110, 120);
+                accent = Color.FromArgb(98, 0, 238);
+                break;
+            case DesignStyle.SoftNeumorphic:
+                background = dark ? Color.FromArgb(32, 38, 48) : Color.FromArgb(224, 229, 236);
+                foreground = dark ? Color.FromArgb(220, 230, 240) : Color.FromArgb(50, 60, 70);
+                headerText = dark ? Color.FromArgb(160, 160, 160) : Color.FromArgb(100, 110, 120);
+                accent = Color.FromArgb(255, 87, 51);
+                break;
+            case DesignStyle.Cyberpunk:
+                background = Color.FromArgb(12, 12, 14);
+                foreground = Color.FromArgb(230, 240, 255);
+                headerText = Color.FromArgb(0, 255, 204);
+                accent = Color.FromArgb(0, 255, 204);
+                break;
+            default:
+                background = dark ? Color.FromArgb(22, 22, 26) : Color.FromArgb(248, 250, 252);
+                foreground = dark ? Color.FromArgb(240, 240, 240) : Color.FromArgb(30, 30, 30);
+                headerText = dark ? Color.FromArgb(160, 160, 160) : Color.FromArgb(100, 110, 120);
+                accent = Color.FromArgb(0, 120, 212);
+                break;
+        }
+
+        return new DataGridTokens(
+            background,
+            foreground,
+            headerText,
+            dark ? Color.FromArgb(40, 40, 40) : Color.FromArgb(220, 220, 220),
+            accent,
+            dark ? Color.FromArgb(48, 54, 64) : Color.FromArgb(255, 255, 255),
+            dark ? Color.FromArgb(12, 18, 24) : Color.FromArgb(163, 177, 198));
     }
 
     public static SliderTokens ResolveSlider(SliderTheme theme)

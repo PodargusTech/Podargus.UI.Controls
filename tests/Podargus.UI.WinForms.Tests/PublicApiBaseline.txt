@@ -145,6 +145,15 @@ class Podargus.UI.WinForms.Core.Rendering.GraphicsPathFactory
   method static System.Drawing.Drawing2D.GraphicsPath CreateTopRoundedRectangle(System.Drawing.RectangleF bounds, System.Single radius)
 class Podargus.UI.WinForms.Core.Rendering.GraphicsQuality
   method static System.Void Prepare(System.Drawing.Graphics graphics)
+class Podargus.UI.WinForms.Core.Theming.DataGridTokens
+  ctor(System.Drawing.Color background, System.Drawing.Color foreground, System.Drawing.Color headerText, System.Drawing.Color headerSeparator, System.Drawing.Color accent, System.Drawing.Color neumorphicLight, System.Drawing.Color neumorphicDark)
+  property System.Drawing.Color Accent { get; }
+  property System.Drawing.Color Background { get; }
+  property System.Drawing.Color Foreground { get; }
+  property System.Drawing.Color HeaderSeparator { get; }
+  property System.Drawing.Color HeaderText { get; }
+  property System.Drawing.Color NeumorphicDark { get; }
+  property System.Drawing.Color NeumorphicLight { get; }
 enum Podargus.UI.WinForms.Core.Theming.DesignStyle : System.Enum, System.IComparable, System.IConvertible, System.IFormattable, System.ISpanFormattable
   value DashboardPremium = 0
   value FluentGlass = 1
@@ -240,8 +249,44 @@ enum Podargus.UI.WinForms.Core.Theming.ThemeMode : System.Enum, System.IComparab
   value Light = 0
   value Dark = 1
 class Podargus.UI.WinForms.Core.Theming.ThemeTokenResolver
+  method static Podargus.UI.WinForms.Core.Theming.DataGridTokens ResolveDataGrid(Podargus.UI.WinForms.Core.Theming.ThemeMode theme, Podargus.UI.WinForms.Core.Theming.DesignStyle style)
   method static Podargus.UI.WinForms.Core.Theming.DesignTokens Resolve(Podargus.UI.WinForms.Core.Theming.ThemeMode theme, Podargus.UI.WinForms.Core.Theming.DesignStyle style)
   method static Podargus.UI.WinForms.Core.Theming.SliderTokens ResolveSlider(Podargus.UI.WinForms.Core.Theming.SliderTheme theme)
+  method static Podargus.UI.WinForms.Core.Theming.ViewerTokens ResolveViewer(Podargus.UI.WinForms.Core.Theming.ThemeMode theme, Podargus.UI.WinForms.Core.Theming.ViewerTokenStyle style)
+enum Podargus.UI.WinForms.Core.Theming.ViewerTokenStyle : System.Enum, System.IComparable, System.IConvertible, System.IFormattable, System.ISpanFormattable
+  value DashboardPremium = 1
+  value FluentGlass = 2
+  value MaterialFlat = 3
+  value SoftNeumorphic = 4
+  value Cyberpunk = 5
+  value Plain = 6
+class Podargus.UI.WinForms.Core.Theming.ViewerTokens
+  ctor()
+  property System.Drawing.Color Accent { get; }
+  property System.Drawing.Color AccentAlt { get; }
+  property System.Drawing.Color BackdropGlow { get; }
+  property System.Drawing.Color Border { get; }
+  property System.Drawing.Color BorderHighlight { get; }
+  property System.Drawing.Color Canvas { get; }
+  property System.Drawing.Color FocusRing { get; }
+  property System.Drawing.Color Grid { get; }
+  property System.Drawing.Color HoverOverlay { get; }
+  property System.Drawing.Color HudBack { get; }
+  property System.Drawing.Color HudBorder { get; }
+  property System.Drawing.Color HudFore { get; }
+  property System.Drawing.Color HudForeDim { get; }
+  property System.Drawing.Color Shadow { get; }
+  property System.Drawing.Color ShadowDark { get; }
+  property System.Drawing.Color ShadowLight { get; }
+  property System.Drawing.Color TextDim { get; }
+  property System.Drawing.Color TextPrimary { get; }
+  property System.Drawing.Color TextSecondary { get; }
+  property System.Drawing.Color Tick { get; }
+  property System.Drawing.Color ViewportFace { get; }
+  property System.Drawing.Color ViewportWell { get; }
+  property System.Drawing.Color ZoneGood { get; }
+  property System.Drawing.Color ZoneHot { get; }
+  property System.Drawing.Color ZoneWarn { get; }
 interface Podargus.UI.WinForms.Core.Validation.IValidatableControl
   event System.EventHandler ValidationChanged
   method abstract System.Boolean Validate()
@@ -329,6 +374,8 @@ class Podargus.UI.WinForms.DataGridView.ModernDataGridView : System.Windows.Form
   method System.Void Undo()
   method virtual System.Boolean ProcessCmdKey(ref System.Windows.Forms.Message msg, System.Windows.Forms.Keys keyData)
   method virtual System.Void Dispose(System.Boolean disposing)
+  method virtual System.Void OnHandleCreated(System.EventArgs e)
+  method virtual System.Void OnHandleDestroyed(System.EventArgs e)
   method virtual System.Void OnMouseDown(System.Windows.Forms.MouseEventArgs e)
   method virtual System.Void OnMouseLeave(System.EventArgs e)
   method virtual System.Void OnMouseMove(System.Windows.Forms.MouseEventArgs e)
@@ -400,9 +447,9 @@ class Podargus.UI.WinForms.Expander.ModernExpander : System.Windows.Forms.Panel,
 class Podargus.UI.WinForms.ImageViewer.AdvancedImageViewer : System.Windows.Forms.UserControl, IHandle<Windows.Win32.Foundation.HWND>, System.ComponentModel.IComponent, System.ComponentModel.ISynchronizeInvoke, System.IDisposable, System.Windows.Forms.IBindableComponent, System.Windows.Forms.IContainerControl, System.Windows.Forms.IDropTarget, System.Windows.Forms.IKeyboardToolTip, System.Windows.Forms.ISupportOleDropSource, System.Windows.Forms.IWin32Window, System.Windows.Forms.Layout.IArrangedElement, Windows.Win32.System.Com.IPersist+Interface, Windows.Win32.System.Com.IPersistStreamInit+Interface, Windows.Win32.System.Com.StructuredStorage.IPersistStorage+Interface, Windows.Win32.System.Ole.IOleControl+Interface, Windows.Win32.System.Ole.IOleInPlaceActiveObject+Interface, Windows.Win32.System.Ole.IOleInPlaceObject+Interface, Windows.Win32.System.Ole.IOleObject+Interface, Windows.Win32.System.Ole.IOleWindow+Interface, Windows.Win32.System.Ole.IPersistPropertyBag+Interface, Windows.Win32.System.Ole.IQuickActivate+Interface, Windows.Win32.System.Ole.IViewObject+Interface, Windows.Win32.System.Ole.IViewObject2+Interface
   ctor()
   event System.EventHandler ImageLost
-  event System.EventHandler<Podargus.UI.WinForms.ImageViewer.OverlayPaintEventArgs> OverlayPaint
+  event System.EventHandler<Podargus.UI.WinForms.ImageViewer.Models.OverlayPaintEventArgs> OverlayPaint
   event System.EventHandler<System.Drawing.Graphics> OnCustomPaint
-  method Podargus.UI.WinForms.ImageViewer.ViewerPalette GetPalette()
+  method Podargus.UI.WinForms.ImageViewer.Models.ViewerPalette GetPalette()
   method System.Drawing.Bitmap DetachImage()
   method System.Drawing.Point ScreenToImage(System.Drawing.Point screenPoint)
   method System.Drawing.PointF ScreenToImageF(System.Drawing.PointF screenPoint)
@@ -427,6 +474,7 @@ class Podargus.UI.WinForms.ImageViewer.AdvancedImageViewer : System.Windows.Form
   method virtual System.Void OnEnabledChanged(System.EventArgs e)
   method virtual System.Void OnGotFocus(System.EventArgs e)
   method virtual System.Void OnHandleCreated(System.EventArgs e)
+  method virtual System.Void OnHandleDestroyed(System.EventArgs e)
   method virtual System.Void OnKeyDown(System.Windows.Forms.KeyEventArgs e)
   method virtual System.Void OnLostFocus(System.EventArgs e)
   method virtual System.Void OnMouseCaptureChanged(System.EventArgs e)
@@ -451,16 +499,13 @@ class Podargus.UI.WinForms.ImageViewer.AdvancedImageViewer : System.Windows.Form
   property System.Single MaxZoom { get; set; }
   property System.Single MinZoom { get; set; }
   property System.Single Zoom { get; set; }
-class Podargus.UI.WinForms.ImageViewer.OverlayPaintEventArgs : System.EventArgs
-  property Podargus.UI.WinForms.ImageViewer.ViewerPalette Palette { get; }
+class Podargus.UI.WinForms.ImageViewer.Models.OverlayPaintEventArgs : System.EventArgs
+  property Podargus.UI.WinForms.ImageViewer.Models.ViewerPalette Palette { get; }
   property System.Drawing.Graphics Graphics { get; }
   property System.Drawing.PointF Pan { get; }
   property System.Drawing.RectangleF ImageBounds { get; }
   property System.Single Zoom { get; }
-enum Podargus.UI.WinForms.ImageViewer.ThemeMode : System.Enum, System.IComparable, System.IConvertible, System.IFormattable, System.ISpanFormattable
-  value Light = 0
-  value Dark = 1
-class Podargus.UI.WinForms.ImageViewer.ViewerPalette
+class Podargus.UI.WinForms.ImageViewer.Models.ViewerPalette
   ctor()
   property System.Drawing.Color Accent { get; }
   property System.Drawing.Color AccentAlt { get; }
@@ -487,6 +532,9 @@ class Podargus.UI.WinForms.ImageViewer.ViewerPalette
   property System.Drawing.Color ZoneGood { get; }
   property System.Drawing.Color ZoneHot { get; }
   property System.Drawing.Color ZoneWarn { get; }
+enum Podargus.UI.WinForms.ImageViewer.ThemeMode : System.Enum, System.IComparable, System.IConvertible, System.IFormattable, System.ISpanFormattable
+  value Light = 0
+  value Dark = 1
 enum Podargus.UI.WinForms.ImageViewer.ViewerStyle : System.Enum, System.IComparable, System.IConvertible, System.IFormattable, System.ISpanFormattable
   value DashboardPremium = 1
   value FluentGlass = 2

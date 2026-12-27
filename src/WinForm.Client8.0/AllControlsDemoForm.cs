@@ -1692,14 +1692,17 @@ namespace WinForm.Client8._0
             {
                 Size = new Size(440, 64),
                 Title = "Deployment finished",
-                Message = "All 12 services reported healthy.",
+                Message = "All 12 services reported healthy. Press Escape or click × to dismiss.",
                 Variant = BannerKind.Success
             };
+            banner.Dismissed += (_, _) => banner.Visible = false;
+            var showBannerButton = new ModernButton { Size = new Size(150, 36), Text = "Show banner" };
+            showBannerButton.Click += (_, _) => banner.Visible = true;
             var skeleton = new ModernSkeleton { Size = new Size(220, 18), Shape = SkeletonKind.Rounded };
             var busyHost = new Panel { Size = new Size(240, 120), BackColor = Color.FromArgb(24, 24, 30) };
             var busy = new ModernBusyOverlay { Dock = DockStyle.Fill, IsBusy = true, Message = "Loading dashboard…" };
             busyHost.Controls.Add(busy);
-            root.Controls.Add(Row(banner));
+            root.Controls.Add(Row(banner, showBannerButton));
             root.Controls.Add(Row(Field("ModernSkeleton", skeleton), busyHost));
 
             root.Controls.Add(Section("Overlays — ModernToolTip, ModernPopover, ModernContextMenu"));

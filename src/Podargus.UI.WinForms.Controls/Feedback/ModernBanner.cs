@@ -32,7 +32,7 @@ public class ModernBanner : TokenControl
     /// </summary>
     public ModernBanner()
     {
-        TabStop = false;
+        TabStop = true;
         AccessibleRole = AccessibleRole.StaticText;
         Size = new Size(440, 72);
     }
@@ -230,6 +230,25 @@ public class ModernBanner : TokenControl
             int inset = DpiHelper.Scale(this, 7);
             graphics.DrawLine(glyphPen, closeBounds.Left + inset, closeBounds.Top + inset, closeBounds.Right - inset, closeBounds.Bottom - inset);
             graphics.DrawLine(glyphPen, closeBounds.Right - inset, closeBounds.Top + inset, closeBounds.Left + inset, closeBounds.Bottom - inset);
+        }
+
+        if (State.Focused && ShowFocusCues)
+        {
+            using GraphicsPath focusPath = GraphicsPathFactory.CreateRoundedRectangle(bounds, tokens.SmallCornerRadius);
+            using var focusPen = new Pen(tokens.FocusRing, Math.Max(1f, DpiHelper.Scale(this, 1.5f)));
+            graphics.DrawPath(focusPen, focusPath);
+        }
+    }
+
+    /// <inheritdoc />
+    protected override void OnKeyDown(KeyEventArgs e)
+    {
+        base.OnKeyDown(e);
+        if (!Enabled) return;
+        if (e.KeyCode == Keys.Escape)
+        {
+            OnDismissed(EventArgs.Empty);
+            e.Handled = true;
         }
     }
 

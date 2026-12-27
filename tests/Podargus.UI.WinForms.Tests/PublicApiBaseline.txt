@@ -578,6 +578,7 @@ class Podargus.UI.WinForms.Feedback.ModernBanner : Podargus.UI.WinForms.Core.The
   event System.EventHandler Dismissed
   method virtual System.Void OnDismissed(System.EventArgs e)
   method virtual System.Void OnEnabledChanged(System.EventArgs e)
+  method virtual System.Void OnKeyDown(System.Windows.Forms.KeyEventArgs e)
   method virtual System.Void OnMouseDown(System.Windows.Forms.MouseEventArgs e)
   method virtual System.Void OnMouseLeave(System.EventArgs e)
   method virtual System.Void OnMouseMove(System.Windows.Forms.MouseEventArgs e)

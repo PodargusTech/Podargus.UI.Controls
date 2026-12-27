@@ -123,7 +123,14 @@ jobs:
           cache: true
 
       - name: Restore
-        run: dotnet restore src/Podargus.UI.WinForms/Podargus.UI.WinForms.csproj
+        run: dotnet restore Podargus.UI.Controls.sln
+
+      - name: Pack modular libraries
+        run: |
+          dotnet pack src/Podargus.UI.WinForms.Core/Podargus.UI.WinForms.Core.csproj --configuration Release --no-restore -o artifacts --include-symbols -p:SymbolPackageFormat=snupkg
+          dotnet pack src/Podargus.UI.WinForms.Controls/Podargus.UI.WinForms.Controls.csproj --configuration Release --no-restore -o artifacts --include-symbols -p:SymbolPackageFormat=snupkg
+          dotnet pack src/Podargus.UI.WinForms.Data/Podargus.UI.WinForms.Data.csproj --configuration Release --no-restore -o artifacts --include-symbols -p:SymbolPackageFormat=snupkg
+          dotnet pack src/Podargus.UI.WinForms.Media/Podargus.UI.WinForms.Media.csproj --configuration Release --no-restore -o artifacts --include-symbols -p:SymbolPackageFormat=snupkg
 
       - name: Pack flagship library
         run: dotnet pack src/Podargus.UI.WinForms/Podargus.UI.WinForms.csproj --configuration Release --no-restore -o artifacts --include-symbols -p:SymbolPackageFormat=snupkg

@@ -289,7 +289,7 @@ public class CoreFoundationTests
     public void CoreFolder_DoesNotReferenceControlNamespaces()
     {
         var sourceDir = GetSourceDirectory();
-        var coreDir = Path.Combine(sourceDir, "src", "Podargus.UI.WinForms", "Core");
+        var coreDir = Path.Combine(sourceDir, "src", "Podargus.UI.WinForms.Core");
         Assert.True(Directory.Exists(coreDir), $"Core directory not found: {coreDir}");
 
         var forbidden = new[]
@@ -307,7 +307,9 @@ public class CoreFoundationTests
             "Podargus.UI.WinForms.TrackBar"
         };
 
-        foreach (var file in Directory.GetFiles(coreDir, "*.cs", SearchOption.AllDirectories))
+        foreach (var file in Directory.GetFiles(coreDir, "*.cs", SearchOption.AllDirectories)
+                     .Where(path => !path.Contains($"{Path.DirectorySeparatorChar}bin{Path.DirectorySeparatorChar}", StringComparison.OrdinalIgnoreCase)
+                                    && !path.Contains($"{Path.DirectorySeparatorChar}obj{Path.DirectorySeparatorChar}", StringComparison.OrdinalIgnoreCase)))
         {
             var text = File.ReadAllText(file);
             foreach (var namespaceName in forbidden)

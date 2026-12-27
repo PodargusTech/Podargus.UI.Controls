@@ -2,6 +2,9 @@ using System.Reflection;
 using System.Runtime.CompilerServices;
 using System.Text;
 using System.Text.RegularExpressions;
+using Podargus.UI.WinForms.Core.Theming;
+using Podargus.UI.WinForms.DataGridView;
+using Podargus.UI.WinForms.ImageViewer;
 using Podargus.UI.WinForms.Toggle;
 using Xunit;
 
@@ -15,7 +18,14 @@ public class PublicApiBaselineTests
     [Fact]
     public void PublicApi_MatchesApprovedBaseline()
     {
-        var snapshot = BuildSnapshot(typeof(ModernToggle).Assembly);
+        var moduleAssemblies = new[]
+        {
+            typeof(ThemeTokenResolver).Assembly,
+            typeof(ModernToggle).Assembly,
+            typeof(ModernDataGridView).Assembly,
+            typeof(AdvancedImageViewer).Assembly
+        };
+        var snapshot = BuildSnapshot(moduleAssemblies);
         var baselinePath = GetBaselinePath();
 
         if (Environment.GetEnvironmentVariable(UpdateEnvironmentVariable) == "1")
@@ -59,12 +69,19 @@ public class PublicApiBaselineTests
         return Path.Combine(Path.GetDirectoryName(sourceFile)!, BaselineFileName);
     }
 
-    private static string BuildSnapshot(Assembly assembly)
+    private static string BuildSnapshot(IEnumerable<Assembly> moduleAssemblies)
     {
         var builder = new StringBuilder();
-        builder.Append("assembly ").AppendLine(assembly.GetName().Name);
+        // The compatibility facade keeps the Podargus.UI.WinForms identity; the public surface is aggregated from its modules.
+        builder.AppendLine("assembly Podargus.UI.WinForms");
 
-        foreach (var type in assembly.GetExportedTypes().OrderBy(t => t.FullName, StringComparer.Ordinal))
+        var exportedTypes = moduleAssemblies
+            .SelectMany(a => a.GetExportedTypes())
+            .OrderBy(t => t.FullName, StringComparer.Ordinal)
+            .ToList();
+        Assert.Equal(exportedTypes.Count, exportedTypes.Select(t => t.FullName).Distinct(StringComparer.Ordinal).Count());
+
+        foreach (var type in exportedTypes)
         {
             builder.AppendLine(FormatTypeHeader(type));
             foreach (var member in GetApiMembers(type))

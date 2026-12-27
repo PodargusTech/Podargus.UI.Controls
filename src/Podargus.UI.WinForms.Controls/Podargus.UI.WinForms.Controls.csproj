@@ -1,0 +1,60 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<TargetFrameworks>net472;net48;net6.0-windows;net8.0-windows</TargetFrameworks>
+		<UseWindowsForms>true</UseWindowsForms>
+
+		<ImplicitUsings>disable</ImplicitUsings>
+		<LangVersion>latest</LangVersion>
+		<RootNamespace>Podargus.UI.WinForms</RootNamespace>
+		<AssemblyName>Podargus.UI.WinForms.Controls</AssemblyName>
+
+		<PackageId>Podargus.UI.WinForms.Controls</PackageId>
+		<Title>Podargus UI - Controls</Title>
+		<Description>Input, navigation, feedback, dialog, and overlay controls for Podargus UI WinForms applications.</Description>
+		<PackageTags>WinForms;WindowsForms;UI-Suite;Controls;Button;Toggle;TextBox;ComboBox;TabControl;TrackBar;Expander;ProgressRing;Dialogs;Toast</PackageTags>
+
+		<GeneratePackageOnBuild>true</GeneratePackageOnBuild>
+		<IncludeSymbols>true</IncludeSymbols>
+		<SymbolPackageFormat>snupkg</SymbolPackageFormat>
+	</PropertyGroup>
+
+	<ItemGroup Condition="$(TargetFramework.StartsWith('net4'))">
+		<Reference Include="System.ComponentModel.DataAnnotations" />
+		<Reference Include="System.Design" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\Podargus.UI.WinForms.Core\Podargus.UI.WinForms.Core.csproj" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<Compile Update="Button\ModernButton.cs" />
+		<Compile Update="ComboBox\ModernComboBox.cs" />
+		<Compile Update="ComboBox\Enums\ThemeMode.cs" />
+		<Compile Update="ComboBox\Enums\ComboBoxStyle.cs" />
+		<Compile Update="Expander\ModernExpander.cs">
+			<SubType>Component</SubType>
+		</Compile>
+		<Compile Update="ModernDialogs\Helpers\LayeredForm.cs">
+			<SubType>Form</SubType>
+		</Compile>
+		<Compile Update="ModernDialogs\Helpers\ToasterForm.cs">
+			<SubType>Form</SubType>
+		</Compile>
+		<Compile Update="ProgressRing\ModernProgressRing.cs">
+			<SubType>Component</SubType>
+		</Compile>
+		<Compile Update="TabControl\ModernTabControl.cs">
+			<SubType>Component</SubType>
+		</Compile>
+		<Compile Update="TextBox\ModernTextBox.cs">
+			<SubType>UserControl</SubType>
+		</Compile>
+		<Compile Update="Toggle\ModernToggle.cs">
+			<SubType>Component</SubType>
+		</Compile>
+		<Compile Update="TrackBar\ModernTrackBar.cs" />
+	</ItemGroup>
+
+</Project>

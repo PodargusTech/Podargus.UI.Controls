@@ -42,6 +42,23 @@ dotnet add package Podargus.UI.WinForms
 dotnet add package Podargus.UI.Analyzers  # Optional but recommended
 ```
 
+### Modular Packages and Assembly Layout
+
+`Podargus.UI.WinForms` remains the recommended single-package install. It is a
+compatibility facade that references the modular implementation packages:
+
+| Package | Contents |
+|---------|----------|
+| `Podargus.UI.WinForms.Core` | Design tokens, theming, rendering helpers, animation, DPI, validation, and accessibility |
+| `Podargus.UI.WinForms.Controls` | Inputs, navigation, feedback, dialogs, and overlays |
+| `Podargus.UI.WinForms.Data` | `ModernDataGridView` |
+| `Podargus.UI.WinForms.Media` | `AdvancedImageViewer` |
+
+Namespaces and type names are unchanged. The facade uses type forwarders so
+existing compiled applications continue to resolve types after upgrading, and
+new applications can reference individual modules when they want a smaller
+dependency surface. Modules depend only on `Core`.
+
 ### 2. Enable Nullable Context (Required for Analyzers)
 ```xml
 <PropertyGroup>

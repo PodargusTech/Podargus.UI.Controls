@@ -1,0 +1,37 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<TargetFrameworks>net472;net48;net6.0-windows;net8.0-windows</TargetFrameworks>
+		<UseWindowsForms>true</UseWindowsForms>
+
+		<ImplicitUsings>disable</ImplicitUsings>
+		<LangVersion>latest</LangVersion>
+		<RootNamespace>Podargus.UI.WinForms</RootNamespace>
+		<AssemblyName>Podargus.UI.WinForms.Data</AssemblyName>
+
+		<PackageId>Podargus.UI.WinForms.Data</PackageId>
+		<Title>Podargus UI - Data</Title>
+		<Description>Data-focused controls for Podargus UI WinForms applications, including the virtualized ModernDataGridView.</Description>
+		<PackageTags>WinForms;WindowsForms;UI-Suite;DataGridView;DataGrid;Virtualization;Podargus</PackageTags>
+
+		<GeneratePackageOnBuild>true</GeneratePackageOnBuild>
+		<IncludeSymbols>true</IncludeSymbols>
+		<SymbolPackageFormat>snupkg</SymbolPackageFormat>
+	</PropertyGroup>
+
+	<ItemGroup Condition="$(TargetFramework.StartsWith('net4'))">
+		<Reference Include="System.ComponentModel.DataAnnotations" />
+		<Reference Include="System.Design" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\Podargus.UI.WinForms.Core\Podargus.UI.WinForms.Core.csproj" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<Compile Update="DataGridView\ModernDataGridView.cs">
+			<SubType>Component</SubType>
+		</Compile>
+	</ItemGroup>
+
+</Project>

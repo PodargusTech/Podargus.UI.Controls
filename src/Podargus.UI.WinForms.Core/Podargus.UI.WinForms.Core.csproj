@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<TargetFrameworks>net472;net48;net6.0-windows;net8.0-windows</TargetFrameworks>
+		<UseWindowsForms>true</UseWindowsForms>
+
+		<ImplicitUsings>disable</ImplicitUsings>
+		<LangVersion>latest</LangVersion>
+		<RootNamespace>Podargus.UI.WinForms</RootNamespace>
+		<AssemblyName>Podargus.UI.WinForms.Core</AssemblyName>
+
+		<PackageId>Podargus.UI.WinForms.Core</PackageId>
+		<Title>Podargus UI - Core Foundation</Title>
+		<Description>Shared semantic design tokens, theming infrastructure, rendering helpers, animation scheduler, DPI helpers, validation contracts, and accessibility helpers for Podargus UI WinForms controls.</Description>
+		<PackageTags>WinForms;WindowsForms;UI-Suite;Design-Tokens;Theming;GDI+;Podargus</PackageTags>
+
+		<GeneratePackageOnBuild>true</GeneratePackageOnBuild>
+		<IncludeSymbols>true</IncludeSymbols>
+		<SymbolPackageFormat>snupkg</SymbolPackageFormat>
+	</PropertyGroup>
+
+</Project>

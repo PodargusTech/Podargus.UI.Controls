@@ -16,7 +16,7 @@
 Building modern, dark-mode desktop applications in standard Windows Forms is notoriously difficult. Developers are forced to either tolerate flickering, 20-year-old 3D gray controls, or purchase bloated, 50MB commercial UI frameworks that cost thousands of dollars per license.
 
 ## 🟢 The Podargus Solution
-`Podargus.UI.WinForms` is a single, unified assembly that completely overhauls the WinForms rendering engine using pure native GDI+. It provides an ecosystem of heavily optimized, anti-aliased controls that support 60 FPS animations, global dark mode, and a unified design matrix—all with **zero external dependencies**.
+`Podargus.UI.WinForms` is a compatibility facade over modular `Core`, `Controls`, `Data`, and `Media` assemblies that completely overhauls the WinForms rendering engine using pure native GDI+. It provides an ecosystem of heavily optimized, anti-aliased controls that support 60 FPS animations, global dark mode, and a unified design matrix-all with **zero external dependencies**.
 
 ---
 

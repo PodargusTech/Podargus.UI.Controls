@@ -7,6 +7,7 @@
 		<ImplicitUsings>disable</ImplicitUsings>
 		<LangVersion>latest</LangVersion>
 		<RootNamespace>Podargus.UI.WinForms</RootNamespace>
+		<AssemblyName>Podargus.UI.WinForms</AssemblyName>
 
 		<!-- Suite Version 1.0.0 -->
 		<Version>1.0.0</Version>
@@ -19,7 +20,7 @@
 		<Title>Podargus UI - The Complete Modern Windows Forms Component Suite</Title>
 		<Authors>Podargus</Authors>
 		<Company>Podargus</Company>
-		<Copyright>Copyright © 2026 Podargus. All rights reserved.</Copyright>
+		<Copyright>Copyright c 2026 Podargus. All rights reserved.</Copyright>
 
 		<!-- Discoverability -->
 		<Description>The official, all-in-one Podargus UI component suite. Stop importing piecemeal libraries. This zero-dependency flagship package contains 11 hardware-accelerated, anti-aliased controls to completely modernize your Windows Forms applications. Includes: ModernDataGridView, ModernTabControl, ModernTextBox, ModernComboBox, ModernButton, ModernToggle, ModernTrackBar, ModernProgressRing, ModernExpander, AdvancedImageViewer, and ModernDialogs. Features global Dark/Light mode routing, 5 premium design styles, and full Visual Studio Designer support.</Description>
@@ -34,8 +35,8 @@
 		<RepositoryType>git</RepositoryType>
 		<RepositoryUrl>https://github.com/PodargusTech/Podargus.UI.Controls</RepositoryUrl>
 		<PackageProjectUrl>https://github.com/PodargusTech/Podargus.UI.Controls</PackageProjectUrl>
-		
-		
+
+
 		<!-- Release Notes for the Flagship Suite -->
 		<PackageReleaseNotes>
 			v1.0.0 Initial Flagship Release:
@@ -83,47 +84,11 @@
 	  <DebugType>none</DebugType>
 	</PropertyGroup>
 
-	<ItemGroup Condition="$(TargetFramework.StartsWith('net4'))">
-		<Reference Include="System.ComponentModel.DataAnnotations" />
-		<Reference Include="System.Design" />
-	</ItemGroup>
-
 	<ItemGroup>
-	  <Compile Update="Button\ModernButton.cs" />
-	  <Compile Update="ComboBox\ModernComboBox.cs" />
-	  <Compile Update="ComboBox\Enums\ThemeMode.cs" />
-	  <Compile Update="ComboBox\Enums\ComboBoxStyle.cs" />
-	  <Compile Update="DataGridView\ModernDataGridView.cs">
-	    <SubType>Component</SubType>
-	  </Compile>
-	  <Compile Update="Expander\ModernExpander.cs">
-	    <SubType>Component</SubType>
-	  </Compile>
-	  <Compile Update="ModernDialogs\Helpers\LayeredForm.cs">
-	    <SubType>Form</SubType>
-	  </Compile>
-	  <Compile Update="ModernDialogs\Helpers\ToasterForm.cs">
-	    <SubType>Form</SubType>
-	  </Compile>
-	  <Compile Update="ProgressRing\ModernProgressRing.cs">
-	    <SubType>Component</SubType>
-	  </Compile>
-	  <Compile Update="TabControl\ModernTabControl.cs">
-	    <SubType>Component</SubType>
-	  </Compile>
-	  <Compile Update="TextBox\ModernTextBox.cs">
-	    <SubType>UserControl</SubType>
-	  </Compile>
-	  <Compile Update="Toggle\ModernToggle.cs">
-	    <SubType>Component</SubType>
-	  </Compile>
-	  <Compile Update="TrackBar\ModernTrackBar.cs" />
-	  <Compile Update="Theming\ThemeColorKeys.cs" />
-	  <Compile Update="Theming\ThemePalette.cs" />
-	  <Compile Update="Theming\ThemeManager.cs" />
-	  <Compile Update="Theming\ThemableControlBase.cs" />
-	  <Compile Update="Theming\ThemeColors.cs" />
-	  <Compile Update="Theming\Compat.cs" />
+		<ProjectReference Include="..\Podargus.UI.WinForms.Core\Podargus.UI.WinForms.Core.csproj" />
+		<ProjectReference Include="..\Podargus.UI.WinForms.Controls\Podargus.UI.WinForms.Controls.csproj" />
+		<ProjectReference Include="..\Podargus.UI.WinForms.Data\Podargus.UI.WinForms.Data.csproj" />
+		<ProjectReference Include="..\Podargus.UI.WinForms.Media\Podargus.UI.WinForms.Media.csproj" />
 	</ItemGroup>
 
 	<ItemGroup>

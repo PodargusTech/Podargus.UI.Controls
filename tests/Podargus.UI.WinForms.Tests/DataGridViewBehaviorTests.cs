@@ -72,11 +72,11 @@ public class ModernDataGridViewBehaviorTests
             using var form = Host(grid);
             grid.Columns = Columns("A", "B");
             int calls = 0;
-            grid.RetrieveVirtualItem += index =>
+            grid.RetrieveVirtualItemRequested += (_, args) =>
             {
                 calls++;
                 if (calls == 1) throw new InvalidOperationException("simulated provider failure");
-                return new[] { $"row{index}", "ok" };
+                args.RowData = new[] { $"row{args.RowIndex}", "ok" };
             };
             grid.VirtualMode = true;
             grid.VirtualRowCount = 5;
@@ -168,6 +168,74 @@ public class ModernDataGridViewBehaviorTests
             Assert.Equal(180, grid.Columns.First(c => c.Name == "A").Width);
             grid.LoadLayout("{not valid json");
             Assert.Equal(180, grid.Columns.First(c => c.Name == "A").Width);
+        });
+    }
+
+    [Fact]
+    public void LegacyEvents_StillProvideVirtualRowsAndRowDetails()
+    {
+        StaTest.Run(() =>
+        {
+            using var grid = new ModernDataGridView { Size = new Size(500, 300) };
+            using var form = Host(grid);
+            grid.Columns = Columns("A", "B");
+            int heightRequests = 0;
+            int drawRequests = 0;
+#pragma warning disable CS0618
+            grid.RetrieveVirtualItem += index => new[] { $"legacy{index}", "ok" };
+            grid.GetRowDetailsHeight += index => { heightRequests++; return 40; };
+            grid.DrawRowDetails += (g, rect, index) => { drawRequests++; };
+#pragma warning restore CS0618
+            grid.VirtualMode = true;
+            grid.VirtualRowCount = 3;
+            WaitLoaded(grid);
+
+            grid.GetRowData(0);
+            StaTest.WaitUntil(() =>
+            {
+                var row = grid.GetRowData(0);
+                return row != null && row[0] == "legacy0";
+            }, 3000);
+
+            grid.ToggleRowDetails(0);
+            using var bmp = new Bitmap(500, 300);
+            grid.DrawToBitmap(bmp, new Rectangle(0, 0, 500, 300));
+
+            Assert.True(heightRequests > 0);
+            Assert.True(drawRequests > 0);
+        });
+    }
+
+    [Fact]
+    public void StandardEvents_SupplyVirtualRowsAndRowDetails()
+    {
+        StaTest.Run(() =>
+        {
+            using var grid = new ModernDataGridView { Size = new Size(500, 300) };
+            using var form = Host(grid);
+            grid.Columns = Columns("A", "B");
+            bool heightRequested = false;
+            bool drawRequested = false;
+            grid.RetrieveVirtualItemRequested += (_, args) => args.RowData = new[] { $"row{args.RowIndex}", "ok" };
+            grid.RowDetailsHeightRequested += (_, args) => { heightRequested = true; args.Height = 35; };
+            grid.RowDetailsDrawing += (_, args) => { drawRequested = true; Assert.True(args.Bounds.Height > 0); };
+            grid.VirtualMode = true;
+            grid.VirtualRowCount = 3;
+            WaitLoaded(grid);
+
+            grid.GetRowData(0);
+            StaTest.WaitUntil(() =>
+            {
+                var row = grid.GetRowData(0);
+                return row != null && row[0] == "row0";
+            }, 3000);
+
+            grid.ToggleRowDetails(0);
+            using var bmp = new Bitmap(500, 300);
+            grid.DrawToBitmap(bmp, new Rectangle(0, 0, 500, 300));
+
+            Assert.True(heightRequested);
+            Assert.True(drawRequested);
         });
     }
 

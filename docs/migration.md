@@ -276,9 +276,30 @@ btn.Click += (s, e) => DoSomething();
 
 // Additional Podargus events
 grid.DataBindingComplete += (s, e) => AutoSizeColumns();
-grid.RetrieveVirtualItem += (s, e) => LoadVirtualRow(e.ItemIndex);
+grid.RetrieveVirtualItemRequested += (s, e) => e.RowData = LoadVirtualRow(e.RowIndex);
 toggle.CheckedChanged += (s, e) => UpdateSettings(toggle.Checked);
 ```
+
+### Deprecated Members (v1.x)
+
+The following members remain available as `[Obsolete]` shims and will be removed in v2.
+Migrate to the replacement names before upgrading to v2.
+
+| Deprecated | Replacement |
+|------------|-------------|
+| `ModernTrackBar.ShowConverSion` | `ShowConversion` |
+| `ModernTrackBar.ConverSionVal` | `ConversionValue` |
+| `ModernTrackBar.ConversionAbsVal` | `ConversionAbsValue` |
+| `ModernTrackBar.ConversionDivFact` | `ConversionDivFactor` |
+| `ModernTrackBar.IsRoundOfValue` | `RoundValue` |
+| `ModernTrackBar.ConvertkPaToInt(...)` | `ConvertKpaToInt(...)` |
+| `ModernDataGridView.RetrieveVirtualItem` | `RetrieveVirtualItemRequested` |
+| `ModernDataGridView.GetRowDetailsHeight` | `RowDetailsHeightRequested` |
+| `ModernDataGridView.DrawRowDetails` | `RowDetailsDrawing` |
+
+Read-only collection views (`ItemsView`, `ColumnsView`, `RowsView`, `FormatRulesView`,
+`SummariesView`, `BandsView`) are also available for consumers that should not mutate
+control internals; the existing mutable properties remain for compatibility.
 
 ### Custom Drawing → ThemeColors
 ```csharp

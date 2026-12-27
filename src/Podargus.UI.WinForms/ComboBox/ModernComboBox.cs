@@ -336,6 +336,10 @@ namespace Podargus.UI.WinForms.ComboBox
         [Editor("System.Windows.Forms.Design.ListControlStringCollectionEditor, System.Design", typeof(System.Drawing.Design.UITypeEditor))]
         public List<object> Items => _items;
 
+        /// <summary>Gets a read-only view of the items without exposing the mutable backing list.</summary>
+        [Browsable(false)]
+        public IReadOnlyList<object> ItemsView => _items.AsReadOnly();
+
         [Category("Modern Data")]
         [DefaultValue("")]
         public string DisplayMember

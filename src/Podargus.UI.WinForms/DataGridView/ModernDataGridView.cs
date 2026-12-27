@@ -2,6 +2,7 @@
 using Podargus.UI.WinForms.Core.Design;
 using Podargus.UI.WinForms.Core.Rendering;
 using Podargus.UI.WinForms.DataGridView.Enums;
+using Podargus.UI.WinForms.DataGridView.Events;
 using Podargus.UI.WinForms.DataGridView.Models;
 using System;
 using System.Collections;
@@ -127,9 +128,40 @@ namespace Podargus.UI.WinForms.DataGridView
 
         #region EVENTS
         public event EventHandler? DataBindingComplete;
-        public event Func<int, string[]>? RetrieveVirtualItem;
-        public event Func<int, int>? GetRowDetailsHeight;
-        public event Action<Graphics, Rectangle, int>? DrawRowDetails;
+
+        /// <summary>Standard event raised when a virtual-mode row must be supplied by the consumer.</summary>
+        public event EventHandler<VirtualItemRequestedEventArgs>? RetrieveVirtualItemRequested;
+
+        /// <summary>Standard event raised when the extra height of expanded row details is requested.</summary>
+        public event EventHandler<RowDetailsHeightRequestedEventArgs>? RowDetailsHeightRequested;
+
+        /// <summary>Standard event raised to paint expanded row details.</summary>
+        public event EventHandler<RowDetailsDrawingEventArgs>? RowDetailsDrawing;
+
+        private Func<int, string[]>? _retrieveVirtualItem;
+        private Func<int, int>? _getRowDetailsHeight;
+        private Action<Graphics, Rectangle, int>? _drawRowDetails;
+
+        [Obsolete("Use RetrieveVirtualItemRequested instead.")]
+        public event Func<int, string[]>? RetrieveVirtualItem
+        {
+            add => _retrieveVirtualItem += value;
+            remove => _retrieveVirtualItem -= value;
+        }
+
+        [Obsolete("Use RowDetailsHeightRequested instead.")]
+        public event Func<int, int>? GetRowDetailsHeight
+        {
+            add => _getRowDetailsHeight += value;
+            remove => _getRowDetailsHeight -= value;
+        }
+
+        [Obsolete("Use RowDetailsDrawing instead.")]
+        public event Action<Graphics, Rectangle, int>? DrawRowDetails
+        {
+            add => _drawRowDetails += value;
+            remove => _drawRowDetails -= value;
+        }
         #endregion
 
         #region PROPERTIES
@@ -137,17 +169,33 @@ namespace Podargus.UI.WinForms.DataGridView
         [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public List<ColumnInfo> Columns { get => _columns; set { _columns = value ?? new List<ColumnInfo>(); Invalidate(); } }
 
+        /// <summary>Gets a read-only view of the configured columns.</summary>
+        [Browsable(false)]
+        public IReadOnlyList<ColumnInfo> ColumnsView => _columns.AsReadOnly();
+
         [Category("Modern Data")]
         [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public List<FormatRule> FormatRules { get => _formatRules; set { _formatRules = value ?? new List<FormatRule>(); Invalidate(); } }
+
+        /// <summary>Gets a read-only view of the conditional formatting rules.</summary>
+        [Browsable(false)]
+        public IReadOnlyList<FormatRule> FormatRulesView => _formatRules.AsReadOnly();
 
         [Category("Modern Data")]
         [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public List<ColumnSummary> Summaries { get => _summaries; set { _summaries = value ?? new List<ColumnSummary>(); Invalidate(); } }
 
+        /// <summary>Gets a read-only view of the configured column summaries.</summary>
+        [Browsable(false)]
+        public IReadOnlyList<ColumnSummary> SummariesView => _summaries.AsReadOnly();
+
         [Category("Modern Data")]
         [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public List<Band> Bands { get => _bands; set { _bands = value ?? new List<Band>(); Invalidate(); } }
+
+        /// <summary>Gets a read-only view of the configured header bands.</summary>
+        [Browsable(false)]
+        public IReadOnlyList<Band> BandsView => _bands.AsReadOnly();
 
         [Category("Modern Data")]
         [AttributeProvider(typeof(IListSource))]
@@ -176,6 +224,10 @@ namespace Podargus.UI.WinForms.DataGridView
         [Browsable(false)]
         [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)] // CRITICAL FIX
         public List<string[]> Rows { get => _rows; set { _rows = value ?? new List<string[]>(); _filteredRows = _rows; _selectedRowIndex = -1; ApplyFiltersAndSearch(); } }
+
+        /// <summary>Gets a read-only view of the bound row values.</summary>
+        [Browsable(false)]
+        public IReadOnlyList<string[]> RowsView => _rows.AsReadOnly();
 
         // VIRTUAL MODE SUPPORT (Now fully Thread-Safe)
         [Category("Modern Behavior")]
@@ -605,11 +657,58 @@ namespace Podargus.UI.WinForms.DataGridView
             ApplyFiltersAndSearch();
         }
 
+        private bool HasVirtualItemProvider => _retrieveVirtualItem != null || RetrieveVirtualItemRequested != null;
+
+        private bool HasRowDetailsHeightProvider => _getRowDetailsHeight != null || RowDetailsHeightRequested != null;
+
+        private bool HasRowDetailsDrawer => _drawRowDetails != null || RowDetailsDrawing != null;
+
+        private string[]? RequestVirtualRow(int rowIndex)
+        {
+            string[]? data = null;
+            var standardHandler = RetrieveVirtualItemRequested;
+            if (standardHandler != null)
+            {
+                var args = new VirtualItemRequestedEventArgs(rowIndex);
+                standardHandler(this, args);
+                data = args.RowData;
+            }
+            if (data == null)
+            {
+                var legacyHandler = _retrieveVirtualItem;
+                if (legacyHandler != null) data = legacyHandler(rowIndex);
+            }
+            return data;
+        }
+
+        private int RequestRowDetailsHeight(int rowIndex)
+        {
+            int height = 0;
+            var standardHandler = RowDetailsHeightRequested;
+            if (standardHandler != null)
+            {
+                var args = new RowDetailsHeightRequestedEventArgs(rowIndex);
+                standardHandler(this, args);
+                height = args.Height;
+            }
+            var legacyHandler = _getRowDetailsHeight;
+            if (legacyHandler != null && height <= 0) height = legacyHandler(rowIndex);
+            return height;
+        }
+
+        private void RequestDrawRowDetails(Graphics graphics, Rectangle bounds, int rowIndex)
+        {
+            var legacyHandler = _drawRowDetails;
+            legacyHandler?.Invoke(graphics, bounds, rowIndex);
+            var standardHandler = RowDetailsDrawing;
+            standardHandler?.Invoke(this, new RowDetailsDrawingEventArgs(graphics, bounds, rowIndex));
+        }
+
         private void EnsureVirtualRow(int actualRowIndex)
         {
             lock (_dataLock)
             {
-                if (_virtualCache.ContainsKey(actualRowIndex) || _pendingRequests.Contains(actualRowIndex) || RetrieveVirtualItem == null) return;
+                if (_virtualCache.ContainsKey(actualRowIndex) || _pendingRequests.Contains(actualRowIndex) || !HasVirtualItemProvider) return;
                 _pendingRequests.Add(actualRowIndex);
             }
 
@@ -618,7 +717,7 @@ namespace Podargus.UI.WinForms.DataGridView
                 string[]? data = null;
                 try
                 {
-                    data = RetrieveVirtualItem(actualRowIndex);
+                    data = RequestVirtualRow(actualRowIndex);
                 }
                 catch (Exception ex)
                 {
@@ -899,7 +998,7 @@ namespace Podargus.UI.WinForms.DataGridView
                     int y = rowArea.Y + (i * _rowHeight) - _scrollOffset;
 
                     int extraHeight = 0;
-                    if (_expandedRows.Contains(i) && GetRowDetailsHeight != null) extraHeight = GetRowDetailsHeight(i);
+                    if (_expandedRows.Contains(i) && HasRowDetailsHeightProvider) extraHeight = RequestRowDetailsHeight(i);
 
                     Rectangle rowRect = new Rectangle(rowArea.X, y, rowArea.Width, _rowHeight + extraHeight);
                     if (y + rowRect.Height < rowArea.Y || y > rowArea.Y + rowArea.Height) continue;
@@ -911,10 +1010,10 @@ namespace Podargus.UI.WinForms.DataGridView
                     if (!isGhostRow) DrawRowContent(g, rowRect, i, sf);
                     else DrawGhostRowContent(g, rowRect, sf);
 
-                    if (extraHeight > 0 && DrawRowDetails != null)
+                    if (extraHeight > 0 && HasRowDetailsDrawer)
                     {
                         Rectangle detailsRect = new Rectangle(rowArea.X + 12, y + _rowHeight, rowArea.Width - 24, extraHeight);
-                        DrawRowDetails(g, detailsRect, i);
+                        RequestDrawRowDetails(g, detailsRect, i);
                     }
                 }
             }
@@ -922,7 +1021,7 @@ namespace Podargus.UI.WinForms.DataGridView
             if (_selectedRowIndex >= 0 && _selectedRowIndex < totalRows)
             {
                 int y = rowArea.Y + (_selectedRowIndex * _rowHeight) - _scrollOffset;
-                int extraHeight = _expandedRows.Contains(_selectedRowIndex) && GetRowDetailsHeight != null ? GetRowDetailsHeight(_selectedRowIndex) : 0;
+                int extraHeight = _expandedRows.Contains(_selectedRowIndex) && HasRowDetailsHeightProvider ? RequestRowDetailsHeight(_selectedRowIndex) : 0;
                 Rectangle focusRect = new Rectangle(rowArea.X, y, rowArea.Width - 4, _rowHeight + extraHeight);
 
                 if (_frozenColumnCount > 0 && _columns.Count > 0)

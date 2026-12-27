@@ -7,6 +7,7 @@ using System.Linq;
 using System.Windows.Forms;
 
 using Podargus.UI.WinForms.DataGridView.Enums;
+using Podargus.UI.WinForms.DataGridView.Events;
 using Podargus.UI.WinForms.DataGridView.Models;
 using Podargus.UI.WinForms.ModernDialogs;
 using Podargus.UI.WinForms.ModernDialogs.Enums;
@@ -718,9 +719,9 @@ namespace WinForm.Client8._0
             _slider.Value = 65;
             _slider.Unit = "%";
             _slider.Text = "CPU Load";
-            _slider.ShowConverSion = true;
-            _slider.ConversionAbsVal = 2475;
-            _slider.ConversionDivFact = 17;
+            _slider.ShowConversion = true;
+            _slider.ConversionAbsValue = 2475;
+            _slider.ConversionDivFactor = 17;
             _slider.SmallChange = 1;
             _slider.LargeChange = 5;
             _slider.LayoutMode = SliderLayout.Expanded;
@@ -779,9 +780,9 @@ namespace WinForm.Client8._0
             var numBorderWidth = Number(0, 8, 1.5m, 0.5m, 74);
             numBorderWidth.ValueChanged += (_, _) => _slider.BorderWidth = (float)numBorderWidth.Value;
             var numConversionAbs = Number(0, 10000, 2475, 25, 96);
-            numConversionAbs.ValueChanged += (_, _) => _slider.ConversionAbsVal = (double)numConversionAbs.Value;
+            numConversionAbs.ValueChanged += (_, _) => _slider.ConversionAbsValue = (double)numConversionAbs.Value;
             var numConversionDiv = Number(1, 100, 17, 1);
-            numConversionDiv.ValueChanged += (_, _) => _slider.ConversionDivFact = (double)numConversionDiv.Value;
+            numConversionDiv.ValueChanged += (_, _) => _slider.ConversionDivFactor = (double)numConversionDiv.Value;
             var numSmallChange = Number(0.1m, 20, 1, 0.1m);
             numSmallChange.ValueChanged += (_, _) => _slider.SmallChange = (double)numSmallChange.Value;
             var numLargeChange = Number(1, 50, 5, 1);
@@ -815,12 +816,12 @@ namespace WinForm.Client8._0
                 Option("ShowValueLabel", true, v => _slider.ShowValueLabel = v),
                 Option("ShowMinMaxLabels", true, v => _slider.ShowMinMaxLabels = v),
                 Option("Inverted", false, v => _slider.Inverted = v),
-                Option("ShowConverSion", true, v => _slider.ShowConverSion = v),
-                Option("IsRoundOfValue", false, v => _slider.IsRoundOfValue = v)));
+                Option("ShowConversion", true, v => _slider.ShowConversion = v),
+                Option("RoundValue", false, v => _slider.RoundValue = v)));
 
             root.Controls.Add(Row(
-                Field("ConversionAbsVal", numConversionAbs),
-                Field("ConversionDivFact", numConversionDiv),
+                Field("ConversionAbsValue", numConversionAbs),
+                Field("ConversionDivFactor", numConversionDiv),
                 Field("SmallChange", numSmallChange),
                 Field("LargeChange", numLargeChange)));
 
@@ -838,9 +839,9 @@ namespace WinForm.Client8._0
                 Value = 120,
                 Unit = "kPa",
                 Text = "Pressure",
-                ShowConverSion = true,
-                ConversionAbsVal = 2475,
-                ConversionDivFact = 17,
+                ShowConversion = true,
+                ConversionAbsValue = 2475,
+                ConversionDivFactor = 17,
                 TrackThickness = 10,
                 ThumbSize = 24,
                 BorderRadius = 8,
@@ -941,7 +942,7 @@ namespace WinForm.Client8._0
             _numSliderValue.Value = Math.Clamp((decimal)_slider.Value, _numSliderValue.Minimum, _numSliderValue.Maximum);
             _sliderStatus.Text =
                 $"TrackBar ValueChanged: Value={_slider.Value:0.##} {_slider.Unit} | " +
-                $"ConverSionVal={_slider.ConverSionVal:0.##} | Layout={_slider.LayoutMode}";
+                $"ConversionValue={_slider.ConversionValue:0.##} | Layout={_slider.LayoutMode}";
             _syncingSlider = false;
             SyncRingFromSlider();
         }
@@ -1006,9 +1007,9 @@ namespace WinForm.Client8._0
             });
 
             _grid.DataBindingComplete += Grid_DataBindingComplete;
-            _grid.RetrieveVirtualItem += Grid_RetrieveVirtualItem;
-            _grid.GetRowDetailsHeight += _ => 76;
-            _grid.DrawRowDetails += Grid_DrawRowDetails;
+            _grid.RetrieveVirtualItemRequested += (_, args) => args.RowData = Grid_RetrieveVirtualItem(args.RowIndex);
+            _grid.RowDetailsHeightRequested += (_, args) => args.Height = 76;
+            _grid.RowDetailsDrawing += Grid_DrawRowDetails;
 
             _gridSearch.PlaceholderText = "Search rows (any column)...";
             _gridSearch.Type = TextBoxKind.Search;
@@ -1167,8 +1168,11 @@ namespace WinForm.Client8._0
             };
         }
 
-        private void Grid_DrawRowDetails(Graphics g, Rectangle rect, int rowIndex)
+        private void Grid_DrawRowDetails(object? sender, RowDetailsDrawingEventArgs e)
         {
+            Graphics g = e.Graphics;
+            Rectangle rect = e.Bounds;
+            int rowIndex = e.RowIndex;
             string[]? row = _grid.GetRowData(rowIndex);
             if (row == null || row.Length < 6) return;
 

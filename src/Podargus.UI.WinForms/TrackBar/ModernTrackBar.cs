@@ -127,23 +127,48 @@ namespace Podargus.UI.WinForms.TrackBar
             }
         }
 
+        /// <summary>Gets or sets whether displayed and converted values are rounded to integers.</summary>
         [Category("Modern Data"), DefaultValue(false)]
-        public bool IsRoundOfValue { get => _isRoundOfValue; set { _isRoundOfValue = value; Value = _value; } }
+        public bool RoundValue { get => _isRoundOfValue; set { _isRoundOfValue = value; Value = _value; } }
+
+        [Category("Modern Data"), DefaultValue(false)]
+        [Obsolete("Use RoundValue instead.")]
+        public bool IsRoundOfValue { get => RoundValue; set => RoundValue = value; }
 
         [Category("Modern Data"), DefaultValue("")]
         public string Unit { get => _unit; set { _unit = value ?? string.Empty; Invalidate(); } }
 
+        /// <summary>Gets or sets whether the converted kPa value is shown alongside the raw value.</summary>
         [Category("Modern Data"), DefaultValue(true)]
-        public bool ShowConverSion { get => _showConversion; set { _showConversion = value; Invalidate(); } }
+        public bool ShowConversion { get => _showConversion; set { _showConversion = value; Invalidate(); } }
+
+        [Category("Modern Data"), DefaultValue(true)]
+        [Obsolete("Use ShowConversion instead.")]
+        public bool ShowConverSion { get => ShowConversion; set => ShowConversion = value; }
+
+        /// <summary>Gets the converted value using the current conversion settings.</summary>
+        [Browsable(false)]
+        public double ConversionValue => ConvertKpaToInt(Value, ConversionAbsValue, ConversionDivFactor);
 
         [Browsable(false)]
-        public double ConverSionVal => ConvertkPaToInt(Value, ConversionAbsVal, ConversionDivFact);
+        [Obsolete("Use ConversionValue instead.")]
+        public double ConverSionVal => ConversionValue;
+
+        /// <summary>Gets or sets the offset subtracted before applying the conversion divisor.</summary>
+        [Category("Modern Data"), DefaultValue(2475.0)]
+        public double ConversionAbsValue { get => _conversionAbsVal; set { _conversionAbsVal = value; Invalidate(); } }
 
         [Category("Modern Data"), DefaultValue(2475.0)]
-        public double ConversionAbsVal { get => _conversionAbsVal; set { _conversionAbsVal = value; Invalidate(); } }
+        [Obsolete("Use ConversionAbsValue instead.")]
+        public double ConversionAbsVal { get => ConversionAbsValue; set => ConversionAbsValue = value; }
+
+        /// <summary>Gets or sets the divisor used by the kPa conversion.</summary>
+        [Category("Modern Data"), DefaultValue(17.0)]
+        public double ConversionDivFactor { get => _conversionDivFact; set { _conversionDivFact = value; Invalidate(); } }
 
         [Category("Modern Data"), DefaultValue(17.0)]
-        public double ConversionDivFact { get => _conversionDivFact; set { _conversionDivFact = value; Invalidate(); } }
+        [Obsolete("Use ConversionDivFactor instead.")]
+        public double ConversionDivFact { get => ConversionDivFactor; set => ConversionDivFactor = value; }
 
         [Category("Modern Keyboard"), DefaultValue(1.0)]
         public double SmallChange { get => _smallChange; set => _smallChange = value; }
@@ -221,11 +246,16 @@ namespace Podargus.UI.WinForms.TrackBar
 
         #endregion
 
-        public double ConvertkPaToInt(double intParamRegVal, double intPramAbsVal, double intDivisionfac)
+        /// <summary>Converts a raw value using the supplied offset and divisor, rounded to two decimals.</summary>
+        public double ConvertKpaToInt(double rawValue, double absoluteValue, double divisionFactor)
         {
-            if (Math.Abs(intDivisionfac) < double.Epsilon) return 0;
-            return Math.Round((intParamRegVal - intPramAbsVal) / intDivisionfac, 2);
+            if (Math.Abs(divisionFactor) < double.Epsilon) return 0;
+            return Math.Round((rawValue - absoluteValue) / divisionFactor, 2);
         }
+
+        [Obsolete("Use ConvertKpaToInt instead.")]
+        public double ConvertkPaToInt(double intParamRegVal, double intPramAbsVal, double intDivisionfac)
+            => ConvertKpaToInt(intParamRegVal, intPramAbsVal, intDivisionfac);
 
         #region MOUSE & KEYBOARD EVENT ENGINES
 
@@ -565,7 +595,7 @@ namespace Podargus.UI.WinForms.TrackBar
         private string GetValueText()
         {
             if (string.Equals(_unit, "kPa", StringComparison.OrdinalIgnoreCase) && _showConversion)
-                return $"{Value.ToString("0.##")} ({ConverSionVal} {_unit})";
+                return $"{Value.ToString("0.##")} ({ConversionValue} {_unit})";
             if (!string.IsNullOrEmpty(_unit))
                 return $"{Value.ToString("0.##")} {_unit}".Trim();
             return Value.ToString("0.##");

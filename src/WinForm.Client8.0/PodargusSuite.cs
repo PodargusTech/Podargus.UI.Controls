@@ -204,9 +204,12 @@ namespace WinForm.Client8._0
 
             modernTextBox1.TextChanged += (s, e) => { modernDataGridView1.SearchQuery = modernTextBox1.Text; };
 
-            modernDataGridView1.GetRowDetailsHeight += (rowIndex) => 80;
-            modernDataGridView1.DrawRowDetails += (Graphics g, Rectangle rect, int rowIndex) =>
+            modernDataGridView1.RowDetailsHeightRequested += (_, args) => args.Height = 80;
+            modernDataGridView1.RowDetailsDrawing += (_, args) =>
             {
+                Graphics g = args.Graphics;
+                Rectangle rect = args.Bounds;
+                int rowIndex = args.RowIndex;
                 var rowData = modernDataGridView1.GetRowData(rowIndex);
                 if (rowData == null || rowData.Length < 3) return;
                 string serverName = rowData[0];

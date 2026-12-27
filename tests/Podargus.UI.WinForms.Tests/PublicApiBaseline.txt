@@ -88,6 +88,7 @@ class Podargus.UI.WinForms.ComboBox.ModernComboBox : System.Windows.Forms.Contro
   property Podargus.UI.WinForms.ComboBox.Enums.ThemeMode Theme { get; set; }
   property System.Boolean DroppedDown { get; set; }
   property System.Boolean EnableSearch { get; set; }
+  property System.Collections.Generic.IReadOnlyList<System.Object> ItemsView { get; }
   property System.Collections.Generic.List<System.Object> Items { get; }
   property System.Drawing.Color CustomArrowColor { get; set; }
   property System.Drawing.Color CustomBackColor { get; set; }
@@ -332,6 +333,19 @@ enum Podargus.UI.WinForms.DataGridView.Enums.SummaryType : System.Enum, System.I
 enum Podargus.UI.WinForms.DataGridView.Enums.ThemeMode : System.Enum, System.IComparable, System.IConvertible, System.IFormattable, System.ISpanFormattable
   value Light = 0
   value Dark = 1
+class Podargus.UI.WinForms.DataGridView.Events.RowDetailsDrawingEventArgs : System.EventArgs
+  ctor(System.Drawing.Graphics graphics, System.Drawing.Rectangle bounds, System.Int32 rowIndex)
+  property System.Drawing.Graphics Graphics { get; }
+  property System.Drawing.Rectangle Bounds { get; }
+  property System.Int32 RowIndex { get; }
+class Podargus.UI.WinForms.DataGridView.Events.RowDetailsHeightRequestedEventArgs : System.EventArgs
+  ctor(System.Int32 rowIndex)
+  property System.Int32 Height { get; set; }
+  property System.Int32 RowIndex { get; }
+class Podargus.UI.WinForms.DataGridView.Events.VirtualItemRequestedEventArgs : System.EventArgs
+  ctor(System.Int32 rowIndex)
+  property System.Int32 RowIndex { get; }
+  property System.String[] RowData { get; set; }
 class Podargus.UI.WinForms.DataGridView.Models.Band
   ctor()
   property System.Collections.Generic.List<System.String> Columns { get; set; }
@@ -361,6 +375,9 @@ class Podargus.UI.WinForms.DataGridView.ModernDataGridView : System.Windows.Form
   ctor()
   event System.Action<System.Drawing.Graphics, System.Drawing.Rectangle, System.Int32> DrawRowDetails
   event System.EventHandler DataBindingComplete
+  event System.EventHandler<Podargus.UI.WinForms.DataGridView.Events.RowDetailsDrawingEventArgs> RowDetailsDrawing
+  event System.EventHandler<Podargus.UI.WinForms.DataGridView.Events.RowDetailsHeightRequestedEventArgs> RowDetailsHeightRequested
+  event System.EventHandler<Podargus.UI.WinForms.DataGridView.Events.VirtualItemRequestedEventArgs> RetrieveVirtualItemRequested
   event System.Func<System.Int32, System.Int32> GetRowDetailsHeight
   event System.Func<System.Int32, System.String[]> RetrieveVirtualItem
   method System.Int32 GetTotalRowCount()
@@ -390,6 +407,11 @@ class Podargus.UI.WinForms.DataGridView.ModernDataGridView : System.Windows.Form
   property System.Boolean EnableGhostRow { get; set; }
   property System.Boolean IsLoading { get; set; }
   property System.Boolean VirtualMode { get; set; }
+  property System.Collections.Generic.IReadOnlyList<Podargus.UI.WinForms.DataGridView.Models.Band> BandsView { get; }
+  property System.Collections.Generic.IReadOnlyList<Podargus.UI.WinForms.DataGridView.Models.ColumnInfo> ColumnsView { get; }
+  property System.Collections.Generic.IReadOnlyList<Podargus.UI.WinForms.DataGridView.Models.ColumnSummary> SummariesView { get; }
+  property System.Collections.Generic.IReadOnlyList<Podargus.UI.WinForms.DataGridView.Models.FormatRule> FormatRulesView { get; }
+  property System.Collections.Generic.IReadOnlyList<System.String[]> RowsView { get; }
   property System.Collections.Generic.List<Podargus.UI.WinForms.DataGridView.Models.Band> Bands { get; set; }
   property System.Collections.Generic.List<Podargus.UI.WinForms.DataGridView.Models.ColumnInfo> Columns { get; set; }
   property System.Collections.Generic.List<Podargus.UI.WinForms.DataGridView.Models.ColumnSummary> Summaries { get; set; }
@@ -893,6 +915,7 @@ enum Podargus.UI.WinForms.TrackBar.Enums.TrackBarLayoutMode : System.Enum, Syste
 class Podargus.UI.WinForms.TrackBar.ModernTrackBar : System.Windows.Forms.UserControl, IHandle<Windows.Win32.Foundation.HWND>, System.ComponentModel.IComponent, System.ComponentModel.ISynchronizeInvoke, System.IDisposable, System.Windows.Forms.IBindableComponent, System.Windows.Forms.IContainerControl, System.Windows.Forms.IDropTarget, System.Windows.Forms.IKeyboardToolTip, System.Windows.Forms.ISupportOleDropSource, System.Windows.Forms.IWin32Window, System.Windows.Forms.Layout.IArrangedElement, Windows.Win32.System.Com.IPersist+Interface, Windows.Win32.System.Com.IPersistStreamInit+Interface, Windows.Win32.System.Com.StructuredStorage.IPersistStorage+Interface, Windows.Win32.System.Ole.IOleControl+Interface, Windows.Win32.System.Ole.IOleInPlaceActiveObject+Interface, Windows.Win32.System.Ole.IOleInPlaceObject+Interface, Windows.Win32.System.Ole.IOleObject+Interface, Windows.Win32.System.Ole.IOleWindow+Interface, Windows.Win32.System.Ole.IPersistPropertyBag+Interface, Windows.Win32.System.Ole.IQuickActivate+Interface, Windows.Win32.System.Ole.IViewObject+Interface, Windows.Win32.System.Ole.IViewObject2+Interface
   ctor()
   event System.EventHandler ValueChanged
+  method System.Double ConvertKpaToInt(System.Double rawValue, System.Double absoluteValue, System.Double divisionFactor)
   method System.Double ConvertkPaToInt(System.Double intParamRegVal, System.Double intPramAbsVal, System.Double intDivisionfac)
   method virtual System.Boolean IsInputKey(System.Windows.Forms.Keys keyData)
   method virtual System.Void Dispose(System.Boolean disposing)
@@ -912,12 +935,17 @@ class Podargus.UI.WinForms.TrackBar.ModernTrackBar : System.Windows.Forms.UserCo
   property Podargus.UI.WinForms.TrackBar.Enums.TrackBarLayoutMode LayoutMode { get; set; }
   property System.Boolean Inverted { get; set; }
   property System.Boolean IsRoundOfValue { get; set; }
+  property System.Boolean RoundValue { get; set; }
   property System.Boolean ShowConverSion { get; set; }
+  property System.Boolean ShowConversion { get; set; }
   property System.Boolean ShowMinMaxLabels { get; set; }
   property System.Boolean ShowValueLabel { get; set; }
   property System.Double ConverSionVal { get; }
   property System.Double ConversionAbsVal { get; set; }
+  property System.Double ConversionAbsValue { get; set; }
   property System.Double ConversionDivFact { get; set; }
+  property System.Double ConversionDivFactor { get; set; }
+  property System.Double ConversionValue { get; }
   property System.Double LargeChange { get; set; }
   property System.Double Maximum { get; set; }
   property System.Double Minimum { get; set; }

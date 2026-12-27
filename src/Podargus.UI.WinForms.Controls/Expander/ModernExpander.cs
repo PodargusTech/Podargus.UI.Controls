@@ -298,6 +298,13 @@ namespace Podargus.UI.WinForms.Expander
             }
         }
 
+        /// <inheritdoc />
+        protected override bool IsInputKey(Keys keyData)
+        {
+            // Claim Enter/Space so they toggle the expander instead of being filtered out.
+            return KeyboardInput.IsActivationKey(keyData) || base.IsInputKey(keyData);
+        }
+
         protected override void OnKeyDown(KeyEventArgs e)
         {
             base.OnKeyDown(e);

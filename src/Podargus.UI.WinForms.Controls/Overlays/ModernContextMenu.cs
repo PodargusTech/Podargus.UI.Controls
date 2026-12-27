@@ -8,6 +8,7 @@ using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Windows.Forms;
 using Podargus.UI.WinForms.Core.Dpi;
+using Podargus.UI.WinForms.Core.Interaction;
 using Podargus.UI.WinForms.Core.Rendering;
 using Podargus.UI.WinForms.Core.Theming;
 using Podargus.UI.WinForms.Navigation;
@@ -261,6 +262,19 @@ public class ModernContextMenu : TokenControl
         int index = HitTestItem(e.Location, out bool invokable);
         if (index < 0 || !invokable) return;
         Activate(index);
+    }
+
+    /// <inheritdoc />
+    protected override bool IsInputKey(Keys keyData)
+    {
+        // While the popup is open, claim navigation, activation, and Escape so they move
+        // or activate items and close the menu instead of being filtered for focus.
+        Keys keyCode = KeyboardInput.KeyCode(keyData);
+        if (IsOpen && (KeyboardInput.IsNavigationKey(keyData) || KeyboardInput.IsActivationKey(keyData) || keyCode == Keys.Escape))
+        {
+            return true;
+        }
+        return base.IsInputKey(keyData);
     }
 
     /// <inheritdoc />

@@ -6,6 +6,7 @@ using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Windows.Forms;
 using Podargus.UI.WinForms.Core.Dpi;
+using Podargus.UI.WinForms.Core.Interaction;
 using Podargus.UI.WinForms.Core.Rendering;
 using Podargus.UI.WinForms.Core.Theming;
 
@@ -367,6 +368,17 @@ public class ModernTreeView : TokenControl
     }
 
     /// <inheritdoc />
+    /// <inheritdoc />
+    protected override bool IsInputKey(Keys keyData)
+    {
+        // Claim navigation and activation keys so arrows/Home/End/PageUp/PageDown move
+        // the selection and Enter/Space expand, collapse, or select instead of being
+        // filtered out for focus management.
+        return KeyboardInput.IsNavigationKey(keyData)
+            || KeyboardInput.IsActivationKey(keyData)
+            || base.IsInputKey(keyData);
+    }
+
     protected override void OnKeyDown(KeyEventArgs e)
     {
         base.OnKeyDown(e);

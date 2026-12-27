@@ -5,6 +5,7 @@ using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Windows.Forms;
 using Podargus.UI.WinForms.Core.Dpi;
+using Podargus.UI.WinForms.Core.Interaction;
 using Podargus.UI.WinForms.Core.Rendering;
 using Podargus.UI.WinForms.Core.Theming;
 
@@ -238,6 +239,13 @@ public class ModernBanner : TokenControl
             using var focusPen = new Pen(tokens.FocusRing, Math.Max(1f, DpiHelper.Scale(this, 1.5f)));
             graphics.DrawPath(focusPen, focusPath);
         }
+    }
+
+    /// <inheritdoc />
+    protected override bool IsInputKey(Keys keyData)
+    {
+        // Escape dismisses the banner.
+        return KeyboardInput.KeyCode(keyData) == Keys.Escape || base.IsInputKey(keyData);
     }
 
     /// <inheritdoc />

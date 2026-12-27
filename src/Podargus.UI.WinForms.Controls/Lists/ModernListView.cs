@@ -7,6 +7,7 @@ using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Windows.Forms;
 using Podargus.UI.WinForms.Core.Dpi;
+using Podargus.UI.WinForms.Core.Interaction;
 using Podargus.UI.WinForms.Core.Rendering;
 using Podargus.UI.WinForms.Core.Theming;
 
@@ -340,6 +341,16 @@ public class ModernListView : TokenControl
             _topIndex = next;
             Invalidate();
         }
+    }
+
+    /// <inheritdoc />
+    protected override bool IsInputKey(Keys keyData)
+    {
+        // Claim navigation keys and Space (toggles the row checkbox) so they drive
+        // selection instead of being filtered out for focus management.
+        return KeyboardInput.IsNavigationKey(keyData)
+            || KeyboardInput.KeyCode(keyData) == Keys.Space
+            || base.IsInputKey(keyData);
     }
 
     /// <inheritdoc />

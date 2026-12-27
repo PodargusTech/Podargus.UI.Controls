@@ -7,6 +7,7 @@ using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Windows.Forms;
 using Podargus.UI.WinForms.Core.Dpi;
+using Podargus.UI.WinForms.Core.Interaction;
 using Podargus.UI.WinForms.Core.Rendering;
 using Podargus.UI.WinForms.Core.Theming;
 
@@ -211,6 +212,18 @@ public class ModernColorPicker : TokenControl
         Focus();
         if (DroppedDown) CloseDropDown();
         else OpenDropDown();
+    }
+
+    /// <inheritdoc />
+    protected override bool IsInputKey(Keys keyData)
+    {
+        // Claim the keys that open/toggle the dropdown (F4, Alt+Down, Space, Enter).
+        // Escape and arrow navigation are handled by the hosted swatch panel/dropdown.
+        Keys keyCode = KeyboardInput.KeyCode(keyData);
+        return keyCode == Keys.F4
+            || keyCode == Keys.Down
+            || KeyboardInput.IsActivationKey(keyData)
+            || base.IsInputKey(keyData);
     }
 
     /// <inheritdoc />
@@ -473,6 +486,64 @@ public class ModernColorPicker : TokenControl
                 _hotIndex = index;
                 Invalidate();
             }
+        }
+
+        /// <inheritdoc />
+        protected override bool IsInputKey(Keys keyData)
+        {
+            // Claim navigation and activation keys so arrows move the hot swatch and
+            // Enter/Space select it instead of being filtered out for focus management.
+            return KeyboardInput.IsNavigationKey(keyData) || KeyboardInput.IsActivationKey(keyData) || base.IsInputKey(keyData);
+        }
+
+        protected override void OnKeyDown(KeyEventArgs e)
+        {
+            base.OnKeyDown(e);
+            if (!Enabled || _swatches.Count == 0) return;
+            switch (e.KeyCode)
+            {
+                case Keys.Left:
+                    MoveHot(-1);
+                    e.Handled = true;
+                    break;
+                case Keys.Right:
+                    MoveHot(1);
+                    e.Handled = true;
+                    break;
+                case Keys.Up:
+                    MoveHot(-ColumnCount);
+                    e.Handled = true;
+                    break;
+                case Keys.Down:
+                    MoveHot(ColumnCount);
+                    e.Handled = true;
+                    break;
+                case Keys.Home:
+                    HotIndex = 0;
+                    e.Handled = true;
+                    break;
+                case Keys.End:
+                    HotIndex = _swatches.Count - 1;
+                    e.Handled = true;
+                    break;
+                case Keys.Enter:
+                case Keys.Space:
+                    if (_hotIndex >= 0 && _hotIndex < _swatches.Count)
+                    {
+                        SwatchClicked?.Invoke(_hotIndex);
+                    }
+                    e.Handled = true;
+                    break;
+            }
+        }
+
+        private void MoveHot(int delta)
+        {
+            int next = _hotIndex < 0
+                ? (delta > 0 ? 0 : _swatches.Count - 1)
+                : _hotIndex + delta;
+            next = Math.Max(0, Math.Min(_swatches.Count - 1, next));
+            HotIndex = next;
         }
 
         private int HitTest(Point point)

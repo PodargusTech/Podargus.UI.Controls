@@ -8,6 +8,7 @@ using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Windows.Forms;
 using Podargus.UI.WinForms.Core.Dpi;
+using Podargus.UI.WinForms.Core.Interaction;
 using Podargus.UI.WinForms.Core.Rendering;
 using Podargus.UI.WinForms.Core.Theming;
 
@@ -189,6 +190,16 @@ public class ModernBreadcrumb : TokenControl
         _activeIndex = index;
         OnItemClicked(new ModernBreadcrumbItemClickedEventArgs(index, Items[index] ?? string.Empty));
         Invalidate();
+    }
+
+    /// <inheritdoc />
+    protected override bool IsInputKey(Keys keyData)
+    {
+        // Claim navigation and activation keys so they drive item selection/activation
+        // instead of being filtered out for focus management.
+        return KeyboardInput.IsNavigationKey(keyData)
+            || KeyboardInput.IsActivationKey(keyData)
+            || base.IsInputKey(keyData);
     }
 
     /// <inheritdoc />

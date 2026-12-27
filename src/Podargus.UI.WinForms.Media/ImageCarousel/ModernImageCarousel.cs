@@ -8,6 +8,7 @@ using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Windows.Forms;
 using Podargus.UI.WinForms.Core.Dpi;
+using Podargus.UI.WinForms.Core.Interaction;
 using Podargus.UI.WinForms.Core.Rendering;
 using Podargus.UI.WinForms.Core.Theming;
 
@@ -242,6 +243,14 @@ public class ModernImageCarousel : TokenControl
         {
             Next();
         }
+    }
+
+    /// <inheritdoc />
+    protected override bool IsInputKey(Keys keyData)
+    {
+        // Claim navigation keys so arrows/Home/End change the image instead of being
+        // filtered out for focus management.
+        return KeyboardInput.IsNavigationKey(keyData) || base.IsInputKey(keyData);
     }
 
     /// <inheritdoc />

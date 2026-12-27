@@ -6,6 +6,7 @@ using System.Drawing.Drawing2D;
 using System.Globalization;
 using System.Windows.Forms;
 using Podargus.UI.WinForms.Core.Dpi;
+using Podargus.UI.WinForms.Core.Interaction;
 using Podargus.UI.WinForms.Core.Rendering;
 using Podargus.UI.WinForms.Core.Theming;
 
@@ -250,6 +251,18 @@ public class ModernDatePicker : TokenControl
         Focus();
         if (DroppedDown) CloseCalendar();
         else OpenCalendar();
+    }
+
+    /// <inheritdoc />
+    protected override bool IsInputKey(Keys keyData)
+    {
+        // Claim the keys that open/toggle the dropdown (F4, Alt+Down, Space, Enter).
+        // Escape and date navigation are handled by the hosted calendar dropdown.
+        Keys keyCode = KeyboardInput.KeyCode(keyData);
+        return keyCode == Keys.F4
+            || keyCode == Keys.Down
+            || KeyboardInput.IsActivationKey(keyData)
+            || base.IsInputKey(keyData);
     }
 
     /// <inheritdoc />

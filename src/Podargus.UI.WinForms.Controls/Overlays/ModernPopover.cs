@@ -5,6 +5,7 @@ using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Windows.Forms;
 using Podargus.UI.WinForms.Core.Dpi;
+using Podargus.UI.WinForms.Core.Interaction;
 using Podargus.UI.WinForms.Core.Rendering;
 using Podargus.UI.WinForms.Core.Theming;
 
@@ -269,6 +270,13 @@ public class ModernPopover : TokenControl
             OnCloseRequested(EventArgs.Empty);
             Close();
         }
+    }
+
+    /// <inheritdoc />
+    protected override bool IsInputKey(Keys keyData)
+    {
+        // Escape closes the open popover; when closed it must still cancel the form.
+        return (IsOpen && KeyboardInput.KeyCode(keyData) == Keys.Escape) || base.IsInputKey(keyData);
     }
 
     /// <inheritdoc />

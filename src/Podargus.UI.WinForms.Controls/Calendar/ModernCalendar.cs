@@ -6,6 +6,7 @@ using System.Drawing.Drawing2D;
 using System.Globalization;
 using System.Windows.Forms;
 using Podargus.UI.WinForms.Core.Dpi;
+using Podargus.UI.WinForms.Core.Interaction;
 using Podargus.UI.WinForms.Core.Rendering;
 using Podargus.UI.WinForms.Core.Theming;
 
@@ -281,6 +282,16 @@ public class ModernCalendar : TokenControl
         base.OnMouseWheel(e);
         if (!Enabled || e.Delta == 0) return;
         ChangeMonth(e.Delta > 0 ? -1 : 1);
+    }
+
+    /// <inheritdoc />
+    protected override bool IsInputKey(Keys keyData)
+    {
+        // Claim navigation and activation keys so arrows/PageUp/PageDown move the date
+        // cursor and Enter/Space select instead of being filtered for focus management.
+        return KeyboardInput.IsNavigationKey(keyData)
+            || KeyboardInput.IsActivationKey(keyData)
+            || base.IsInputKey(keyData);
     }
 
     /// <inheritdoc />

@@ -5,6 +5,7 @@ class Podargus.UI.WinForms.Actions.ModernDropDownButton : Podargus.UI.WinForms.C
   event System.EventHandler SelectedIndexChanged
   method System.Void CloseDropDown()
   method System.Void OpenDropDown()
+  method virtual System.Boolean IsInputKey(System.Windows.Forms.Keys keyData)
   method virtual System.Drawing.Size GetPreferredSize(System.Drawing.Size proposedSize)
   method virtual System.Void Dispose(System.Boolean disposing)
   method virtual System.Void OnEnabledChanged(System.EventArgs e)
@@ -70,6 +71,7 @@ class Podargus.UI.WinForms.Calendar.ModernCalendar : Podargus.UI.WinForms.Core.T
   ctor()
   event System.EventHandler DisplayMonthChanged
   event System.EventHandler SelectedDateChanged
+  method virtual System.Boolean IsInputKey(System.Windows.Forms.Keys keyData)
   method virtual System.Void OnDisplayMonthChanged(System.EventArgs e)
   method virtual System.Void OnKeyDown(System.Windows.Forms.KeyEventArgs e)
   method virtual System.Void OnMouseDown(System.Windows.Forms.MouseEventArgs e)
@@ -89,6 +91,7 @@ class Podargus.UI.WinForms.Calendar.ModernDatePicker : Podargus.UI.WinForms.Core
   event System.EventHandler ValueChanged
   method System.Void CloseCalendar()
   method System.Void OpenCalendar()
+  method virtual System.Boolean IsInputKey(System.Windows.Forms.Keys keyData)
   method virtual System.Void Dispose(System.Boolean disposing)
   method virtual System.Void OnEnabledChanged(System.EventArgs e)
   method virtual System.Void OnKeyDown(System.Windows.Forms.KeyEventArgs e)
@@ -106,6 +109,7 @@ class Podargus.UI.WinForms.Calendar.ModernTimePicker : Podargus.UI.WinForms.Core
   event System.EventHandler ValueChanged
   method System.Void CloseDropDown()
   method System.Void OpenDropDown()
+  method virtual System.Boolean IsInputKey(System.Windows.Forms.Keys keyData)
   method virtual System.Drawing.Size GetPreferredSize(System.Drawing.Size proposedSize)
   method virtual System.Void Dispose(System.Boolean disposing)
   method virtual System.Void OnEnabledChanged(System.EventArgs e)
@@ -539,6 +543,7 @@ enum Podargus.UI.WinForms.Expander.Enums.ThemeMode : System.Enum, System.ICompar
 class Podargus.UI.WinForms.Expander.ModernExpander : System.Windows.Forms.Panel, IHandle<Windows.Win32.Foundation.HWND>, System.ComponentModel.IComponent, System.ComponentModel.ISynchronizeInvoke, System.IDisposable, System.Windows.Forms.IBindableComponent, System.Windows.Forms.IDropTarget, System.Windows.Forms.IKeyboardToolTip, System.Windows.Forms.ISupportOleDropSource, System.Windows.Forms.IWin32Window, System.Windows.Forms.Layout.IArrangedElement, Windows.Win32.System.Com.IPersist+Interface, Windows.Win32.System.Com.IPersistStreamInit+Interface, Windows.Win32.System.Com.StructuredStorage.IPersistStorage+Interface, Windows.Win32.System.Ole.IOleControl+Interface, Windows.Win32.System.Ole.IOleInPlaceActiveObject+Interface, Windows.Win32.System.Ole.IOleInPlaceObject+Interface, Windows.Win32.System.Ole.IOleObject+Interface, Windows.Win32.System.Ole.IOleWindow+Interface, Windows.Win32.System.Ole.IPersistPropertyBag+Interface, Windows.Win32.System.Ole.IQuickActivate+Interface, Windows.Win32.System.Ole.IViewObject+Interface, Windows.Win32.System.Ole.IViewObject2+Interface
   ctor()
   event System.EventHandler ExpandedChanged
+  method virtual System.Boolean IsInputKey(System.Windows.Forms.Keys keyData)
   method virtual System.Void Dispose(System.Boolean disposing)
   method virtual System.Void OnFontChanged(System.EventArgs e)
   method virtual System.Void OnHandleCreated(System.EventArgs e)
@@ -576,6 +581,7 @@ enum Podargus.UI.WinForms.Feedback.BannerVariant : System.Enum, System.IComparab
 class Podargus.UI.WinForms.Feedback.ModernBanner : Podargus.UI.WinForms.Core.Theming.TokenControl, IHandle<Windows.Win32.Foundation.HWND>, Podargus.UI.WinForms.Core.Theming.IAmbientThemeControl, System.ComponentModel.IComponent, System.ComponentModel.ISynchronizeInvoke, System.IDisposable, System.Windows.Forms.IBindableComponent, System.Windows.Forms.IDropTarget, System.Windows.Forms.IKeyboardToolTip, System.Windows.Forms.ISupportOleDropSource, System.Windows.Forms.IWin32Window, System.Windows.Forms.Layout.IArrangedElement, Windows.Win32.System.Com.IPersist+Interface, Windows.Win32.System.Com.IPersistStreamInit+Interface, Windows.Win32.System.Com.StructuredStorage.IPersistStorage+Interface, Windows.Win32.System.Ole.IOleControl+Interface, Windows.Win32.System.Ole.IOleInPlaceActiveObject+Interface, Windows.Win32.System.Ole.IOleInPlaceObject+Interface, Windows.Win32.System.Ole.IOleObject+Interface, Windows.Win32.System.Ole.IOleWindow+Interface, Windows.Win32.System.Ole.IPersistPropertyBag+Interface, Windows.Win32.System.Ole.IQuickActivate+Interface, Windows.Win32.System.Ole.IViewObject+Interface, Windows.Win32.System.Ole.IViewObject2+Interface
   ctor()
   event System.EventHandler Dismissed
+  method virtual System.Boolean IsInputKey(System.Windows.Forms.Keys keyData)
   method virtual System.Void OnDismissed(System.EventArgs e)
   method virtual System.Void OnEnabledChanged(System.EventArgs e)
   method virtual System.Void OnKeyDown(System.Windows.Forms.KeyEventArgs e)
@@ -622,6 +628,7 @@ class Podargus.UI.WinForms.ImageCarousel.ModernImageCarousel : Podargus.UI.WinFo
   method System.Void ClearImages()
   method System.Void Next()
   method System.Void Previous()
+  method virtual System.Boolean IsInputKey(System.Windows.Forms.Keys keyData)
   method virtual System.Drawing.Size GetPreferredSize(System.Drawing.Size proposedSize)
   method virtual System.Void OnEnabledChanged(System.EventArgs e)
   method virtual System.Void OnKeyDown(System.Windows.Forms.KeyEventArgs e)
@@ -734,6 +741,7 @@ enum Podargus.UI.WinForms.ImageViewer.ViewerStyle : System.Enum, System.ICompara
 class Podargus.UI.WinForms.Lists.ModernListBox : Podargus.UI.WinForms.Core.Theming.TokenControl, IHandle<Windows.Win32.Foundation.HWND>, Podargus.UI.WinForms.Core.Theming.IAmbientThemeControl, System.ComponentModel.IComponent, System.ComponentModel.ISynchronizeInvoke, System.IDisposable, System.Windows.Forms.IBindableComponent, System.Windows.Forms.IDropTarget, System.Windows.Forms.IKeyboardToolTip, System.Windows.Forms.ISupportOleDropSource, System.Windows.Forms.IWin32Window, System.Windows.Forms.Layout.IArrangedElement, Windows.Win32.System.Com.IPersist+Interface, Windows.Win32.System.Com.IPersistStreamInit+Interface, Windows.Win32.System.Com.StructuredStorage.IPersistStorage+Interface, Windows.Win32.System.Ole.IOleControl+Interface, Windows.Win32.System.Ole.IOleInPlaceActiveObject+Interface, Windows.Win32.System.Ole.IOleInPlaceObject+Interface, Windows.Win32.System.Ole.IOleObject+Interface, Windows.Win32.System.Ole.IOleWindow+Interface, Windows.Win32.System.Ole.IPersistPropertyBag+Interface, Windows.Win32.System.Ole.IQuickActivate+Interface, Windows.Win32.System.Ole.IViewObject+Interface, Windows.Win32.System.Ole.IViewObject2+Interface
   ctor()
   event System.EventHandler SelectedIndexChanged
+  method virtual System.Boolean IsInputKey(System.Windows.Forms.Keys keyData)
   method virtual System.Void OnEnabledChanged(System.EventArgs e)
   method virtual System.Void OnKeyDown(System.Windows.Forms.KeyEventArgs e)
   method virtual System.Void OnMouseDown(System.Windows.Forms.MouseEventArgs e)
@@ -753,6 +761,7 @@ class Podargus.UI.WinForms.Lists.ModernListView : Podargus.UI.WinForms.Core.Them
   ctor()
   event System.EventHandler SelectedIndexChanged
   method System.Void RefreshItems()
+  method virtual System.Boolean IsInputKey(System.Windows.Forms.Keys keyData)
   method virtual System.Void OnEnabledChanged(System.EventArgs e)
   method virtual System.Void OnKeyDown(System.Windows.Forms.KeyEventArgs e)
   method virtual System.Void OnMouseDown(System.Windows.Forms.MouseEventArgs e)
@@ -803,6 +812,7 @@ class Podargus.UI.WinForms.Lists.ModernTreeView : Podargus.UI.WinForms.Core.Them
   event System.EventHandler SelectedNodeChanged
   method System.Void CollapseAll()
   method System.Void ExpandAll()
+  method virtual System.Boolean IsInputKey(System.Windows.Forms.Keys keyData)
   method virtual System.Void OnEnabledChanged(System.EventArgs e)
   method virtual System.Void OnKeyDown(System.Windows.Forms.KeyEventArgs e)
   method virtual System.Void OnMouseDoubleClick(System.Windows.Forms.MouseEventArgs e)
@@ -896,6 +906,7 @@ class Podargus.UI.WinForms.ModernDialogs.ModernToastOptions : Podargus.UI.WinFor
 class Podargus.UI.WinForms.Navigation.ModernBreadcrumb : Podargus.UI.WinForms.Core.Theming.TokenControl, IHandle<Windows.Win32.Foundation.HWND>, Podargus.UI.WinForms.Core.Theming.IAmbientThemeControl, System.ComponentModel.IComponent, System.ComponentModel.ISynchronizeInvoke, System.IDisposable, System.Windows.Forms.IBindableComponent, System.Windows.Forms.IDropTarget, System.Windows.Forms.IKeyboardToolTip, System.Windows.Forms.ISupportOleDropSource, System.Windows.Forms.IWin32Window, System.Windows.Forms.Layout.IArrangedElement, Windows.Win32.System.Com.IPersist+Interface, Windows.Win32.System.Com.IPersistStreamInit+Interface, Windows.Win32.System.Com.StructuredStorage.IPersistStorage+Interface, Windows.Win32.System.Ole.IOleControl+Interface, Windows.Win32.System.Ole.IOleInPlaceActiveObject+Interface, Windows.Win32.System.Ole.IOleInPlaceObject+Interface, Windows.Win32.System.Ole.IOleObject+Interface, Windows.Win32.System.Ole.IOleWindow+Interface, Windows.Win32.System.Ole.IPersistPropertyBag+Interface, Windows.Win32.System.Ole.IQuickActivate+Interface, Windows.Win32.System.Ole.IViewObject+Interface, Windows.Win32.System.Ole.IViewObject2+Interface
   ctor()
   event System.EventHandler<Podargus.UI.WinForms.Navigation.ModernBreadcrumbItemClickedEventArgs> ItemClicked
+  method virtual System.Boolean IsInputKey(System.Windows.Forms.Keys keyData)
   method virtual System.Drawing.Size GetPreferredSize(System.Drawing.Size proposedSize)
   method virtual System.Void OnEnabledChanged(System.EventArgs e)
   method virtual System.Void OnItemClicked(Podargus.UI.WinForms.Navigation.ModernBreadcrumbItemClickedEventArgs e)
@@ -914,6 +925,7 @@ class Podargus.UI.WinForms.Navigation.ModernMenu : Podargus.UI.WinForms.Core.The
   ctor()
   event System.EventHandler SelectedIndexChanged
   event System.EventHandler<Podargus.UI.WinForms.Navigation.ModernMenuItemClickedEventArgs> ItemClicked
+  method virtual System.Boolean IsInputKey(System.Windows.Forms.Keys keyData)
   method virtual System.Drawing.Size GetPreferredSize(System.Drawing.Size proposedSize)
   method virtual System.Void OnEnabledChanged(System.EventArgs e)
   method virtual System.Void OnItemClicked(Podargus.UI.WinForms.Navigation.ModernMenuItemClickedEventArgs e)
@@ -944,6 +956,7 @@ class Podargus.UI.WinForms.Navigation.ModernPagination : Podargus.UI.WinForms.Co
   method System.Void GoToPage(System.Int32 page)
   method System.Void NextPage()
   method System.Void PreviousPage()
+  method virtual System.Boolean IsInputKey(System.Windows.Forms.Keys keyData)
   method virtual System.Drawing.Size GetPreferredSize(System.Drawing.Size proposedSize)
   method virtual System.Void OnEnabledChanged(System.EventArgs e)
   method virtual System.Void OnKeyDown(System.Windows.Forms.KeyEventArgs e)
@@ -965,6 +978,7 @@ class Podargus.UI.WinForms.Navigation.ModernPagination : Podargus.UI.WinForms.Co
 class Podargus.UI.WinForms.Navigation.ModernSidebar : Podargus.UI.WinForms.Core.Theming.TokenControl, IHandle<Windows.Win32.Foundation.HWND>, Podargus.UI.WinForms.Core.Theming.IAmbientThemeControl, System.ComponentModel.IComponent, System.ComponentModel.ISynchronizeInvoke, System.IDisposable, System.Windows.Forms.IBindableComponent, System.Windows.Forms.IDropTarget, System.Windows.Forms.IKeyboardToolTip, System.Windows.Forms.ISupportOleDropSource, System.Windows.Forms.IWin32Window, System.Windows.Forms.Layout.IArrangedElement, Windows.Win32.System.Com.IPersist+Interface, Windows.Win32.System.Com.IPersistStreamInit+Interface, Windows.Win32.System.Com.StructuredStorage.IPersistStorage+Interface, Windows.Win32.System.Ole.IOleControl+Interface, Windows.Win32.System.Ole.IOleInPlaceActiveObject+Interface, Windows.Win32.System.Ole.IOleInPlaceObject+Interface, Windows.Win32.System.Ole.IOleObject+Interface, Windows.Win32.System.Ole.IOleWindow+Interface, Windows.Win32.System.Ole.IPersistPropertyBag+Interface, Windows.Win32.System.Ole.IQuickActivate+Interface, Windows.Win32.System.Ole.IViewObject+Interface, Windows.Win32.System.Ole.IViewObject2+Interface
   ctor()
   event System.EventHandler SelectedIndexChanged
+  method virtual System.Boolean IsInputKey(System.Windows.Forms.Keys keyData)
   method virtual System.Drawing.Size GetPreferredSize(System.Drawing.Size proposedSize)
   method virtual System.Void OnEnabledChanged(System.EventArgs e)
   method virtual System.Void OnKeyDown(System.Windows.Forms.KeyEventArgs e)
@@ -1018,6 +1032,7 @@ class Podargus.UI.WinForms.Overlays.ModernContextMenu : Podargus.UI.WinForms.Cor
   event System.EventHandler<Podargus.UI.WinForms.Navigation.ModernMenuItemClickedEventArgs> ItemClicked
   method System.Void Close()
   method System.Void Show(System.Windows.Forms.Control owner, System.Drawing.Point location)
+  method virtual System.Boolean IsInputKey(System.Windows.Forms.Keys keyData)
   method virtual System.Drawing.Size GetPreferredSize(System.Drawing.Size proposedSize)
   method virtual System.Void Dispose(System.Boolean disposing)
   method virtual System.Void OnEnabledChanged(System.EventArgs e)
@@ -1035,6 +1050,7 @@ class Podargus.UI.WinForms.Overlays.ModernPopover : Podargus.UI.WinForms.Core.Th
   event System.EventHandler Closed
   method System.Void Close()
   method System.Void ShowAt(System.Windows.Forms.Control anchor, System.Drawing.Point offset)
+  method virtual System.Boolean IsInputKey(System.Windows.Forms.Keys keyData)
   method virtual System.Void Dispose(System.Boolean disposing)
   method virtual System.Void OnCloseRequested(System.EventArgs e)
   method virtual System.Void OnClosed(System.EventArgs e)
@@ -1066,6 +1082,7 @@ class Podargus.UI.WinForms.Pickers.ModernColorPicker : Podargus.UI.WinForms.Core
   event System.EventHandler<Podargus.UI.WinForms.Pickers.ColorChangedEventArgs> ColorChanged
   method System.Void CloseDropDown()
   method System.Void OpenDropDown()
+  method virtual System.Boolean IsInputKey(System.Windows.Forms.Keys keyData)
   method virtual System.Drawing.Size GetPreferredSize(System.Drawing.Size proposedSize)
   method virtual System.Void Dispose(System.Boolean disposing)
   method virtual System.Void OnColorChanged(Podargus.UI.WinForms.Pickers.ColorChangedEventArgs e)
@@ -1435,6 +1452,7 @@ enum Podargus.UI.WinForms.TrackBar.Enums.TrackBarLayoutMode : System.Enum, Syste
 class Podargus.UI.WinForms.TrackBar.ModernRangeSlider : Podargus.UI.WinForms.Core.Theming.TokenControl, IHandle<Windows.Win32.Foundation.HWND>, Podargus.UI.WinForms.Core.Theming.IAmbientThemeControl, System.ComponentModel.IComponent, System.ComponentModel.ISynchronizeInvoke, System.IDisposable, System.Windows.Forms.IBindableComponent, System.Windows.Forms.IDropTarget, System.Windows.Forms.IKeyboardToolTip, System.Windows.Forms.ISupportOleDropSource, System.Windows.Forms.IWin32Window, System.Windows.Forms.Layout.IArrangedElement, Windows.Win32.System.Com.IPersist+Interface, Windows.Win32.System.Com.IPersistStreamInit+Interface, Windows.Win32.System.Com.StructuredStorage.IPersistStorage+Interface, Windows.Win32.System.Ole.IOleControl+Interface, Windows.Win32.System.Ole.IOleInPlaceActiveObject+Interface, Windows.Win32.System.Ole.IOleInPlaceObject+Interface, Windows.Win32.System.Ole.IOleObject+Interface, Windows.Win32.System.Ole.IOleWindow+Interface, Windows.Win32.System.Ole.IPersistPropertyBag+Interface, Windows.Win32.System.Ole.IQuickActivate+Interface, Windows.Win32.System.Ole.IViewObject+Interface, Windows.Win32.System.Ole.IViewObject2+Interface
   ctor()
   event System.EventHandler<Podargus.UI.WinForms.TrackBar.RangeSliderValueChangedEventArgs> RangeValueChanged
+  method virtual System.Boolean IsInputKey(System.Windows.Forms.Keys keyData)
   method virtual System.Drawing.Size GetPreferredSize(System.Drawing.Size proposedSize)
   method virtual System.Void OnEnabledChanged(System.EventArgs e)
   method virtual System.Void OnKeyDown(System.Windows.Forms.KeyEventArgs e)

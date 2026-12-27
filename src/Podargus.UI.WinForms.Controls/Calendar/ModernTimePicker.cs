@@ -7,6 +7,7 @@ using System.Drawing.Drawing2D;
 using System.Globalization;
 using System.Windows.Forms;
 using Podargus.UI.WinForms.Core.Dpi;
+using Podargus.UI.WinForms.Core.Interaction;
 using Podargus.UI.WinForms.Core.Rendering;
 using Podargus.UI.WinForms.Core.Theming;
 
@@ -274,6 +275,17 @@ public class ModernTimePicker : TokenControl
     }
 
     /// <inheritdoc />
+    protected override bool IsInputKey(Keys keyData)
+    {
+        // Claim the keys that open/toggle the dropdown and step the value (F4, Alt+Down,
+        // arrows, PageUp/PageDown, Space, Enter). Escape is handled by the dropdown.
+        return KeyboardInput.KeyCode(keyData) == Keys.F4
+            || KeyboardInput.IsNavigationKey(keyData)
+            || KeyboardInput.IsActivationKey(keyData)
+            || base.IsInputKey(keyData);
+    }
+
+    /// <inheritdoc />
     protected override void OnKeyDown(KeyEventArgs e)
     {
         base.OnKeyDown(e);
@@ -514,6 +526,7 @@ public class ModernTimePicker : TokenControl
                 int next = value < 0 || value >= _items.Count ? -1 : value;
                 if (_selectedIndex == next) return;
                 _selectedIndex = next;
+                EnsureSelectionVisible();
                 Invalidate();
             }
         }
@@ -621,6 +634,13 @@ public class ModernTimePicker : TokenControl
             }
         }
 
+        protected override bool IsInputKey(Keys keyData)
+        {
+            // Claim navigation and activation keys so arrows move the selection and
+            // Enter/Space confirm it instead of being filtered out for focus management.
+            return KeyboardInput.IsNavigationKey(keyData) || KeyboardInput.IsActivationKey(keyData) || base.IsInputKey(keyData);
+        }
+
         protected override void OnKeyDown(KeyEventArgs e)
         {
             base.OnKeyDown(e);
@@ -655,6 +675,17 @@ public class ModernTimePicker : TokenControl
             int row = (point.Y - bounds.Top) / rowHeight;
             int index = _topIndex + row;
             return index >= 0 && index < _items.Count ? index : -1;
+        }
+
+        private void EnsureSelectionVisible()
+        {
+            if (_selectedIndex < 0) return;
+            int rowHeight = DpiHelper.Scale(this, _itemHeight);
+            Rectangle bounds = new Rectangle(1, 1, Math.Max(0, Width - 3), Math.Max(0, Height - 3));
+            int visibleCount = Math.Max(1, bounds.Height / rowHeight);
+            if (_selectedIndex < _topIndex) _topIndex = _selectedIndex;
+            if (_selectedIndex >= _topIndex + visibleCount) _topIndex = _selectedIndex - visibleCount + 1;
+            _topIndex = Math.Max(0, Math.Min(_topIndex, Math.Max(0, _items.Count - visibleCount)));
         }
 
         private Color GetParentBackColor()

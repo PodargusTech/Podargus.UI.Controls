@@ -7,6 +7,7 @@ using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Windows.Forms;
 using Podargus.UI.WinForms.Core.Dpi;
+using Podargus.UI.WinForms.Core.Interaction;
 using Podargus.UI.WinForms.Core.Rendering;
 using Podargus.UI.WinForms.Core.Theming;
 using Podargus.UI.WinForms.Lists;
@@ -262,6 +263,17 @@ public class ModernDropDownButton : TokenControl
         Focus();
         if (DroppedDown) CloseDropDown();
         else OpenDropDown();
+    }
+
+    /// <inheritdoc />
+    protected override bool IsInputKey(Keys keyData)
+    {
+        // Claim the keys that open/toggle the dropdown (F4, Alt+Down, Space, Enter, Down).
+        Keys keyCode = KeyboardInput.KeyCode(keyData);
+        return keyCode == Keys.F4
+            || keyCode == Keys.Down
+            || KeyboardInput.IsActivationKey(keyData)
+            || base.IsInputKey(keyData);
     }
 
     /// <inheritdoc />

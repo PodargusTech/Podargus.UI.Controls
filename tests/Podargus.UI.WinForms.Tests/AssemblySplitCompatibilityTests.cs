@@ -4,6 +4,7 @@ using System.IO;
 using System.Linq;
 using System.Reflection;
 using System.Runtime.CompilerServices;
+using Podargus.UI.WinForms.Charts;
 using Podargus.UI.WinForms.Core.Theming;
 using Podargus.UI.WinForms.DataGridView;
 using Podargus.UI.WinForms.ImageViewer;
@@ -19,6 +20,7 @@ public class AssemblySplitCompatibilityTests
     private const string ControlsAssemblyName = "Podargus.UI.WinForms.Controls";
     private const string DataAssemblyName = "Podargus.UI.WinForms.Data";
     private const string MediaAssemblyName = "Podargus.UI.WinForms.Media";
+    private const string ChartsAssemblyName = "Podargus.UI.WinForms.Charts";
 
     private static Assembly CoreAssembly => typeof(ThemeTokenResolver).Assembly;
 
@@ -28,9 +30,11 @@ public class AssemblySplitCompatibilityTests
 
     private static Assembly MediaAssembly => typeof(AdvancedImageViewer).Assembly;
 
+    private static Assembly ChartsAssembly => typeof(ModernChart).Assembly;
+
     private static Assembly FacadeAssembly => Assembly.Load(FacadeAssemblyName);
 
-    private static Assembly[] ModuleAssemblies => new[] { CoreAssembly, ControlsAssembly, DataAssembly, MediaAssembly };
+    private static Assembly[] ModuleAssemblies => new[] { CoreAssembly, ControlsAssembly, DataAssembly, MediaAssembly, ChartsAssembly };
 
     [Fact]
     public void Modules_HaveExpectedAssemblyNamesAndSplitPublicTypes()
@@ -39,12 +43,14 @@ public class AssemblySplitCompatibilityTests
         Assert.Equal(ControlsAssemblyName, ControlsAssembly.GetName().Name);
         Assert.Equal(DataAssemblyName, DataAssembly.GetName().Name);
         Assert.Equal(MediaAssemblyName, MediaAssembly.GetName().Name);
+        Assert.Equal(ChartsAssemblyName, ChartsAssembly.GetName().Name);
         Assert.Equal(FacadeAssemblyName, FacadeAssembly.GetName().Name);
 
         Assert.Contains(CoreAssembly.GetExportedTypes(), t => t.FullName == typeof(ThemeTokenResolver).FullName);
         Assert.Contains(ControlsAssembly.GetExportedTypes(), t => t.FullName == typeof(ModernToggle).FullName);
         Assert.Contains(DataAssembly.GetExportedTypes(), t => t.FullName == typeof(ModernDataGridView).FullName);
         Assert.Contains(MediaAssembly.GetExportedTypes(), t => t.FullName == typeof(AdvancedImageViewer).FullName);
+        Assert.Contains(ChartsAssembly.GetExportedTypes(), t => t.FullName == typeof(ModernChart).FullName);
 
         Assert.DoesNotContain(ControlsAssembly.GetExportedTypes(), t => t.Namespace?.StartsWith("Podargus.UI.WinForms.Core", StringComparison.Ordinal) == true);
         Assert.DoesNotContain(DataAssembly.GetExportedTypes(), t => t.Namespace?.StartsWith("Podargus.UI.WinForms.Core", StringComparison.Ordinal) == true);
@@ -105,9 +111,10 @@ public class AssemblySplitCompatibilityTests
         Assert.Equal(new[] { CoreAssemblyName }, GetPodargusAssemblyReferences(ControlsAssembly));
         Assert.Equal(new[] { CoreAssemblyName }, GetPodargusAssemblyReferences(DataAssembly));
         Assert.Equal(new[] { CoreAssemblyName }, GetPodargusAssemblyReferences(MediaAssembly));
+        Assert.Equal(new[] { CoreAssemblyName }, GetPodargusAssemblyReferences(ChartsAssembly));
 
         Assert.Equal(
-            new[] { ControlsAssemblyName, CoreAssemblyName, DataAssemblyName, MediaAssemblyName },
+            new[] { ChartsAssemblyName, ControlsAssemblyName, CoreAssemblyName, DataAssemblyName, MediaAssemblyName },
             GetPodargusAssemblyReferences(FacadeAssembly));
     }
 

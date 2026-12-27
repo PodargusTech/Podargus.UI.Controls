@@ -89,6 +89,7 @@
 		<ProjectReference Include="..\Podargus.UI.WinForms.Controls\Podargus.UI.WinForms.Controls.csproj" />
 		<ProjectReference Include="..\Podargus.UI.WinForms.Data\Podargus.UI.WinForms.Data.csproj" />
 		<ProjectReference Include="..\Podargus.UI.WinForms.Media\Podargus.UI.WinForms.Media.csproj" />
+		<ProjectReference Include="..\Podargus.UI.WinForms.Charts\Podargus.UI.WinForms.Charts.csproj" />
 	</ItemGroup>
 
 	<ItemGroup>

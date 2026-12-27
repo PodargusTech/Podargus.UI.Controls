@@ -70,6 +70,16 @@ foundation while keeping all existing v1 APIs intact:
 - `ModernCalendar` and `ModernDatePicker` (namespace `Podargus.UI.WinForms.Calendar`) provide month-grid selection with date bounds, keyboard/month navigation, and a dropdown calendar picker.
 - `ModernListBox`, `ModernListView` (with `ModernListViewColumn` and `ModernListViewItem`), and `ModernTreeView` (with `ModernTreeNode` and `ModernTreeNodeCollection`) (namespace `Podargus.UI.WinForms.Lists`) provide token-themed selection lists, column views with checkboxes, and hierarchical trees.
 - `ModernPagination` and `PageChangedEventArgs` (namespace `Podargus.UI.WinForms.Navigation`) provide page navigation with numbered buttons, keyboard support, and change events.
+- `ModernSidebar` and `ModernSidebarItem` (namespace `Podargus.UI.WinForms.Navigation`) provide a vertical navigation sidebar with selection, keyboard support, badges, and scrolling.
+- `ModernMenu`, `ModernMenuItem`, and `ModernMenuItemClickedEventArgs` (namespace `Podargus.UI.WinForms.Navigation`) provide a token-themed horizontal menu bar with keyboard navigation and item activation.
+- `ModernBreadcrumb` and `ModernBreadcrumbItemClickedEventArgs` (namespace `Podargus.UI.WinForms.Navigation`) provide a clickable breadcrumb trail with keyboard navigation.
+- `ModernDropDownButton` (namespace `Podargus.UI.WinForms.Actions`) provides a button with a selectable dropdown list, primary style support, and keyboard activation.
+- `ModernBanner`, `BannerVariant` (namespace `Podargus.UI.WinForms.Feedback`) provide inline notification banners with semantic variants (Info, Success, Warning, Error), icons, and close buttons.
+- `ModernSkeleton` and `SkeletonShape` (namespace `Podargus.UI.WinForms.Feedback`) provide shimmer loading placeholders with rectangle, rounded, and circle shapes.
+- `ModernBusyOverlay` (namespace `Podargus.UI.WinForms.Feedback`) provides a busy overlay with dimmed backdrop, animated spinner, and status message.
+- `ModernToolTip` (namespace `Podargus.UI.WinForms.Overlays`) provides a token-themed tooltip popup with custom styling and positioning.
+- `ModernPopover` (namespace `Podargus.UI.WinForms.Overlays`) provides a popover surface with title, body, and close button for anchored content.
+- `ModernContextMenu` (namespace `Podargus.UI.WinForms.Overlays`) provides a token-themed context menu with keyboard navigation, shortcuts, check marks, and popup hosting.
 - All new controls support local `ThemeMode`/`DesignStyle` overrides that inherit through ambient parents, then fall back to `ThemeManager.Instance` and the light `DashboardPremium` defaults.
 
 ### 2. Enable Nullable Context (Required for Analyzers)

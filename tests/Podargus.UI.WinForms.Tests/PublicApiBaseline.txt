@@ -101,6 +101,24 @@ class Podargus.UI.WinForms.Calendar.ModernDatePicker : Podargus.UI.WinForms.Core
   property System.Nullable<System.DateTime> Value { get; set; }
   property System.String Format { get; set; }
   property System.String PlaceholderText { get; set; }
+class Podargus.UI.WinForms.Calendar.ModernTimePicker : Podargus.UI.WinForms.Core.Theming.TokenControl, IHandle<Windows.Win32.Foundation.HWND>, Podargus.UI.WinForms.Core.Theming.IAmbientThemeControl, System.ComponentModel.IComponent, System.ComponentModel.ISynchronizeInvoke, System.IDisposable, System.Windows.Forms.IBindableComponent, System.Windows.Forms.IDropTarget, System.Windows.Forms.IKeyboardToolTip, System.Windows.Forms.ISupportOleDropSource, System.Windows.Forms.IWin32Window, System.Windows.Forms.Layout.IArrangedElement, Windows.Win32.System.Com.IPersist+Interface, Windows.Win32.System.Com.IPersistStreamInit+Interface, Windows.Win32.System.Com.StructuredStorage.IPersistStorage+Interface, Windows.Win32.System.Ole.IOleControl+Interface, Windows.Win32.System.Ole.IOleInPlaceActiveObject+Interface, Windows.Win32.System.Ole.IOleInPlaceObject+Interface, Windows.Win32.System.Ole.IOleObject+Interface, Windows.Win32.System.Ole.IOleWindow+Interface, Windows.Win32.System.Ole.IPersistPropertyBag+Interface, Windows.Win32.System.Ole.IQuickActivate+Interface, Windows.Win32.System.Ole.IViewObject+Interface, Windows.Win32.System.Ole.IViewObject2+Interface
+  ctor()
+  event System.EventHandler ValueChanged
+  method System.Void CloseDropDown()
+  method System.Void OpenDropDown()
+  method virtual System.Drawing.Size GetPreferredSize(System.Drawing.Size proposedSize)
+  method virtual System.Void Dispose(System.Boolean disposing)
+  method virtual System.Void OnEnabledChanged(System.EventArgs e)
+  method virtual System.Void OnKeyDown(System.Windows.Forms.KeyEventArgs e)
+  method virtual System.Void OnMouseDown(System.Windows.Forms.MouseEventArgs e)
+  method virtual System.Void OnPaint(System.Windows.Forms.PaintEventArgs e)
+  method virtual System.Void OnValueChanged(System.EventArgs e)
+  property System.Boolean DroppedDown { get; }
+  property System.Nullable<System.TimeSpan> Value { get; set; }
+  property System.String Format { get; set; }
+  property System.TimeSpan Interval { get; set; }
+  property System.TimeSpan Maximum { get; set; }
+  property System.TimeSpan Minimum { get; set; }
 enum Podargus.UI.WinForms.ComboBox.Enums.ComboBoxStyle : System.Enum, System.IComparable, System.IConvertible, System.IFormattable, System.ISpanFormattable
   value DashboardPremium = 0
   value FluentGlass = 1
@@ -596,6 +614,24 @@ enum Podargus.UI.WinForms.Feedback.SkeletonShape : System.Enum, System.IComparab
   value Rectangle = 0
   value Rounded = 1
   value Circle = 2
+class Podargus.UI.WinForms.ImageCarousel.ModernImageCarousel : Podargus.UI.WinForms.Core.Theming.TokenControl, IHandle<Windows.Win32.Foundation.HWND>, Podargus.UI.WinForms.Core.Theming.IAmbientThemeControl, System.ComponentModel.IComponent, System.ComponentModel.ISynchronizeInvoke, System.IDisposable, System.Windows.Forms.IBindableComponent, System.Windows.Forms.IDropTarget, System.Windows.Forms.IKeyboardToolTip, System.Windows.Forms.ISupportOleDropSource, System.Windows.Forms.IWin32Window, System.Windows.Forms.Layout.IArrangedElement, Windows.Win32.System.Com.IPersist+Interface, Windows.Win32.System.Com.IPersistStreamInit+Interface, Windows.Win32.System.Com.StructuredStorage.IPersistStorage+Interface, Windows.Win32.System.Ole.IOleControl+Interface, Windows.Win32.System.Ole.IOleInPlaceActiveObject+Interface, Windows.Win32.System.Ole.IOleInPlaceObject+Interface, Windows.Win32.System.Ole.IOleObject+Interface, Windows.Win32.System.Ole.IOleWindow+Interface, Windows.Win32.System.Ole.IPersistPropertyBag+Interface, Windows.Win32.System.Ole.IQuickActivate+Interface, Windows.Win32.System.Ole.IViewObject+Interface, Windows.Win32.System.Ole.IViewObject2+Interface
+  ctor()
+  event System.EventHandler SelectedIndexChanged
+  method System.Void AddImage(System.Drawing.Image image)
+  method System.Void ClearImages()
+  method System.Void Next()
+  method System.Void Previous()
+  method virtual System.Drawing.Size GetPreferredSize(System.Drawing.Size proposedSize)
+  method virtual System.Void OnEnabledChanged(System.EventArgs e)
+  method virtual System.Void OnKeyDown(System.Windows.Forms.KeyEventArgs e)
+  method virtual System.Void OnMouseDown(System.Windows.Forms.MouseEventArgs e)
+  method virtual System.Void OnMouseLeave(System.EventArgs e)
+  method virtual System.Void OnMouseMove(System.Windows.Forms.MouseEventArgs e)
+  method virtual System.Void OnPaint(System.Windows.Forms.PaintEventArgs e)
+  method virtual System.Void OnSelectedIndexChanged(System.EventArgs e)
+  property System.Collections.Generic.IList<System.Drawing.Image> Images { get; }
+  property System.Drawing.Image SelectedImage { get; }
+  property System.Int32 SelectedIndex { get; set; }
 class Podargus.UI.WinForms.ImageViewer.AdvancedImageViewer : System.Windows.Forms.UserControl, IHandle<Windows.Win32.Foundation.HWND>, System.ComponentModel.IComponent, System.ComponentModel.ISynchronizeInvoke, System.IDisposable, System.Windows.Forms.IBindableComponent, System.Windows.Forms.IContainerControl, System.Windows.Forms.IDropTarget, System.Windows.Forms.IKeyboardToolTip, System.Windows.Forms.ISupportOleDropSource, System.Windows.Forms.IWin32Window, System.Windows.Forms.Layout.IArrangedElement, Windows.Win32.System.Com.IPersist+Interface, Windows.Win32.System.Com.IPersistStreamInit+Interface, Windows.Win32.System.Com.StructuredStorage.IPersistStorage+Interface, Windows.Win32.System.Ole.IOleControl+Interface, Windows.Win32.System.Ole.IOleInPlaceActiveObject+Interface, Windows.Win32.System.Ole.IOleInPlaceObject+Interface, Windows.Win32.System.Ole.IOleObject+Interface, Windows.Win32.System.Ole.IOleWindow+Interface, Windows.Win32.System.Ole.IPersistPropertyBag+Interface, Windows.Win32.System.Ole.IQuickActivate+Interface, Windows.Win32.System.Ole.IViewObject+Interface, Windows.Win32.System.Ole.IViewObject2+Interface
   ctor()
   event System.EventHandler ImageLost
@@ -1021,6 +1057,24 @@ class Podargus.UI.WinForms.Overlays.ModernToolTip : System.ComponentModel.Compon
   property System.Nullable<Podargus.UI.WinForms.Core.Theming.DesignStyle> DesignStyle { get; set; }
   property System.Nullable<Podargus.UI.WinForms.Core.Theming.ThemeMode> ThemeMode { get; set; }
   property System.String Text { get; set; }
+class Podargus.UI.WinForms.Pickers.ColorChangedEventArgs : System.EventArgs
+  ctor(System.Drawing.Color color)
+  property System.Drawing.Color Color { get; }
+class Podargus.UI.WinForms.Pickers.ModernColorPicker : Podargus.UI.WinForms.Core.Theming.TokenControl, IHandle<Windows.Win32.Foundation.HWND>, Podargus.UI.WinForms.Core.Theming.IAmbientThemeControl, System.ComponentModel.IComponent, System.ComponentModel.ISynchronizeInvoke, System.IDisposable, System.Windows.Forms.IBindableComponent, System.Windows.Forms.IDropTarget, System.Windows.Forms.IKeyboardToolTip, System.Windows.Forms.ISupportOleDropSource, System.Windows.Forms.IWin32Window, System.Windows.Forms.Layout.IArrangedElement, Windows.Win32.System.Com.IPersist+Interface, Windows.Win32.System.Com.IPersistStreamInit+Interface, Windows.Win32.System.Com.StructuredStorage.IPersistStorage+Interface, Windows.Win32.System.Ole.IOleControl+Interface, Windows.Win32.System.Ole.IOleInPlaceActiveObject+Interface, Windows.Win32.System.Ole.IOleInPlaceObject+Interface, Windows.Win32.System.Ole.IOleObject+Interface, Windows.Win32.System.Ole.IOleWindow+Interface, Windows.Win32.System.Ole.IPersistPropertyBag+Interface, Windows.Win32.System.Ole.IQuickActivate+Interface, Windows.Win32.System.Ole.IViewObject+Interface, Windows.Win32.System.Ole.IViewObject2+Interface
+  ctor()
+  event System.EventHandler<Podargus.UI.WinForms.Pickers.ColorChangedEventArgs> ColorChanged
+  method System.Void CloseDropDown()
+  method System.Void OpenDropDown()
+  method virtual System.Drawing.Size GetPreferredSize(System.Drawing.Size proposedSize)
+  method virtual System.Void Dispose(System.Boolean disposing)
+  method virtual System.Void OnColorChanged(Podargus.UI.WinForms.Pickers.ColorChangedEventArgs e)
+  method virtual System.Void OnEnabledChanged(System.EventArgs e)
+  method virtual System.Void OnKeyDown(System.Windows.Forms.KeyEventArgs e)
+  method virtual System.Void OnMouseDown(System.Windows.Forms.MouseEventArgs e)
+  method virtual System.Void OnPaint(System.Windows.Forms.PaintEventArgs e)
+  property System.Boolean DroppedDown { get; }
+  property System.Collections.ObjectModel.ObservableCollection<System.Drawing.Color> Palette { get; }
+  property System.Drawing.Color SelectedColor { get; set; }
 enum Podargus.UI.WinForms.ProgressRing.Enums.ProgressStyle : System.Enum, System.IComparable, System.IConvertible, System.IFormattable, System.ISpanFormattable
   value DashboardPremium = 0
   value FluentGlass = 1
@@ -1377,6 +1431,23 @@ enum Podargus.UI.WinForms.TrackBar.Enums.TrackBarAppearanceStyle : System.Enum, 
 enum Podargus.UI.WinForms.TrackBar.Enums.TrackBarLayoutMode : System.Enum, System.IComparable, System.IConvertible, System.IFormattable, System.ISpanFormattable
   value Expanded = 0
   value Compact = 1
+class Podargus.UI.WinForms.TrackBar.ModernRangeSlider : Podargus.UI.WinForms.Core.Theming.TokenControl, IHandle<Windows.Win32.Foundation.HWND>, Podargus.UI.WinForms.Core.Theming.IAmbientThemeControl, System.ComponentModel.IComponent, System.ComponentModel.ISynchronizeInvoke, System.IDisposable, System.Windows.Forms.IBindableComponent, System.Windows.Forms.IDropTarget, System.Windows.Forms.IKeyboardToolTip, System.Windows.Forms.ISupportOleDropSource, System.Windows.Forms.IWin32Window, System.Windows.Forms.Layout.IArrangedElement, Windows.Win32.System.Com.IPersist+Interface, Windows.Win32.System.Com.IPersistStreamInit+Interface, Windows.Win32.System.Com.StructuredStorage.IPersistStorage+Interface, Windows.Win32.System.Ole.IOleControl+Interface, Windows.Win32.System.Ole.IOleInPlaceActiveObject+Interface, Windows.Win32.System.Ole.IOleInPlaceObject+Interface, Windows.Win32.System.Ole.IOleObject+Interface, Windows.Win32.System.Ole.IOleWindow+Interface, Windows.Win32.System.Ole.IPersistPropertyBag+Interface, Windows.Win32.System.Ole.IQuickActivate+Interface, Windows.Win32.System.Ole.IViewObject+Interface, Windows.Win32.System.Ole.IViewObject2+Interface
+  ctor()
+  event System.EventHandler<Podargus.UI.WinForms.TrackBar.RangeSliderValueChangedEventArgs> RangeValueChanged
+  method virtual System.Drawing.Size GetPreferredSize(System.Drawing.Size proposedSize)
+  method virtual System.Void OnEnabledChanged(System.EventArgs e)
+  method virtual System.Void OnKeyDown(System.Windows.Forms.KeyEventArgs e)
+  method virtual System.Void OnMouseDown(System.Windows.Forms.MouseEventArgs e)
+  method virtual System.Void OnMouseMove(System.Windows.Forms.MouseEventArgs e)
+  method virtual System.Void OnMouseUp(System.Windows.Forms.MouseEventArgs e)
+  method virtual System.Void OnPaint(System.Windows.Forms.PaintEventArgs e)
+  method virtual System.Void OnRangeValueChanged(System.EventArgs e)
+  property System.Int32 ActiveThumb { get; set; }
+  property System.Int32 LargeChange { get; set; }
+  property System.Int32 LowerValue { get; set; }
+  property System.Int32 Maximum { get; set; }
+  property System.Int32 Minimum { get; set; }
+  property System.Int32 UpperValue { get; set; }
 class Podargus.UI.WinForms.TrackBar.ModernTrackBar : System.Windows.Forms.UserControl, IHandle<Windows.Win32.Foundation.HWND>, System.ComponentModel.IComponent, System.ComponentModel.ISynchronizeInvoke, System.IDisposable, System.Windows.Forms.IBindableComponent, System.Windows.Forms.IContainerControl, System.Windows.Forms.IDropTarget, System.Windows.Forms.IKeyboardToolTip, System.Windows.Forms.ISupportOleDropSource, System.Windows.Forms.IWin32Window, System.Windows.Forms.Layout.IArrangedElement, Windows.Win32.System.Com.IPersist+Interface, Windows.Win32.System.Com.IPersistStreamInit+Interface, Windows.Win32.System.Com.StructuredStorage.IPersistStorage+Interface, Windows.Win32.System.Ole.IOleControl+Interface, Windows.Win32.System.Ole.IOleInPlaceActiveObject+Interface, Windows.Win32.System.Ole.IOleInPlaceObject+Interface, Windows.Win32.System.Ole.IOleObject+Interface, Windows.Win32.System.Ole.IOleWindow+Interface, Windows.Win32.System.Ole.IPersistPropertyBag+Interface, Windows.Win32.System.Ole.IQuickActivate+Interface, Windows.Win32.System.Ole.IViewObject+Interface, Windows.Win32.System.Ole.IViewObject2+Interface
   ctor()
   event System.EventHandler ValueChanged
@@ -1429,3 +1500,7 @@ class Podargus.UI.WinForms.TrackBar.ModernTrackBar : System.Windows.Forms.UserCo
   property System.Single BorderWidth { get; set; }
   property System.String Text { get; set; }
   property System.String Unit { get; set; }
+class Podargus.UI.WinForms.TrackBar.RangeSliderValueChangedEventArgs : System.EventArgs
+  ctor(System.Int32 lowerValue, System.Int32 upperValue)
+  property System.Int32 LowerValue { get; }
+  property System.Int32 UpperValue { get; }

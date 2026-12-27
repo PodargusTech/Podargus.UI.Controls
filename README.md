@@ -13,7 +13,7 @@ Enterprise-grade WinForms UI component suite built on pure GDI+ with zero runtim
 
 ## Controls
 
-`ModernButton`, `ModernCheckBox`, `ModernComboBox`, `ModernDataGridView`, `ModernDialogs`, `ModernExpander`, `ModernNumericBox`, `ModernProgressRing`, `ModernRadioButton`, `ModernTabControl`, `ModernTextBox`, `ModernToggle`, `ModernTrackBar`, `ModernBadge`, `ModernCard`, `ModernSurfacePanel`, `ModernCalendar`, `ModernDatePicker`, `ModernListBox`, `ModernListView`, `ModernTreeView`, `ModernPagination`, `ModernSidebar`, `ModernMenu`, `ModernBreadcrumb`, `ModernDropDownButton`, `ModernBanner`, `ModernSkeleton`, `ModernBusyOverlay`, `ModernToolTip`, `ModernPopover`, `ModernContextMenu`, and `AdvancedImageViewer`.
+`ModernButton`, `ModernCheckBox`, `ModernComboBox`, `ModernDataGridView`, `ModernDialogs`, `ModernExpander`, `ModernNumericBox`, `ModernProgressRing`, `ModernRadioButton`, `ModernTabControl`, `ModernTextBox`, `ModernToggle`, `ModernTrackBar`, `ModernBadge`, `ModernCard`, `ModernSurfacePanel`, `ModernCalendar`, `ModernDatePicker`, `ModernTimePicker`, `ModernListBox`, `ModernListView`, `ModernTreeView`, `ModernPagination`, `ModernSidebar`, `ModernMenu`, `ModernBreadcrumb`, `ModernDropDownButton`, `ModernBanner`, `ModernSkeleton`, `ModernBusyOverlay`, `ModernToolTip`, `ModernPopover`, `ModernContextMenu`, `ModernColorPicker`, `ModernRangeSlider`, `ModernImageCarousel`, `ModernGauge`, `ModernSpeedometer`, `ModernSparkline`, `ModernChart`, and `AdvancedImageViewer`.
 
 ## Build and Test
 

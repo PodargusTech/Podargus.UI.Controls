@@ -50,9 +50,10 @@ compatibility facade that references the modular implementation packages:
 | Package | Contents |
 |---------|----------|
 | `Podargus.UI.WinForms.Core` | Design tokens, theming, rendering helpers, animation, DPI, validation, and accessibility |
-| `Podargus.UI.WinForms.Controls` | Inputs, navigation, feedback, dialogs, and overlays |
+| `Podargus.UI.WinForms.Controls` | Inputs, navigation, feedback, dialogs, overlays, pickers, and sliders |
 | `Podargus.UI.WinForms.Data` | `ModernDataGridView` |
-| `Podargus.UI.WinForms.Media` | `AdvancedImageViewer` |
+| `Podargus.UI.WinForms.Media` | `AdvancedImageViewer` and `ModernImageCarousel` |
+| `Podargus.UI.WinForms.Charts` | `ModernGauge`, `ModernSpeedometer`, `ModernSparkline`, and `ModernChart` |
 
 Namespaces and type names are unchanged. The facade uses type forwarders so
 existing compiled applications continue to resolve types after upgrading, and
@@ -80,6 +81,11 @@ foundation while keeping all existing v1 APIs intact:
 - `ModernToolTip` (namespace `Podargus.UI.WinForms.Overlays`) provides a token-themed tooltip popup with custom styling and positioning.
 - `ModernPopover` (namespace `Podargus.UI.WinForms.Overlays`) provides a popover surface with title, body, and close button for anchored content.
 - `ModernContextMenu` (namespace `Podargus.UI.WinForms.Overlays`) provides a token-themed context menu with keyboard navigation, shortcuts, check marks, and popup hosting.
+- `ModernColorPicker` and `ColorChangedEventArgs` (namespace `Podargus.UI.WinForms.Pickers`) provide a color picker button with a swatch palette dropdown, keyboard swatch navigation, and hex display.
+- `ModernTimePicker` (namespace `Podargus.UI.WinForms.Calendar`) provides a time picker with a dropdown option list, min/max bounds, interval stepping, and keyboard support.
+- `ModernRangeSlider` and `RangeSliderValueChangedEventArgs` (namespace `Podargus.UI.WinForms.TrackBar`) provide a dual-thumb range slider with cross-clamped bounds, mouse dragging, and keyboard thumb control.
+- `ModernImageCarousel` (namespace `Podargus.UI.WinForms.ImageCarousel`, in the Media module) provides an image carousel with prev/next buttons, dot indicators, wrapping navigation, and keyboard support.
+- `ModernGauge`, `ModernSpeedometer`, `ModernSparkline`, and `ModernChart` (namespace `Podargus.UI.WinForms.Charts`, in the Charts module) provide token-themed data visualization including circular gauges, animated speedometers, inline sparklines, and line/bar charts.
 - All new controls support local `ThemeMode`/`DesignStyle` overrides that inherit through ambient parents, then fall back to `ThemeManager.Instance` and the light `DashboardPremium` defaults.
 
 ### 2. Enable Nullable Context (Required for Analyzers)

@@ -15,8 +15,8 @@
 		<!-- Legal & Repository Links -->
 		<PackageLicenseExpression>MIT</PackageLicenseExpression>
 		<RepositoryType>git</RepositoryType>
-		<RepositoryUrl>https://github.com/COxRIPMIZO/Podargus.UI.Controls</RepositoryUrl>
-		<PackageProjectUrl>https://github.com/COxRIPMIZO/Podargus.UI.Controls</PackageProjectUrl>
+		<RepositoryUrl>https://github.com/PodargusTech/Podargus.UI.Controls</RepositoryUrl>
+		<PackageProjectUrl>https://github.com/PodargusTech/Podargus.UI.Controls</PackageProjectUrl>
 		<PublishRepositoryUrl>true</PublishRepositoryUrl>
 
 		<!-- Compiler Standards -->

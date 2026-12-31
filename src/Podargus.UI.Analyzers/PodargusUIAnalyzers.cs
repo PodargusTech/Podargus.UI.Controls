@@ -67,7 +67,7 @@ public class ThemeAssignmentAnalyzer : DiagnosticAnalyzer
 
     private static readonly DiagnosticDescriptor Rule = new DiagnosticDescriptor(
         DiagnosticId, Title, MessageFormat, Category, DiagnosticSeverity.Warning, isEnabledByDefault: true,
-        description: Description, helpLinkUri: "https://github.com/COxRIPMIZO/Podargus.UI.Controls/wiki/POD001");
+        description: Description, helpLinkUri: "https://github.com/PodargusTech/Podargus.UI.Controls/wiki/POD001");
 
     public override ImmutableArray<DiagnosticDescriptor> SupportedDiagnostics => ImmutableArray.Create(Rule);
 
@@ -124,7 +124,7 @@ public class StyleAssignmentAnalyzer : DiagnosticAnalyzer
 
     private static readonly DiagnosticDescriptor Rule = new DiagnosticDescriptor(
         DiagnosticId, Title, MessageFormat, Category, DiagnosticSeverity.Warning, isEnabledByDefault: true,
-        description: Description, helpLinkUri: "https://github.com/COxRIPMIZO/Podargus.UI.Controls/wiki/POD002");
+        description: Description, helpLinkUri: "https://github.com/PodargusTech/Podargus.UI.Controls/wiki/POD002");
 
     public override ImmutableArray<DiagnosticDescriptor> SupportedDiagnostics => ImmutableArray.Create(Rule);
 
@@ -180,7 +180,7 @@ public class CustomStyleRequiresColorsAnalyzer : DiagnosticAnalyzer
 
     private static readonly DiagnosticDescriptor Rule = new DiagnosticDescriptor(
         DiagnosticId, Title, MessageFormat, Category, DiagnosticSeverity.Warning, isEnabledByDefault: true,
-        description: Description, helpLinkUri: "https://github.com/COxRIPMIZO/Podargus.UI.Controls/wiki/POD003");
+        description: Description, helpLinkUri: "https://github.com/PodargusTech/Podargus.UI.Controls/wiki/POD003");
 
     public override ImmutableArray<DiagnosticDescriptor> SupportedDiagnostics => ImmutableArray.Create(Rule);
 
@@ -251,7 +251,7 @@ public class NullableContextAnalyzer : DiagnosticAnalyzer
 
     private static readonly DiagnosticDescriptor Rule = new DiagnosticDescriptor(
         DiagnosticId, Title, MessageFormat, Category, DiagnosticSeverity.Info, isEnabledByDefault: true,
-        description: Description, helpLinkUri: "https://github.com/COxRIPMIZO/Podargus.UI.Controls/wiki/POD004");
+        description: Description, helpLinkUri: "https://github.com/PodargusTech/Podargus.UI.Controls/wiki/POD004");
 
     public override ImmutableArray<DiagnosticDescriptor> SupportedDiagnostics => ImmutableArray.Create(Rule);
 
@@ -300,7 +300,7 @@ public class ThemeManagerSuggestionAnalyzer : DiagnosticAnalyzer
 
     private static readonly DiagnosticDescriptor Rule = new DiagnosticDescriptor(
         DiagnosticId, Title, MessageFormat, Category, DiagnosticSeverity.Info, isEnabledByDefault: true,
-        description: Description, helpLinkUri: "https://github.com/COxRIPMIZO/Podargus.UI.Controls/wiki/POD005",
+        description: Description, helpLinkUri: "https://github.com/PodargusTech/Podargus.UI.Controls/wiki/POD005",
         customTags: new[] { WellKnownDiagnosticTags.CompilationEnd });
 
     public override ImmutableArray<DiagnosticDescriptor> SupportedDiagnostics => ImmutableArray.Create(Rule);

@@ -25,6 +25,20 @@ All interactive controls are keyboard-operable (navigation keys, visible focus,
 scroll-into-view) and theme-aware via local `ThemeMode`/`DesignStyle` overrides
 with ambient inheritance.
 
+## Preview
+
+| Actions & inputs | Lists & navigation |
+|---|---|
+| ![Actions and inputs](docs/media/inputs.png) | ![Lists and navigation](docs/media/lists-navigation.png) |
+
+| Dialogs & overlays | Charts |
+|---|---|
+| ![Dialogs and overlays](docs/media/dialogs-overlays.png) | ![Charts module](docs/media/charts.png) |
+
+More screenshots (sliders/pickers, surfaces/feedback, carousel, theming,
+keyboard accessibility) live in [docs/media/](docs/media/PLACEHOLDERS.md) —
+some are clearly labeled placeholders until recorded (checklist inside).
+
 ## Build and Test
 
 ```powershell
@@ -48,10 +62,12 @@ dotnet pack Podargus.UI.Controls.sln -c Release -o artifacts
 
 ## Documentation
 
+- [Usage Examples](docs/usage/README.md) — complete, compile-verified examples for every control
 - [Getting Started](docs/getting-started.md)
 - [Theming](docs/theming.md)
 - [Accessibility](docs/accessibility.md)
 - [Migration Guide](docs/migration.md)
+- [Publishing Guide](docs/nuget-publish-guide.md) — manual NuGet.org release walkthrough
 - [Architecture Decision Records](docs/adr/)
 - [Control Reference](src/Podargus.UI.WinForms/README.md)
 - [Changelog](CHANGELOG.md)
@@ -59,3 +75,5 @@ dotnet pack Podargus.UI.Controls.sln -c Release -o artifacts
 ## License
 
 MIT — see [LICENSE.txt](LICENSE.txt).
+
+**Podargus** · [NuGet profile](https://www.nuget.org/profiles/Podargus) · podargus.tech@gmail.com · **Build Incredible.**

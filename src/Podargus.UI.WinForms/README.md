@@ -30,7 +30,49 @@ Building modern, dark-mode desktop applications in standard Windows Forms is not
 - **XML documentation** shipped inside every package.
 - **Deprecated v1 members** (`ModernTrackBar` typo shims, `ModernDataGridView` legacy events) remain available as `[Obsolete]` and are scheduled for removal in a future major release.
 
-See the [Migration Guide](https://github.com/COxRIPMIZO/Podargus.UI.Controls/blob/main/docs/migration.md) and [CHANGELOG](https://github.com/COxRIPMIZO/Podargus.UI.Controls/blob/main/CHANGELOG.md) for details.
+See the [Migration Guide](https://github.com/PodargusTech/Podargus.UI.Controls/blob/master/docs/migration.md) and [CHANGELOG](https://github.com/PodargusTech/Podargus.UI.Controls/blob/master/CHANGELOG.md) for details.
+
+---
+
+## 🎬 See it in action
+
+**Actions & inputs** — buttons, toggles, text boxes, combo boxes, selection controls:
+
+![Actions and inputs](https://raw.githubusercontent.com/PodargusTech/Podargus.UI.Controls/master/docs/media/inputs.png)
+
+**Sliders, pickers & calendars**:
+
+![Sliders, pickers and calendars](https://raw.githubusercontent.com/PodargusTech/Podargus.UI.Controls/master/docs/media/sliders-pickers.png)
+
+**Lists, trees & navigation**:
+
+![Lists and navigation](https://raw.githubusercontent.com/PodargusTech/Podargus.UI.Controls/master/docs/media/lists-navigation.png)
+
+**Surfaces, feedback, dialogs & overlays**:
+
+![Surfaces and feedback](https://raw.githubusercontent.com/PodargusTech/Podargus.UI.Controls/master/docs/media/surfaces-feedback.png)
+![Dialogs and overlays](https://raw.githubusercontent.com/PodargusTech/Podargus.UI.Controls/master/docs/media/dialogs-overlays.png)
+
+**Data grid & image viewer** (demo recordings of the same control families):
+
+![ModernDataGridView demo](https://raw.githubusercontent.com/COxRIPMIZO/GRIT.UI.Controls.Assets/main/WinForms/ModernDataGridView.WinForms/ThemeAndStyle.gif)
+![AdvancedImageViewer demo](https://raw.githubusercontent.com/COxRIPMIZO/GRIT.UI.Controls.Assets/main/WinForms/AdvancedImageViewer.WinForm/Theme%26Style.gif)
+
+**Carousel & charts**:
+
+![Image carousel](https://raw.githubusercontent.com/PodargusTech/Podargus.UI.Controls/master/docs/media/image-carousel.png)
+![Charts module](https://raw.githubusercontent.com/PodargusTech/Podargus.UI.Controls/master/docs/media/charts.png)
+
+**Theming & keyboard accessibility**:
+
+![Theming and design styles](https://raw.githubusercontent.com/PodargusTech/Podargus.UI.Controls/master/docs/media/theming-styles.png)
+![Keyboard accessibility](https://raw.githubusercontent.com/PodargusTech/Podargus.UI.Controls/master/docs/media/keyboard-accessibility.png)
+
+### 🎥 Video walkthrough
+
+[![Podargus UI v2 walkthrough](https://raw.githubusercontent.com/PodargusTech/Podargus.UI.Controls/master/docs/media/video-walkthrough-thumb.png)](https://youtu.be/VIDEO_URL_HERE)
+
+*Click the thumbnail to watch the full walkthrough.*
 
 ---
 
@@ -151,6 +193,8 @@ this.Controls.Add(picker);
 
 **Charts** — `ModernGauge`, `ModernSpeedometer`, `ModernSparkline`, `ModernChart`
 
+📘 **Complete copy-paste examples for every control**: [Usage Examples](https://github.com/PodargusTech/Podargus.UI.Controls/blob/master/docs/usage/README.md) — Actions & Inputs · Sliders/Pickers/Calendars · Lists & Navigation · Surfaces & Feedback · Dialogs & Overlays · Data/Media/Charts. Every example is compile-verified against the shipped packages.
+
 ### ⌨️ Keyboard Accessibility
 
 All interactive controls are fully keyboard-operable:
@@ -193,8 +237,10 @@ v2.0.0 is a **major milestone with no source-breaking API changes**:
 
 Distributed under the **MIT License** — see `LICENSE.txt` in the repository and package for details.
 
-- **Source & issues**: [github.com/COxRIPMIZO/Podargus.UI.Controls](https://github.com/COxRIPMIZO/Podargus.UI.Controls)
-- **Docs**: [Getting Started](https://github.com/COxRIPMIZO/Podargus.UI.Controls/blob/main/docs/getting-started.md) · [Theming](https://github.com/COxRIPMIZO/Podargus.UI.Controls/blob/main/docs/theming.md) · [Accessibility](https://github.com/COxRIPMIZO/Podargus.UI.Controls/blob/main/docs/accessibility.md) · [Migration](https://github.com/COxRIPMIZO/Podargus.UI.Controls/blob/main/docs/migration.md)
+- **Source & issues**: [github.com/PodargusTech/Podargus.UI.Controls](https://github.com/PodargusTech/Podargus.UI.Controls)
+- **Docs**: [Getting Started](https://github.com/PodargusTech/Podargus.UI.Controls/blob/master/docs/getting-started.md) · [Theming](https://github.com/PodargusTech/Podargus.UI.Controls/blob/master/docs/theming.md) · [Accessibility](https://github.com/PodargusTech/Podargus.UI.Controls/blob/master/docs/accessibility.md) · [Migration](https://github.com/PodargusTech/Podargus.UI.Controls/blob/master/docs/migration.md)
+- **Usage examples**: [docs/usage](https://github.com/PodargusTech/Podargus.UI.Controls/blob/master/docs/usage/README.md) — every control, compile-verified
+- **NuGet profile**: [nuget.org/profiles/Podargus](https://www.nuget.org/profiles/Podargus) · **Contact**: podargus.tech@gmail.com
 - **Contributing**: contributions are welcome — please open an issue first to discuss major changes, and keep the four target frameworks building with warnings-as-errors, tests passing, and `dotnet format` clean.
 
 ---

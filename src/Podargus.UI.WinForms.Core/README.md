@@ -34,9 +34,9 @@ System.Windows.Forms only.
 
 ## Links
 
-- [Suite README & control catalog](https://github.com/COxRIPMIZO/Podargus.UI.Controls/blob/main/src/Podargus.UI.WinForms/README.md)
-- [Theming guide](https://github.com/COxRIPMIZO/Podargus.UI.Controls/blob/main/docs/theming.md)
-- [CHANGELOG](https://github.com/COxRIPMIZO/Podargus.UI.Controls/blob/main/CHANGELOG.md)
+- [Suite README & control catalog](https://github.com/PodargusTech/Podargus.UI.Controls/blob/master/src/Podargus.UI.WinForms/README.md)
+- [Theming guide](https://github.com/PodargusTech/Podargus.UI.Controls/blob/master/docs/theming.md)
+- [CHANGELOG](https://github.com/PodargusTech/Podargus.UI.Controls/blob/master/CHANGELOG.md)
 
 ## License
 

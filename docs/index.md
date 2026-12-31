@@ -156,20 +156,22 @@ ThemeManager.Instance.HighContrastMode = HighContrastMode.WhiteOnBlack;
 | Section | Description |
 |---------|-------------|
 | [Getting Started](getting-started.md) | Installation, first control, basic theming |
+| [Usage Examples](usage/README.md) | Complete, compile-verified copy-paste examples for every control |
 | [Controls Reference](controls/) | Detailed API for the full control suite |
 | [Theming Guide](theming.md) | ThemeManager, custom palettes, high contrast |
 | [Analyzers Reference](analyzers.md) | POD001-POD005 rule documentation |
 | [Migration Guide](migration.md) | Migrating from standard WinForms controls |
 | [Performance](performance.md) | Virtualization, rendering optimization tips |
 | [Accessibility](accessibility.md) | High contrast, keyboard navigation, screen readers |
+| [Publishing Guide](nuget-publish-guide.md) | Manual NuGet.org release walkthrough (v2.0.0) |
 
 ---
 
 ## Support & Community
 
-- **GitHub Repository**: [github.com/COxRIPMIZO/Podargus.UI.Controls](https://github.com/COxRIPMIZO/Podargus.UI.Controls)
-- **Issues & Bug Reports**: [GitHub Issues](https://github.com/COxRIPMIZO/Podargus.UI.Controls/issues)
-- **Discussions**: [GitHub Discussions](https://github.com/COxRIPMIZO/Podargus.UI.Controls/discussions)
+- **GitHub Repository**: [github.com/PodargusTech/Podargus.UI.Controls](https://github.com/PodargusTech/Podargus.UI.Controls)
+- **Issues & Bug Reports**: [GitHub Issues](https://github.com/PodargusTech/Podargus.UI.Controls/issues)
+- **Discussions**: [GitHub Discussions](https://github.com/PodargusTech/Podargus.UI.Controls/discussions)
 - **NuGet Package**: [Podargus.UI.WinForms](https://www.nuget.org/packages/Podargus.UI.WinForms/)
 
 ---

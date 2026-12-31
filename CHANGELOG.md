@@ -43,6 +43,12 @@ every module type, so v1 source and compiled binaries keep working.
   standardized metadata (title, authors, copyright, tags, release notes, repository
   links) across all publishable projects; `IsPackable=false` enforced on demo,
   sample, test, and frozen legacy projects.
+- **Documentation**: `docs/usage/` — complete, compile-verified copy-paste examples
+  for all 42 controls (6 category pages + index); `docs/nuget-publish-guide.md` —
+  manual NuGet.org release walkthrough; `docs/media/` — visual asset placeholders
+  with a recording checklist; repository URLs standardized to
+  `github.com/PodargusTech/Podargus.UI.Controls`; README visual-preview sections
+  (NuGet-safe absolute `raw.githubusercontent.com` image URLs).
 
 ### Changed
 
@@ -72,5 +78,5 @@ every module type, so v1 source and compiled binaries keep working.
 - Zero external dependencies; multi-targets .NET Framework 4.7.2/4.8 and .NET 6/8 Windows.
 - Roslyn analyzers package (`Podargus.UI.Analyzers`, rules POD001–POD005).
 
-[2.0.0]: https://github.com/COxRIPMIZO/Podargus.UI.Controls/compare/v1.0.0...v2.0.0
-[1.0.0]: https://github.com/COxRIPMIZO/Podargus.UI.Controls/releases/tag/v1.0.0
+[2.0.0]: https://github.com/PodargusTech/Podargus.UI.Controls/compare/v1.0.0...v2.0.0
+[1.0.0]: https://github.com/PodargusTech/Podargus.UI.Controls/releases/tag/v1.0.0

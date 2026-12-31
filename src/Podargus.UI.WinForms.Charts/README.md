@@ -49,8 +49,8 @@ var gauge = new ModernGauge
 
 ## Links
 
-- [Suite README & quick start](https://github.com/COxRIPMIZO/Podargus.UI.Controls/blob/main/src/Podargus.UI.WinForms/README.md)
-- [CHANGELOG](https://github.com/COxRIPMIZO/Podargus.UI.Controls/blob/main/CHANGELOG.md)
+- [Suite README & quick start](https://github.com/PodargusTech/Podargus.UI.Controls/blob/master/src/Podargus.UI.WinForms/README.md)
+- [CHANGELOG](https://github.com/PodargusTech/Podargus.UI.Controls/blob/master/CHANGELOG.md)
 
 ## License
 

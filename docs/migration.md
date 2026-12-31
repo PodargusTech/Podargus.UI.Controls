@@ -419,6 +419,6 @@ var btn = new Button { ... };
 
 ## Getting Help
 
-- **Documentation**: [docs/](https://github.com/COxRIPMIZO/Podargus.UI.Controls/tree/main/docs)
-- **Issues**: [GitHub Issues](https://github.com/COxRIPMIZO/Podargus.UI.Controls/issues)
+- **Documentation**: [docs/](https://github.com/PodargusTech/Podargus.UI.Controls/tree/master/docs)
+- **Issues**: [GitHub Issues](https://github.com/PodargusTech/Podargus.UI.Controls/issues)
 - **Analyzers**: [POD001-POD005](analyzers.md)

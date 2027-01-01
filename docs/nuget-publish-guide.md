@@ -146,8 +146,9 @@ Get-ChildItem artifacts\*.snupkg | ForEach-Object { Push-Package $_.FullName }
 - [ ] `release/v2.0.0-publish-prep` (or its successor) is **merged into
       `master`** and pushed — every absolute README image/doc link points at
       `master` and 404s otherwise.
-- [ ] All `docs/media/` placeholders replaced per
-      [PLACEHOLDERS.md](media/PLACEHOLDERS.md) (or video blocks removed).
+- [ ] `docs/media/` assets are the final rendered set (inventory:
+      [media/README.md](media/README.md)); no `VIDEO_URL_HERE` blocks remain
+      in any README.
 - [ ] `dotnet build Podargus.UI.Controls.sln -c Release -warnaserror` → 0 warnings.
 - [ ] `dotnet test tests\Podargus.UI.WinForms.Tests\... -c Release` → all green.
 - [ ] Fresh `dotnet pack -c Release -o artifacts` produced all 13 files at

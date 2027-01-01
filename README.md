@@ -27,17 +27,17 @@ with ambient inheritance.
 
 ## Preview
 
-| Actions & inputs | Lists & navigation |
+| Actions & inputs | Lists & navigation (animated) |
 |---|---|
-| ![Actions and inputs](docs/media/inputs.png) | ![Lists and navigation](docs/media/lists-navigation.png) |
+| ![Actions and inputs](docs/media/inputs.png) | ![Lists and navigation](docs/media/lists-navigation.gif) |
 
-| Dialogs & overlays | Charts |
+| Dialogs & overlays | Charts (animated) |
 |---|---|
-| ![Dialogs and overlays](docs/media/dialogs-overlays.png) | ![Charts module](docs/media/charts.png) |
+| ![Dialogs and overlays](docs/media/dialogs-overlays.png) | ![Charts module](docs/media/charts.gif) |
 
-More screenshots (sliders/pickers, surfaces/feedback, carousel, theming,
-keyboard accessibility) live in [docs/media/](docs/media/PLACEHOLDERS.md) —
-some are clearly labeled placeholders until recorded (checklist inside).
+The full asset set (sliders/pickers, surfaces/feedback, carousel, theming,
+keyboard accessibility — rendered PNGs and animated GIFs of the real controls)
+lives in [docs/media/](docs/media/README.md).
 
 ## Build and Test
 

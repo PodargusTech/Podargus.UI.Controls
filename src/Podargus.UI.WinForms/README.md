@@ -44,9 +44,9 @@ See the [Migration Guide](https://github.com/PodargusTech/Podargus.UI.Controls/b
 
 ![Sliders, pickers and calendars](https://raw.githubusercontent.com/PodargusTech/Podargus.UI.Controls/master/docs/media/sliders-pickers.png)
 
-**Lists, trees & navigation**:
+**Lists, trees & navigation** (animated — tree expand/collapse, selection, pagination):
 
-![Lists and navigation](https://raw.githubusercontent.com/PodargusTech/Podargus.UI.Controls/master/docs/media/lists-navigation.png)
+![Lists and navigation](https://raw.githubusercontent.com/PodargusTech/Podargus.UI.Controls/master/docs/media/lists-navigation.gif)
 
 **Surfaces, feedback, dialogs & overlays**:
 
@@ -58,21 +58,15 @@ See the [Migration Guide](https://github.com/PodargusTech/Podargus.UI.Controls/b
 ![ModernDataGridView demo](https://raw.githubusercontent.com/COxRIPMIZO/GRIT.UI.Controls.Assets/main/WinForms/ModernDataGridView.WinForms/ThemeAndStyle.gif)
 ![AdvancedImageViewer demo](https://raw.githubusercontent.com/COxRIPMIZO/GRIT.UI.Controls.Assets/main/WinForms/AdvancedImageViewer.WinForm/Theme%26Style.gif)
 
-**Carousel & charts**:
+**Carousel & charts** (animated — slide transitions, live gauge/speedometer values):
 
-![Image carousel](https://raw.githubusercontent.com/PodargusTech/Podargus.UI.Controls/master/docs/media/image-carousel.png)
-![Charts module](https://raw.githubusercontent.com/PodargusTech/Podargus.UI.Controls/master/docs/media/charts.png)
+![Image carousel](https://raw.githubusercontent.com/PodargusTech/Podargus.UI.Controls/master/docs/media/carousel.gif)
+![Charts module](https://raw.githubusercontent.com/PodargusTech/Podargus.UI.Controls/master/docs/media/charts.gif)
 
-**Theming & keyboard accessibility**:
+**Theming & keyboard accessibility** (animated — style cycling, selection walking):
 
-![Theming and design styles](https://raw.githubusercontent.com/PodargusTech/Podargus.UI.Controls/master/docs/media/theming-styles.png)
-![Keyboard accessibility](https://raw.githubusercontent.com/PodargusTech/Podargus.UI.Controls/master/docs/media/keyboard-accessibility.png)
-
-### 🎥 Video walkthrough
-
-[![Podargus UI v2 walkthrough](https://raw.githubusercontent.com/PodargusTech/Podargus.UI.Controls/master/docs/media/video-walkthrough-thumb.png)](https://youtu.be/VIDEO_URL_HERE)
-
-*Click the thumbnail to watch the full walkthrough.*
+![Theming and design styles](https://raw.githubusercontent.com/PodargusTech/Podargus.UI.Controls/master/docs/media/theming-styles.gif)
+![Keyboard accessibility](https://raw.githubusercontent.com/PodargusTech/Podargus.UI.Controls/master/docs/media/keyboard-accessibility.gif)
 
 ---
 

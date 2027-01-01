@@ -45,10 +45,12 @@ every module type, so v1 source and compiled binaries keep working.
   sample, test, and frozen legacy projects.
 - **Documentation**: `docs/usage/` — complete, compile-verified copy-paste examples
   for all 42 controls (6 category pages + index); `docs/nuget-publish-guide.md` —
-  manual NuGet.org release walkthrough; `docs/media/` — visual asset placeholders
-  with a recording checklist; repository URLs standardized to
-  `github.com/PodargusTech/Podargus.UI.Controls`; README visual-preview sections
-  (NuGet-safe absolute `raw.githubusercontent.com` image URLs).
+  manual NuGet.org release walkthrough; `docs/media/` — 9 rendered PNGs + 5
+  animated GIFs of the real controls (programmatically captured from the v2.0.0
+  assemblies, no screen recording) with a final asset inventory; repository URLs
+  standardized to `github.com/PodargusTech/Podargus.UI.Controls`; README
+  visual-preview sections using NuGet-safe absolute `raw.githubusercontent.com`
+  image URLs.
 
 ### Changed
 
